@@ -9,6 +9,7 @@
  *   /stt    Tonaufnahme  -> Text          (ElevenLabs Scribe)
  *   /ocr    Bild         -> Text          (Anthropic, Handschrift)
  *   /tts    Text         -> MP3           (ElevenLabs, Stimme je Sprache)
+ *   /wortschatz  Kennwort -> Schluessel    (gibt den Wortschatz frei)
  *   /frage  Frage + Aufgabe -> Hinweis    (Anthropic, Lernbegleitung)
  *
  * Secrets im Cloudflare-Konto (nicht im Code):
@@ -279,6 +280,43 @@ async function begleiten(request, env, origin) {
   return antwort({ text: zweiSaetze(txt) }, 200, origin);
 }
 
+/* ---------- Der Schluessel zum Wortschatz ----------
+   Der dis-donc-Wortschatz ist die Zusammenstellung des Lehrmittelverlags.
+   Das Repository der App liegt offen, dort steht darum nur der Geheimtext.
+   Lesbar wird er mit dem Schluessel, und den gibt dieser Weg nur gegen das
+   Kennwort der Familie heraus. Falsche Versuche sind je Tag begrenzt. */
+async function wortschatz(request, env, origin) {
+  if (!env.WORTSCHATZ_WORT || !env.WORTSCHATZ_SCHLUESSEL)
+    return antwort({ error: 'WORTSCHATZ_WORT oder WORTSCHATZ_SCHLUESSEL fehlt' }, 500, origin);
+  const ein = await request.json().catch(() => null);
+  const wort = String((ein && ein.wort) || '');
+  if (!gleichLang(wort, env.WORTSCHATZ_WORT)) {
+    if (await zuvieleVersuche(env))
+      return antwort({ error: 'zu viele Versuche heute' }, 429, origin);
+    return antwort({ error: 'falsches Kennwort' }, 403, origin);
+  }
+  return antwort({ schluessel: env.WORTSCHATZ_SCHLUESSEL }, 200, origin);
+}
+
+/* Vergleich ohne Abkuerzung: die Laufzeit soll nicht verraten, wie viele
+   Zeichen stimmen. */
+function gleichLang(a, b) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] || 0) ^ (y[i] || 0);
+  return d === 0;
+}
+
+/* Nur die Fehlversuche werden gezaehlt. Ohne KV-Namensraum entfaellt die
+   Grenze, wie bei der Tagesgrenze auch. */
+async function zuvieleVersuche(env) {
+  if (!env.ZAEHLER) return false;
+  const tag = new Date().toISOString().slice(0, 10);
+  const n = parseInt((await env.ZAEHLER.get('wort:' + tag)) || '0', 10) + 1;
+  await env.ZAEHLER.put('wort:' + tag, String(n), { expirationTtl: 172800 });
+  return n > parseInt(env.WORTGRENZE || '20', 10);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -292,6 +330,7 @@ export default {
     if (request.method !== 'POST') return new Response('nur POST', { status: 405 });
     if (await ueberGrenze(env)) return antwort({ error: 'Tagesgrenze erreicht' }, 429, origin);
 
+    if (url.pathname === '/wortschatz') return wortschatz(request, env, origin);
     if (url.pathname === '/stt') return zuhoeren(request, env, origin);
     if (url.pathname === '/ocr') return lesen(request, env, origin);
     if (url.pathname === '/tts') return sprechen(request, env, origin);

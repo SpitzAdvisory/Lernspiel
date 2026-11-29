@@ -1,3 +1,6 @@
 tests/app.html
 worker/worker.mjs
 work/
+# Der Klartext des Wortschatzes gehoert nicht ins offene Repository.
+vocabulaire.json
+schluessel.txt

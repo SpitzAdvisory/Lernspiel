@@ -56,12 +56,17 @@ const NIE=['nous mangons','nous commencons','nous commensons','nous nous appello
  await pg.goto('http://127.0.0.1:8896/');
  await pg.waitForFunction(()=>typeof u1Verben!=='undefined'&&typeof PRU_GAME!=='undefined');
 
- /* Die oeffentliche Ausgabe traegt den dis-donc-Wortschatz nicht; er ist
-    die Zusammenstellung des Lehrmittelverlags und bleibt dem Meister und
-    der Spielkopie vorbehalten. Ohne ihn hat diese Datei nichts zu pruefen. */
- if(await pg.evaluate(()=>typeof DDV==='undefined')){
-  console.log('uebersprungen: diese Ausgabe traegt den Wortschatz nicht');
+ /* Der Wortschatz steht nicht mehr in index.html: er reist verschluesselt
+    mit und wird nach dem Kennwort der Familie angemeldet. Die Pruefung
+    meldet den Klartext unmittelbar an. Liegt er nicht vor - im offenen
+    Repository liegt er nicht -, gibt es hier nichts zu pruefen. */
+ const vocPfad=path.join(__dirname,'..','vocabulaire.json');
+ if(!fs.existsSync(vocPfad)){
+  console.log('uebersprungen: vocabulaire.json liegt nicht vor');
   await b.close();srv.close();process.exit(0);}
+ const vocN=await pg.evaluate(l=>ddvAnmelden(l),JSON.parse(fs.readFileSync(vocPfad,'utf8')));
+ if(!vocN){console.log('FAIL ddvAnmelden hat nichts angemeldet');
+  await b.close();srv.close();process.exit(1);}
  /* Johannes arbeitet auf Deutsch; der Pruefstand startet auf Englisch. */
  await pg.evaluate(()=>{S.lang='de';});
 
