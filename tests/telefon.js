@@ -5,13 +5,13 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8849);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 
 async function schirm(b,w,h){
  const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<500});
  const pg=await ctx.newPage();
- await pg.goto('http://127.0.0.1:8849/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof viewRunSetup==='function');
  await pg.evaluate(()=>{S.lang='de';
   window.__P={id:'pX',name:'Felix',avatar:'🦊',unlockAll:true,pen:true};

@@ -19,7 +19,7 @@ fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8896);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 
 /* Die Formen, auf die es ankommt. Von Hand gesetzt. */
@@ -53,7 +53,7 @@ const NIE=['nous mangons','nous commencons','nous commensons','nous nous appello
  const b=await chromium.launch();
  const pg=await (await b.newContext({viewport:{width:1000,height:1200},screen:{width:1000,height:1200}})).newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8896/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof u1Verben!=='undefined'&&typeof PRU_GAME!=='undefined');
 
  /* Der Wortschatz steht nicht mehr in index.html: er reist verschluesselt

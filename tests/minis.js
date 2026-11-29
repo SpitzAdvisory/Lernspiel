@@ -5,7 +5,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8838);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 (async()=>{
  const b=await chromium.launch();
@@ -14,7 +14,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
  const egal=/workers\.dev|Access to fetch|Failed to fetch|CORS|Failed to load resource/i;
  pg.on('console',m=>{if(m.type()==='error'&&!egal.test(m.text()))perr.push('console: '+m.text());});
- await pg.goto('http://127.0.0.1:8838/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof spielStufe==='function'&&typeof viewRunSetup==='function');
 
  /* ---------- Wortlaute ---------- */
@@ -111,9 +111,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    SPIELE.forEach(s=>{s.bau=(platz,x)=>{setTimeout(()=>x.fertig(o.gewinnt,o.gewinnt?9:0),15);return{ende(){}};};});
    const echteZeit=performance.now.bind(performance);
    let versatz=0; performance.now=()=>echteZeit()+versatz;
+   /* Seit dem 30.11.2026 waehlt der Schirm nur Spiele, die heute
+      passen. Die Kuerbisnacht ruht im November, und der erzwungene
+      Zufall traefe daneben. Fuer die Dauer des Laufs zaehlt alles. */
+   const echtAlle=ALLE_SPIELE; ALLE_SPIELE=true;
    const i=SPIELE.findIndex(s=>s.id===(o.spiel||'geister'));
    const echtR=Math.random; Math.random=()=>i/SPIELE.length;
-   nextQuestion(R); Math.random=echtR;
+   nextQuestion(R); Math.random=echtR; ALLE_SPIELE=echtAlle;
    const los=()=>[...document.querySelectorAll('button')]
     .find(b=>(b.textContent.trim()===t('spielLos')||b.textContent.trim()===t('spielWieder'))
       &&b.style.display!=='none');

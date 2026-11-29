@@ -1,0 +1,253 @@
+{
+ "stand": "2026-11-29",
+ "quellen": {
+  "ferien": "Ferienplan 2025-2029 der Stadt St. Gallen",
+  "feiertage": "Bundesamt für Justiz, kantonale Feiertage (Stand 1.1.2011); Ostern gerechnet",
+  "hinweis": "Die Feiertagsliste ist 2011 datiert. Vor jeder Verwendung ausserhalb des Spiels prüfen."
+ },
+ "ferien": [
+  {
+   "name": "Herbstferien",
+   "von": "2026-09-27",
+   "bis": "2026-10-18"
+  },
+  {
+   "name": "Weihnachtsferien",
+   "von": "2026-12-20",
+   "bis": "2027-01-03"
+  },
+  {
+   "name": "Winterferien",
+   "von": "2027-01-31",
+   "bis": "2027-02-07"
+  },
+  {
+   "name": "Frühlingsferien",
+   "von": "2027-04-11",
+   "bis": "2027-04-25"
+  },
+  {
+   "name": "Sommerferien",
+   "von": "2027-07-11",
+   "bis": "2027-08-15"
+  },
+  {
+   "name": "Herbstferien",
+   "von": "2027-10-03",
+   "bis": "2027-10-24"
+  },
+  {
+   "name": "Weihnachtsferien",
+   "von": "2027-12-19",
+   "bis": "2028-01-02"
+  },
+  {
+   "name": "Winterferien",
+   "von": "2028-01-30",
+   "bis": "2028-02-06"
+  },
+  {
+   "name": "Frühlingsferien",
+   "von": "2028-04-09",
+   "bis": "2028-04-23"
+  },
+  {
+   "name": "Sommerferien",
+   "von": "2028-07-09",
+   "bis": "2028-08-13"
+  }
+ ],
+ "feiertage": [
+  {
+   "tag": "2026-01-01",
+   "name": "Neujahr"
+  },
+  {
+   "tag": "2026-01-02",
+   "name": "Berchtoldstag"
+  },
+  {
+   "tag": "2026-04-03",
+   "name": "Karfreitag"
+  },
+  {
+   "tag": "2026-04-05",
+   "name": "Ostern"
+  },
+  {
+   "tag": "2026-04-06",
+   "name": "Ostermontag"
+  },
+  {
+   "tag": "2026-05-14",
+   "name": "Auffahrt"
+  },
+  {
+   "tag": "2026-05-25",
+   "name": "Pfingstmontag"
+  },
+  {
+   "tag": "2026-08-01",
+   "name": "Bundesfeier"
+  },
+  {
+   "tag": "2026-11-01",
+   "name": "Allerheiligen"
+  },
+  {
+   "tag": "2026-12-25",
+   "name": "Weihnachten"
+  },
+  {
+   "tag": "2026-12-26",
+   "name": "Stephanstag"
+  },
+  {
+   "tag": "2027-01-01",
+   "name": "Neujahr"
+  },
+  {
+   "tag": "2027-01-02",
+   "name": "Berchtoldstag"
+  },
+  {
+   "tag": "2027-03-26",
+   "name": "Karfreitag"
+  },
+  {
+   "tag": "2027-03-28",
+   "name": "Ostern"
+  },
+  {
+   "tag": "2027-03-29",
+   "name": "Ostermontag"
+  },
+  {
+   "tag": "2027-05-06",
+   "name": "Auffahrt"
+  },
+  {
+   "tag": "2027-05-17",
+   "name": "Pfingstmontag"
+  },
+  {
+   "tag": "2027-08-01",
+   "name": "Bundesfeier"
+  },
+  {
+   "tag": "2027-11-01",
+   "name": "Allerheiligen"
+  },
+  {
+   "tag": "2027-12-25",
+   "name": "Weihnachten"
+  },
+  {
+   "tag": "2027-12-26",
+   "name": "Stephanstag"
+  },
+  {
+   "tag": "2028-01-01",
+   "name": "Neujahr"
+  },
+  {
+   "tag": "2028-01-02",
+   "name": "Berchtoldstag"
+  },
+  {
+   "tag": "2028-04-14",
+   "name": "Karfreitag"
+  },
+  {
+   "tag": "2028-04-16",
+   "name": "Ostern"
+  },
+  {
+   "tag": "2028-04-17",
+   "name": "Ostermontag"
+  },
+  {
+   "tag": "2028-05-25",
+   "name": "Auffahrt"
+  },
+  {
+   "tag": "2028-06-05",
+   "name": "Pfingstmontag"
+  },
+  {
+   "tag": "2028-08-01",
+   "name": "Bundesfeier"
+  },
+  {
+   "tag": "2028-11-01",
+   "name": "Allerheiligen"
+  },
+  {
+   "tag": "2028-12-25",
+   "name": "Weihnachten"
+  },
+  {
+   "tag": "2028-12-26",
+   "name": "Stephanstag"
+  },
+  {
+   "tag": "2029-01-01",
+   "name": "Neujahr"
+  },
+  {
+   "tag": "2029-01-02",
+   "name": "Berchtoldstag"
+  },
+  {
+   "tag": "2029-03-30",
+   "name": "Karfreitag"
+  },
+  {
+   "tag": "2029-04-01",
+   "name": "Ostern"
+  },
+  {
+   "tag": "2029-04-02",
+   "name": "Ostermontag"
+  },
+  {
+   "tag": "2029-05-10",
+   "name": "Auffahrt"
+  },
+  {
+   "tag": "2029-05-21",
+   "name": "Pfingstmontag"
+  },
+  {
+   "tag": "2029-08-01",
+   "name": "Bundesfeier"
+  },
+  {
+   "tag": "2029-11-01",
+   "name": "Allerheiligen"
+  },
+  {
+   "tag": "2029-12-25",
+   "name": "Weihnachten"
+  },
+  {
+   "tag": "2029-12-26",
+   "name": "Stephanstag"
+  }
+ ],
+ "geburtstage": [
+  {
+   "name": "Johannes",
+   "tag": "03-18"
+  },
+  {
+   "name": "Valentin",
+   "tag": "09-28"
+  },
+  {
+   "name": "Felix",
+   "tag": "10-03"
+  }
+ ],
+ "reise": null
+}

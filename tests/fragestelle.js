@@ -44,14 +44,14 @@ const srv=http.createServer((q,s)=>{
   return;}
  const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8890);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 
 (async()=>{
  const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--autoplay-policy=no-user-gesture-required']});
  const kontext=await b.newContext({permissions:['microphone']});
  const pg=await kontext.newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8890/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof fragestelleBox==='function');
 
  /* ---------- Die Bausteine ---------- */
@@ -68,17 +68,17 @@ const srv=http.createServer((q,s)=>{
  pruef('Mit Aufgabe gibt es einen Knopf',bs.box===true);
 
  /* ---------- Das Gespräch ---------- */
- await pg.evaluate(async()=>{
+ await pg.evaluate(async(__port)=>{
   /* Der Vermittler laeuft hier ohne https; die App verlangt https,
      darum wird die Adresse fuer den Versuch unmittelbar gesetzt. */
   window.__echterVermittler=window.vermittler;
-  window.vermittler=async()=>'http://127.0.0.1:8890';
+  window.vermittler=async()=>'http://127.0.0.1:'+__port;
   window.__spur=[];
   window.__box=fragestelleBox({fach:'Mathematik',thema:'Potenzen',
    aufgabe:'Bilde die 4. Potenz von 3.',schritte:'3 · 3 · 3 · 3.',loesung:'81',
    vorname:'Johannes',alter:12});
   document.body.appendChild(window.__box);
-  [...window.__box.querySelectorAll('button')][0].click();});
+  [...window.__box.querySelectorAll('button')][0].click();},srv.address().port);
  await pg.waitForFunction(()=>typeof gespraechLaeuft==='function'&&gespraechLaeuft(),{timeout:15000}).catch(()=>{});
  await pg.waitForTimeout(2500);
 
@@ -113,7 +113,7 @@ const srv=http.createServer((q,s)=>{
  pruef('Der Knopf heisst wieder Fragen',/Fragen|Ask|Demander/.test(e.knopf),e.knopf);
 
  /* ---------- Ohne Vermittler kein Gespräch ---------- */
- const ohne=await pg.evaluate(async()=>{
+ const ohne=await pg.evaluate(async(__port)=>{
   window.vermittler=window.__echterVermittler;
   await IDB.set('kv','proxyUrl','aus');
   const box=fragestelleBox({aufgabe:'2 + 2 = ?',loesung:'4'});
@@ -127,14 +127,14 @@ const srv=http.createServer((q,s)=>{
 
  /* ---------- Tagesbudget erreicht ---------- */
  LIMIT=true;
- const grenze=await pg.evaluate(async()=>{
-  window.vermittler=async()=>'http://127.0.0.1:8890';
+ const grenze=await pg.evaluate(async(__port)=>{
+  window.vermittler=async()=>'http://127.0.0.1:'+__port;
   const box=fragestelleBox({aufgabe:'7 · 8 = ?',loesung:'56'});
   document.body.appendChild(box);
   [...box.querySelectorAll('button')][0].click();
   await new Promise(r=>setTimeout(r,700));
   return {text:box.textContent,laeuft:gespraechLaeuft(),
-   knopf:[...box.querySelectorAll('button')][0].textContent.trim()};});
+   knopf:[...box.querySelectorAll('button')][0].textContent.trim()};},srv.address().port);
  pruef('Bei erreichtem Tagesbudget startet kein Gespräch',grenze.laeuft===false);
  pruef('Das Kind erfährt, dass es heute genug war',
   /heute genug|today|aujourd/i.test(grenze.text),grenze.text.slice(0,110));
@@ -145,11 +145,11 @@ const srv=http.createServer((q,s)=>{
  LIMIT=false;
 
  /* ---------- Die Begleiterin meldet sich beim Beginn der Stunde ---------- */
- const gruss=await pg.evaluate(async()=>{
+ const gruss=await pg.evaluate(async(__port)=>{
   const gesagt=[];
   const echt=window.sprich;
   window.sprich=async(txt,spr)=>{gesagt.push([String(txt),String(spr)]);return true;};
-  window.vermittler=async()=>'http://127.0.0.1:8890';
+  window.vermittler=async()=>'http://127.0.0.1:'+__port;
   S.lang='de';
   await tutorMeldung({players:[{id:'a',name:'Johannes'}]});
   const einer=gesagt.length;
@@ -166,7 +166,7 @@ const srv=http.createServer((q,s)=>{
   await tutorMeldung({players:[]});
   const ohneSpieler=gesagt.length===vorher;
   window.sprich=echt;
-  return {einer,erster:gesagt[0],zwei,franz,ohneVermittler,ohneSpieler};});
+  return {einer,erster:gesagt[0],zwei,franz,ohneVermittler,ohneSpieler};},srv.address().port);
  pruef('Sie meldet sich genau einmal pro Durchgang',gruss.einer===1,gruss.einer);
  pruef('Sie spricht das Kind mit dem Namen an',
   /^Hoi Johannes\./.test(gruss.erster[0]),gruss.erster[0]);

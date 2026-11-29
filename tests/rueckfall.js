@@ -6,12 +6,12 @@ const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':f.endsWith('.html')?'text/html':'application/octet-stream'});
- s.end(fs.readFileSync(f));}).listen(8798);
+ s.end(fs.readFileSync(f));}).listen(0);
 (async()=>{
  const b=await chromium.launch();
  const pg=await b.newPage({viewport:{width:1000,height:900}});
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8798/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof hoerPruefe==='function'&&typeof sprechSchritt==='function');
  const r=await pg.evaluate(async()=>{
   const aus=[];const pruef=(n,b,x)=>aus.push([b?'OK  ':'FAIL',n,x===undefined?'':String(x)]);

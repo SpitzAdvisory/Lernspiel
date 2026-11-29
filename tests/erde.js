@@ -13,7 +13,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':q.url.endsWith('.json')?'application/json':'text/html'});s.end(fs.readFileSync(f));}).listen(8897);
+ s.writeHead(200,{'Content-Type':q.url.endsWith('.json')?'application/json':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 /* Einzeln aufgerufen bediente sich diese Pruefung an der app.html, die
    gerade im Ordner lag - und mass einmal eine Fassung von vorgestern,
@@ -104,7 +104,7 @@ for(const [von,nach] of [[SPIEL,'g72.json'],[PACK,'world.json']])
  for(const [nm,w,hh] of [['iPhone',390,844],['iPad',810,1080]]){
   const pg=await (await b.newContext({viewport:{width:w,height:hh},screen:{width:w,height:hh}})).newPage();
   const perr=[];pg.on('pageerror',e=>perr.push(e.message));
-  await pg.goto('http://127.0.0.1:8897/');
+  await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
   await pg.waitForFunction(()=>typeof BILDER!=='undefined'&&typeof validItem!=='undefined');
 
   if(nm==='iPhone'){

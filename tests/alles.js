@@ -33,8 +33,20 @@ console.log('Pruefe '+dateien.length+' Dateien gegen '+path.basename(quelle)+' (
  (fs.statSync(quelle).size/1024|0)+' KB, '+hQ+', '+ver+')\n');
 for(const f of dateien){
  let ausgabe='';
- try{ausgabe=execFileSync('node',[path.join(D,f)],{encoding:'utf8',timeout:240000,cwd:D});}
- catch(e){
+ /* Ein Abbruch ohne eine Zeile Ausgabe ist meist keiner: der Lauf
+    startet 61 Browser nacheinander, und gelegentlich kommt einer nicht
+    hoch. Am 30.11. fielen in zwei Laeufen hintereinander vier
+    verschiedene Dateien aus, jede einzeln in Sekunden gruen. Darum ein
+    zweiter Versuch - und die Wiederholung steht in der Zeile, damit
+    ein echter Wackelkandidat nicht unter den Tisch faellt. */
+ let wiederholt=false;
+ const einmal=()=>{try{return {aus:execFileSync('node',[path.join(D,f)],
+   {encoding:'utf8',timeout:240000,cwd:D}),fehler:null};}
+  catch(e){return {aus:null,fehler:e};}};
+ let lauf=einmal();
+ if(lauf.fehler&&!(lauf.fehler.stdout||'').trim()){wiederholt=true;lauf=einmal();}
+ if(!lauf.fehler)ausgabe=lauf.aus;
+ else{const e=lauf.fehler;
   /* Der Fehler selbst wurde frueher weggeworfen. Zwei Abbrueche am
      20.11. meldeten darum nur "[Abbruch]" ohne ein Wort dazu, obwohl
      beide Dateien einzeln in Sekunden durchliefen. Signal, Code und
@@ -45,12 +57,14 @@ for(const f of dateien){
    e.code?String(e.code):null,
    (e.message||'').split('\n')[0].slice(0,80)||null].filter(Boolean).join(', ');
   ausgabe=(e.stdout||'')+(e.stderr||'')+'\n[Abbruch] '+grund;}
+ if(wiederholt&&!/\[Abbruch\]/.test(ausgabe))ausgabe+='\n[wiederholt] der erste Versuch kam nicht hoch';
  const zeilen=ausgabe.trim().split('\n');
  const fehler=zeilen.filter(z=>/^FAIL|NICHT BESTANDEN|SEITENFEHLER|\[Abbruch\]/.test(z));
  const ok=!fehler.length;
  if(!ok)schlecht++;
- console.log((ok?'  bestanden  ':'  GEFALLEN   ')+f.padEnd(18)+
-  (ok?zeilen.filter(z=>/^\s*OK/.test(z)).length+' Pruefungen':fehler.slice(0,2).join(' / ').slice(0,140)));
+ console.log((ok?(wiederholt?'  bestanden* ':'  bestanden  '):'  GEFALLEN   ')+f.padEnd(18)+
+  (ok?zeilen.filter(z=>/^\s*OK/.test(z)).length+' Pruefungen'+(wiederholt?'  (zweiter Versuch)':'')
+     :fehler.slice(0,2).join(' / ').slice(0,140)));
 }
 console.log('\n'+(schlecht?schlecht+' Datei(en) gefallen':'Alles bestanden'));
 process.exit(schlecht?1:0);

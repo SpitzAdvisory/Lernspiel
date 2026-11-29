@@ -9,12 +9,12 @@ fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8823);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 (async()=>{
  const b=await chromium.launch();
  const pg=await b.newPage({viewport:{width:1000,height:900}});
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8823/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  /* Auf etwas warten, das beide Ausgaben haben: ddNatRoh gehoert zum
     Wortschatz und fehlt der geschnittenen Ausgabe, das Warten darauf
     lief dort in den Zeitablauf. */

@@ -6,7 +6,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8832);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];
 const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 
@@ -17,7 +17,7 @@ async function mitAntwort(b,antwort,was){
   r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(antwort)});});
  const pg=await ctx.newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8832/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof nachrichtZeigen==='function');
  await pg.waitForTimeout(900);
  const r=await pg.evaluate(was);
@@ -93,7 +93,7 @@ async function mitAntwort(b,antwort,was){
  {
   const ctx=await b.newContext({viewport:{width:900,height:800}});
   const pg=await ctx.newPage();
-  await pg.goto('http://127.0.0.1:8832/');
+  await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
   await pg.waitForFunction(()=>typeof fassungNeuer==='function');
   const r=await pg.evaluate(()=>({
    neuer:fassungNeuer('V99','V86'),

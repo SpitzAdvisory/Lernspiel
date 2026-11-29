@@ -7,7 +7,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8864);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 const IDS=['m3-wortplusminus','m4-wortmalgeteilt','m5-wortalle','m6-wortrechnen',
            'm7-wortpotenzwurzel','m3-vertauschen','m4-verbinden'];
@@ -17,7 +17,7 @@ const JAHR={'m3-wortplusminus':3,'m4-wortmalgeteilt':4,'m5-wortalle':5,'m6-wortr
  const b=await chromium.launch();
  const pg=await (await b.newContext({viewport:{width:900,height:900}})).newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8864/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof MT!=='undefined'&&typeof GLOSS!=='undefined');
 
  const da=await pg.evaluate(o=>({

@@ -1165,6 +1165,31 @@ T.de.wsKnopf="Freischalten";T.en.wsKnopf="Unlock";T.fr.wsKnopf="Débloquer";
 T.de.wsOk="{n} Themen stehen bereit.";T.en.wsOk="{n} topics are ready.";T.fr.wsOk="{n} thèmes sont prêts.";
 T.de.wsSchon="Der Wortschatz steht bereit.";T.en.wsSchon="The vocabulary is ready.";T.fr.wsSchon="Le vocabulaire est prêt.";
 T.de.wsKeinVermittler="Für dieses Gerät ist keine Adresse des Vermittlers hinterlegt.";
+T.de.anlassTitel="Spiele nach Anlass";T.en.anlassTitel="Games by occasion";T.fr.anlassTitel="Jeux selon l’occasion";
+T.de.anlassNote="Einige Spiele gehören zu einem Anlass: Weihnachten, ein Geburtstag, Ferien, ein Feiertag, eine Wetterlage, eine Reise. Sie erscheinen, wenn es passt, und ruhen sonst. Gelöscht wird nie eines.";
+T.en.anlassNote="Some games belong to an occasion: Christmas, a birthday, holidays, a public holiday, the weather, a journey. They appear when they fit and rest otherwise. None is ever deleted.";
+T.fr.anlassNote="Certains jeux appartiennent à une occasion : Noël, un anniversaire, les vacances, un jour férié, la météo, un voyage. Ils apparaissent quand cela convient et se reposent sinon. Aucun n’est jamais supprimé.";
+T.de.anlassAlle="Alle Spiele zeigen";T.en.anlassAlle="Show every game";T.fr.anlassAlle="Montrer tous les jeux";
+T.de.anlassHeute="Heute: {was}";T.en.anlassHeute="Today: {was}";T.fr.anlassHeute="Aujourd’hui : {was}";
+T.de.anlassNichts="kein besonderer Anlass";T.en.anlassNichts="no particular occasion";T.fr.anlassNichts="pas d’occasion particulière";
+T.de.rmTitel="Rückmeldung";T.en.rmTitel="Feedback";T.fr.rmTitel="Remarque";
+T.de.rmNote="Schreib, was nicht stimmt oder was fehlt. Das Bild vom Bildschirm geht mit, damit man sieht, wovon die Rede ist.";
+T.en.rmNote="Write what is wrong or missing. A picture of the screen goes with it, so one can see what you mean.";
+T.fr.rmNote="Écris ce qui ne va pas ou ce qui manque. Une image de l’écran part avec, pour qu’on voie de quoi il s’agit.";
+T.de.rmFeld="Deine Rückmeldung";T.en.rmFeld="Your feedback";T.fr.rmFeld="Ta remarque";
+T.de.rmBild="Bild vom Bildschirm mitschicken";T.en.rmBild="Send a picture of the screen";T.fr.rmBild="Envoyer une image de l’écran";
+T.de.rmKnopf="Abschicken";T.en.rmKnopf="Send";T.fr.rmKnopf="Envoyer";
+T.de.rmDanke="Angekommen. Danke!";T.en.rmDanke="Received. Thank you!";T.fr.rmDanke="Bien reçu. Merci !";
+T.de.rmLeer="Schreib zuerst etwas.";T.en.rmLeer="Write something first.";T.fr.rmLeer="Écris d’abord quelque chose.";
+T.de.reiseTitel="Reise";T.en.reiseTitel="Journey";T.fr.reiseTitel="Voyage";
+T.de.reiseNote="Während einer Reise erscheinen die Spiele, die dazu gehören. Kürzel und Zeitraum eintragen, leeres Kürzel schaltet sie ab. Bekannt: za für Südafrika.";
+T.en.reiseNote="During a journey the games that belong to it appear. Enter a code and a period; an empty code switches them off. Known: za for South Africa.";
+T.fr.reiseNote="Pendant un voyage, les jeux qui s’y rapportent apparaissent. Indique un code et une période ; un code vide les désactive. Connu : za pour l’Afrique du Sud.";
+T.de.reiseOrt="Kürzel";T.en.reiseOrt="Code";T.fr.reiseOrt="Code";
+T.de.reiseVon="Von";T.en.reiseVon="From";T.fr.reiseVon="Du";
+T.de.reiseBis="Bis";T.en.reiseBis="To";T.fr.reiseBis="Au";
+T.de.reiseSpeichern="Reise merken";T.en.reiseSpeichern="Save journey";T.fr.reiseSpeichern="Enregistrer le voyage";
+T.de.anleitungTitel="Anleitung";T.en.anleitungTitel="How it works";T.fr.anleitungTitel="Mode d’emploi";
 T.en.wsKeinVermittler="No relay address is set for this device.";
 T.fr.wsKeinVermittler="Aucune adresse de relais n’est enregistrée pour cet appareil.";
 T.de.cn3_title="LMVZ Connected 3";T.en.cn3_title="LMVZ Connected 3";T.fr.cn3_title="LMVZ Connected 3";
@@ -1692,7 +1717,7 @@ async function copyAll(a,b){for(const f of['config.json','profiles.json']){const
  if(a.readBlob&&b.writeBlob)for(const n of await a.list('games')){const g=await a.read('games/'+n);
   for(const it of(g&&g.items)||[])if(it.image&&it.image.path){const bl=await a.readBlob(it.image.path);if(bl)await b.writeBlob(it.image.path,bl);}}}
 
-async function loadAll(){S.cfg=await S.store.read('config.json');S.profiles=withTest(await S.store.read('profiles.json'));S.games=await loadGames();S.logMap={};await syncLogs();}
+async function loadAll(){await anlaesseLaden();S.cfg=await S.store.read('config.json');S.profiles=withTest(await S.store.read('profiles.json'));S.games=await loadGames();S.logMap={};await syncLogs();}
 async function refreshData(){S.profiles=withTest(await S.store.read('profiles.json'));S.games=await loadGames();await syncLogs();}
 async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;await fn(items[k]);}}));}
 function uniqLogs(){const seen=new Set();return Object.values(S.logMap||{}).filter(l=>l&&l.id&&!seen.has(l.id)&&seen.add(l.id));}
@@ -1827,7 +1852,11 @@ async function disconnectDbx(){if(!confirm(t('confirmDisconnect')))return;await 
 async function updateSyncStatus(){const el=$('#syncstatus');if(!el||!PLAY_ONLY)return;const n=(await IDB.keys('outbox')).length;el.textContent=n?t('pending',{n}):'';}
 async function loadGames(){const out=[];for(const n of(await S.store.list('games')).filter(n=>n.endsWith('.json'))){try{const g=await S.store.read('games/'+n);if(g&&Array.isArray(g.items))out.push(g);}catch(e){console.warn(n,e);}}
  sammelMappen(out);
- out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].concat(out);}
+ out.sort((a,b)=>a.title.localeCompare(b.title));
+ /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
+    sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
+ const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
+ return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -1872,7 +1901,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V126';
+const APPVER='V127';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2041,6 +2070,73 @@ function vorwahlAusLauf(p,g){
    const jahre=[...new Set(bleibt.map(id=>{const tp=mtopic(id);return tp?tp.y:null;}).filter(y=>y))];
    v.year=jahre.length===1?jahre[0]:null;}}
  return v;}
+/* ---------- Anleitung je Spiel ----------
+   Vor dem ersten Durchgang weiss ein Kind nicht, was es erwartet:
+   die Themenliste nennt Stoff, nicht Form. Ein Satz dazu, was zu tun
+   ist und was das Spiel verlangt, nimmt die Scheu vor dem Anfangen.
+   Steht zu einem Spiel nichts da, erscheint auch kein Kasten - eine
+   leere Ueberschrift waere schlechter als keine. */
+const ANLEITUNG={
+ 'math-lp21':['Rechnen nach Lehrplan 21. Wähle die Themen, dann kommen die Aufgaben einzeln. Tippe die Zahl ein oder wähle aus; bei jeder Aufgabe lässt sich ein Hinweis holen, bevor du antwortest.',
+  'Arithmetic along the curriculum. Pick the topics, then the tasks come one by one. Type the number or choose; every task offers a hint before you answer.',
+  'Calcul selon le plan d’études. Choisis les thèmes, puis les exercices viennent un à un. Tape le nombre ou choisis ; chaque exercice offre un indice avant la réponse.'],
+ 'lmvz-math1':['Die Kapitel des Mathematikbuchs, erstes Jahr. Ein Kapitel liefert Aufgaben aus den Themen, die darin vorkommen.',
+  'The chapters of the maths book, first year. A chapter draws tasks from the topics it covers.',
+  'Les chapitres du livre de mathématiques, première année. Un chapitre tire des exercices de ses thèmes.'],
+ 'lmvz-math2':['Die Kapitel des Mathematikbuchs, zweites Jahr. Ein Kapitel liefert Aufgaben aus den Themen, die darin vorkommen.',
+  'The chapters of the maths book, second year. A chapter draws tasks from the topics it covers.',
+  'Les chapitres du livre de mathématiques, deuxième année. Un chapitre tire des exercices de ses thèmes.'],
+ 'lmvz-math3':['Die Kapitel des Mathematikbuchs, drittes Jahr. Ein Kapitel liefert Aufgaben aus den Themen, die darin vorkommen.',
+  'The chapters of the maths book, third year. A chapter draws tasks from the topics it covers.',
+  'Les chapitres du livre de mathématiques, troisième année. Un chapitre tire des exercices de ses thèmes.'],
+ 'geo-kongruenz':['Geometrie zum Hinschauen. Zu jeder Aufgabe gehört eine Zeichnung; miss, vergleiche und antworte. Die Lösung zeigt dieselbe Figur mit dem Weg dorthin.',
+  'Geometry to look at. Every task comes with a drawing; measure, compare and answer. The solution shows the same figure with the way to it.',
+  'De la géométrie à regarder. Chaque exercice a un dessin ; mesure, compare et réponds. La solution montre la même figure avec le chemin.'],
+ 'fr-vocab':['Wortschatz Französisch. Ein Wort kommt auf Deutsch oder auf Französisch, du gibst die andere Seite. Bei Hauptwörtern gehört der Artikel dazu. Der Lautsprecher spricht das Wort vor.',
+  'French vocabulary. A word arrives in German or French and you give the other side. Nouns want their article. The speaker reads the word aloud.',
+  'Vocabulaire français. Un mot arrive en allemand ou en français, tu donnes l’autre côté. Les noms veulent leur article. Le haut-parleur lit le mot.'],
+ 'fr-gram':['Grammatik Französisch. Formen bilden, Lücken füllen, die richtige Antwort wählen. Jede Aufgabe nennt die Regel, sobald du sie brauchst.',
+  'French grammar. Build forms, fill gaps, choose the right answer. Every task states the rule as soon as you need it.',
+  'Grammaire française. Former, compléter, choisir. Chaque exercice donne la règle dès que tu en as besoin.'],
+ 'fr-pruefung':['Übung für die Prüfung. Dieselbe Form wie im Test, dieselben Themen, und am Ende siehst du, wo es noch hakt.',
+  'Practice for the test. The same form as the test, the same topics, and at the end you see where it still catches.',
+  'Préparation à l’épreuve. Même forme, mêmes thèmes, et à la fin tu vois ce qui coince encore.'],
+ 'sprechen':['Gespräch mit Luca. Sie fragt auf Französisch, du antwortest laut. Gezählt wird, wie oft du etwas sagst, nicht wie fehlerfrei; korrigiert wird im Gespräch.',
+  'A conversation with Luca. She asks in French, you answer aloud. What counts is how often you speak, not how faultlessly; corrections come in the conversation.',
+  'Une conversation avec Luca. Elle demande en français, tu réponds à voix haute. Ce qui compte, c’est combien de fois tu parles, pas sans faute ; les corrections viennent dans l’échange.'],
+ 'disdonc-7':['Grammatik aus dis donc! 7, Unité 1: rückbezügliche Verben, hörbare Endungen, dazu die Wörter der Einheit im ganzen Satz.',
+  'Grammar from dis donc! 7, unit 1: reflexive verbs, audible endings, plus the words of the unit in full sentences.',
+  'Grammaire de dis donc! 7, unité 1 : verbes pronominaux, terminaisons audibles, et les mots de l’unité en phrases entières.'],
+ 'disdonc-8':['Grammatik aus dis donc! 8, Unité 1: Verneinung, Possessivbegleiter, Laute und Schreibung, dazu die Wörter der Einheit im ganzen Satz.',
+  'Grammar from dis donc! 8, unit 1: negation, possessive adjectives, sounds and spelling, plus the words of the unit in full sentences.',
+  'Grammaire de dis donc! 8, unité 1 : négation, adjectifs possessifs, sons et orthographe, et les mots de l’unité en phrases entières.'],
+ 'disdonc-9':['Grammatik aus dis donc! 9: Impératif, passé composé mit être und die Fragen mit est-ce que. Imparfait, Conditionnel und die Objektpronomen stehen ebenfalls darin.',
+  'Grammar from dis donc! 9: the imperative, the passé composé with être and questions with est-ce que. The imparfait, the conditional and the object pronouns are in there too.',
+  'Grammaire de dis donc! 9 : impératif, passé composé avec être et questions avec est-ce que. L’imparfait, le conditionnel et les pronoms objets en font partie aussi.'],
+ 'de-primar':['Deutsch aus der Primarschule. Rechtschreibung, Wortarten, Zeiten. Kurze Aufgaben, eine nach der anderen.',
+  'German from primary school. Spelling, word classes, tenses. Short tasks, one after another.',
+  'Allemand de l’école primaire. Orthographe, classes de mots, temps. Des exercices courts, l’un après l’autre.'],
+ 'de-verben':['Deutsche Verben. Die Formen bilden und die Zeiten auseinanderhalten, von der Gegenwart bis zum Plusquamperfekt.',
+  'German verbs. Build the forms and tell the tenses apart, from the present to the past perfect.',
+  'Verbes allemands. Former les formes et distinguer les temps, du présent au plus-que-parfait.'],
+ 'ow-english':['Englisch aus Open World. Wortschatz, unregelmässige Verben und Zahlwörter aus dem Buch.',
+  'English from Open World. Vocabulary, irregular verbs and numerals from the book.',
+  'Anglais d’Open World. Vocabulaire, verbes irréguliers et numéraux du livre.'],
+ 'it-lp21':['Medien und Informatik. Fragen zu Daten, Netzen, Programmieren und zum sicheren Umgang mit Geräten.',
+  'Media and computing. Questions on data, networks, programming and using devices safely.',
+  'Médias et informatique. Questions sur les données, les réseaux, la programmation et l’usage sûr des appareils.'],
+ 'lmvz-conn3':['Connected 3. Die Kapitel des Buchs, als Fragen gestellt: eine Antwort wählen, mehrere ankreuzen, eine Reihenfolge legen oder auf die richtige Stelle im Bild tippen.',
+  'Connected 3. The chapters of the book put as questions: choose one answer, tick several, put things in order or tap the right spot in a figure.',
+  'Connected 3. Les chapitres du livre en questions : choisir une réponse, en cocher plusieurs, mettre en ordre ou toucher le bon endroit sur l’image.'],
+ 'lmvz-conn4':['Connected 4. Die Kapitel des Buchs, als Fragen gestellt: eine Antwort wählen, mehrere ankreuzen, eine Reihenfolge legen oder auf die richtige Stelle im Bild tippen.',
+  'Connected 4. The chapters of the book put as questions: choose one answer, tick several, put things in order or tap the right spot in a figure.',
+  'Connected 4. Les chapitres du livre en questions : choisir une réponse, en cocher plusieurs, mettre en ordre ou toucher le bon endroit sur l’image.']};
+function anleitungVon(g){
+ if(!g||!g.id)return null;
+ const a=ANLEITUNG[g.id];
+ if(!a)return null;
+ return a[Math.max(0,LANGS.indexOf(S.lang))]||a[0];}
+
 function viewRunSetup(p,g,prev){
  for(const it of g.items)if(it.image&&it.image.path)imgURL(it.image.path).catch(()=>{});
  /* Reihenfolge: Vorgabe, dann die letzte Wahl, dann der Stand dieses
@@ -2113,7 +2209,10 @@ function viewRunSetup(p,g,prev){
  const wahlErklaerung=h('div',{class:'small muted',style:'margin-top:10px;display:grid;gap:3px'},
   erklaert(wahlArt,'mode'),erklaert(wahlStufe,'diff'),
   erklaert(wahlAnpass,'adaptive'),sel.mode==='duel'?null:erklaert(wahlMinis,'minis'));
+ const anleitung=anleitungVon(g);
  zeigeSeite(topbar(g.title,{back:()=>viewGames(p),rerender:re}),h('main',{class:'page stack'},
+  anleitung?h('details',{class:'card'},h('summary',{},t('anleitungTitel')),
+   h('p',{class:'small',style:'margin:8px 0 0'},anleitung)):null,
   !g.gen&&!g.items.length?h('p',{class:'muted'},t('noItems')):null,
   g.gen?topicChooser(p,g,sel,re):null,
   g.gen?sectionChooser(sel,re):null,
@@ -2545,6 +2644,143 @@ function mapPicker(P,item,onPick){const dlg=$('#dlg');const tg=P.byId[item.map.t
    vorbei ist. o.stufe ist 1 bis 3 und bestimmt die Huerde. Mehr braucht
    ein Spiel nicht zu wissen - so laesst sich jederzeit eines nachlegen,
    auch ein uebernommenes.                                            */
+/* ---------- Anlaesse ----------
+   Ein Spiel kann an einen Anlass gebunden sein: ein Datumsfenster im
+   Jahr, einen Geburtstag, einen Feiertag, die Schulferien, eine
+   Wetterlage oder eine Reise. Ohne Anlass ist es immer da.
+
+   Geloescht wird nichts. Was gerade nicht passt, ruht bis zum naechsten
+   Mal, und der Schalter in der Verwaltung zeigt trotzdem alles - sonst
+   waere ein Spiel elf Monate im Jahr unauffindbar, auch fuer den, der
+   es ausdruecklich sucht.
+
+   Die Daten stehen in anlaesse.json (Ferien, Feiertage, Geburtstage)
+   und in wetter.json im Datenordner. Fehlt eine Datei, gilt der
+   zugehoerige Anlass als nicht erfuellt; die App laeuft weiter. */
+let ANLAESSE=null;        /* aus anlaesse.json */
+let WETTERLAGE=null;      /* aus wetter.json im Datenordner */
+let ALLE_SPIELE=false;    /* Schalter in der Verwaltung */
+
+/* Datum als 'JJJJ-MM-TT' in Ortszeit. toISOString() rechnet nach UTC um
+   und schiebt den Tag im Winter um eine Stunde zurueck. */
+function tagISO(d){d=d||new Date();
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* Ein Fenster 'MM-TT' bis 'MM-TT' gilt jedes Jahr. Laeuft es ueber den
+   Jahreswechsel (12-24 bis 01-06), sind beide Enden wahr. */
+function imFenster(von,bis,d){
+ const t=tagISO(d).slice(5);
+ return von<=bis ? (t>=von&&t<=bis) : (t>=von||t<=bis);}
+
+function inSpanne(sp,d){const t=tagISO(d);return t>=sp.von&&t<=sp.bis;}
+
+function ferienHeute(d){
+ const k=ANLAESSE&&ANLAESSE.ferien;
+ return !!(k&&k.some(f=>inSpanne(f,d)));}
+
+function feiertagHeute(d){
+ const k=ANLAESSE&&ANLAESSE.feiertage;
+ if(!k)return null;
+ const t=tagISO(d);
+ return k.find(f=>f.tag===t)||null;}
+
+/* Der Geburtstag zaehlt am Tag selbst. Wessen, steht im Anlass: ein
+   Name oder nichts fuer jedes Kind. */
+function geburtstagHeute(d,wer){
+ const k=ANLAESSE&&ANLAESSE.geburtstage;
+ if(!k)return null;
+ const t=tagISO(d).slice(5);
+ const treffer=k.filter(g=>g.tag===t);
+ if(!treffer.length)return null;
+ if(!wer)return treffer[0];
+ return treffer.find(g=>g.name.toLowerCase()===String(wer).toLowerCase())||null;}
+
+/* wetter.json traegt die Lage als Wort: regen, schnee, sonne, kalt,
+   heiss, sturm, nebel. Eine Aufgabe legt sie am Morgen ab. */
+function wetterHeute(){
+ const w=WETTERLAGE;
+ if(!w||!w.lage)return null;
+ if(w.tag&&w.tag!==tagISO())return null;   /* von gestern ist keine Lage */
+ return String(w.lage).toLowerCase();}
+
+/* ---------- Rueckmeldung ----------
+   Die Kinder melden Fehler muendlich und zwei Tage spaeter, und dann
+   fehlt der Zusammenhang. Der Knopf schreibt die Lage mit: Fassung,
+   Spieler, Spiel, Aufgabe, Geraet - und ein Bild, wenn eines zu holen
+   ist. Geschrieben wird in den Datenordner, damit nichts das Geraet
+   verlaesst, was nicht ohnehin dort liegt. */
+function bildVomSchirm(){
+ try{
+  /* Laeuft ein Spiel, ist die Leinwand das Bild; sie zeigt genau die
+     Stelle, an der es klemmt. Sonst gibt es keines: ein Abbild der
+     ganzen Seite braeuchte eine fremde Bibliothek, und die laedt auf
+     dem iPad ohne Netz nicht. */
+  const cv=[...document.querySelectorAll('canvas')].find(c=>c.width>40&&c.offsetParent!==null);
+  if(!cv)return null;
+  return cv.toDataURL('image/png');
+ }catch(e){return null;}}
+
+async function rueckmeldungSchreiben(text,mitBild){
+ const R=S.run||null;
+ const eintrag={
+  zeit:new Date().toISOString(),
+  fassung:(typeof APPVER!=='undefined')?APPVER:'?',
+  sprache:S.lang,
+  spieler:(R&&R.players&&R.players[0]&&R.players[0].name)||null,
+  spiel:(R&&R.game&&R.game.id)||null,
+  thema:(R&&R.item&&R.item.topic)||null,
+  aufgabe:(R&&R.item&&String(R.item.prompt||'').slice(0,300))||null,
+  geraet:String(navigator.userAgent||'').slice(0,200),
+  anlass:anlassWas()||null,
+  text:String(text||'').slice(0,4000),
+  bild:mitBild?bildVomSchirm():null};
+ const name='feedback/'+eintrag.zeit.replace(/[:.]/g,'-')+'.json';
+ /* Ohne gewaehlten Ablageort schreibt der Browser-Speicher mit. Eine
+    Rueckmeldung darf nicht daran scheitern, dass die App noch nicht
+    eingerichtet ist - gerade dann wird sie gebraucht. */
+ const ablage=S.store||new IdbStore();
+ await ablage.write(name,eintrag);
+ return name;}
+
+/* Fuer die Verwaltung: was heute gilt, in einem Satz. */
+function anlassWas(d){
+ d=d||new Date();
+ const teile=[];
+ const g=geburtstagHeute(d);if(g)teile.push(X('Geburtstag von ','Birthday of ','Anniversaire de ')+g.name);
+ const f=feiertagHeute(d);if(f)teile.push(f.name||X('Feiertag','Public holiday','Jour férié'));
+ if(ferienHeute(d))teile.push(X('Schulferien','School holidays','Vacances scolaires'));
+ const w=wetterHeute();if(w)teile.push(w);
+ const r=ANLAESSE&&ANLAESSE.reise;
+ if(r&&inSpanne(r,d))teile.push(X('Reise: ','Journey: ','Voyage : ')+(r.ort||''));
+ return teile.join(' · ');}
+
+function anlassAktiv(a,d){
+ if(!a)return true;                      /* ohne Anlass immer da */
+ if(ALLE_SPIELE)return true;
+ d=d||new Date();
+ if(a.von&&a.bis&&!imFenster(a.von,a.bis,d))return false;
+ if(a.ferien&&!ferienHeute(d))return false;
+ if(a.feiertag&&!feiertagHeute(d))return false;
+ if(a.geburtstag&&!geburtstagHeute(d,a.geburtstag===true?null:a.geburtstag))return false;
+ if(a.wetter){const w=wetterHeute();
+  const liste=Array.isArray(a.wetter)?a.wetter:[a.wetter];
+  if(!w||liste.indexOf(w)<0)return false;}
+ if(a.reise){const r=ANLAESSE&&ANLAESSE.reise;
+  if(!r||!inSpanne(r,d)||String(r.ort||'').toLowerCase()!==String(a.reise).toLowerCase())return false;}
+ return true;}
+
+/* Beim Start laden, still. Ohne die Dateien bleibt alles beim Alten. */
+async function anlaesseLaden(){
+ try{const r=await fetch('anlaesse.json',{cache:'no-store'});
+  if(r.ok)ANLAESSE=await r.json();}catch(e){}
+ try{const w=S.store&&await S.store.read('wetter.json');
+  if(w)WETTERLAGE=w;}catch(e){}
+ try{ALLE_SPIELE=!!(await IDB.get('kv','alleSpiele'));}catch(e){}
+ /* Eine Reise traegt Urs in der Verwaltung ein; sie liegt ueber dem,
+    was in der Datei steht, damit er die Datei nicht anfassen muss. */
+ try{const r=await IDB.get('kv','reise');
+  if(r&&r.ort&&r.von&&r.bis){ANLAESSE=ANLAESSE||{};ANLAESSE.reise=r;}}catch(e){}}
+
 const SPIELE=[];
 /* Jedes Spiel fuehrte bisher zwei Stufentabellen: eine in ziel(), die der
    Schirm anzeigt, und eine zweite in bau(), nach der wirklich gespielt
@@ -2555,7 +2791,7 @@ const SPIELE=[];
    Die Tabelle in ziel() ist jetzt die einzige Quelle: spiel() legt Ziel
    und Dauer in die Optionen, bevor bau() sie sieht. Eine zweite Tabelle
    kann nicht mehr abweichen, weil keine mehr gelesen wird. */
-function spiel(id,n,kurz,ziel,bau){
+function spiel(id,n,kurz,ziel,bau,anlass){
  const bauMitZiel=(platz,o)=>{
   const opt=Object.assign({},o||{});
   opt.stufe=Math.max(1,Math.min(SPIELSTUFEN,opt.stufe||1));
@@ -2563,7 +2799,7 @@ function spiel(id,n,kurz,ziel,bau){
   if(opt.ziel==null)opt.ziel=z.n;
   if(opt.dauer==null&&z.zeit)opt.dauer=z.zeit*1000;
   return bau(platz,opt);};
- SPIELE.push({id,n,kurz,ziel,bau:bauMitZiel});}
+ SPIELE.push({id,n,kurz,ziel,bau:bauMitZiel,anlass:anlass||null});}
 
 /* ---------- Eigene Stufe fuer die Minispiele ----------
    Frueher kam die Stufe aus dem Lernniveau. Gut im Kopfrechnen zu sein
@@ -3095,6 +3331,9 @@ spiel('duell',
    loest sie auf. Zum Schluss kommt der Geisterfuerst.
    Die Furcht waechst mit der Stufe: Stufe 1 ist gruselig, Stufe 3 eng.
    Ein Siebenjaehriger spielt auf Stufe 1. */
+/* Die Kuerbisnacht gehoert in den Oktober. Sie bleibt im Spiel und
+   ruht die uebrigen elf Monate; der Schalter in der Verwaltung holt sie
+   jederzeit hervor. */
 spiel('geister',
  ['Kürbisnacht','Pumpkin night','Nuit des citrouilles'],
  ['Es ist stockdunkel. Dein Finger ist die Laterne - halte die Geister im Licht, bis sie sich auflösen. Lass keinen an die Kürbisse heran. Ganz am Schluss kommt der Geisterfürst.',
@@ -3214,10 +3453,318 @@ spiel('geister',
    if(herz<=0||rest<=0){droneAus();F.ende();o.fertig(false,geloest);return;}};
   F.zustand=()=>({geloest,noetig,herz,boss:!!boss,bossHp,bossVoll,
    geister:geister.map(g=>({x:g.x,y:g.y,licht:g.licht})),sicht,halten,licht:{x:lx,y:ly}});
-  return F;});
+  return F;},
+ {von:'10-01',bis:'11-02'});
+/* ---------- 8. Chlaussack ----------
+   Nicht noch ein Fangspiel: hier wird zugeordnet. Drei Stiefel wuenschen
+   sich etwas, der Samichlaus haelt eine Gabe in der Hand, und das Kind
+   tippt den Stiefel an, der sie will. Mit der Stufe wechseln die
+   Wuensche schneller, und ab Stufe 3 kommt ein vierter Stiefel dazu.
+   Die Zeit laeuft, Fehler kosten ein Herz. */
+const CHLAUS_GABEN=['🥜','🍊','🍫','🍪','🍬'];
+spiel('chlaus',
+ ['Chlaussack','Santa’s sack','La hotte du Saint-Nicolas'],
+ ['Jeder Stiefel wünscht sich etwas anderes. Tippe den Stiefel an, der zur Gabe in der Hand passt.',
+  'Every boot wishes for something else. Tap the boot that matches the gift in his hand.',
+  'Chaque botte souhaite autre chose. Touche la botte qui correspond au cadeau dans sa main.'],
+ st=>({n:[6,10,14,18,22][st-1],art:'treffer',zeit:45}),
+ (platz,o)=>{
+  const st=o.stufe||1;
+  const ziel=o.ziel||[6,10,14,18,22][st-1],dauer=o.dauer||45000;
+  const F=spielFeld(platz,{hoehe:360});
+  const anzahl=st>=3?4:3;
+  const gaben=CHLAUS_GABEN.slice(0,Math.min(CHLAUS_GABEN.length,anzahl+(st>=4?1:0)));
+  let punkte=0,herz=3,inDerHand=null,blitz=0,blitzGut=false;
+  const stiefel=[];
+  /* Jeder Stiefel will etwas anderes: sonst gaebe es zwei richtige
+     Antworten und das Kind verlöre ein Herz fuer eine richtige Wahl. */
+  const neuWuenschen=()=>{
+   const topf=gaben.slice();
+   for(const s of stiefel){const i=Math.floor(Math.random()*topf.length);s.will=topf.splice(i,1)[0];}};
+  for(let i=0;i<anzahl;i++)stiefel.push({will:null,wackel:0});
+  neuWuenschen();
+  const neueGabe=()=>{inDerHand=stiefel[Math.floor(Math.random()*stiefel.length)].will;};
+  neueGabe();
+  let naechsterWechsel=performance.now()+(9000-st*1200);
+  F.tipp=(x)=>{
+   const breite=F.w/stiefel.length;
+   const i=Math.max(0,Math.min(stiefel.length-1,Math.floor(x/breite)));
+   const s=stiefel[i];
+   if(s.will===inDerHand){punkte++;FX.punkt();blitz=performance.now();blitzGut=true;
+    s.wackel=performance.now();neueGabe();}
+   else{herz--;FX.daneben();blitz=performance.now();blitzGut=false;}};
+  F.takt=()=>{
+   const jetzt=performance.now(),rest=Math.max(0,dauer-(jetzt-F.t0));
+   if(jetzt>naechsterWechsel){naechsterWechsel=jetzt+(9000-st*1200);neuWuenschen();neueGabe();}
+   const c=F.c;c.clearRect(0,0,F.w,F.h);
+   c.fillStyle='#10233F';c.fillRect(0,0,F.w,F.h);          /* Winterabend */
+   for(let i=0;i<30;i++){const fx=(i*97)%F.w,fy=((i*53+jetzt/40)%F.h);
+    c.fillStyle='rgba(255,255,255,0.5)';c.beginPath();c.arc(fx,fy,1.6,0,6.3);c.fill();}
+   emoji(c,'🎅',F.w/2-40,78,56);
+   if(inDerHand)emoji(c,inDerHand,F.w/2+34,84,42);
+   const breite=F.w/stiefel.length, unten=F.h-54;
+   stiefel.forEach((s,i)=>{
+    const x=breite*i+breite/2;
+    const hoch=s.wackel&&jetzt-s.wackel<300?Math.sin((jetzt-s.wackel)/40)*5:0;
+    emoji(c,'🥾',x,unten+hoch,54);
+    emoji(c,s.will,x,unten-44+hoch,26);});
+   if(blitz&&jetzt-blitz<260){
+    c.fillStyle=blitzGut?'rgba(58,143,108,0.25)':'rgba(196,96,96,0.25)';
+    c.fillRect(0,0,F.w,F.h);}
+   c.fillStyle='#FFFFFF';
+   c.font='700 18px system-ui';c.textAlign='left';c.textBaseline='top';
+   c.fillText(punkte+' / '+ziel+'   ⏱ '+Math.ceil(rest/1000)+' s',12,10);
+   herzen(c,12,34,herz,3);
+   if(punkte>=ziel){F.ende();o.fertig(true,punkte);return;}
+   if(herz<=0||rest<=0){F.ende();o.fertig(false,punkte);return;}};
+  F.zustand=()=>({punkte,ziel,herz,inDerHand,
+   stiefel:stiefel.map(s=>s.will),eindeutig:new Set(stiefel.map(s=>s.will)).size===stiefel.length,
+   gesucht:stiefel.filter(s=>s.will===inDerHand).length});
+  return F;},
+ {von:'11-25',bis:'12-07'});
+
+/* ---------- 9. Christbaum ----------
+   Die Kugeln haengen durcheinander und wollen der Groesse nach an den
+   Baum, von der kleinsten zur groessten. Das ist Ordnen und nicht
+   Reaktion - ein Spiel fuer den Abend, an dem die Kerzen brennen.
+   Die Groessen liegen weit genug auseinander, dass sie sich auf einem
+   Telefonbildschirm unterscheiden lassen: unter vier Punkten Abstand
+   raet das Kind, statt zu sehen. */
+spiel('christbaum',
+ ['Christbaum','Christmas tree','Sapin de Noël'],
+ ['Häng die Kugeln an den Baum, von der kleinsten zur grössten. Tippe sie in dieser Reihenfolge an.',
+  'Hang the baubles on the tree, smallest first. Tap them in that order.',
+  'Accroche les boules au sapin, de la plus petite à la plus grande. Touche-les dans cet ordre.'],
+ st=>({n:[3,4,5,6,7][st-1],art:'kugeln',zeit:60}),
+ (platz,o)=>{
+  const st=o.stufe||1;
+  const ziel=o.ziel||[3,4,5,6,7][st-1],dauer=o.dauer||60000;
+  const F=spielFeld(platz,{hoehe:380});
+  const farben=['#C46060','#C89035','#3A8F6C','#4A72B8','#8E6FB0','#C2679A','#4FA3A3'];
+  let fertig=false,herz=3,kugeln=[],naechste=0,blitz=0,blitzGut=false;
+  const neueRunde=()=>{
+   kugeln=[];
+   const groessen=[];
+   /* Vier Punkte Abstand, damit die Reihenfolge sichtbar und nicht
+      geraten ist. */
+   let g=16+Math.floor(Math.random()*6);
+   for(let i=0;i<ziel;i++){groessen.push(g);g+=4+Math.floor(Math.random()*3);}
+   const misch=groessen.slice();
+   for(let i=misch.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+    [misch[i],misch[j]]=[misch[j],misch[i]];}
+   const breite=F.w/(ziel+1);
+   misch.forEach((r,i)=>kugeln.push({r,x:breite*(i+1),y:F.h-70-Math.random()*40,
+    farbe:farben[i%farben.length],weg:false}));
+   naechste=0;};
+  neueRunde();
+  F.tipp=(x,y)=>{
+   let treffer=null;
+   for(const k of kugeln){if(k.weg)continue;
+    if((x-k.x)*(x-k.x)+(y-k.y)*(y-k.y)<=(k.r+10)*(k.r+10)){treffer=k;break;}}
+   if(!treffer)return;
+   const offen=kugeln.filter(k=>!k.weg).sort((a,b)=>a.r-b.r);
+   if(treffer===offen[0]){treffer.weg=true;naechste++;FX.punkt();
+    blitz=performance.now();blitzGut=true;
+    if(naechste>=ziel)fertig=true;}
+   else{herz--;FX.daneben();blitz=performance.now();blitzGut=false;}};
+  F.takt=()=>{
+   const jetzt=performance.now(),rest=Math.max(0,dauer-(jetzt-F.t0));
+   const c=F.c;c.clearRect(0,0,F.w,F.h);
+   c.fillStyle='#0E2A1E';c.fillRect(0,0,F.w,F.h);
+   /* Der Baum als drei Dreiecke, kein Bild: das laedt nicht nach. */
+   c.fillStyle='#1F6B45';
+   for(let i=0;i<3;i++){const b=60+i*34,oy=70+i*52;
+    c.beginPath();c.moveTo(F.w/2,oy-46);c.lineTo(F.w/2-b,oy+34);c.lineTo(F.w/2+b,oy+34);c.closePath();c.fill();}
+   emoji(c,'⭐',F.w/2,30,30);
+   for(const k of kugeln){if(k.weg)continue;
+    c.fillStyle=k.farbe;c.beginPath();c.arc(k.x,k.y,k.r,0,6.3);c.fill();
+    c.strokeStyle='rgba(255,255,255,0.7)';c.lineWidth=2;c.stroke();}
+   /* Die bereits gehaengten Kugeln sitzen am Baum. */
+   kugeln.filter(k=>k.weg).forEach((k,i)=>{
+    c.fillStyle=k.farbe;c.beginPath();
+    c.arc(F.w/2-40+((i*37)%80),96+((i*29)%90),9,0,6.3);c.fill();});
+   if(blitz&&jetzt-blitz<260){
+    c.fillStyle=blitzGut?'rgba(58,143,108,0.25)':'rgba(196,96,96,0.25)';
+    c.fillRect(0,0,F.w,F.h);}
+   c.fillStyle='#FFFFFF';
+   c.font='700 18px system-ui';c.textAlign='left';c.textBaseline='top';
+   c.fillText(naechste+' / '+ziel+'   ⏱ '+Math.ceil(rest/1000)+' s',12,10);
+   herzen(c,12,34,herz,3);
+   if(fertig){F.ende();o.fertig(true,ziel);return;}
+   if(herz<=0||rest<=0){F.ende();o.fertig(false,naechste);return;}};
+  F.zustand=()=>({naechste,ziel,herz,
+   offen:kugeln.filter(k=>!k.weg).map(k=>k.r),
+   abstaende:(()=>{const r=kugeln.map(k=>k.r).sort((a,b)=>a-b);
+    return r.slice(1).map((x,i)=>x-r[i]);})()});
+  return F;},
+ {von:'12-01',bis:'12-26'});
+/* ---------- 10. Geburtstagsballone ----------
+   Auf der Torte steht eine Zahl, und die Ballone tragen Zahlen. Das
+   Kind tippt die Ballone an, die zusammen genau diese Zahl ergeben.
+   Zu viel ist vorbei: der Stapel platzt und ein Herz ist weg. Damit
+   ist es Kopfrechnen und nicht Schnelligkeit, auch wenn die Ballone
+   steigen. Die Zahl ist immer erreichbar - unter den Ballonen liegt
+   stets eine Teilmenge, die genau aufgeht. */
+spiel('ballone',
+ ['Geburtstagsballone','Birthday balloons','Ballons d’anniversaire'],
+ ['Auf der Torte steht eine Zahl. Tippe die Ballone an, die zusammen genau diese Zahl ergeben. Zu viel lässt den Stapel platzen.',
+  'A number sits on the cake. Tap the balloons that add up to exactly that number. Going over bursts the stack.',
+  'Un nombre est sur le gâteau. Touche les ballons dont la somme fait exactement ce nombre. Trop, et la pile éclate.'],
+ st=>({n:[3,4,5,6,7][st-1],art:'torten',zeit:60}),
+ (platz,o)=>{
+  const st=o.stufe||1;
+  const ziel=o.ziel||[3,4,5,6,7][st-1],dauer=o.dauer||60000;
+  const F=spielFeld(platz,{hoehe:400});
+  const farben=['#C46060','#C89035','#3A8F6C','#4A72B8','#8E6FB0','#C2679A'];
+  const hoechste=[9,12,20,30,50][st-1];
+  let geschafft=0,herz=3,summe=0,soll=0,ballone=[],blitz=0,blitzGut=false;
+  const neueRunde=()=>{
+   ballone=[];summe=0;
+   const anzahl=4+Math.min(3,st);
+   const zahlen=[];
+   for(let i=0;i<anzahl;i++)zahlen.push(1+Math.floor(Math.random()*hoechste));
+   /* Das Ziel ist die Summe einer zufaelligen Teilmenge: so geht es
+      immer auf. Eine frei gewuerfelte Zahl waere manchmal unmoeglich,
+      und das Kind suchte vergeblich. */
+   const wieviele=2+Math.floor(Math.random()*Math.min(3,anzahl-1));
+   const misch=zahlen.map((z,i)=>i);
+   for(let i=misch.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+    [misch[i],misch[j]]=[misch[j],misch[i]];}
+   soll=misch.slice(0,wieviele).reduce((a,i)=>a+zahlen[i],0);
+   zahlen.forEach((z,i)=>ballone.push({z,x:30+((i*83)%Math.max(1,F.w-60)),
+    y:F.h+40+i*60,v:0.012+st*0.004,farbe:farben[i%farben.length],weg:false}));};
+  neueRunde();
+  F.tipp=(x,y)=>{
+   for(const bl of ballone){if(bl.weg)continue;
+    if(Math.abs(x-bl.x)<30&&Math.abs(y-bl.y)<36){
+     bl.weg=true;summe+=bl.z;FX.punkt();
+     if(summe===soll){geschafft++;FX.sieg();blitz=performance.now();blitzGut=true;neueRunde();}
+     else if(summe>soll){herz--;FX.daneben();blitz=performance.now();blitzGut=false;neueRunde();}
+     return;}}};
+  F.takt=()=>{
+   const jetzt=performance.now(),rest=Math.max(0,dauer-(jetzt-F.t0));
+   const c=F.c;c.clearRect(0,0,F.w,F.h);
+   c.fillStyle='#FFF6E8';c.fillRect(0,0,F.w,F.h);
+   let alleWeg=true;
+   for(const bl of ballone){if(bl.weg)continue;
+    alleWeg=false;
+    bl.y-=bl.v*F.dt;
+    if(bl.y<-40)bl.y=F.h+40;                 /* unten wieder herein */
+    c.fillStyle=bl.farbe;c.beginPath();c.ellipse(bl.x,bl.y,26,32,0,0,6.3);c.fill();
+    c.strokeStyle='#0B2545';c.lineWidth=1;
+    c.beginPath();c.moveTo(bl.x,bl.y+32);c.lineTo(bl.x,bl.y+54);c.stroke();
+    c.fillStyle='#FFFFFF';c.font='700 20px system-ui';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(String(bl.z),bl.x,bl.y);}
+   if(alleWeg)neueRunde();
+   emoji(c,'🎂',F.w/2,F.h-42,54);
+   c.fillStyle='#0B2545';c.font='700 22px system-ui';c.textAlign='center';c.textBaseline='middle';
+   c.fillText(String(soll),F.w/2,F.h-80);
+   c.font='700 16px system-ui';
+   c.fillText(summe+' / '+soll,F.w/2,F.h-14);
+   if(blitz&&jetzt-blitz<300){
+    c.fillStyle=blitzGut?'rgba(58,143,108,0.25)':'rgba(196,96,96,0.25)';
+    c.fillRect(0,0,F.w,F.h);}
+   c.fillStyle='#0B2545';c.font='700 18px system-ui';c.textAlign='left';c.textBaseline='top';
+   c.fillText(geschafft+' / '+ziel+'   ⏱ '+Math.ceil(rest/1000)+' s',12,10);
+   herzen(c,12,34,herz,3);
+   if(geschafft>=ziel){F.ende();o.fertig(true,geschafft);return;}
+   if(herz<=0||rest<=0){F.ende();o.fertig(false,geschafft);return;}};
+  F.zustand=()=>({geschafft,ziel,herz,soll,summe,
+   zahlen:ballone.filter(b=>!b.weg).map(b=>b.z),
+   /* Geht das Ziel mit den offenen Ballonen ueberhaupt auf? */
+   loesbar:(()=>{const z=ballone.filter(b=>!b.weg).map(b=>b.z);
+    let moeglich=new Set([0]);
+    for(const x of z){const neu=new Set(moeglich);
+     for(const m of moeglich)neu.add(m+x);moeglich=neu;}
+    return moeglich.has(soll-summe);})()});
+  return F;},
+ {geburtstag:true});
+/* ---------- 11. Safari ----------
+   Fuer die Reise. Gesucht wird ein Tier, genannt in der Sprache der
+   Oberflaeche; auf der Ebene stehen mehrere. Das Kind tippt das
+   richtige an. Damit ist es Wortschatz und nicht Reaktion, und es
+   passt zu dem, was draussen vor dem Wagen steht.
+
+   Die Tiere sind die des suedlichen Afrikas, in drei Sprachen. Der
+   Name steht gross da, das Bild ist ein Zeichen - wer das Tier nicht
+   kennt, lernt es in der Runde. */
+const SAFARI_TIERE=[
+ ['🦁','Löwe','lion','lion'],['🐘','Elefant','elephant','éléphant'],
+ ['🦒','Giraffe','giraffe','girafe'],['🦓','Zebra','zebra','zèbre'],
+ ['🦏','Nashorn','rhino','rhinocéros'],['🐆','Gepard','cheetah','guépard'],
+ ['🦛','Flusspferd','hippo','hippopotame'],['🐊','Krokodil','crocodile','crocodile'],
+ ['🐍','Schlange','snake','serpent'],['🦅','Adler','eagle','aigle'],
+ ['🐃','Büffel','buffalo','buffle'],['🦨','Stinktier','skunk','mouffette'],
+ ['🐒','Affe','monkey','singe'],['🦩','Flamingo','flamingo','flamant'],
+ ['🐢','Schildkröte','tortoise','tortue'],['🦌','Antilope','antelope','antilope']];
+spiel('safari',
+ ['Safari','Safari','Safari'],
+ ['Oben steht ein Tier. Finde es auf der Ebene und tippe es an, bevor die Zeit abläuft.',
+  'An animal is named at the top. Find it on the plain and tap it before time runs out.',
+  'Un animal est nommé en haut. Trouve-le dans la plaine et touche-le avant la fin du temps.'],
+ st=>({n:[6,9,12,15,18][st-1],art:'treffer',zeit:60}),
+ (platz,o)=>{
+  const st=o.stufe||1;
+  const ziel=o.ziel||[6,9,12,15,18][st-1],dauer=o.dauer||60000;
+  const F=spielFeld(platz,{hoehe:380});
+  const spalte=S.lang==='en'?2:S.lang==='fr'?3:1;
+  const wieviele=Math.min(SAFARI_TIERE.length,[3,4,5,6,8][st-1]);
+  let punkte=0,herz=3,gesucht=null,tiere=[],blitz=0,blitzGut=false;
+  const neueRunde=()=>{
+   const topf=SAFARI_TIERE.slice();
+   /* Kein Tier zweimal: sonst gaebe es zwei richtige Antworten und
+      eine davon kostete ein Herz. */
+   tiere=[];
+   for(let i=0;i<wieviele&&topf.length;i++){
+    const k=topf.splice(Math.floor(Math.random()*topf.length),1)[0];
+    tiere.push({t:k,x:40+Math.random()*Math.max(1,F.w-80),y:120+Math.random()*(F.h-200),
+     vx:(Math.random()-0.5)*(0.01+st*0.006)});}
+   gesucht=tiere[Math.floor(Math.random()*tiere.length)].t;};
+  neueRunde();
+  F.tipp=(x,y)=>{
+   for(const a of tiere){
+    if(Math.abs(x-a.x)<30&&Math.abs(y-a.y)<30){
+     if(a.t===gesucht){punkte++;FX.punkt();blitz=performance.now();blitzGut=true;neueRunde();}
+     else{herz--;FX.daneben();blitz=performance.now();blitzGut=false;}
+     return;}}};
+  F.takt=()=>{
+   const jetzt=performance.now(),rest=Math.max(0,dauer-(jetzt-F.t0));
+   const c=F.c;c.clearRect(0,0,F.w,F.h);
+   c.fillStyle='#E8D9A8';c.fillRect(0,0,F.w,F.h);            /* Savanne */
+   c.fillStyle='#CBB882';c.fillRect(0,F.h*0.55,F.w,F.h*0.45);
+   c.fillStyle='#9FC3E8';c.fillRect(0,0,F.w,96);
+   for(const a of tiere){
+    a.x+=a.vx*F.dt;
+    if(a.x<30){a.x=30;a.vx=Math.abs(a.vx);}
+    if(a.x>F.w-30){a.x=F.w-30;a.vx=-Math.abs(a.vx);}
+    emoji(c,a.t[0],a.x,a.y,46);}
+   c.fillStyle='#0B2545';c.font='700 24px system-ui';c.textAlign='center';c.textBaseline='middle';
+   c.fillText(gesucht?gesucht[spalte]:'',F.w/2,64);
+   if(blitz&&jetzt-blitz<260){
+    c.fillStyle=blitzGut?'rgba(58,143,108,0.25)':'rgba(196,96,96,0.25)';
+    c.fillRect(0,0,F.w,F.h);}
+   c.font='700 18px system-ui';c.textAlign='left';c.textBaseline='top';
+   c.fillStyle='#0B2545';
+   c.fillText(punkte+' / '+ziel+'   ⏱ '+Math.ceil(rest/1000)+' s',12,10);
+   herzen(c,12,34,herz,3);
+   if(punkte>=ziel){F.ende();o.fertig(true,punkte);return;}
+   if(herz<=0||rest<=0){F.ende();o.fertig(false,punkte);return;}};
+  F.zustand=()=>({punkte,ziel,herz,gesucht:gesucht&&gesucht[spalte],
+   tiere:tiere.map(a=>a[0]),
+   eindeutig:new Set(tiere.map(a=>a.t[0])).size===tiere.length,
+   gesuchtDa:tiere.filter(a=>a.t===gesucht).length});
+  return F;},
+ {reise:'za'});
+
+
+
 
 function spielSchirm(R){
- const sp=SPIELE[Math.floor(Math.random()*SPIELE.length)];
+ /* Nur ein Spiel, das heute passt. Bleibt keines uebrig, nimmt der
+    Schirm irgendeines statt gar keines. */
+ const passend=SPIELE.filter(x=>anlassAktiv(x.anlass));
+ const topf=passend.length?passend:SPIELE;
+ const sp=topf[Math.floor(Math.random()*topf.length)];
  const i=Math.max(0,LANGS.indexOf(S.lang));
  const wer=R.players&&R.players[0]||null;
  const stufe=spielStufe(wer,sp.id);
@@ -14568,7 +15115,45 @@ async function adminSettings(body){
     wsLage.textContent=n?t('wsOk',{n:n}):t('wsSchon');
     toast(n?t('wsOk',{n:n}):t('wsSchon'));}
    catch(e){toast(t('err',{e:e.message}),true);}}},t('wsKnopf'));
+ const alleWahl=h('input',{type:'checkbox',id:'asp',checked:ALLE_SPIELE,
+   onchange:async()=>{ALLE_SPIELE=alleWahl.checked;
+    await IDB.set('kv','alleSpiele',ALLE_SPIELE);
+    toast(t(ALLE_SPIELE?'anlassAlle':'anlassTitel'));}});
+ const anlassLage=h('p',{class:'small muted'},t('anlassHeute',{was:anlassWas()||t('anlassNichts')}));
+ const rmFeld=h('textarea',{id:'rmf',rows:'3',style:'width:100%'});
+ const rmBild=h('input',{type:'checkbox',id:'rmb',checked:true});
+ const rmKnopf=h('button',{class:'btn ghost',onclick:async()=>{
+   const txt=String(rmFeld.value||'').trim();
+   if(!txt)return toast(t('rmLeer'),true);
+   try{await rueckmeldungSchreiben(txt,rmBild.checked);rmFeld.value='';toast(t('rmDanke'));}
+   catch(e){toast(t('err',{e:e.message}),true);}}},t('rmKnopf'));
+ const rOrt=h('input',{type:'text',id:'rort',autocomplete:'off',style:'max-width:120px'});
+ const rVon=h('input',{type:'date',id:'rvon'});
+ const rBis=h('input',{type:'date',id:'rbis'});
+ IDB.get('kv','reise').then(r=>{if(r){rOrt.value=r.ort||'';rVon.value=r.von||'';rBis.value=r.bis||'';}}).catch(()=>{});
+ const rKnopf=h('button',{class:'btn ghost',onclick:async()=>{
+   const ort=String(rOrt.value||'').trim().toLowerCase();
+   if(!ort){await IDB.del('kv','reise');if(ANLAESSE)ANLAESSE.reise=null;return toast(t('reiseTitel'));}
+   if(!rVon.value||!rBis.value||rVon.value>rBis.value)return toast(t('reiseBis'),true);
+   const r={ort,von:rVon.value,bis:rBis.value};
+   await IDB.set('kv','reise',r);ANLAESSE=ANLAESSE||{};ANLAESSE.reise=r;
+   toast(t('reiseSpeichern'));}},t('reiseSpeichern'));
  body.append(h('div',{class:'stack',style:'max-width:620px'},
+  h('h3',{},t('reiseTitel')),
+  h('p',{class:'small muted'},t('reiseNote')),
+  h('div',{class:'row'},h('label',{class:'f',for:'rort'},t('reiseOrt')),rOrt,
+   h('label',{class:'f',for:'rvon'},t('reiseVon')),rVon,
+   h('label',{class:'f',for:'rbis'},t('reiseBis')),rBis),
+  rKnopf,
+  h('h3',{},t('rmTitel')),
+  h('p',{class:'small muted'},t('rmNote')),
+  h('div',{},h('label',{class:'f',for:'rmf'},t('rmFeld')),rmFeld),
+  h('div',{},rmBild,h('label',{class:'f',for:'rmb'},t('rmBild'))),
+  rmKnopf,
+  h('h3',{},t('anlassTitel')),
+  h('p',{class:'small muted'},t('anlassNote')),
+  h('div',{},alleWahl,h('label',{class:'f',for:'asp'},t('anlassAlle'))),
+  anlassLage,
   h('h3',{},t('wsTitel')),
   h('p',{class:'small muted'},t('wsNote')),
   h('div',{},h('label',{class:'f',for:'wsw'},t('wsFrage')),wsFeld,wsKnopf),

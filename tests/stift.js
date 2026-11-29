@@ -11,14 +11,14 @@ fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8889);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 (async()=>{
  const b=await chromium.launch();
  const lade=async(vw,vh,sw,sh)=>{
   const ctx=await b.newContext({viewport:{width:vw,height:vh},screen:{width:sw,height:sh}});
   const pg=await ctx.newPage();
-  await pg.goto('http://127.0.0.1:8889/');
+  await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
   await pg.waitForFunction(()=>typeof genTopics!=='undefined'&&typeof stiftGeraet!=='undefined');
 
  /* Der Wortschatz steht seit dem 29.11.2026 nicht mehr in index.html; er

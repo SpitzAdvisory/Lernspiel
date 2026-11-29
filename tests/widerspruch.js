@@ -7,12 +7,12 @@ fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':f.endsWith('.html')?'text/html':'application/octet-stream'});
- s.end(fs.readFileSync(f));}).listen(8801);
+ s.end(fs.readFileSync(f));}).listen(0);
 (async()=>{
  const b=await chromium.launch();
  const pg=await b.newPage({viewport:{width:1000,height:1000}});
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8801/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof renderQuestion==='function');
 
  /* Der Wortschatz steht seit dem 29.11.2026 nicht mehr in index.html; er

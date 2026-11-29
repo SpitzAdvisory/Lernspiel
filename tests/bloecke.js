@@ -6,7 +6,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8866);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 /* Eigenes Sieb, unabhaengig von der App */
 const PRIM=new Set();{const n=200,f=new Array(n+1).fill(true);f[0]=f[1]=false;
@@ -18,7 +18,7 @@ const JAHR={'m2-einmaleins':2,'m4-einmaleins':4,'m3-primzahlen':3,'m3-kubikzahle
  const b=await chromium.launch();
  const pg=await (await b.newContext({viewport:{width:900,height:900}})).newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8866/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof MT!=='undefined'&&typeof LP21ABW!=='undefined');
 
  const da=await pg.evaluate(o=>({

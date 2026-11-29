@@ -4,12 +4,12 @@
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs');
 const srv=http.createServer((q,s)=>{s.writeHead(200,{'Content-Type':'text/html'});
- s.end(fs.readFileSync('/tmp/claude-0/wtest/app.html'));}).listen(8831);
+ s.end(fs.readFileSync('/tmp/claude-0/wtest/app.html'));}).listen(0);
 (async()=>{
  const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
  const pg=await b.newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8831/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof tonFreigeben==='function');
  const r=await pg.evaluate(async()=>{
   const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);

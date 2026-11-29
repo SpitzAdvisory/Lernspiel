@@ -5,7 +5,7 @@ fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end('x');}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8787);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 let fails=0;const ok=(n,c,i)=>{if(!c)fails++;console.log((c?'  OK  ':'  FAIL')+'  '+n+(i?'   '+i:''));};
 (async()=>{
  const b=await chromium.launch();
@@ -13,7 +13,7 @@ let fails=0;const ok=(n,c,i)=>{if(!c)fails++;console.log((c?'  OK  ':'  FAIL')+'
   const ctx=await b.newContext({viewport:{width:900,height:1000},hasTouch:touch,isMobile:touch});
   const pg=await ctx.newPage();
   const perr=[];pg.on('pageerror',e=>perr.push(e.message));
-  await pg.goto('http://127.0.0.1:8787/');
+  await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
   await pg.waitForFunction(()=>typeof tastatur==='function');
 
  /* Der Wortschatz steht seit dem 29.11.2026 nicht mehr in index.html; er

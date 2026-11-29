@@ -21,7 +21,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8872);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 const MINDEST=3.0;   /* uebliche Untergrenze fuer ein grafisches Objekt */
 const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
@@ -29,7 +29,7 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
  const b=await chromium.launch();
  const pg=await (await b.newContext({viewport:{width:900,height:900}})).newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8872/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof SPIELE!=='undefined'&&SPIELE.some(s=>s.id==='geister'));
 
  /* PROBEN muss in die Seite hinein; eine Node-Konstante ist dort nicht

@@ -6,13 +6,13 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8824);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 (async()=>{
  const b=await chromium.launch();
  const ctx=await b.newContext({viewport:{width:900,height:1000},hasTouch:true});
  const pg=await ctx.newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8824/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof SPIELE!=='undefined'&&typeof balken==='function');
  const r=await pg.evaluate(async()=>{
   const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
@@ -20,8 +20,12 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
   const warteAuf=async(f,ms)=>{const bis=Date.now()+(ms||6000);
    while(Date.now()<bis){if(f())return true;await warte(30);}return false;};
 
-  pruef('Sieben Spiele angemeldet',SPIELE.length===7,SPIELE.length+': '+SPIELE.map(s=>s.id).join(','));
-  for(const id of ['drache','raum','duell','geister'])
+  /* Die Zahl waechst mit jedem neuen Pausenspiel. Festgehalten wird
+     darum die Untergrenze und dass keine Kennung doppelt vorkommt -
+     eine doppelte liesse zwei Spiele dieselbe Stufe teilen. */
+  pruef('Alle Pausenspiele sind angemeldet',SPIELE.length>=11,SPIELE.length+': '+SPIELE.map(s=>s.id).join(','));
+  pruef('Keine Kennung doppelt',new Set(SPIELE.map(s=>s.id)).size===SPIELE.length);
+  for(const id of ['drache','raum','duell','geister','chlaus','christbaum','ballone','safari'])
    pruef('Spiel «'+id+'» da',!!SPIELE.find(s=>s.id===id));
 
   /* Jedes Spiel nennt seine Huerde fuer alle drei Stufen */

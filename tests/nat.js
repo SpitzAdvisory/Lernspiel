@@ -11,7 +11,7 @@ fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8822);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'..','de_audio_manifest.json'),'utf8'));
 const namen=manifest.map(x=>x.file);
 (async()=>{
@@ -19,7 +19,7 @@ const namen=manifest.map(x=>x.file);
  const ctx=await b.newContext({viewport:{width:1100,height:1000}});
  const pg=await ctx.newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8822/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof natSpr==='function');
 
  /* Der Wortschatz steht nicht mehr in index.html: er reist verschluesselt

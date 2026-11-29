@@ -6,7 +6,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
- s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8863);
+ s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 const IDS=['m7-potenz-produkt','m7-potenz-vorzeichen','m7-potenz-vergleich',
            'm7-potenz-anwenden','m7-potenz-rechnen','m7-potenz-woerter'];
@@ -14,7 +14,7 @@ const IDS=['m7-potenz-produkt','m7-potenz-vorzeichen','m7-potenz-vergleich',
  const b=await chromium.launch();
  const pg=await (await b.newContext({viewport:{width:900,height:900}})).newPage();
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
- await pg.goto('http://127.0.0.1:8863/');
+ await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof MT!=='undefined'&&typeof exprFn==='function');
 
  const da=await pg.evaluate(ids=>({
