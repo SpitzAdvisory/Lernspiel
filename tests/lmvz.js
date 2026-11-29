@@ -16,7 +16,10 @@ const D='/tmp/claude-0/wtest';
 fs.mkdirSync(D,{recursive:true});
 fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
-const NEU=['lm-drehsym','lm-ansichten','lm-thales','lm-streckung','lm-folgen'];
+const NEU=['lm-drehsym','lm-ansichten','lm-thales','lm-streckung','lm-folgen',
+ 'lm-koerper','lm-waehrung','lm-kredit','lm-schatten','lm-parkett'];
+/* Geld darf Rappen tragen, alles andere nicht. */
+const GELD=['lm-waehrung','lm-kredit'];
 
 (async()=>{
  const srv=http.createServer((q,r)=>{try{r.writeHead(200);
@@ -28,8 +31,13 @@ const NEU=['lm-drehsym','lm-ansichten','lm-thales','lm-streckung','lm-folgen'];
  await pg.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'load'});
  await pg.waitForTimeout(400);
 
- const r=await pg.evaluate(NEUE=>{
-  const o={buecher:{},fehler:[],krumm:[],ohneBild:[],winkel:[],breit:[],klein:[]};
+ const r=await pg.evaluate(({NEUE,GELD})=>{
+  const o={buecher:{},fehler:[],krumm:[],ohneBild:[],winkel:[],breit:[],klein:[],parkett:[],euler:[]};
+  /* Die Koerperzahlen sind die Grundlage des Kapitels: jede einzelne muss
+     die Formel von Euler erfuellen, sonst lehrt das Spiel Unsinn. */
+  for(const k of KOERPER.concat([KBALL]))if(k.e-k.k+k.f!==2)o.euler.push(k.de+': '+(k.e-k.k+k.f));
+  if(KOERPER.filter(x=>x.pl).length!==5)
+   o.euler.push('regelmässige Körper: '+KOERPER.filter(x=>x.pl).length+' statt 5');
   for(const [nm,L] of [['1',LMVZ1],['2',LMVZ2],['3',LMVZ3]])o.buecher[nm]=L.length;
 
   /* Jedes Kapitel liefert auf jeder Stufe eine Aufgabe mit Fragetext. */
@@ -51,7 +59,14 @@ const NEU=['lm-drehsym','lm-ansichten','lm-thales','lm-streckung','lm-folgen'];
     let it;try{it=tp.g(lv,{});}catch(e){o.fehler.push(id+' lv'+lv+': '+e.message);break;}
     if(it.type==='num'){
      const v=it.ans&&it.ans.re;
-     if(!Number.isInteger(v))o.krumm.push(id+' lv'+lv+': '+v);}
+     const rappen=GELD.indexOf(id)>=0;
+     if(!Number.isFinite(v))o.krumm.push(id+' lv'+lv+': '+v);
+     else if(rappen?Math.abs(v*100-Math.round(v*100))>1e-6:!Number.isInteger(v))
+      o.krumm.push(id+' lv'+lv+': '+v);}
+    /* Parkettieren koennen allein nur Dreieck, Viereck und Sechseck. */
+    if(id==='lm-parkett'&&it.type==='single'&&it.options){
+     const g=it.options[it.correct[0]];
+     if(!/Dreieck|Viereck|Sechseck|triangle|square|carré|hexagon/.test(g))o.parkett.push(g);}
     if(it.type==='single'&&new Set(it.options).size!==it.options.length)
      o.fehler.push(id+' lv'+lv+': doppelte Option');
     if(it.fig){let e;try{e=it.fig();}catch(x){o.ohneBild.push(id+': '+x.message);continue;}
@@ -84,15 +99,18 @@ const NEU=['lm-drehsym','lm-ansichten','lm-thales','lm-streckung','lm-folgen'];
    if(!C||auf.length<3){o.winkel.push(a+'°: Punkte nicht erkannt');continue;}
    const A=auf[0],B=auf[auf.length-1];
    o.winkel.push({soll:a,A:+wink(A,B,C).toFixed(1),C:+wink(C,A,B).toFixed(1)});}
-  return o;},NEU);
+  return o;},{NEUE:NEU,GELD});
 
  pruef('Die Seite lädt ohne Fehler',seitenfehler.length===0,seitenfehler[0]||'');
- pruef('Buch 1 trägt seine Kapitel',r.buecher['1']>=20,r.buecher['1']);
- pruef('Buch 2 trägt seine Kapitel',r.buecher['2']>=20,r.buecher['2']);
- pruef('Buch 3 trägt seine Kapitel',r.buecher['3']>=12,r.buecher['3']);
+ pruef('Buch 1 trägt seine Kapitel',r.buecher['1']>=23,r.buecher['1']);
+ pruef('Buch 2 trägt seine Kapitel',r.buecher['2']>=23,r.buecher['2']);
+ pruef('Buch 3 trägt seine Kapitel',r.buecher['3']>=21,r.buecher['3']);
+ pruef('Jeder Körper erfüllt die Formel von Euler',r.euler.length===0,r.euler.join(' | '));
+ pruef('Nur Dreieck, Viereck und Sechseck parkettieren allein',
+  r.parkett.length===0,[...new Set(r.parkett)].join(', '));
  pruef('Jedes Kapitel liefert auf jeder Stufe eine Aufgabe',
   r.fehler.length===0,r.fehler.slice(0,3).join(' | '));
- pruef('Die neuen Generatoren antworten mit ganzen Zahlen',
+ pruef('Die neuen Generatoren antworten mit sauberen Zahlen',
   r.krumm.length===0,r.krumm.slice(0,3).join(' | '));
  pruef('Jede Zeichnung lässt sich zeichnen',r.ohneBild.length===0,r.ohneBild.slice(0,2).join(' | '));
  pruef('Keine Zeichnung ragt über ihren Rahmen hinaus',r.breit.length===0,r.breit.slice(0,2).join(' | '));

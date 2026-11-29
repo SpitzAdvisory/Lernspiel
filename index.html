@@ -1856,7 +1856,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V122';
+const APPVER='V123';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -9242,6 +9242,261 @@ function lmv(liste,id,jahr,nr,namen,quellen){
  lmv(LMVZ3,"lmv3-8b",9,"8b",["Fibonacci-Folge und Goldener Schnitt","Fibonacci and the golden ratio","Suite de Fibonacci et nombre d’or"],["lm-folgen"]);
  lmv(LMVZ3,"lmv3-9b",9,"9b",["Kombinatorik","Combinatorics","Combinatoire"],["m9-combinatorics"]);
  lmv(LMVZ3,"lmv3-9c",9,"9c",["Die Umfrage","The survey","L’enquête"],["m9-relfreq","m7-stats"]);
+/* ---- Die elf Kapitel ohne Generator, zweiter Durchgang ----
+   Fuenf davon lassen sich erzeugen, drei brauchen nur eine Zuordnung auf
+   Vorhandenes, und 6b Problemloesen bleibt aus: dieses Kapitel lehrt
+   Heuristik - probieren, Tabelle anlegen, rueckwaerts rechnen - und ein
+   Generator daraus produzierte verkleidete Rechenaufgaben, also gerade
+   nicht das, worum es geht. */
+
+/* ---- 9a Koerper untersuchen, 5b Regelmaessige Koerper, 5c Der Fussball ----
+   Die Zahlen sind gegengerechnet: fuer jeden Koerper gilt E - K + F = 2.
+   Der Fussball ist ein Stutzikosaeder; aus 12 Fuenf- und 20 Sechsecken
+   folgen (12·5 + 20·6)/2 = 90 Kanten und /3 = 60 Ecken. */
+const KOERPER=[
+ {de:'Tetraeder',en:'tetrahedron',fr:'tétraèdre',e:4,k:6,f:4,pl:true},
+ {de:'Würfel',en:'cube',fr:'cube',e:8,k:12,f:6,pl:true},
+ {de:'Oktaeder',en:'octahedron',fr:'octaèdre',e:6,k:12,f:8,pl:true},
+ {de:'Dodekaeder',en:'dodecahedron',fr:'dodécaèdre',e:20,k:30,f:12,pl:true},
+ {de:'Ikosaeder',en:'icosahedron',fr:'icosaèdre',e:12,k:30,f:20,pl:true},
+ {de:'Quader',en:'cuboid',fr:'pavé droit',e:8,k:12,f:6,pl:false},
+ {de:'Dreiecksprisma',en:'triangular prism',fr:'prisme triangulaire',e:6,k:9,f:5,pl:false},
+ {de:'quadratische Pyramide',en:'square pyramid',fr:'pyramide à base carrée',e:5,k:8,f:5,pl:false},
+ {de:'fünfseitige Pyramide',en:'pentagonal pyramid',fr:'pyramide à base pentagonale',e:6,k:10,f:6,pl:false}];
+const KBALL={de:'Fussball',en:'football',fr:'ballon de football',e:60,k:90,f:32,pl:false};
+function knm(o){return X(o.de,o.en,o.fr);}
+topic('lm-koerper',9,2,
+ ['Ecken, Kanten und Flächen','Vertices, edges and faces','Sommets, arêtes et faces'],
+ ['Bei jedem Körper ohne Loch gilt die Formel von Euler: Ecken minus Kanten plus Flächen ergibt 2. Damit prüfst du eine Zählung, und du findest die dritte Zahl, wenn zwei bekannt sind. Regelmässig sind nur fünf Körper: Tetraeder, Würfel, Oktaeder, Dodekaeder und Ikosaeder.',
+  'For every solid without a hole Euler’s formula holds: vertices minus edges plus faces equals 2. It checks a count, and it gives the third number when two are known. Only five solids are regular: tetrahedron, cube, octahedron, dodecahedron and icosahedron.',
+  'Pour tout solide sans trou, la formule d’Euler s’applique : sommets moins arêtes plus faces égale 2. Elle vérifie un comptage et donne le troisième nombre quand deux sont connus. Seuls cinq solides sont réguliers : tétraèdre, cube, octaèdre, dodécaèdre et icosaèdre.'],
+ ['cube','edge','face','corner'],
+ lv=>{
+  if(lv===1){
+   const o=pick(KOERPER),was=pick(['e','k','f']);
+   const frage={e:X('Wie viele Ecken hat ein ','How many vertices does a ','Combien de sommets a un '),
+    k:X('Wie viele Kanten hat ein ','How many edges does a ','Combien d’arêtes a un '),
+    f:X('Wie viele Flächen hat ein ','How many faces does a ','Combien de faces a un ')}[was];
+   return steps(numItem(frage+knm(o)+'?',o[was]),
+    [X('Zähle am Modell oder am Netz.','Count on a model or on the net.','Compte sur un modèle ou sur le patron.'),
+     knm(o)+': '+o.e+' '+X('Ecken','vertices','sommets')+', '+o.k+' '+X('Kanten','edges','arêtes')+', '+o.f+' '+X('Flächen','faces','faces'),
+     o.e+' − '+o.k+' + '+o.f+' = 2']);}
+  if(lv===2){
+   const o=pick(KOERPER.concat([KBALL])),fehlt=pick(['e','k','f']);
+   const t={e:[X('Ecken','vertices','sommets'),o.e],k:[X('Kanten','edges','arêtes'),o.k],f:[X('Flächen','faces','faces'),o.f]};
+   const bek=['e','k','f'].filter(x=>x!==fehlt);
+   const liste=bek.map(x=>t[x][1]+' '+t[x][0]).join(X(' und ',' and ',' et '));
+   return steps(numItem(X('Ein Körper hat '+liste+'. Wie viele '+t[fehlt][0]+' hat er?',
+    'A solid has '+liste+'. How many '+t[fehlt][0]+' does it have?',
+    'Un solide a '+liste+'. Combien de '+t[fehlt][0]+' a-t-il ?'),t[fehlt][1]),
+    [X('Setze in E − K + F = 2 ein.','Put the numbers into V − E + F = 2.','Reporte les nombres dans S − A + F = 2.'),
+     o.e+' − '+o.k+' + '+o.f+' = 2',
+     X('Es ist ein ','It is a ','C’est un ')+knm(o)+'.']);}
+  if(ri(1,2)===1){
+   const r=pick(KOERPER.filter(x=>x.pl)),f=KOERPER.filter(x=>!x.pl).slice(0,3);
+   return steps(choiceItem(X('Welcher dieser Körper ist regelmässig?','Which of these solids is regular?',
+    'Lequel de ces solides est régulier ?'),knm(r),f.map(knm)),
+    [X('Regelmässig heisst: lauter gleiche regelmässige Flächen, und an jeder Ecke treffen gleich viele.',
+      'Regular means: all faces the same regular polygon, and the same number meeting at every vertex.',
+      'Régulier signifie : des faces toutes identiques et régulières, et le même nombre à chaque sommet.'),
+     X('Es gibt genau fünf solche Körper.','There are exactly five such solids.','Il en existe exactement cinq.')]);}
+  const was=pick(['k','e']);
+  return steps(numItem(X('Ein Fussball ist aus 12 Fünfecken und 20 Sechsecken genäht. Wie viele '+
+    (was==='k'?'Kanten':'Ecken')+' hat er?',
+   'A football is sewn from 12 pentagons and 20 hexagons. How many '+(was==='k'?'edges':'vertices')+' does it have?',
+   'Un ballon est cousu de 12 pentagones et 20 hexagones. Combien d’'+(was==='k'?'arêtes':'')+(was==='e'?'sommets':'')+' a-t-il ?'),
+   was==='k'?90:60),
+   [X('Zähle zuerst alle Seiten der Flächen: 12 · 5 + 20 · 6 = 180.',
+     'First count all sides of the faces: 12 · 5 + 20 · 6 = 180.',
+     'Compte d’abord tous les côtés des faces : 12 · 5 + 20 · 6 = 180.'),
+    was==='k'?X('An jeder Kante stossen zwei Flächen zusammen: 180 : 2 = 90.',
+      'Two faces meet at every edge: 180 : 2 = 90.','Deux faces se rejoignent à chaque arête : 180 : 2 = 90.')
+     :X('An jeder Ecke stossen drei Flächen zusammen: 180 : 3 = 60.',
+      'Three faces meet at every vertex: 180 : 3 = 60.','Trois faces se rejoignent à chaque sommet : 180 : 3 = 60.'),
+    '60 − 90 + 32 = 2']);});
+
+/* ---- 5b Waehrungen und Budget ----
+   Der Kurs steht in der Aufgabe. Einen echten Tageskurs einzubauen waere
+   falsch: er aendert sich, und die Aufgabe waere morgen unrichtig. */
+const WHG=[{c:'EUR',de:'Euro',en:'euros',fr:'euros'},{c:'USD',de:'US-Dollar',en:'US dollars',fr:'dollars américains'},
+ {c:'GBP',de:'Pfund',en:'pounds',fr:'livres'}];
+topic('lm-waehrung',8,2,
+ ['Währungen und Budget','Currencies and budget','Monnaies et budget'],
+ ['Ein Kurs sagt, wie viele Franken eine Einheit der fremden Währung kostet. Von der fremden Währung zu Franken nimmst du mal den Kurs, zurück teilst du durch den Kurs. Beim Budget ziehst du die festen Kosten vom Einkommen ab; was bleibt, ist frei verfügbar.',
+  'A rate says how many francs one unit of the foreign currency costs. From the foreign currency to francs you multiply by the rate, back you divide by it. In a budget you subtract the fixed costs from the income; what is left is free to spend.',
+  'Un cours indique combien de francs coûte une unité de la monnaie étrangère. De la monnaie étrangère vers le franc on multiplie par le cours, dans l’autre sens on divise. Dans un budget, on soustrait les charges fixes du revenu ; le reste est disponible.'],
+ ['franc'],
+ lv=>{
+  const w=pick(WHG),kurs=pick([0.80,0.85,0.90,0.95,1.05,1.10,1.20,1.25]);
+  const ks=kurs.toFixed(2).replace('.',X(',','.',','));
+  if(lv===1){
+   const n=ri(2,30)*20, chf=Math.round(n*kurs*100)/100;
+   return steps(numItem(X('1 '+w.c+' kostet '+ks+' CHF. Wie viele Franken sind '+n+' '+knmW(w)+'?',
+    '1 '+w.c+' costs '+ks+' CHF. How many francs are '+n+' '+knmW(w)+'?',
+    '1 '+w.c+' coûte '+ks+' CHF. Combien de francs valent '+n+' '+knmW(w)+' ?'),chf),
+    [X('Von der fremden Währung zu Franken: mal den Kurs.','To francs: multiply by the rate.','Vers le franc : multiplie par le cours.'),
+     n+' · '+ks+' = '+fmtN(chf)]);}
+  if(lv===2){
+   const n=ri(2,30)*20, chf=Math.round(n*kurs*100)/100;
+   return steps(numItem(X('1 '+w.c+' kostet '+ks+' CHF. Wie viele '+knmW(w)+' bekommst du für '+fmtN(chf)+' CHF?',
+    '1 '+w.c+' costs '+ks+' CHF. How many '+knmW(w)+' do you get for '+fmtN(chf)+' CHF?',
+    '1 '+w.c+' coûte '+ks+' CHF. Combien de '+knmW(w)+' obtiens-tu pour '+fmtN(chf)+' CHF ?'),n),
+    [X('Zurück in die fremde Währung: durch den Kurs teilen.','Back to the foreign currency: divide by the rate.','Retour vers la monnaie étrangère : divise par le cours.'),
+     fmtN(chf)+' : '+ks+' = '+n]);}
+  const ein=ri(20,60)*100, miete=ri(5,14)*100, rest=ri(2,8)*100;
+  return steps(numItem(X('Das Monatsbudget rechnet mit '+ein+' CHF Einkommen, '+miete+' CHF Wohnen und '+rest+' CHF übrigen festen Kosten. Wie viel bleibt frei verfügbar, in Franken?',
+   'A monthly budget has '+ein+' CHF income, '+miete+' CHF for housing and '+rest+' CHF other fixed costs. How much is left to spend, in francs?',
+   'Un budget mensuel compte '+ein+' CHF de revenu, '+miete+' CHF de logement et '+rest+' CHF d’autres charges fixes. Combien reste-t-il, en francs ?'),ein-miete-rest),
+   [X('Zieh die festen Kosten vom Einkommen ab.','Subtract the fixed costs from the income.','Soustrais les charges fixes du revenu.'),
+    ein+' − '+miete+' − '+rest+' = '+(ein-miete-rest)]);});
+function knmW(w){return X(w.de,w.en,w.fr);}
+
+/* ---- 4b Konsumkredit und Leasing ----
+   Gerechnet wird, was sich genau rechnen laesst: Gesamtkosten, Kreditkosten
+   und der einfache Jahreszins p = Zins · 100 / (Kapital · Jahre). Der
+   effektive Jahreszins nach KKG braucht ein Naeherungsverfahren und steht
+   darum nicht hier. */
+topic('lm-kredit',9,2,
+ ['Konsumkredit und Leasing','Consumer credit and leasing','Crédit à la consommation et leasing'],
+ ['Wer in Raten zahlt, zahlt mehr als den Barkaufpreis. Rate mal Anzahl Raten ergibt den Gesamtbetrag; davon den Barkaufpreis abgezogen ergibt die Kreditkosten. Der Jahreszins folgt aus Zins mal 100, geteilt durch Kapital mal Laufzeit in Jahren.',
+  'Paying in instalments costs more than the cash price. Instalment times number of instalments gives the total; minus the cash price it gives the cost of the credit. The annual rate follows from interest times 100, divided by capital times years.',
+  'Payer par mensualités coûte plus que le prix comptant. Mensualité fois nombre de mensualités donne le total ; moins le prix comptant, cela donne le coût du crédit. Le taux annuel vaut l’intérêt fois 100, divisé par le capital fois la durée en années.'],
+ ['franc'],
+ lv=>{
+  const bar=ri(12,40)*100, n=pick([12,24,36]);
+  const auf=ri(4,15)*10*(n/12);
+  const rate=Math.round((bar+auf)/n*100)/100;
+  const gesamt=Math.round(rate*n*100)/100;
+  if(lv===1)
+   return steps(numItem(X('Ein Gerät kostet bar '+bar+' CHF. In Raten zahlst du '+n+' Monate lang '+fmtN(rate)+' CHF. Wie viel zahlst du insgesamt, in Franken?',
+    'A device costs '+bar+' CHF in cash. In instalments you pay '+fmtN(rate)+' CHF for '+n+' months. How much do you pay in total, in francs?',
+    'Un appareil coûte '+bar+' CHF comptant. En mensualités, tu paies '+fmtN(rate)+' CHF pendant '+n+' mois. Combien paies-tu en tout, en francs ?'),gesamt),
+    [X('Rate mal Anzahl Raten.','Instalment times number of instalments.','Mensualité fois nombre de mensualités.'),
+     fmtN(rate)+' · '+n+' = '+fmtN(gesamt)]);
+  if(lv===2)
+   return steps(numItem(X('Barkaufpreis '+bar+' CHF, '+n+' Raten zu '+fmtN(rate)+' CHF. Wie hoch sind die Kreditkosten, in Franken?',
+    'Cash price '+bar+' CHF, '+n+' instalments of '+fmtN(rate)+' CHF. What does the credit cost, in francs?',
+    'Prix comptant '+bar+' CHF, '+n+' mensualités de '+fmtN(rate)+' CHF. Quel est le coût du crédit, en francs ?'),
+    Math.round((gesamt-bar)*100)/100),
+    [X('Zuerst der Gesamtbetrag.','First the total.','D’abord le total.'),
+     fmtN(rate)+' · '+n+' = '+fmtN(gesamt),
+     X('Davon den Barkaufpreis abziehen.','Then subtract the cash price.','Puis soustrais le prix comptant.'),
+     fmtN(gesamt)+' − '+bar+' = '+fmtN(Math.round((gesamt-bar)*100)/100)]);
+  const kap=ri(3,20)*1000, jahre=pick([1,2,4,5]), p=pick([4,5,6,8,10]);
+  const zins=kap*p*jahre/100;
+  return steps(numItem(X('Ein Kredit über '+kap+' CHF läuft '+jahre+' Jahr'+(jahre>1?'e':'')+' zu '+p+' % im Jahr. Wie viel Zins fällt insgesamt an, in Franken?',
+   'A loan of '+kap+' CHF runs for '+jahre+' year'+(jahre>1?'s':'')+' at '+p+' % a year. How much interest in total, in francs?',
+   'Un crédit de '+kap+' CHF court sur '+jahre+' an'+(jahre>1?'s':'')+' à '+p+' % par an. Combien d’intérêts en tout, en francs ?'),zins),
+   [X('Zins für ein Jahr: Kapital mal Prozentsatz durch 100.','Interest for one year: capital times rate divided by 100.','Intérêt pour une année : capital fois taux divisé par 100.'),
+    kap+' · '+p+' : 100 = '+(kap*p/100),
+    X('Mal die Laufzeit.','Times the number of years.','Fois la durée.'),
+    (kap*p/100)+' · '+jahre+' = '+zins]);});
+
+/* ---- 8c Der Schattenwurf ----
+   Bei der Sonne laufen die Strahlen parallel, die Dreiecke sind aehnlich
+   und die Verhaeltnisse gleich. Bei der Lampe laufen sie von einem Punkt
+   aus: s = h · d / (H - h). Die Zahlen sind so gewaehlt, dass s aufgeht. */
+function figSchatten(h,H,d,s){
+ const b=bildBox(340,230), g=200, sk=Math.min(160/H,(300)/(d+s));
+ const bo=y=>g-y*sk, xx=x=>24+x*sk;
+ b.append(sv('line',{x1:10,y1:g,x2:330,y2:g,stroke:INK,'stroke-width':2}));
+ b.append(sv('line',{x1:xx(0),y1:g,x2:xx(0),y2:bo(H),stroke:GRID,'stroke-width':2,'stroke-dasharray':'4 4'}));
+ b.append(sv('circle',{cx:xx(0),cy:bo(H),r:7,fill:'#E8C45E',stroke:INK,'stroke-width':1.5}));
+ b.append(sv('line',{x1:xx(d),y1:g,x2:xx(d),y2:bo(h),stroke:INK,'stroke-width':3}));
+ b.append(sv('line',{x1:xx(0),y1:bo(H),x2:xx(d+s),y2:g,stroke:RED,'stroke-width':2}));
+ b.append(sv('line',{x1:xx(d),y1:g,x2:xx(d+s),y2:g,stroke:GRN,'stroke-width':5}));
+ b.append(bildText(xx(0),bo(H)-14,X('Lampe','lamp','lampe'),14));
+ b.append(bildText(xx(d)-16,bo(h)-8,h+' m',14));
+ b.append(bildText((xx(d)+xx(d+s))/2,g+20,X('Schatten','shadow','ombre'),14,GRN));
+ return b;}
+topic('lm-schatten',9,2,
+ ['Der Schattenwurf','Casting a shadow','L’ombre portée'],
+ ['Die Sonne schickt parallele Strahlen: dann stehen Höhe und Schattenlänge bei allen Gegenständen im gleichen Verhältnis. Eine Lampe schickt die Strahlen von einem Punkt aus; dort gilt s = h · d geteilt durch (H − h), mit der Lampenhöhe H, der Höhe h und dem Abstand d.',
+  'The sun sends parallel rays: then height and shadow length are in the same ratio for every object. A lamp sends rays from one point; there s = h · d divided by (H − h), with lamp height H, object height h and distance d.',
+  'Le soleil envoie des rayons parallèles : hauteur et longueur d’ombre sont alors dans le même rapport pour tous les objets. Une lampe envoie les rayons d’un point ; on a alors s = h · d divisé par (H − h), avec la hauteur H de la lampe, la hauteur h et la distance d.'],
+ ['length'],
+ lv=>{
+  if(lv<3){
+   const hs=pick([1,2,3]), ss=hs*pick([2,3,4]), f=ri(2,8);
+   const hb=hs*f, sb=ss*f;
+   if(lv===1)
+    return steps(numItem(X('Ein Stab von '+hs+' m wirft '+ss+' m Schatten. Ein Baum ist '+hb+' m hoch. Wie lang ist sein Schatten, in Metern?',
+     'A rod of '+hs+' m casts a shadow of '+ss+' m. A tree is '+hb+' m tall. How long is its shadow, in metres?',
+     'Une tige de '+hs+' m projette une ombre de '+ss+' m. Un arbre mesure '+hb+' m. Quelle est la longueur de son ombre, en mètres ?'),sb),
+     [X('Bei der Sonne ist das Verhältnis von Höhe zu Schatten überall gleich.','With the sun the ratio of height to shadow is the same everywhere.','Avec le soleil, le rapport hauteur/ombre est partout le même.'),
+      X('Der Baum ist ','The tree is ','L’arbre est ')+(hb/hs)+X('-mal so hoch wie der Stab.','times as tall as the rod.',' fois plus haut que la tige.'),
+      ss+' · '+(hb/hs)+' = '+sb]);
+   return steps(numItem(X('Ein Stab von '+hs+' m wirft '+ss+' m Schatten. Ein Turm wirft '+sb+' m Schatten. Wie hoch ist er, in Metern?',
+    'A rod of '+hs+' m casts a shadow of '+ss+' m. A tower casts a shadow of '+sb+' m. How tall is it, in metres?',
+    'Une tige de '+hs+' m projette une ombre de '+ss+' m. Une tour projette une ombre de '+sb+' m. Quelle est sa hauteur, en mètres ?'),hb),
+    [X('Dasselbe Verhältnis, nur rückwärts.','The same ratio, the other way round.','Le même rapport, dans l’autre sens.'),
+     sb+' : '+ss+' = '+(sb/ss),
+     hs+' · '+(sb/ss)+' = '+hb]);}
+  /* Lampe: H - h teilt h · d, damit die Schattenlaenge aufgeht. */
+  const h=ri(1,3), diff=pick([1,2,3]), H=h+diff, m=ri(2,6), d=diff*m;
+  const s=h*d/diff;
+  return steps(numItem(X('Eine Lampe hängt '+H+' m hoch. '+d+' m daneben steht ein Pfosten von '+h+' m. Wie lang ist sein Schatten, in Metern?',
+   'A lamp hangs '+H+' m high. '+d+' m away stands a post of '+h+' m. How long is its shadow, in metres?',
+   'Une lampe est à '+H+' m de haut. À '+d+' m se dresse un poteau de '+h+' m. Quelle est la longueur de son ombre, en mètres ?'),s,
+   {fig:()=>figSchatten(h,H,d,s)}),
+   [X('Die beiden Dreiecke sind ähnlich.','The two triangles are similar.','Les deux triangles sont semblables.'),
+    's = h · d : (H − h)',
+    s+' = '+h+' · '+d+' : ('+H+' − '+h+')']);});
+
+/* ---- 8a Polyominos und Parkette ----
+   Ein regelmaessiges Vieleck parkettiert die Ebene allein genau dann,
+   wenn 360 durch seinen Innenwinkel aufgeht - also nur Dreieck, Viereck
+   und Sechseck. */
+const PKN=[3,4,5,6,8,9,10,12];
+function innenwinkel(n){return (n-2)*180/n;}
+const VIELECK={3:['Dreieck','triangle','triangle'],4:['Viereck','square','carré'],5:['Fünfeck','pentagon','pentagone'],
+ 6:['Sechseck','hexagon','hexagone'],8:['Achteck','octagon','octogone'],9:['Neuneck','nonagon','ennéagone'],
+ 10:['Zehneck','decagon','décagone'],12:['Zwölfeck','dodecagon','dodécagone']};
+function vnm(n){const v=VIELECK[n];return X(v[0],v[1],v[2]);}
+topic('lm-parkett',9,2,
+ ['Parkette aus regelmässigen Vielecken','Tessellations of regular polygons','Pavages de polygones réguliers'],
+ ['Der Innenwinkel eines regelmässigen n-Ecks misst (n − 2) · 180° geteilt durch n. Ein Parkett aus lauter gleichen regelmässigen Vielecken geht nur auf, wenn 360° durch diesen Winkel restlos teilbar ist. Das trifft allein auf Dreieck, Viereck und Sechseck zu.',
+  'The interior angle of a regular n-gon is (n − 2) · 180° divided by n. A tessellation of identical regular polygons works only if 360° is exactly divisible by that angle. That holds for the triangle, the square and the hexagon only.',
+  'L’angle intérieur d’un n-gone régulier vaut (n − 2) · 180° divisé par n. Un pavage de polygones réguliers identiques n’est possible que si 360° est divisible exactement par cet angle. Cela ne vaut que pour le triangle, le carré et l’hexagone.'],
+ ['pattern','rightangle'],
+ lv=>{
+  if(lv===1){
+   const n=pick(PKN),w=innenwinkel(n);
+   return steps(numItem(X('Wie gross ist der Innenwinkel eines regelmässigen '+vnm(n)+'s, in Grad?',
+    'How large is the interior angle of a regular '+vnm(n)+', in degrees?',
+    'Quelle est la mesure de l’angle intérieur d’un '+vnm(n)+' régulier, en degrés ?'),w),
+    [X('Die Innenwinkelsumme ist (n − 2) · 180°.','The angles add up to (n − 2) · 180°.','La somme des angles vaut (n − 2) · 180°.'),
+     '('+n+' − 2) · 180 = '+((n-2)*180),
+     X('Durch die Anzahl Ecken teilen.','Divide by the number of corners.','Divise par le nombre de sommets.'),
+     ((n-2)*180)+' : '+n+' = '+w]);}
+  if(lv===2){
+   const n=pick([3,4,6]),w=innenwinkel(n);
+   return steps(numItem(X('Wie viele regelmässige '+vnm(n)+'e treffen in einem Parkett an einer Ecke zusammen?',
+    'How many regular '+vnm(n)+'s meet at one point in a tessellation?',
+    'Combien de '+vnm(n)+'s réguliers se rejoignent en un point dans un pavage ?'),360/w),
+    [X('An einer Ecke muss es 360° ergeben.','The angles at a point must add up to 360°.','Les angles en un point doivent faire 360°.'),
+     X('Der Innenwinkel misst '+w+'°.','The interior angle is '+w+'°.','L’angle intérieur mesure '+w+'°.'),
+     '360 : '+w+' = '+(360/w)]);}
+  const r=pick([3,4,6]),f=[5,8,9,10,12].filter(x=>x!==r);
+  return steps(choiceItem(X('Welches regelmässige Vieleck parkettiert die Ebene allein, ohne Lücke?',
+   'Which regular polygon tiles the plane on its own, without gaps?',
+   'Quel polygone régulier pave le plan à lui seul, sans trou ?'),
+   vnm(r),f.slice(0,3).map(vnm)),
+   [X('Prüfe, ob 360 durch den Innenwinkel aufgeht.','Check whether 360 divides by the interior angle.','Vérifie si 360 est divisible par l’angle intérieur.'),
+    X('Nur Dreieck, Viereck und Sechseck gehen auf.','Only the triangle, the square and the hexagon work.','Seuls le triangle, le carré et l’hexagone conviennent.')]);});
+
+/* ---- Die drei Wiederholungskapitel: nur Zuordnung, kein neuer Code ---- */
+ lmv(LMVZ1,"lmv1-9a",7,"9a",["Körper untersuchen und skizzieren","Examining and sketching solids","Examiner et esquisser des solides"],["lm-koerper","m4-nets","lm-ansichten"]);
+ lmv(LMVZ2,"lmv2-5b",8,"5b",["Währungen und Budget","Currencies and budget","Monnaies et budget"],["lm-waehrung"]);
+ lmv(LMVZ3,"lmv3-4b",9,"4b",["Konsumkredit und Leasing","Consumer credit and leasing","Crédit à la consommation et leasing"],["lm-kredit"]);
+ lmv(LMVZ3,"lmv3-5b",9,"5b",["Regelmässige Körper","Regular solids","Solides réguliers"],["lm-koerper"]);
+ lmv(LMVZ3,"lmv3-5c",9,"5c",["Der Fussball","The football","Le ballon de football"],["lm-koerper"]);
+ lmv(LMVZ3,"lmv3-5d",9,"5d",["Überblick und Anwendungen","Overview and applications","Vue d’ensemble et applications"],["m9-conesphere","m8-prism","m6-cuboid","lm-koerper"]);
+ lmv(LMVZ3,"lmv3-6a",9,"6a",["Wiederholung und Vertiefung","Revision and consolidation","Révision et approfondissement"],["m9-lineq","m8-similar","m9-powerlaws","m8-percent2","m9-systems","m9-combinatorics","m8-binomial"]);
+ lmv(LMVZ3,"lmv3-8a",9,"8a",["Polyominos und Parkette","Polyominoes and tessellations","Polyominos et pavages"],["lm-parkett"]);
+ lmv(LMVZ3,"lmv3-8c",9,"8c",["Der Schattenwurf","Casting a shadow","L’ombre portée"],["lm-schatten","lm-streckung"]);
+ lmv(LMVZ3,"lmv3-9a",9,"9a",["Mobilität","Mobility","Mobilité"],["m6-speed","m7-stats","m7-graph"]);
+
 const LM1_GAME={id:'lmvz-math1',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ1}};
 const LM2_GAME={id:'lmvz-math2',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ2}};
 const LM3_GAME={id:'lmvz-math3',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ3}};
