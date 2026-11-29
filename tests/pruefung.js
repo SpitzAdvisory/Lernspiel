@@ -12,6 +12,11 @@
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
+/* Die Datei holt sich die App selbst. Vorher las sie, was alles.js dort
+   abgelegt hatte: einzeln aufgerufen prueefte sie damit einen alten
+   Stand und meldete «alles gut», obwohl die Aenderung nie ankam. */
+fs.mkdirSync(D,{recursive:true});
+fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8896);
@@ -50,6 +55,13 @@ const NIE=['nous mangons','nous commencons','nous commensons','nous nous appello
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
  await pg.goto('http://127.0.0.1:8896/');
  await pg.waitForFunction(()=>typeof u1Verben!=='undefined'&&typeof PRU_GAME!=='undefined');
+
+ /* Die oeffentliche Ausgabe traegt den dis-donc-Wortschatz nicht; er ist
+    die Zusammenstellung des Lehrmittelverlags und bleibt dem Meister und
+    der Spielkopie vorbehalten. Ohne ihn hat diese Datei nichts zu pruefen. */
+ if(await pg.evaluate(()=>typeof DDV==='undefined')){
+  console.log('uebersprungen: diese Ausgabe traegt den Wortschatz nicht');
+  await b.close();srv.close();process.exit(0);}
  /* Johannes arbeitet auf Deutsch; der Pruefstand startet auf Englisch. */
  await pg.evaluate(()=>{S.lang='de';});
 
@@ -81,8 +93,11 @@ const NIE=['nous mangons','nous commencons','nous commensons','nous nous appello
  pruef('Der Wortschatz der Unité ist vollständig',
   ws.n===ws.quellen.reduce((a,b)=>a+b,0)&&ws.n>=55,ws.n+' Einträge aus '+ws.quellen.join('+'));
  pruef('Kein Eintrag ist leer',ws.leer===0,ws.leer);
+ /* Die Reihenfolge ist die der Lernplattform. Sie beginnt seit der
+    Erfassung vom 29.11.2026 mit «une histoire» und endet mit «crier»:
+    der frueheren Fassung fehlten 22 Eintraege, darunter der erste. */
  pruef('Er beginnt und endet wie im Lehrmittel',
-  ws.erste==='il y a'&&ws.letzte==='les parents',ws.erste+' … '+ws.letzte);
+  ws.erste==='une histoire'&&ws.letzte==='crier',ws.erste+' … '+ws.letzte);
 
  /* ---------- Die Konjugationen ---------- */
  const konj=await pg.evaluate(()=>{

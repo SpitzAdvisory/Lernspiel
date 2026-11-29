@@ -1155,6 +1155,7 @@ T.en.geo_title="Geometry: reflections and constructions";
 T.fr.geo_title="Géométrie : symétries et constructions";
 T.de.dd7_title="dis donc! 7";T.en.dd7_title="dis donc! 7";T.fr.dd7_title="dis donc! 7";
 T.de.dd8_title="dis donc! 8";T.en.dd8_title="dis donc! 8";T.fr.dd8_title="dis donc! 8";
+T.de.dd9_title="dis donc! 9";T.en.dd9_title="dis donc! 9";T.fr.dd9_title="dis donc! 9";
 T.de.cn3_title="LMVZ Connected 3";T.en.cn3_title="LMVZ Connected 3";T.fr.cn3_title="LMVZ Connected 3";
 T.de.cn4_title="LMVZ Connected 4";T.en.cn4_title="LMVZ Connected 4";T.fr.cn4_title="LMVZ Connected 4";
 T.de.lm1_title="LMVZ Mathematik 1";T.en.lm1_title="LMVZ Mathematik 1";T.fr.lm1_title="LMVZ Mathematik 1";
@@ -1815,7 +1816,7 @@ async function disconnectDbx(){if(!confirm(t('confirmDisconnect')))return;await 
 async function updateSyncStatus(){const el=$('#syncstatus');if(!el||!PLAY_ONLY)return;const n=(await IDB.keys('outbox')).length;el.textContent=n?t('pending',{n}):'';}
 async function loadGames(){const out=[];for(const n of(await S.store.list('games')).filter(n=>n.endsWith('.json'))){try{const g=await S.store.read('games/'+n);if(g&&Array.isArray(g.items))out.push(g);}catch(e){console.warn(n,e);}}
  sammelMappen(out);
- out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME].concat(out);}
+ out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].concat(out);}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -1860,7 +1861,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V125';
+const APPVER='V126';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -1938,7 +1939,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -5921,6 +5922,10 @@ function viewResult(R,results,winner,draw){
 
 /* ================= Mathematik (eingebaut, Lehrplan 21) ================= */
 const X=(de,en,fr)=>({de,en,fr}[S.lang]||de);
+/* Anfuehrungszeichen gehoeren zur Sprache. Steht das oeffnende in einem
+   X() und das schliessende als festes Zeichen daneben, mischt die
+   englische Fassung “ mit »; genau das stand einmal in der Steigerung. */
+const zit=s=>X('«'+s+'»','“'+s+'”','« '+s+' »');
 function ri(a,b){a=Math.ceil(a);b=Math.floor(b);return a+Math.floor(Math.random()*(b-a+1));}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
@@ -11427,11 +11432,15 @@ FRT.forEach(([id,y,key,n])=>{const w=FRW[key];
   return frPairs(tp);};
  FRTOPICS.push(tp);});
 
+/*VOC-ANFANG — bis VOC-ENDE schneidet tools/oeffentlich.py heraus.
+   Der Wortschatz ist die Zusammenstellung des Lehrmittelverlags. Die
+   oeffentliche Ausgabe auf GitHub Pages traegt ihn nicht; die Spielkopie
+   in der Dropbox traegt ihn vollstaendig. */
 /* dis donc! Wortschatz - aus dem LMVZ Wortschatztrainer extrahiert. Daten: Lehrmittelverlag Zuerich. */
 const DDV=[
- ['dd7-1-1',7,'Unité 1 – Histoires de sons · Lernziel 1','Histoires de sons · objectif 1','Les verbes pronominaux · les verbes en -er · avoir',[['il y a','es hat;es gibt','it has'],['un accident','ein Unfall','an accident'],['la cloche','die Glocke','the bell'],['sonner','klingeln;läuten','ring'],['le prof','der Lehrer','the teacher'],['la prof','die Lehrerin','the teacher'],['la salle de classe','das Schulzimmer','the classroom'],['ensuite','dann;danach;anschliessend','then'],['J\'ouvre la porte.','Ich öffne die Tür.','I open the door.'],['la clé','der Schlüssel','the key'],['casser','kaputt machen;zerbrechen','to break'],['avoir','haben','have']]],
- ['dd7-1-2',7,'Unité 1 – Histoires de sons · Lernziel 2','Histoires de sons · objectif 2','Les verbes pronominaux · les verbes en -er · avoir',[['Je me lève à 6 h 30.','Ich stehe um 6.30 Uhr auf.','I get up at 6.30 am.'],['le réveil','der Wecker','the alarm clock'],['se doucher','duschen','to have a shower'],['glander','herumhängen;trödeln;herumlungern','hang about'],['quitter la maison','das Haus verlassen','leave the house'],['et','und','and'],['Je prends le bus.','Ich nehme den Bus.','I\'m taking the bus.'],['arriver en retard','zu spät kommen;zu spät ankommen','to be late'],['à l\'école','in der Schule;in die Schule','at school'],['le copain','der Kollege','the colleague'],['la copine','die Kollegin','the colleague'],['Je suis relax.','Ich bin locker.','I\'m laid-back.'],['il est content','er ist zufrieden;erfreut;froh','he is satisfied'],['elle est contente','sie ist zufrieden;erfreut;froh','she is happy'],['il est stressé','er ist gestresst','he is stressed'],['elle est stressée','sie ist gestresst','she is stressed'],['il est nerveux','er ist nervös','he is nervous'],['elle est nerveuse','sie ist nervös','she is nervous'],['il est énervé','er ist genervt','he is annoyed'],['elle est énervée','sie ist genervt','she is annoyed'],['il est gentil','er ist nett','he is nice'],['elle est gentille','sie ist nett','she is nice'],['avoir peur','Angst haben','to be afraid']]],
- ['dd7-1-3',7,'Unité 1 – Histoires de sons · Lernziel 3','Histoires de sons · objectif 3','Les verbes pronominaux · les verbes en -er · avoir',[['rester au lit','im Bett bleiben','stay in bed'],['dans la salle de bains','im Badezimmer;ins Badezimmer','in the bathroom'],['se laver le visage','sich das Gesicht waschen','to wash one\'s face'],['s\'habiller','sich anziehen','get dressed'],['se coiffer','sich frisieren','to do one\'s hair'],['manger','essen','eat'],['le petit-déjeuner','das Frühstück','breakfast'],['se brosser les dents','sich die Zähne putzen','brush one\'s teeth'],['préparer son sac à dos','den Rucksack bereit machen','pack your rucksack'],['rapidement','schnell','quickly'],['chercher','suchen','search'],['trouver','finden','find'],['oublier','vergessen','forgotten'],['le livre de français','das Französischbuch','the French textbook'],['jouer sur son portable','auf dem Handy spielen','play on your mobile'],['Je vais à l\'école à vélo.','Ich gehe mit dem Velo zur Schule.','I cycle to school.'],['Je vais à pied.','Ich gehe zu Fuss.','I\'m walking.'],['rater le bus','den Bus verpassen','miss the bus'],['tôt','früh','early'],['seulement','nur','only'],['se dépêcher','sich beeilen','hurry up'],['la sœur','die Schwester','the sister'],['le frère','der Bruder','the brother'],['les parents','die Eltern','the parents']]],
+ ['dd7-1-1',7,'Unité 1 – Histoires de sons · Lernziel 1','Histoires de sons · objectif 1','Les verbes pronominaux · les verbes en -er · avoir',[['une histoire','eine Geschichte','a story'],['il y a','es hat;es gibt','it has'],['un accident','ein Unfall','an accident'],['la cloche','die Glocke','the bell'],['sonner','klingeln;läuten','ring'],['le prof','der Lehrer','the teacher'],['la prof','die Lehrerin','the teacher'],['la salle de classe','das Schulzimmer','the classroom'],['la récréation','die Pause','the break'],['d\'abord','zuerst','firstly'],['ensuite','dann;danach;anschliessend','then'],['finalement','schliesslich;letztlich','finally'],['J\'ouvre la porte.','Ich öffne die Tür.','I open the door.'],['la clé','der Schlüssel','the key'],['casser','kaputt machen;zerbrechen','to break'],['Il pleut.','Es regnet.','It\'s raining.'],['il est fatigué','er ist müde','he is tired'],['elle est fatiguée','sie ist müde','she is tired'],['avoir','haben','have']]],
+ ['dd7-1-2',7,'Unité 1 – Histoires de sons · Lernziel 2','Histoires de sons · objectif 2','Les verbes pronominaux · les verbes en -er · avoir',[['Je me lève à 6 h 30.','Ich stehe um 6.30 Uhr auf.','I get up at 6.30 am.'],['le réveil','der Wecker','the alarm clock'],['se réveiller','aufwachen;erwachen','to wake up'],['se raser','sich rasieren','to shave'],['se doucher','duschen','to have a shower'],['aussi vite que possible','so schnell wie möglich','as fast as possible'],['glander','herumhängen;trödeln;herumlungern','hang about'],['le temps','die Zeit;das Wetter','the time; the weather'],['quitter la maison','das Haus verlassen','leave the house'],['et','und','and'],['Je prends le bus.','Ich nehme den Bus.','I\'m taking the bus.'],['arriver en retard','zu spät kommen;zu spät ankommen','to be late'],['à l\'école','in der Schule;in die Schule','at school'],['le copain','der Kollege','the colleague'],['la copine','die Kollegin','the colleague'],['s\'amuser','es lustig haben;sich vergnügen','to have fun'],['sur le chemin de l\'école','auf dem Schulweg','on the way to school'],['Je suis relax.','Ich bin locker.;entspannt','I\'m laid-back.'],['il est content','er ist zufrieden;erfreut;froh','he is satisfied'],['elle est contente','sie ist zufrieden;erfreut;froh','she is happy'],['il est stressé','er ist gestresst','he is stressed'],['elle est stressée','sie ist gestresst','she is stressed'],['il est nerveux','er ist nervös','he is nervous'],['elle est nerveuse','sie ist nervös','she is nervous'],['il est énervé','er ist genervt','he is annoyed'],['elle est énervée','sie ist genervt','she is annoyed'],['il est gentil','er ist nett','he is nice'],['elle est gentille','sie ist nett','she is nice'],['avoir peur','Angst haben','to be afraid'],['c\'est horrible','es ist schrecklich;das ist schrecklich','it\'s awful'],['paniquer','in Panik geraten','to panic']]],
+ ['dd7-1-3',7,'Unité 1 – Histoires de sons · Lernziel 3','Histoires de sons · objectif 3','Les verbes pronominaux · les verbes en -er · avoir',[['rester au lit','im Bett bleiben','stay in bed'],['dans la salle de bains','im Badezimmer;ins Badezimmer','in the bathroom'],['se laver le visage','sich das Gesicht waschen','to wash one\'s face'],['s\'habiller','sich anziehen','get dressed'],['se coiffer','sich frisieren','to do one\'s hair'],['se maquiller','sich schminken','to put on make-up'],['manger','essen','eat'],['le petit-déjeuner','das Frühstück','breakfast'],['se brosser les dents','sich die Zähne putzen','brush one\'s teeth'],['préparer son sac à dos','den Rucksack bereit machen','pack your rucksack'],['rapidement','schnell','quickly'],['chercher','suchen','search'],['trouver','finden','find'],['oublier','vergessen','forgotten'],['le livre de français','das Französischbuch','the French textbook'],['les affaires d\'école','die Schulsachen','the school things'],['réviser pour le test d\'anglais','für den Englischtest üben','revise for the English test'],['jouer sur son portable','auf dem Handy spielen','play on your mobile'],['Je vais à l\'école à vélo.','Ich gehe mit dem Velo zur Schule.','I cycle to school.'],['Je vais à pied.','Ich gehe zu Fuss.','I\'m walking.'],['rater le bus','den Bus verpassen','miss the bus'],['trop tard','zu spät','too late'],['tôt','früh','early'],['seulement','nur','only'],['se dépêcher','sich beeilen','hurry up'],['s\'excuser','sich entschuldigen','to apologise'],['la sœur','die Schwester','the sister'],['le frère','der Bruder','the brother'],['les parents','die Eltern','the parents'],['se disputer','sich streiten','to argue'],['crier','schreien;brüllen','shout']]],
  ['dd7-2-1',7,'Unité 2 – Amis pour la vie · Lernziel 1','Amis pour la vie · objectif 1','L\'adjectif · être · faire',[['le meilleur ami','der beste Freund','the best friend'],['la meilleure amie','die beste Freundin','best friend'],['il est génial','er ist genial','he is brilliant'],['elle est géniale','sie ist genial','she is brilliant'],['il est drôle','er ist lustig;witzig','he is funny'],['elle est drôle','sie ist lustig;witzig','she is funny'],['il est amusant','er ist amüsant','he is amusing'],['elle est amusante','sie ist amüsant','she is amusing'],['il est tranquille','er ist ruhig;still','he is quiet'],['elle est tranquille','sie ist ruhig;still','she is quiet'],['il est différent','er ist anders;unterschiedlich;verschieden','he is different'],['elle est différente','sie ist anders;unterschiedlich;verschieden','she is different'],['parler','sprechen','speak'],['aimer','mögen;gernhaben;lieben','like'],['le / la même','der;die;das gleiche','the'],['beaucoup','viel','a lot'],['l\'humour','der Humor','humour'],['rigoler','lachen','laugh'],['passer le temps libre ensemble','die Freizeit gemeinsam verbringen','spending their free time together'],['avoir 13 ans','13 Jahre alt sein','to be 13 years old'],['le voisin','der Nachbar','the neighbour'],['la voisine','die Nachbarin','the neighbour'],['rencontrer un ami','einen Freund treffen','meet a friend'],['Je le connais.','Ich kenne ihn.','I know him.'],['Je la connais.','Ich kenne sie.','I know her.'],['depuis cinq ans','seit fünf Jahren','for the past five years'],['avoir des points communs','Gemeinsamkeiten haben','Have things in common'],['être là pour qn','für jmdn. da sein','to be there for someone'],['Je peux tout lui raconter.','Ich kann ihm;ihr alles erzählen.','I can tell him'],['tandis que','wohingegen;während','whereas'],['presque','fast','almost']]],
  ['dd7-2-2',7,'Unité 2 – Amis pour la vie · Lernziel 2','Amis pour la vie · objectif 2','L\'adjectif · être · faire',[['être','sein','to be'],['il est sympathique','er ist sympathisch','he is likeable'],['elle est sympathique','sie ist sympathisch','she is likeable'],['il est original','er ist originell','he is original'],['elle est originale','sie ist originell','she is original'],['il est généreux','er ist grosszügig','he is generous'],['elle est généreuse','sie ist grosszügig','she is generous'],['il est compréhensif','er ist verständnisvoll','he is understanding'],['elle est compréhensive','sie ist verständnisvoll','she is understanding'],['il est sportif','er ist sportlich','he is sporty'],['elle est sportive','sie ist sportlich','she is sporty'],['il est joyeux','er ist fröhlich','he is cheerful'],['elle est joyeuse','sie ist fröhlich','she is cheerful'],['il est beau','er ist schön','he is handsome'],['elle est belle','sie ist schön','she is beautiful'],['très','sehr','very'],['un peu','ein bisschen','a bit'],['comme moi','wie ich','like me']]],
  ['dd7-2-3',7,'Unité 2 – Amis pour la vie · Lernziel 3','Amis pour la vie · objectif 3','L\'adjectif · être · faire',[['Je vais à la piscine.','Ich gehe ins Schwimmbad.','I\'m going to the swimming pool.'],['Il va au cinéma.','Er geht ins Kino.','He\'s going to the cinema.'],['Nous allons en ville.','Wir gehen in die Stadt.','We\'re going into town.'],['chez','zu;bei','to'],['faire','machen','do'],['faire du foot','Fussball spielen','Play football'],['faire de la danse','tanzen','dance'],['faire du vélo','Fahrrad fahren','Cycling'],['faire des grillades','grillieren;bräteln','barbecuing'],['faire la fête','feiern;Party machen','celebrate'],['faire la cuisine','kochen','cook'],['détester','hassen','hate'],['regarder un film','einen Film schauen','watch a film'],['écouter de la musique','Musik hören','Listening to music'],['jouer à l\'ordinateur','am Computer spielen;Computerspiele machen','playing on the computer'],['jouer du piano','Klavier spielen','Playing the piano'],['jouer de la guitare','Gitarre spielen','Playing the guitar'],['ensemble','zusammen;gemeinsam','together']]],
@@ -11448,9 +11457,9 @@ const DDV=[
  ['dd7-6-1',7,'Unité 6 – Nous faisons notre pub · Lernziel 1','Nous faisons notre pub · objectif 1','L\'adjectif',[['le produit','das Produkt','the product'],['contre','gegen','against'],['pour','für;um zu','in order to'],['un animal','ein Tier','an animal'],['les animaux','die Tiere','the animals'],['une invention','eine Erfindung','an invention'],['il est décoratif','er ist dekorativ','he is decorative'],['elle est décorative','sie ist dekorativ','she is decorative'],['il est pratique','er ist praktisch','he is practical'],['elle est pratique','sie ist praktisch','she is practical'],['il est rapide','er ist schnell','he is quick'],['elle est rapide','sie ist schnell','she is quick'],['il est joli','er ist hübsch','he is handsome'],['elle est jolie','sie ist hübsch','she is pretty'],['il est bon','er ist gut','he is good'],['elle est bonne','sie ist gut','she is good'],['il est mauvais','er ist schlecht','he is rubbish'],['elle est mauvaise','sie ist schlecht','she is rubbish'],['il est parfait pour vous','er ist perfekt für Sie;euch','he is perfect for you'],['elle est parfaite pour vous','sie ist perfekt für Sie;euch','she is perfect for you'],['C\'est aussi un cadeau original.','Es ist auch ein originelles Geschenk.','It also makes an original gift.'],['Il a plusieurs fonctions.','Er;Es hat mehrere Funktionen.','He'],['trois ans de garantie','drei Jahre Garantie','three-year warranty'],['toujours','immer','always'],['rêver de qc','von etw. träumen','to dream of something'],['le dentifrice','die Zahnpasta','the toothpaste'],['la brosse à dents','die Zahnbürste','the toothbrush'],['un appareil','ein Gerät','a device'],['facile à nettoyer','leicht zu reinigen','easy to clean'],['maintenant','jetzt','now'],['avec cet objet, vous pouvez...','mit diesem Gegenstand können Sie;könnt ihr ...','with this item, you can'],['grâce à','dank','thanks']]],
  ['dd7-6-2',7,'Unité 6 – Nous faisons notre pub · Lernziel 2','Nous faisons notre pub · objectif 2','L\'adjectif',[['il est petit','er ist klein','he is small'],['elle est petite','sie ist klein','she is small'],['il est grand','er ist gross','he is tall'],['elle est grande','sie ist gross','she is tall'],['il est beau','er ist schön','he is handsome'],['elle est belle','sie ist schön','she is beautiful'],['il est heureux','er ist glücklich','he is happy'],['elle est heureuse','sie ist glücklich','she is happy'],['il est content','er ist zufrieden','he is satisfied'],['elle est contente','sie ist zufrieden','she is happy'],['il est nouveau','er ist neu','he is new'],['elle est nouvelle','sie ist neu','she is new'],['il est écologique','er ist ökologisch','he is environmentally friendly'],['elle est écologique','sie ist ökologisch','she is environmentally friendly'],['bon pour la santé','gesund','healthy'],['bon marché','günstig;billig','cheap'],['il est moche','er ist hässlich','he is ugly'],['elle est moche','sie ist hässlich','she is ugly'],['il est ennuyeux','er ist langweilig','he is boring'],['elle est ennuyeuse','sie ist langweilig','she is boring'],['il est trop cher','er ist zu teuer','he is too expensive'],['elle est trop chère','sie ist zu teuer','she is too expensive'],['le robot','der Roboter','the robot'],['seulement','nur','only']]],
  ['dd7-6-3',7,'Unité 6 – Nous faisons notre pub · Lernziel 3','Nous faisons notre pub · objectif 3','L\'adjectif',[['pouvoir','können;dürfen','can'],['devoir','müssen','must'],['vouloir','wollen','want to'],['une bonne note','eine gute Note','a good mark'],['une mauvaise note','eine schlechte Note','a poor mark'],['l\'argent de poche','das Taschengeld','pocket money'],['le message','die Nachricht','the news'],['ranger','aufräumen;versorgen;ordnen','tidy up'],['les affaires','die Sachen','the things','persönliche Gegenstände'],['sans','ohne','without'],['le problème','das Problem','the problem'],['la solution','die Lösung','the solution'],['inventer','erfinden','invent'],['nager','schwimmen','swim'],['aider qn','jmdm. helfen','help someone']]],
- ['dd8-1-1',8,'Unité 1 – Une école exceptionnelle · Lernziel 1','Une école exceptionnelle · objectif 1','Les adjectifs possessifs',[['un internat','ein Internat','a boarding school'],['une école de rêve','eine Traumschule','a dream school'],['On doit partager sa chambre.','Man muss sein Zimmer teilen.','You have to share your room.'],['On est loin de sa maison.','Man ist weit weg von zu Hause.','You\'re a long way from home.'],['la piscine','das Schwimmbad;der Pool','the swimming pool'],['le terrain de sport','der Sportplatz','the sports ground'],['il est sportif','er ist sportlich','he is sporty'],['elle est sportive','sie ist sportlich','she is sporty'],['riche','reich','rich'],['la cantine','die Kantine;das Schulrestaurant;das Firmenrestaurant','the canteen'],['il est cher','er ist teuer','he is expensive'],['elle est chère','sie ist teuer','she is expensive'],['Il y a six élèves par classe.','Es hat sechs Schülerinnen pro Klasse.','There are six pupils in each class.'],['se concentrer','sich konzentrieren','to concentrate'],['travailler en silence','ruhig arbeiten;still arbeiten','work in peace'],['faire des bêtises','Blödsinn machen','messing about'],['la règle','die Regel;der Massstab','the rule'],['un emploi du temps varié','ein abwechslungsreicher Stundenplan','a varied timetable'],['une excursion','ein Ausflug','a day out'],['Ça m\'est égal.','Das ist mir egal.','I don\'t care.'],['Ce n\'est rien pour moi.','Das ist nichts für mich.','That\'s not for me.'],['le dessin','das Zeichnen;die Zeichnung','drawing']]],
- ['dd8-1-2',8,'Unité 1 – Une école exceptionnelle · Lernziel 2','Une école exceptionnelle · objectif 2','Les adjectifs possessifs',[['la matière préférée','das Lieblingsfach','favourite subject'],['détester','hassen','hate'],['le prof de maths','der Mathelehrer','the maths teacher'],['la prof de maths','die Mathelehrerin','the maths teacher'],['sévère','streng','strict'],['il est patient','er ist geduldig','he is patient'],['elle est patiente','sie ist geduldig','she is patient'],['expliquer bien','gut erklären','explain clearly'],['expliquer mal','schlecht erklären','explain badly'],['Il nous donne peu de devoirs.','Er gibt uns wenig Hausaufgaben.','He sets us very little homework.'],['difficile','schwierig','difficult'],['il est intéressant','er ist interessant','he is interesting'],['elle est intéressante','sie ist interessant','she is interesting'],['il est ennuyeux','er ist langweilig;unangenehm','he is boring'],['elle est ennuyeuse','sie ist langweilig;unangenehm','she is boring'],['il est dur','er ist hart;zäh;anstrengend','he is tough'],['elle est dure','sie ist hart;zäh;anstrengend','she is tough'],['il est important pour l\'avenir','er ist wichtig für die Zukunft','he is important for the future'],['elle est importante pour l\'avenir','sie ist wichtig für die Zukunft','she is important for the future'],['il est fort en histoire','er ist gut in Geschichte','he is good at history'],['elle est forte en histoire','sie ist gut in Geschichte','she is good at history'],['avoir de bonnes notes','gute Noten haben','get good marks'],['avoir de mauvaises notes','schlechte Noten haben','get poor marks'],['je pense que','ich denke, dass','I think that'],['mais','aber','but'],['Moi aussi.','Ich auch.','Me too.'],['Moi pas.','Ich nicht.','Not me.'],['Je ne suis pas d\'accord.','Ich bin nicht einverstanden.','I disagree.']]],
- ['dd8-1-3',8,'Unité 1 – Une école exceptionnelle · Lernziel 3','Une école exceptionnelle · objectif 3','Les adjectifs possessifs',[['à une heure et quart','um Viertel nach eins','at a quarter past one'],['à deux heures et demie','um halb drei','at half past two'],['à quatre heures moins le quart','um Viertel vor vier','at a quarter to four'],['Les cours se terminent à midi.','Der Unterricht endet am Mittag.','Lessons finish at midday.'],['le matin','der Morgen;am Morgen','the morning'],['commencer','beginnen;anfangen','begin'],['le soir','der Abend;am Abend','the evening'],['s\'entraîner','trainieren','train'],['ne ... jamais','nie','never'],['toujours','immer;immer noch','always'],['ne ... plus','nicht mehr','no longer'],['encore','noch','yet'],['ne ... personne','niemand','nobody'],['tout le monde','alle','all','sämtliche Personen'],['ne ... rien','nichts','nothing'],['tout','alles','everything'],['ne ... pas','nicht','not'],['Ce n\'est pas une bonne idée.','Das ist keine gute Idee.','That\'s not a good idea.'],['C\'est vrai.','Das ist wahr.','That\'s true.'],['lire qc à qn','jmdm. etw. vorlesen','to read something aloud to someone'],['lire qc','etw. lesen','read something'],['écrire qc à qn','jmdm. etw. schreiben','to write something to someone'],['assez de','genug','enough']]],
+ ['dd8-1-1',8,'Unité 1 – Une école exceptionnelle · Lernziel 1','Une école exceptionnelle · objectif 1','Les adjectifs possessifs',[['un internat','ein Internat','a boarding school'],['une école de rêve','eine Traumschule','a dream school'],['On doit partager sa chambre.','Man muss sein Zimmer teilen.','You have to share your room.'],['On est loin de sa maison.','Man ist weit weg von zu Hause.','You\'re a long way from home.'],['Ma famille me manque.','Meine Familie fehlt mir.','I miss my family.'],['la nationalité','die Nationalität;die Staatsangehörigkeit','the nationality'],['la piscine','das Schwimmbad;der Pool','the swimming pool'],['le terrain de sport','der Sportplatz','the sports ground'],['il est sportif','er ist sportlich','he is sporty'],['elle est sportive','sie ist sportlich','she is sporty'],['riche','reich','rich'],['avoir assez d\'argent','genug Geld haben','to have enough money'],['la cantine','die Kantine;das Schulrestaurant;das Firmenrestaurant','the canteen'],['il est cher','er ist teuer','he is expensive'],['elle est chère','sie ist teuer','she is expensive'],['Il y a six élèves par classe.','Es hat sechs Schülerinnen pro Klasse.','There are six pupils in each class.'],['se concentrer','sich konzentrieren','to concentrate'],['travailler en silence','ruhig arbeiten;still arbeiten','work in peace'],['faire des bêtises','Blödsinn machen','messing about'],['la règle','die Regel;der Massstab','the rule'],['On peut choisir sa place.','Man kann seinen Platz wählen.','You can choose your seat.'],['un emploi du temps varié','ein abwechslungsreicher Stundenplan','a varied timetable'],['la langue étrangère','die Fremdsprache','the foreign language'],['jouer d\'un instrument','ein Instrument spielen','to play an instrument'],['une excursion','ein Ausflug','a day out'],['Ça m\'est égal.','Das ist mir egal.','I don\'t care.'],['Ce n\'est rien pour moi.','Das ist nichts für mich.','That\'s not for me.'],['le dessin','das Zeichnen;die Zeichnung','drawing']]],
+ ['dd8-1-2',8,'Unité 1 – Une école exceptionnelle · Lernziel 2','Une école exceptionnelle · objectif 2','Les adjectifs possessifs',[['la matière préférée','das Lieblingsfach','favourite subject'],['détester','hassen','hate'],['le prof de maths','der Mathelehrer','the maths teacher'],['la prof de maths','die Mathelehrerin','the maths teacher'],['sévère','streng','strict'],['il est patient','er ist geduldig','he is patient'],['elle est patiente','sie ist geduldig','she is patient'],['expliquer bien','gut erklären','explain clearly'],['expliquer mal','schlecht erklären','explain badly'],['préparer des cours amusants','lustige Schulstunden vorbereiten','prepare entertaining lessons'],['Il nous donne peu de devoirs.','Er gibt uns wenig Hausaufgaben.','He sets us very little homework.'],['difficile','schwierig','difficult'],['il est intéressant','er ist interessant','he is interesting'],['elle est intéressante','sie ist interessant','she is interesting'],['il est ennuyeux','er ist langweilig;unangenehm','he is boring'],['elle est ennuyeuse','sie ist langweilig;unangenehm','she is boring'],['il est dur','er ist hart;anstrengend;zäh','he is tough'],['elle est dure','sie ist hart;anstrengend;zäh','she is tough'],['il est important pour l\'avenir','er ist wichtig für die Zukunft','he is important for the future'],['elle est importante pour l\'avenir','sie ist wichtig für die Zukunft','she is important for the future'],['il est passionnant','er ist spannend;fesselnd','he is fascinating'],['elle est passionnante','sie ist spannend;fesselnd','she is fascinating'],['il est créatif','er ist kreativ;einfallsreich','he is creative'],['elle est créative','sie ist kreativ;einfallsreich','she is creative'],['il est fort en histoire','er ist gut in Geschichte','he is good at history'],['elle est forte en histoire','sie ist gut in Geschichte','she is good at history'],['avoir de bonnes notes','gute Noten haben','get good marks'],['avoir de mauvaises notes','schlechte Noten haben','get poor marks'],['la tablette numérique','das Tablet;der Tabletcomputer','the tablet'],['je pense que','ich denke, dass','I think that'],['mais','aber','but'],['Moi aussi.','Ich auch.','Me too.'],['Moi pas.','Ich nicht.','Not me.'],['Moi non plus.','Ich auch nicht.','Me neither.'],['Si!','Doch!','if'],['si','falls;wenn;ob','if'],['Je ne suis pas d\'accord.','Ich bin nicht einverstanden.','I disagree.']]],
+ ['dd8-1-3',8,'Unité 1 – Une école exceptionnelle · Lernziel 3','Une école exceptionnelle · objectif 3','Les adjectifs possessifs',[['à une heure et quart','um Viertel nach eins','at a quarter past one'],['à deux heures et demie','um halb drei','at half past two'],['à quatre heures moins le quart','um Viertel vor vier','at a quarter to four'],['à cinq heures dix','um zehn nach fünf','at ten past five'],['Les cours se terminent à midi.','Der Unterricht endet am Mittag.','Lessons finish at midday.'],['le matin','der Morgen;am Morgen','the morning'],['commencer','beginnen;anfangen','begin'],['un après-midi de congé','ein freier Nachmittag','an afternoon off'],['le soir','der Abend;am Abend','the evening'],['s\'entraîner','trainieren','train'],['ne ... jamais','nie','never'],['toujours','immer;immer noch','always'],['ne ... plus','nicht mehr','no longer'],['encore','noch','yet'],['ne ... personne','niemand','nobody'],['tout le monde','alle;(sämtliche Personen)','all'],['ne ... rien','nichts','nothing'],['tout','alles','everything'],['ne ... pas','nicht','not'],['un apprentissage','eine Berufslehre','an apprenticeship'],['le personnel','das Personal;die Angestellten','the staff'],['individuel','individuell;einzeln (m.)','individual'],['elle est individuelle','individuell;einzeln (f.)','she is individual'],['Il est interdit de fumer.','Es ist verboten zu rauchen.','Smoking is forbidden.'],['Ce n\'est pas une bonne idée.','Das ist keine gute Idee.','That\'s not a good idea.'],['C\'est vrai.','Das ist wahr.','That\'s true.'],['Je trouve ça dommage.','Ich finde das schade.','I think that\'s a pity.'],['lire qc','etw. lesen','read something'],['lire qc à qn','jmdm. etw. vorlesen','to read something aloud to someone'],['écrire qc à qn','jmdm. etw. schreiben','to write something to someone'],['dire qc à qn','jmdm. etw. sagen','to tell somebody something'],['assez de','genug','enough']]],
  ['dd8-2-1',8,'Unité 2 – Un objet plein d\'histoires · Lernziel 1','Un objet plein d\'histoires · objectif 1','Le comparatif · le pronom objet direct',[['un anniversaire','ein Geburtstag','a birthday'],['le nom','der Name;der Nachname','the name'],['on l\'appelle','man nennt sie;ihn;es','they are called'],['la couleur','die Farbe','the colour'],['la lumière','das Licht','the light'],['la construction','der Bau;die Konstruktion','the construction'],['coûter','kosten','cost'],['payer','zahlen;bezahlen','pay'],['en fer','aus Eisen','made of iron'],['Elle mesure quatre mètres.','Sie misst vier Meter.','It is four metres long.'],['environ','ungefähr;etwa','approximately'],['Il pèse deux kilos.','Er wiegt zwei Kilo.','It weighs two kilos.'],['Elle fait trois mètres de haut.','Sie ist drei Meter hoch.','It is three metres high.'],['il est long','er ist lang','he is long'],['elle est longue','sie ist lang','she is long'],['large','breit','wide'],['jusqu\'à','bis','up to'],['la taille','die Grösse;die Kleidergrösse','the size'],['jeune','jung','young'],['Il est possible de','Es ist möglich, zu','It is possible to'],['il est fort','er ist stark;kräftig','he is strong'],['elle est forte','sie ist stark;kräftig','she is strong']]],
  ['dd8-2-2',8,'Unité 2 – Un objet plein d\'histoires · Lernziel 2','Un objet plein d\'histoires · objectif 2','Le comparatif · le pronom objet direct',[['un objet','ein Gegenstand','an object'],['la matière','das Material;der Werkstoff','the material'],['en bois','aus Holz','made of wood'],['en plastique','aus Plastik','made of plastic'],['en métal','aus Metall','made of metal'],['en tissu','aus Stoff;Gewebe','made of fabric'],['en verre','aus Glas','made of glass'],['en cuir','aus Leder','made of leather'],['en pierre','aus Stein','made of stone'],['la montre','die Armbanduhr','the wristwatch'],['les baskets','die Turnschuhe','the trainers'],['le lit','das Bett','the bed'],['rectangulaire','rechteckig','rectangular'],['elle est ronde','sie ist rund','she is round'],['il est rond','er ist rund','he is round'],['ovale','oval','oval'],['il est lourd','er ist schwer','he is heavy'],['elle est lourde','sie ist schwer','she is heavy'],['il est léger','er ist leicht','he is light'],['elle est légère','sie ist leicht','she is light'],['il est court','er ist kurz','he is short'],['elle est courte','sie ist kurz','she is short'],['il est vieux','er ist alt','he is old'],['elle est vieille','sie ist alt','she is old'],['un escalier','eine Treppe','a flight of stairs'],['parfois','manchmal','sometimes'],['souvent','oft','often'],['sur','auf','on'],['sous','unter','under'],['dans','in','in'],['devant','vor','in front of','örtlich'],['derrière','hinter','behind'],['à côté de','neben','beside'],['On l\'utilise pour faire la cuisine.','Man braucht es zum Kochen.','You need it for cooking.'],['voir','sehen','see'],['mettre','legen;stellen;anziehen','to put']]],
  ['dd8-2-3',8,'Unité 2 – Un objet plein d\'histoires · Lernziel 3','Un objet plein d\'histoires · objectif 3','Le comparatif · le pronom objet direct',[['L\'appareil existe depuis 1930.','Das Gerät gibt es seit 1930.','The device has been around since 1930.'],['longtemps','lange','long','zeitlich'],['partout','überall','everywhere'],['la voiture','das Auto','the car'],['le bateau','das Schiff;das Boot','the ship'],['le train','der Zug','the train'],['un avion','ein Flugzeug','an aeroplane'],['la fourchette','die Gabel','the fork'],['le couteau','das Messer','the knife']]],
@@ -11631,6 +11640,7 @@ DDV.forEach(([id,vol,labDe,labFr,gram,ws])=>{
   if(r<0.88)return ddArticle(tp);
   return ddPairs(tp);};
  FRTOPICS.push(tp);});
+/*VOC-ENDE*/
 
 const FRV_GAME={id:'fr-vocab',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:FRTOPICS.map(x=>x.id)}};
 Object.defineProperty(FRV_GAME,'title',{get:()=>t('frv_title'),enumerable:true});
@@ -11932,7 +11942,7 @@ function compItem(lv){const C=[['grand','gross','big'],['petit','klein','small']
  if(r<0.65){const W=[[X('mehr … als','more … than','plus … que'),'plus '+a[0]+' que'],
    [X('weniger … als','less … than','moins … que'),'moins '+a[0]+' que'],
    [X('gleich … wie','as … as','aussi … que'),'aussi '+a[0]+' que']];
-  const w=pick(W);const it=choiceItem(X('Wie heisst «','How do you say “','Comment dit-on « ')+w[0]+'» '+X('mit','with','avec')+' «'+a[0]+'»?',w[1],W.filter(x=>x!==w).map(x=>x[1]));
+  const w=pick(W);const it=choiceItem(X('Wie heisst ','How do you say ','Comment dit-on ')+zit(w[0])+' '+X('mit','with','avec')+' '+zit(a[0])+'?',w[1],W.filter(x=>x!==w).map(x=>x[1]));
   return steps(it,[X('plus = mehr, moins = weniger, aussi = gleich.','plus = more, moins = less, aussi = as.','plus = plus, moins = moins, aussi = aussi.'),w[1]]);}
  return fillItem(X('Setze den Superlativ ein (männlich Einzahl):','Insert the superlative (masculine singular):','Mets le superlatif (masculin singulier) :')+'\nle garçon ______ ('+a[0]+')','le plus '+a[0],['plus '+a[0]],
   [X('Der Superlativ nimmt den Artikel: le plus …','The superlative takes the article: le plus …','Le superlatif prend l’article : le plus…'),'le garçon le plus '+a[0]]);}
@@ -12360,6 +12370,161 @@ const DD7_GAME={id:'disdonc-7',builtin:true,subject:'lang',kind:'lang',items:[],
 const DD8_GAME={id:'disdonc-8',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD8}};
 Object.defineProperty(DD7_GAME,'title',{get:()=>t('dd7_title'),enumerable:true});
 Object.defineProperty(DD8_GAME,'title',{get:()=>t('dd8_title'),enumerable:true});
+
+
+/* ================= dis donc! 9 =================
+   Aus der Erfassung vom 29.11.2026: 151 Uebungsdateien mit 1322
+   Einzelaufgaben. Neu gebaut wird nur, was der App fehlte - Impératif
+   mit Verneinung, passé composé mit être samt Angleichung, und die
+   Fragebildung. Imparfait, Conditionnel, Objektpronomen, Komparativ und
+   die Adjektive stehen bereits unter frg6 bis frg9; die nennt das Spiel,
+   statt sie zu doppeln. */
+const DD9=[];
+
+/* ---- Der Impératif ----
+   Zwei Formen: tu und vous. Bei den Verben auf -er faellt im Singular
+   das s weg: parle, nicht parles. Verneint klammert ne ... pas das Verb
+   ein, und ne wird vor einem Vokal zu n'. */
+const DD9IMP=[
+ ['parler','parle','parlez','sprechen','to speak'],
+ ['écouter','écoute','écoutez','zuhören','to listen'],
+ ['regarder','regarde','regardez','schauen','to watch'],
+ ['manger','mange','mangez','essen','to eat'],
+ ['rester','reste','restez','bleiben','to stay'],
+ ['prendre','prends','prenez','nehmen','to take'],
+ ['apprendre','apprends','apprenez','lernen','to learn'],
+ ['finir','finis','finissez','beenden','to finish'],
+ ['aller','va','allez','gehen','to go'],
+ ['faire','fais','faites','machen','to do'],
+ ['boire','bois','buvez','trinken','to drink'],
+ ['venir','viens','venez','kommen','to come']];
+function dd9Neg(f){return (/^[aeiouéèêh]/i.test(f)?'n’':'ne ')+f+' pas';}
+dtop(DD9,'dd9-imp',9,
+ 'Grammatik — Impératif|Grammar — Imperative|Grammaire — L’impératif',
+ 'Der Impératif steht ohne Fürwort: Parle! Parlez! Bei den Verben auf -er fällt in der Du-Form das s weg — parle, nicht parles. Verneint wird mit ne … pas um das Verb herum: Ne parle pas. N’allez pas. Vor einem Vokal wird ne zu n’.|'+
+ 'The imperative stands without a pronoun: Parle! Parlez! With -er verbs the singular drops the s — parle, not parles. Negation puts ne … pas around the verb: Ne parle pas. N’allez pas. Before a vowel ne becomes n’.|'+
+ 'L’impératif se passe de pronom : Parle ! Parlez ! Avec les verbes en -er, le s disparaît au singulier — parle, pas parles. La négation encadre le verbe : Ne parle pas. N’allez pas. Devant une voyelle, ne devient n’.',
+ lv=>{
+  const v=pick(DD9IMP), pl=Math.random()<0.5, f=pl?v[2]:v[1];
+  if(lv===1)
+   return fillItem(X('Setze in den Impératif (','Put into the imperative (','Mets à l’impératif (')+
+    (pl?'vous':'tu')+'): ______  ('+v[0]+', '+X(v[3],v[4],v[0])+')',f,[],
+    [X('Der Impératif steht ohne Fürwort.','The imperative has no pronoun.','L’impératif n’a pas de pronom.'),
+     v[0].endsWith('er')&&!pl?X('Bei -er-Verben fällt das s weg.','With -er verbs the s drops.','Avec les verbes en -er, le s tombe.'):'',f].filter(Boolean));
+  if(lv===2){
+   const n=dd9Neg(f);
+   return fillItem(X('Verneine den Impératif: ','Negate the imperative: ','Mets l’impératif au négatif : ')+
+    f+' → ______',n,[],
+    [X('ne … pas klammert das Verb ein.','ne … pas brackets the verb.','ne … pas encadre le verbe.'),
+     /^[aeiouéèêh]/i.test(f)?X('Vor dem Vokal wird ne zu n’.','Before the vowel ne becomes n’.','Devant la voyelle, ne devient n’.'):'',n].filter(Boolean));}
+  const er=DD9IMP.filter(x=>x[0].endsWith('er'));
+  const w=pick(er), falsch=w[1]+'s';
+  return steps(choiceItem(X('Welche Du-Form des Impérativs ist richtig?','Which tu form of the imperative is correct?',
+   'Quelle forme en tu de l’impératif est correcte ?')+' ('+w[0]+')',w[1],
+   [falsch,'tu '+w[1]+'s',w[2]]),
+   [X('Ohne Fürwort, und ohne s.','No pronoun, and no s.','Sans pronom, et sans s.'),
+    X('Das gilt nur für die Verben auf -er.','This holds only for -er verbs.','Cela ne vaut que pour les verbes en -er.')]);});
+
+/* ---- Passé composé mit être ----
+   Die Verben der Bewegung und der Zustandsaenderung. Das Partizip
+   gleicht sich dem Satzgegenstand an, wie ein Adjektiv. */
+const DD9ETRE=[
+ ['aller','allé','gehen','to go'],['venir','venu','kommen','to come'],
+ ['arriver','arrivé','ankommen','to arrive'],['partir','parti','abfahren','to leave'],
+ ['entrer','entré','hineingehen','to enter'],['sortir','sorti','hinausgehen','to go out'],
+ ['monter','monté','hinaufgehen','to go up'],['descendre','descendu','hinuntergehen','to go down'],
+ ['rester','resté','bleiben','to stay'],['tomber','tombé','fallen','to fall'],
+ ['rentrer','rentré','heimkehren','to come home'],['retourner','retourné','zurückkehren','to return']];
+const DD9SUBJ=[
+ ['il','est','',  'm'],['elle','est','e','f'],
+ ['nous','sommes','s','mp'],['vous','êtes','s','mp'],
+ ['ils','sont','s','mp'],['elles','sont','es','fp']];
+dtop(DD9,'dd9-pce',9,
+ 'Grammatik — Passé composé mit être|Grammar — Passé composé with être|Grammaire — Passé composé avec être',
+ 'Eine Gruppe von Verben bildet das passé composé mit être statt mit avoir: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, retourner. Bei ihnen gleicht sich das Partizip dem Satzgegenstand an wie ein Adjektiv: il est allé, elle est allée, ils sont allés, elles sont allées.|'+
+ 'One group of verbs forms the passé composé with être instead of avoir: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, retourner. With them the participle agrees with the subject like an adjective: il est allé, elle est allée, ils sont allés, elles sont allées.|'+
+ 'Un groupe de verbes forme le passé composé avec être et non avoir : aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, retourner. Le participe s’accorde alors avec le sujet comme un adjectif : il est allé, elle est allée, ils sont allés, elles sont allées.',
+ lv=>{
+  const v=pick(DD9ETRE), su=lv===1?pick(DD9SUBJ.slice(0,2)):pick(DD9SUBJ);
+  const part=v[1]+su[2], ganz=su[0]+' '+su[1]+' '+part;
+  if(lv===1)
+   return fillItem(X('Setze ins passé composé: ','Put into the passé composé: ','Mets au passé composé : ')+
+    su[0]+' ______ ('+v[0]+')',su[1]+' '+part,[],
+    [X('Dieses Verb nimmt être, nicht avoir.','This verb takes être, not avoir.','Ce verbe prend être, pas avoir.'),
+     X('Das Partizip gleicht sich an.','The participle agrees.','Le participe s’accorde.'),ganz]);
+  if(lv===2){
+   /* Die Ablenker muessen zweifelsfrei falsch sein. Ein Partizip auf -es
+      waere bei «nous» und «vous» verteidigbar, sobald die Gruppe aus
+      Frauen besteht, und taugt darum nicht. Falsch sind: avoir statt
+      être, die fehlende oder falsche Angleichung, und der Infinitiv. */
+   const hab={il:'a',elle:'a',nous:'avons',vous:'avez',ils:'ont',elles:'ont'}[su[0]];
+   const anders=su[2]===''?v[1]+'e':v[1];
+   const falsch=[su[0]+' '+hab+' '+part, su[0]+' '+su[1]+' '+anders, su[0]+' '+su[1]+' '+v[0]];
+   return steps(choiceItem(X('Welcher Satz ist richtig?','Which sentence is correct?','Quelle phrase est correcte ?')+
+    ' ('+v[0]+', '+su[0]+')',ganz,[...new Set(falsch)].filter(x=>x!==ganz).slice(0,3)),
+    [X('Zuerst être in der richtigen Person.','First être in the right person.','D’abord être à la bonne personne.'),
+     X('Dann das Partizip, angeglichen.','Then the participle, agreeing.','Puis le participe, accordé.'),ganz]);}
+  const mitAvoir=[['manger','mangé'],['regarder','regardé'],['finir','fini'],['prendre','pris'],['voir','vu']];
+  if(Math.random()<0.5){
+   const a=pick(mitAvoir);
+   return steps(choiceItem(X('Welches Verb bildet das passé composé mit être?',
+    'Which verb forms the passé composé with être?','Quel verbe forme le passé composé avec être ?'),
+    v[0],[a[0],pick(mitAvoir)[0],pick(mitAvoir)[0]].filter((x,i,arr)=>arr.indexOf(x)===i).slice(0,3)),
+    [X('Es sind Verben der Bewegung und der Zustandsänderung.','They are verbs of movement and change of state.',
+      'Ce sont des verbes de mouvement et de changement d’état.')]);}
+  const f=DD9SUBJ[1], ganzF=f[0]+' '+f[1]+' '+v[1]+f[2];
+  return fillItem(X('Wie lautet der Satz mit «elle»? ','How does the sentence read with “elle”? ',
+   'Comment dit-on la phrase avec « elle » ? ')+'elle ______ ('+v[0]+')',f[1]+' '+v[1]+f[2],[],
+   [X('Weiblich, Einzahl: das Partizip bekommt ein e.','Feminine singular: the participle takes an e.',
+     'Féminin singulier : le participe prend un e.'),ganzF]);});
+
+/* ---- Die Fragebildung mit est-ce que ----
+   Die Uebungen arbeiten durchweg mit est-ce que und den Fragewoertern
+   où, quand, pourquoi, combien, comment, qu'est-ce que. */
+const DD9Q=[
+ ['où','wo','where','Je suis à la maison.'],
+ ['quand','wann','when','Je pars demain.'],
+ ['pourquoi','warum','why','Parce que je suis fatigué.'],
+ ['combien','wie viel','how much','Ça coûte dix euros.'],
+ ['comment','wie','how','Je vais très bien.']];
+dtop(DD9,'dd9-quest',9,
+ 'Grammatik — Fragen mit est-ce que|Grammar — Questions with est-ce que|Grammaire — Les questions avec est-ce que',
+ 'Eine Entscheidungsfrage beginnt mit est-ce que: Est-ce que tu viens? Soll die Frage nach etwas Bestimmtem fragen, steht das Fragewort davor: Où est-ce que tu habites? Pourquoi est-ce qu’il part? Vor einem Vokal wird que zu qu’. Die Wortstellung dahinter bleibt die des Aussagesatzes.|'+
+ 'A yes-or-no question starts with est-ce que: Est-ce que tu viens? To ask about something particular, the question word comes first: Où est-ce que tu habites? Pourquoi est-ce qu’il part? Before a vowel que becomes qu’. The word order after it stays that of a statement.|'+
+ 'Une question fermée commence par est-ce que : Est-ce que tu viens ? Pour interroger sur un point précis, le mot interrogatif se place devant : Où est-ce que tu habites ? Pourquoi est-ce qu’il part ? Devant une voyelle, que devient qu’. L’ordre des mots reste celui de la phrase déclarative.',
+ lv=>{
+  const q=pick(DD9Q);
+  if(lv===1)
+   return steps(choiceItem(X('Welches Fragewort passt zur Antwort?','Which question word fits the answer?',
+    'Quel mot interrogatif correspond à la réponse ?')+'\n«'+q[3]+'»',q[0],
+    DD9Q.filter(x=>x[0]!==q[0]).slice(0,3).map(x=>x[0])),
+    [X('Die Antwort verrät, wonach gefragt wurde.','The answer shows what was asked.','La réponse révèle ce qui était demandé.'),
+     q[0]+' = '+X(q[1],q[2],q[0])]);
+  if(lv===2){
+   const pr=pick([['tu','viens'],['il','part'],['vous','habitez'],['elle','arrive']]);
+   const quex=/^[aeiouéèêh]/i.test(pr[0])?'est-ce qu’':'est-ce que ';
+   const ganz=q[0]+' '+quex+pr[0]+' '+pr[1]+'?';
+   return fillItem(X('Bilde die Frage mit «','Build the question with “','Forme la question avec « ')+q[0]+
+    X('»: ','”: ',' » : ')+pr[0]+' '+pr[1]+' → ______',ganz,[],
+    [X('Das Fragewort steht zuvorderst.','The question word comes first.','Le mot interrogatif vient en tête.'),
+     X('Dann est-ce que, dann der Satz.','Then est-ce que, then the sentence.','Puis est-ce que, puis la phrase.'),ganz]);}
+  return steps(choiceItem(X('Welche Frage ist richtig gebaut?','Which question is correctly built?',
+   'Quelle question est bien formée ?'),
+   'Pourquoi est-ce qu’il part?',
+   ['Pourquoi est-ce que il part?','Pourquoi est-ce qu’est-ce qu’il part?','Pourquoi il est-ce que part?']),
+   [X('Vor einem Vokal wird que zu qu’.','Before a vowel que becomes qu’.','Devant une voyelle, que devient qu’.'),
+    X('Die Wortstellung dahinter bleibt wie im Aussagesatz.','The word order after it stays as in a statement.',
+      'L’ordre des mots reste celui de la déclarative.')]);});
+
+/* ---- Was die App schon kann ----
+   Imparfait, Conditionnel, Objektpronomen, Komparativ und die Adjektive
+   sind seit laengerem gebaut. Das Spiel nennt sie, damit Johannes sie
+   im selben Buch findet, statt sie ein zweites Mal zu bauen. */
+for(const alt of ['frg9-imp','frg9-impc','frg9-cond','frg8-obj','frg8-comp','frg6-adj','frg8-pc'])
+ if(FRG.some(x=>x.id===alt))DD9.push(alt);
+
+const DD9_GAME={id:'disdonc-9',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD9}};
+Object.defineProperty(DD9_GAME,'title',{get:()=>t('dd9_title'),enumerable:true});
 
 const FRG_GAME={id:'fr-gram',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:FRG.map(x=>x.id)}};
 Object.defineProperty(FRG_GAME,'title',{get:()=>t('frg_title'),enumerable:true});

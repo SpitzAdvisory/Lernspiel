@@ -26,8 +26,46 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  await pg.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'load'});
  await pg.waitForTimeout(400);
 
+ /* Die oeffentliche Ausgabe traegt den dis-donc-Wortschatz nicht; er ist
+    die Zusammenstellung des Lehrmittelverlags und bleibt dem Meister und
+    der Spielkopie vorbehalten. Ohne ihn hat diese Datei nichts zu pruefen. */
+ if(await pg.evaluate(()=>typeof DDV==='undefined')){
+  console.log('uebersprungen: diese Ausgabe traegt den Wortschatz nicht');
+  await b.close();srv.close();process.exit(0);}
+
  const r=await pg.evaluate(()=>{
-  const o={dd7:DD7.length,dd8:DD8.length,fehler:[],roh:[],formen:[],sprache:[],typen:{}};
+  const o={dd7:DD7.length,dd8:DD8.length,dd9:DD9.length,fehler:[],roh:[],formen:[],
+           sprache:[],typen:{},woerter:{},neun:[]};
+
+  /* ---- Band 9: die Formen, die das Spiel selbst rechnet ---- */
+  /* Der Impératif verneint: ne klammert, vor einem Vokal als n'. */
+  const negSoll={'parle':'ne parle pas','allez':'n’allez pas','écoute':'n’écoute pas',
+                 'finis':'ne finis pas','buvez':'ne buvez pas'};
+  for(const f in negSoll)if(dd9Neg(f)!==negSoll[f])
+   o.neun.push('dd9Neg '+f+': '+dd9Neg(f)+' statt '+negSoll[f]);
+  /* Der Impératif auf -er verliert in der Du-Form das s. */
+  for(const v of DD9IMP)if(v[0].endsWith('er')&&v[1].endsWith('s'))
+   o.neun.push('Impératif '+v[0]+': '+v[1]+' trägt ein s');
+  /* Das Partizip mit être gleicht sich an wie ein Adjektiv. */
+  const angl={il:'',elle:'e',nous:'s',vous:'s',ils:'s',elles:'es'};
+  for(const su of DD9SUBJ)if(su[2]!==angl[su[0]])
+   o.neun.push('Angleichung '+su[0]+': «'+su[2]+'» statt «'+angl[su[0]]+'»');
+  /* Die zwölf Verben mit être dürfen nicht mit avoir vermischt sein. */
+  for(const v of DD9ETRE)if(['manger','regarder','finir','prendre','voir'].includes(v[0]))
+   o.neun.push('mit avoir in der être-Liste: '+v[0]);
+
+  /* ---- Der Wortschatz von Unité 1, nach der Erfassung vom 29.11. ---- */
+  const soll9={'dd7-1-1':19,'dd7-1-2':31,'dd7-1-3':31,'dd8-1-1':28,'dd8-1-2':37,'dd8-1-3':32};
+  for(const id in soll9){
+   const tp=FRTOPICS.find(x=>x.id===id);
+   o.woerter[id]=tp?tp.w.length:0;
+   if(!tp||tp.w.length!==soll9[id])o.neun.push(id+': '+(tp?tp.w.length:0)+' statt '+soll9[id]+' Einträgen');
+   if(tp)for(const w of tp.w){
+    if(!w[0]||!w[1]||!w[2])o.neun.push(id+': unvollständiger Eintrag '+JSON.stringify(w));
+    /* Die Geschlechtsmarke gehört in das vierte Feld, nicht in den Text. */
+    if(/\((m|f|m pl|f pl|pl)\)/.test(w[0])||/\((m|f|m pl|f pl)\)/.test(w[1]))
+     o.neun.push(id+': Marke im Text '+w[0]);}}
+
 
   /* ---- Die Formentafel, von Hand gerechnet ---- */
   const soll={
@@ -52,7 +90,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   /* ---- Die Aufgaben selbst ---- */
   for(const L of ['de','en','fr']){
    S.lang=L;
-   for(const id of [...DD7,...DD8]){
+   for(const id of [...DD7,...DD8,...DD9]){
     const tp=FRG.find(x=>x.id===id);
     if(!tp){o.fehler.push(id+': Thema fehlt');continue;}
     for(const lv of [1,2,3])for(let k=0;k<25;k++){
@@ -89,6 +127,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Antworten und Anführungszeichen folgen der Sprache',
   r.sprache.length===0,[...new Set(r.sprache)].slice(0,3).join(' | '));
  pruef('Beide Aufgabenarten kommen vor',Object.keys(r.typen).length>=2,JSON.stringify(r.typen));
+ pruef('dis donc! 9 trägt seine Themen',r.dd9>=3,r.dd9);
+ pruef('Formen und Wortschatz von Band 9 stimmen',r.neun.length===0,
+  [...new Set(r.neun)].slice(0,4).join(' | '));
+ pruef('Unité 1 ist vollständig erfasst',
+  JSON.stringify(r.woerter)==='{"dd7-1-1":19,"dd7-1-2":31,"dd7-1-3":31,"dd8-1-1":28,"dd8-1-2":37,"dd8-1-3":32}',
+  JSON.stringify(r.woerter));
 
  await b.close();srv.close();
  for(const [s,n,x] of aus)console.log(s+' '+n+(x?'  ['+x+']':''));

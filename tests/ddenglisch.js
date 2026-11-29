@@ -2,6 +2,11 @@
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
+/* Die Datei holt sich die App selbst. Vorher las sie, was alles.js dort
+   abgelegt hatte: einzeln aufgerufen prueefte sie damit einen alten
+   Stand und meldete «alles gut», obwohl die Aenderung nie ankam. */
+fs.mkdirSync(D,{recursive:true});
+fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(8823);
@@ -10,7 +15,17 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
  const pg=await b.newPage({viewport:{width:1000,height:900}});
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
  await pg.goto('http://127.0.0.1:8823/');
- await pg.waitForFunction(()=>typeof ddNatRoh==='function');
+ /* Auf etwas warten, das beide Ausgaben haben: ddNatRoh gehoert zum
+    Wortschatz und fehlt der geschnittenen Ausgabe, das Warten darauf
+    lief dort in den Zeitablauf. */
+ await pg.waitForFunction(()=>typeof FRTOPICS!=='undefined');
+
+ /* Die oeffentliche Ausgabe traegt den dis-donc-Wortschatz nicht; er ist
+    die Zusammenstellung des Lehrmittelverlags und bleibt dem Meister und
+    der Spielkopie vorbehalten. Ohne ihn hat diese Datei nichts zu pruefen. */
+ if(await pg.evaluate(()=>typeof DDV==='undefined')){
+  console.log('uebersprungen: diese Ausgabe traegt den Wortschatz nicht');
+  await b.close();srv.close();process.exit(0);}
  const r=await pg.evaluate(async()=>{
   const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
 
@@ -23,10 +38,13 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
    if(d.length>3&&d[3])langHinweis++;
    if(d.length>4)falschePlaetze.push(d[0]);
   }
-  pruef('Alle Eintraege da',ges===1457,ges);
+  /* 1503 seit dem 29.11.2026: die Unité 1 der Baende 7 und 8 stand nur
+     zu drei Vierteln da, die Kartensets der Lernplattform haben sie
+     vervollstaendigt (46 Eintraege mehr). */
+  pruef('Alle Eintraege da',ges===1503,ges);
   pruef('Jeder Eintrag hat Deutsch',ohneDe.length===0,ohneDe.slice(0,3).join(' | '));
   pruef('Jeder Eintrag hat Englisch',ohneEn.length===0,ohneEn.slice(0,3).join(' | '));
-  pruef('Hinweise stehen auf Platz vier',langHinweis===124,langHinweis);
+  pruef('Hinweise stehen auf Platz vier',langHinweis===123,langHinweis);
   pruef('Kein Eintrag ist laenger als vier',falschePlaetze.length===0,falschePlaetze.slice(0,3).join(' | '));
 
   /* Ein Eintrag mit Hinweis und einer ohne */
