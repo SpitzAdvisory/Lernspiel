@@ -1153,6 +1153,9 @@ T.fr.playAdminNote="Sur l’iPad, les données sont dans Dropbox. Le dossier se 
 T.de.geo_title="Geometrie: Spiegeln und Konstruieren";
 T.en.geo_title="Geometry: reflections and constructions";
 T.fr.geo_title="Géométrie : symétries et constructions";
+T.de.lm1_title="LMVZ Mathematik 1";T.en.lm1_title="LMVZ Mathematik 1";T.fr.lm1_title="LMVZ Mathematik 1";
+T.de.lm2_title="LMVZ Mathematik 2";T.en.lm2_title="LMVZ Mathematik 2";T.fr.lm2_title="LMVZ Mathematik 2";
+T.de.lm3_title="LMVZ Mathematik 3";T.en.lm3_title="LMVZ Mathematik 3";T.fr.lm3_title="LMVZ Mathematik 3";
 T.de.geo_note="Aufgaben nach dem Arbeitsheft «Kongruenzabbildungen». Gespiegelt wird auf dem Gitter: Statt Zirkel und Lineal tippst du den richtigen Gitterpunkt an. Die Konstruktionsschritte auf Papier werden als Reihenfolge geübt.";
 T.en.geo_note="Tasks follow the workbook on congruence mappings. Reflections happen on the grid: instead of compass and ruler you tap the correct grid point. The paper construction steps are practised as an ordering task.";
 T.fr.geo_note="Exercices d’après le cahier sur les isométries. Les symétries se font sur le quadrillage : au lieu du compas et de la règle, tu touches le bon point. Les étapes de construction sur papier sont exercées comme une mise en ordre.";
@@ -1808,7 +1811,7 @@ async function disconnectDbx(){if(!confirm(t('confirmDisconnect')))return;await 
 async function updateSyncStatus(){const el=$('#syncstatus');if(!el||!PLAY_ONLY)return;const n=(await IDB.keys('outbox')).length;el.textContent=n?t('pending',{n}):'';}
 async function loadGames(){const out=[];for(const n of(await S.store.list('games')).filter(n=>n.endsWith('.json'))){try{const g=await S.store.read('games/'+n);if(g&&Array.isArray(g.items))out.push(g);}catch(e){console.warn(n,e);}}
  sammelMappen(out);
- out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME].concat(out);}
+ out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME].concat(out);}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -1853,7 +1856,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V121';
+const APPVER='V122';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -1931,7 +1934,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -8941,6 +8944,311 @@ const GLOSS_GEO=({
  geo_billiard:['Reflexionsgesetz','law of reflection','loi de la réflexion','Einfallswinkel gleich Ausfallswinkel; die Bande wirkt wie ein Spiegel.','Angle in equals angle out; the cushion acts like a mirror.','Angle d’incidence égal à l’angle de réflexion ; la bande agit comme un miroir.']});
 const GEO_GAME={id:'geo-kongruenz',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:GEO_IDS}};
 Object.defineProperty(GEO_GAME,'title',{get:()=>t('geo_title'),enumerable:true});
+
+/* ================= LMVZ Mathematik 1 bis 3 =================
+   Die drei Themenbuecher der Sekundarstufe I. Johannes waehlt ein Kapitel
+   mit seiner Nummer aus dem Buch, und bekommt jedes Mal frische Zahlen:
+   die Kapitel verweisen auf die Generatoren, sie tragen keine festen
+   Aufgaben. Fuenf Kapitel hatten keinen Generator - Drehsymmetrie,
+   Koerperansichten, Satz von Thales, zentrische Streckung und
+   Zahlenfolgen; die stehen hier zuerst. */
+
+/* ---- 1b Die Drehsymmetrie ----
+   Gezeichnet wird ein Windrad und kein regelmaessiges Vieleck: das Vieleck
+   traegt auch Spiegelachsen, das Windrad nur die Drehung. Sonst uebt das
+   Kapitel unbemerkt die Achsensymmetrie mit. */
+function figWindrad(n){
+ const s=bildBox(300,250),cx=150,cy=120,r=92;
+ s.append(sv('circle',{cx,cy,r:r+8,fill:'none',stroke:GRID,'stroke-width':1.5,'stroke-dasharray':'4 4'}));
+ for(let i=0;i<n;i++){
+  const a=i*2*Math.PI/n, b=a+2*Math.PI/n*0.55;
+  const p=(w,rr)=>[cx+rr*Math.cos(w),cy+rr*Math.sin(w)];
+  const A=p(a,14),B=p(a,r),C=p(b,r*0.62);
+  s.append(sv('path',{d:`M${A[0]} ${A[1]} L${B[0]} ${B[1]} L${C[0]} ${C[1]} Z`,
+   fill:i%2?MARK:'#BFD8E8',stroke:INK,'stroke-width':2,'stroke-linejoin':'round'}));}
+ s.append(sv('circle',{cx,cy,r:7,fill:INK}));
+ return s;}
+topic('lm-drehsym',7,2,
+ ['Drehsymmetrie: Ordnung und Drehwinkel','Rotational symmetry: order and angle','Symétrie de rotation : ordre et angle'],
+ ['Eine Figur ist drehsymmetrisch, wenn sie beim Drehen um ihren Mittelpunkt auf sich selbst fällt, bevor die ganze Runde herum ist. Die Anzahl Lagen in einer vollen Drehung heisst Ordnung. Der kleinste Drehwinkel ist 360° geteilt durch die Ordnung.',
+  'A figure has rotational symmetry if turning it about its centre brings it onto itself before the full turn is done. The number of positions in a full turn is the order. The smallest angle of rotation is 360° divided by the order.',
+  'Une figure a une symétrie de rotation si, en la tournant autour de son centre, elle se superpose à elle-même avant le tour complet. Le nombre de positions est l’ordre. Le plus petit angle de rotation vaut 360° divisé par l’ordre.'],
+ ['pattern','axis'],
+ lv=>{
+  if(lv===3){
+   const n=pick([3,4,5,6,8,9,10,12]),w=360/n;
+   return steps(numItem(X('Eine Figur hat den kleinsten Drehwinkel '+w+'°. Welche Ordnung hat sie?',
+    'A figure has a smallest angle of rotation of '+w+'°. What is its order?',
+    'Une figure a un plus petit angle de rotation de '+w+'°. Quel est son ordre ?'),n),
+    [X('Die Ordnung ist 360° geteilt durch den kleinsten Drehwinkel.','The order is 360° divided by the smallest angle.','L’ordre vaut 360° divisé par le plus petit angle.'),
+     '360 : '+w+' = '+n]);}
+  /* Nur Flügelzahlen, die 360 teilen: bei sieben Flügeln waere der
+     kleinste Drehwinkel 51,43° und nicht eintippbar. */
+  const n=lv===2?pick([3,4,5,6,8]):ri(3,8);
+  if(lv===2)
+   return steps(numItem(X('Wie gross ist der kleinste Drehwinkel dieses Windrads, in Grad?',
+    'What is the smallest angle of rotation of this pinwheel, in degrees?',
+    'Quel est le plus petit angle de rotation de cette hélice, en degrés ?'),360/n,{fig:()=>figWindrad(n)}),
+    [X('Zähle zuerst die Flügel: das ist die Ordnung.','First count the blades: that is the order.','Compte d’abord les pales : c’est l’ordre.'),
+     X('Die Figur hat '+n+' Flügel.','The figure has '+n+' blades.','La figure a '+n+' pales.'),
+     '360 : '+n+' = '+(360/n)]);
+  return steps(numItem(X('Wie oft fällt dieses Windrad bei einer ganzen Drehung auf sich selbst?',
+   'How many times does this pinwheel come onto itself in one full turn?',
+   'Combien de fois cette hélice se superpose-t-elle à elle-même en un tour complet ?'),n,{fig:()=>figWindrad(n)}),
+   [X('Jeder Flügel kann an die Stelle des nächsten rücken.','Each blade can move to where the next one was.','Chaque pale peut prendre la place de la suivante.'),
+    X('Zähle die Flügel: es sind '+n+'.','Count the blades: there are '+n+'.','Compte les pales : il y en a '+n+'.')]);});
+
+/* ---- 4b Koerper und ihre Ansichten ----
+   Der Grundriss traegt in jedem Feld die Anzahl Wuerfel uebereinander.
+   Vorn liegt unten. Die Ansicht von vorn zeigt je Spalte den hoechsten
+   Stapel, die Ansicht von rechts je Zeile den hoechsten. */
+function figGrundriss(g){
+ const z=g.length,sp=g[0].length,c=46,ox=150-sp*c/2,oy=26;
+ const s=bildBox(300,oy+z*c+44);
+ for(let r=0;r<z;r++)for(let k=0;k<sp;k++){
+  const x=ox+k*c,y=oy+r*c;
+  s.append(sv('rect',{x,y,width:c,height:c,fill:g[r][k]?MARK:'#fff',stroke:INK,'stroke-width':1.6}));
+  if(g[r][k])s.append(bildText(x+c/2,y+c/2+7,String(g[r][k]),19));}
+ s.append(bildText(150,oy+z*c+30,X('vorn','front','devant'),15,RED));
+ return s;}
+function neuerGrundriss(){
+ const z=ri(2,3),sp=ri(2,3),g=[];
+ for(let r=0;r<z;r++){const zeile=[];for(let k=0;k<sp;k++)zeile.push(ri(0,3));g.push(zeile);}
+ if(g.every(r=>r.every(v=>!v)))g[0][0]=2;
+ return g;}
+topic('lm-ansichten',7,2,
+ ['Körper und ihre Ansichten','Solids and their views','Solides et leurs vues'],
+ ['Der Grundriss sagt, wie viele Würfel auf jedem Feld übereinanderstehen. Von vorn siehst du in jeder Spalte nur den höchsten Stapel, von rechts in jeder Zeile nur den höchsten. Darum zeigt eine Ansicht weniger Quadrate, als der Körper Würfel hat.',
+  'The base plan says how many cubes are stacked on each square. From the front you see only the tallest stack in each column, from the right only the tallest in each row. So a view shows fewer squares than the solid has cubes.',
+  'Le plan indique combien de cubes sont empilés sur chaque case. De face, tu ne vois que la pile la plus haute de chaque colonne ; de droite, celle de chaque ligne. Une vue montre donc moins de carrés que le solide n’a de cubes.'],
+ ['cube','face'],
+ lv=>{
+  const g=neuerGrundriss(),sp=g[0].length;
+  const summe=g.reduce((a,r)=>a+r.reduce((b,v)=>b+v,0),0);
+  const vorn=[];for(let k=0;k<sp;k++)vorn.push(Math.max(...g.map(r=>r[k])));
+  const rechts=g.map(r=>Math.max(...r));
+  const sv1=vorn.reduce((a,b)=>a+b,0),sr=rechts.reduce((a,b)=>a+b,0);
+  if(lv===1)
+   return steps(numItem(X('Wie viele Würfel stehen auf diesem Grundriss?','How many cubes stand on this base plan?',
+    'Combien de cubes se trouvent sur ce plan ?'),summe,{fig:()=>figGrundriss(g)}),
+    [X('Zähle die Zahlen im Grundriss zusammen.','Add up the numbers in the base plan.','Additionne les nombres du plan.'),
+     g.map(r=>r.join(' + ')).join(' + ')+' = '+summe]);
+  if(lv===2)
+   return steps(numItem(X('Wie viele Quadrate zeigt die Ansicht von vorn?','How many squares does the front view show?',
+    'Combien de carrés la vue de face montre-t-elle ?'),sv1,{fig:()=>figGrundriss(g)}),
+    [X('Von vorn verdeckt der höchste Stapel einer Spalte alle anderen.','From the front the tallest stack in a column hides the rest.','De face, la pile la plus haute d’une colonne cache les autres.'),
+     X('Die höchsten Stapel je Spalte: ','Tallest stack per column: ','Pile la plus haute par colonne : ')+vorn.join(', '),
+     vorn.join(' + ')+' = '+sv1]);
+  return steps(numItem(X('Wie viele Quadrate zeigt die Ansicht von rechts?','How many squares does the view from the right show?',
+   'Combien de carrés la vue de droite montre-t-elle ?'),sr,{fig:()=>figGrundriss(g)}),
+   [X('Von rechts zählt in jeder Zeile der höchste Stapel.','From the right the tallest stack in each row counts.','De droite, c’est la pile la plus haute de chaque ligne qui compte.'),
+    X('Die höchsten Stapel je Zeile: ','Tallest stack per row: ','Pile la plus haute par ligne : ')+rechts.join(', '),
+    rechts.join(' + ')+' = '+sr]);});
+
+/* ---- 2a Der Satz von Thales ---- */
+function figThales(grad){
+ /* Der Punkt C muss zum Text passen: der Winkel bei A ist der halbe
+    Mittelpunktswinkel ueber dem Bogen CB, also liegt C beim Winkel 2a,
+    von B aus gemessen. Vorher stand dort pi-2a, und die Zeichnung zeigte
+    60°, wo der Text 30° sagte. Die Hoehe fasst den ganzen Kreis: bei
+    cy=120 und r=96 reicht er bis 216. */
+ const s=bildBox(320,250),cx=160,cy=120,r=96;
+ const w=grad*Math.PI/180, C=[cx+r*Math.cos(2*w),cy-r*Math.sin(2*w)];
+ const A=[cx-r,cy],B=[cx+r,cy];
+ s.append(sv('circle',{cx,cy,r,fill:'none',stroke:GRID,'stroke-width':2}));
+ s.append(sv('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:INK,'stroke-width':2}));
+ s.append(sv('path',{d:`M${A[0]} ${A[1]} L${C[0]} ${C[1]} L${B[0]} ${B[1]}`,fill:'none',stroke:RED,'stroke-width':2.4}));
+ s.append(sv('circle',{cx,cy,r:4,fill:INK}));
+ [[A,'A',-14,16],[B,'B',14,16],[C,'C',0,-12]].forEach(([p,nm,dx,dy])=>{
+  s.append(sv('circle',{cx:p[0],cy:p[1],r:4.5,fill:INK}));
+  s.append(bildText(p[0]+dx,p[1]+dy,nm,16));});
+ s.append(bildText(cx,cy+22,'M',15,GRN));
+ return s;}
+topic('lm-thales',8,2,
+ ['Der Satz von Thales','The theorem of Thales','Le théorème de Thalès'],
+ ['Liegt der Punkt C auf dem Kreis und ist AB ein Durchmesser, so ist der Winkel bei C immer ein rechter Winkel. Das Dreieck ABC ist dann rechtwinklig, und die beiden anderen Winkel ergeben zusammen 90°.',
+  'If C lies on the circle and AB is a diameter, the angle at C is always a right angle. Triangle ABC is right-angled, and the other two angles add up to 90°.',
+  'Si C est sur le cercle et que AB est un diamètre, l’angle en C est toujours droit. Le triangle ABC est rectangle et les deux autres angles font ensemble 90°.'],
+ ['circle','rightangle','triangle'],
+ lv=>{
+  const a=ri(20,70);
+  if(lv===1)
+   return steps(numItem(X('AB ist ein Durchmesser, C liegt auf dem Kreis. Wie gross ist der Winkel bei C, in Grad?',
+    'AB is a diameter and C lies on the circle. How large is the angle at C, in degrees?',
+    'AB est un diamètre et C est sur le cercle. Quelle est la mesure de l’angle en C, en degrés ?'),90,{fig:()=>figThales(a)}),
+    [X('Das ist genau die Aussage des Satzes von Thales.','That is exactly what the theorem of Thales says.','C’est exactement ce que dit le théorème de Thalès.'),
+     X('Jeder Punkt des Kreises sieht den Durchmesser unter einem rechten Winkel.','Every point of the circle sees the diameter at a right angle.','Tout point du cercle voit le diamètre sous un angle droit.')]);
+  if(lv===2)
+   return steps(numItem(X('AB ist ein Durchmesser. Der Winkel bei A misst '+a+'°. Wie gross ist der Winkel bei B, in Grad?',
+    'AB is a diameter. The angle at A is '+a+'°. How large is the angle at B, in degrees?',
+    'AB est un diamètre. L’angle en A mesure '+a+'°. Quelle est la mesure de l’angle en B, en degrés ?'),90-a,{fig:()=>figThales(a)}),
+    [X('Bei C liegt nach Thales ein rechter Winkel.','By Thales the angle at C is a right angle.','D’après Thalès, l’angle en C est droit.'),
+     X('Die Winkelsumme im Dreieck ist 180°.','The angles of a triangle add up to 180°.','La somme des angles d’un triangle vaut 180°.'),
+     '180 − 90 − '+a+' = '+(90-a)]);
+  const r=ri(3,12);
+  return steps(numItem(X('C liegt auf einem Kreis mit Radius '+r+' cm, AB ist ein Durchmesser. Wie lang ist die Seite AB, in cm?',
+   'C lies on a circle of radius '+r+' cm and AB is a diameter. How long is side AB, in cm?',
+   'C est sur un cercle de rayon '+r+' cm et AB est un diamètre. Quelle est la longueur de AB, en cm ?'),2*r),
+   [X('Der Durchmesser ist doppelt so lang wie der Radius.','The diameter is twice the radius.','Le diamètre vaut le double du rayon.'),
+    '2 · '+r+' = '+(2*r),
+    X('AB ist zugleich die Hypotenuse des rechtwinkligen Dreiecks.','AB is also the hypotenuse of the right-angled triangle.','AB est aussi l’hypoténuse du triangle rectangle.')]);});
+
+/* ---- 2b Die zentrische Streckung ----
+   Das Zentrum liegt im Ursprung, damit die Rechnung eine Multiplikation
+   bleibt. Der Streckfaktor ist ganzzahlig; dass er auch kleiner als 1
+   sein kann, steht in der Erklaerung. */
+topic('lm-streckung',9,2,
+ ['Die zentrische Streckung','Dilation from a centre','L’homothétie'],
+ ['Bei der Streckung mit Zentrum Z und Faktor k wird jeder Punkt vom Zentrum aus k-mal so weit hinausgeschoben. Liegt Z im Ursprung, so werden beide Koordinaten mit k malgenommen. Ein Faktor kleiner als 1 verkleinert, ein Faktor grösser als 1 vergrössert.',
+  'In a dilation with centre Z and factor k every point is pushed k times as far from the centre. With Z at the origin both coordinates are multiplied by k. A factor below 1 shrinks, a factor above 1 enlarges.',
+  'Dans une homothétie de centre Z et de rapport k, chaque point est éloigné k fois plus du centre. Si Z est à l’origine, les deux coordonnées sont multipliées par k. Un rapport inférieur à 1 réduit, supérieur à 1 agrandit.'],
+ ['area'],
+ lv=>{
+  const x=ri(1,6),y=ri(1,6),k=ri(2,4);
+  if(lv===1){
+   const r=`(${k*x} | ${k*y})`;
+   return steps(choiceItem(X('Z ist der Ursprung, k = '+k+'. Wohin kommt P('+x+' | '+y+')?',
+    'Z is the origin and k = '+k+'. Where does P('+x+' | '+y+') go?',
+    'Z est l’origine et k = '+k+'. Où va P('+x+' | '+y+') ?'),
+    r,[`(${x+k} | ${y+k})`,`(${k*y} | ${k*x})`,`(${x} | ${k*y})`]),
+    [X('Beide Koordinaten werden mit k malgenommen.','Multiply both coordinates by k.','Multiplie les deux coordonnées par k.'),
+     `${k} · ${x} = ${k*x},  ${k} · ${y} = ${k*y}`]);}
+  if(lv===2)
+   return steps(numItem(X('Z ist der Ursprung. P('+x+' | '+y+') wird auf P′('+(k*x)+' | '+(k*y)+') gestreckt. Wie gross ist k?',
+    'Z is the origin. P('+x+' | '+y+') maps to P′('+(k*x)+' | '+(k*y)+'). What is k?',
+    'Z est l’origine. P('+x+' | '+y+') devient P′('+(k*x)+' | '+(k*y)+'). Quelle est la valeur de k ?'),k),
+    [X('Teile eine Bildkoordinate durch die ursprüngliche.','Divide an image coordinate by the original one.','Divise une coordonnée image par celle de départ.'),
+     `${k*x} : ${x} = ${k}`]);
+  const a=ri(3,15);
+  return steps(numItem(X('Eine Strecke ist '+a+' cm lang und wird mit k = '+k+' gestreckt. Wie lang ist die Bildstrecke, in cm?',
+   'A segment of '+a+' cm is dilated with k = '+k+'. How long is the image, in cm?',
+   'Un segment de '+a+' cm subit une homothétie de rapport k = '+k+'. Quelle est la longueur de l’image, en cm ?'),a*k),
+   [X('Jede Länge wird mit k malgenommen.','Every length is multiplied by k.','Chaque longueur est multipliée par k.'),
+    `${a} · ${k} = ${a*k}`,
+    X('Die Fläche wächst dagegen mit k · k.','The area grows with k · k instead.','L’aire, elle, est multipliée par k · k.')]);});
+
+/* ---- 1c Folgen, und 8b die Fibonacci-Folge ---- */
+topic('lm-folgen',8,2,
+ ['Zahlenfolgen fortsetzen','Continuing number sequences','Poursuivre une suite de nombres'],
+ ['Bei einer arithmetischen Folge kommt jedes Mal dieselbe Zahl dazu, bei einer geometrischen wird jedes Mal mit derselben Zahl malgenommen. Bei der Fibonacci-Folge ist jedes Glied die Summe der beiden davor. Prüfe zuerst die Differenzen, dann die Quotienten.',
+  'In an arithmetic sequence the same number is added each time; in a geometric one the terms are multiplied by the same number. In the Fibonacci sequence each term is the sum of the two before it. Check the differences first, then the quotients.',
+  'Dans une suite arithmétique on ajoute toujours le même nombre, dans une suite géométrique on multiplie toujours par le même. Dans la suite de Fibonacci, chaque terme est la somme des deux précédents. Vérifie d’abord les différences, puis les quotients.'],
+ ['pattern','sum','product'],
+ lv=>{
+  const art=lv===1?'arith':pick(lv===2?['arith','geo']:['geo','fib','nte']);
+  if(art==='arith'||art==='nte'){
+   const a=ri(2,20),d=ri(2,9)*(lv===1?1:pick([1,1,-1]));
+   const f=[0,1,2,3,4].map(i=>a+i*d);
+   if(art==='nte')
+    return steps(numItem(X('Die Folge beginnt '+f.slice(0,4).join(', ')+', … Wie heisst das 10. Glied?',
+     'The sequence starts '+f.slice(0,4).join(', ')+', … What is the 10th term?',
+     'La suite commence par '+f.slice(0,4).join(', ')+', … Quel est le 10e terme ?'),a+9*d),
+     [X('Die Differenz ist '+d+'.','The difference is '+d+'.','La différence vaut '+d+'.'),
+      X('Vom 1. zum 10. Glied sind es 9 Schritte.','From the 1st to the 10th term there are 9 steps.','Du 1er au 10e terme il y a 9 pas.'),
+      `${a} + 9 · ${d} = ${a+9*d}`]);
+   return steps(numItem(X('Wie geht es weiter? '+f.slice(0,4).join(', ')+', …',
+    'What comes next? '+f.slice(0,4).join(', ')+', …','Quelle est la suite ? '+f.slice(0,4).join(', ')+', …'),f[4]),
+    [X('Schau die Differenz von einem Glied zum nächsten an.','Look at the difference from one term to the next.','Regarde la différence d’un terme au suivant.'),
+     X('Es kommt jedes Mal '+d+' dazu.','Each time '+d+' is added.','On ajoute '+d+' à chaque fois.'),
+     `${f[3]} + (${d}) = ${f[4]}`]);}
+  if(art==='geo'){
+   const a=ri(1,5),q=pick([2,3,2,2,5]),f=[0,1,2,3,4].map(i=>a*Math.pow(q,i));
+   return steps(numItem(X('Wie geht es weiter? '+f.slice(0,4).join(', ')+', …',
+    'What comes next? '+f.slice(0,4).join(', ')+', …','Quelle est la suite ? '+f.slice(0,4).join(', ')+', …'),f[4]),
+    [X('Die Differenzen passen nicht – prüfe die Quotienten.','The differences do not fit – check the quotients.','Les différences ne collent pas – vérifie les quotients.'),
+     X('Es wird jedes Mal mit '+q+' malgenommen.','Each time it is multiplied by '+q+'.','On multiplie par '+q+' à chaque fois.'),
+     `${f[3]} · ${q} = ${f[4]}`]);}
+  const s0=ri(1,4),s1=ri(s0+1,s0+5),f=[s0,s1];
+  while(f.length<6)f.push(f[f.length-1]+f[f.length-2]);
+  return steps(numItem(X('Diese Folge ist wie die von Fibonacci gebaut. Wie geht sie weiter? '+f.slice(0,5).join(', ')+', …',
+   'This sequence is built like Fibonacci’s. What comes next? '+f.slice(0,5).join(', ')+', …',
+   'Cette suite est construite comme celle de Fibonacci. Quelle est la suite ? '+f.slice(0,5).join(', ')+', …'),f[5]),
+   [X('Jedes Glied ist die Summe der beiden davor.','Each term is the sum of the two before it.','Chaque terme est la somme des deux précédents.'),
+    `${f[3]} + ${f[4]} = ${f[5]}`]);});
+
+/* ---- Die Kapitel der drei Themenbuecher ----
+   Ein Kapitel traegt keine eigenen Aufgaben. Es nennt die Generatoren,
+   aus denen es zieht, und waehlt bei jedem Aufruf einen davon. Die
+   Erklaerung nennt, woraus das Kapitel schoepft - gebaut aus den Namen
+   der Quellen, damit sie nicht auseinanderlaufen koennen. */
+const LMVZ1=[],LMVZ2=[],LMVZ3=[];
+function lmv(liste,id,jahr,nr,namen,quellen){
+ /* Nicht mtopic: das schaut auch in Listen, die weiter unten erst
+    angelegt werden, und wuerde hier beim Laden abbrechen. Alle Quellen
+    eines Kapitels stehen in MT, und MT ist an dieser Stelle fertig. */
+ const q2t=q=>MT.find(x=>x.id===q);
+ const da=quellen.filter(q2t);
+ if(!da.length)return;
+ const nm=i=>da.map(q=>q2t(q).n[i]).join(' · ');
+ liste.push(id);
+ topic(id,jahr,2,namen.map(x=>nr+' '+x),
+  ['Aufgaben aus: '+nm(0),'Exercises from: '+nm(1),'Exercices tirés de : '+nm(2)],
+  [],
+  (lv,o)=>{const tp=q2t(pick(da));return tp.g(lv,o||{});});}
+ lmv(LMVZ1,"lmv1-1a",7,"1a",["Die Achsensymmetrie","Axial symmetry","La symétrie axiale"],["p-buchstaben","m5-symaxes","g7-concepts"]);
+ lmv(LMVZ1,"lmv1-1b",7,"1b",["Die Drehsymmetrie","Rotational symmetry","La symétrie de rotation"],["lm-drehsym"]);
+ lmv(LMVZ1,"lmv1-1c",7,"1c",["Die Achsenspiegelung","Reflection in a line","La symétrie axiale (image)"],["g7-axismirror","g7-billiard","g7-figure"]);
+ lmv(LMVZ1,"lmv1-1d",7,"1d",["Die Punktspiegelung","Point reflection","La symétrie centrale"],["g7-pointmirror","g7-midpoint","p-eigenschaften"]);
+ lmv(LMVZ1,"lmv1-2a",7,"2a",["Potenzen, Regeln und Gesetze","Powers, rules and laws","Puissances, règles et lois"],["m7-potenz-produkt","m7-potenz-vorzeichen","m7-potenz-vergleich","m7-potenz-anwenden","m7-potenz-rechnen","m7-roots"]);
+ lmv(LMVZ1,"lmv1-2b",7,"2b",["Variablen","Variables","Variables"],["m7-terms","m7-evaluate"]);
+ lmv(LMVZ1,"lmv1-2c",7,"2c",["Teiler, Vielfache und Primzahlen","Divisors, multiples and primes","Diviseurs, multiples et nombres premiers"],["m4-multiples","m5-primes"]);
+ lmv(LMVZ1,"lmv1-3a",7,"3a",["Daten darstellen","Presenting data","Représenter des données"],["m7-stats","m7-graph","m6-charts"]);
+ lmv(LMVZ1,"lmv1-3b",7,"3b",["Grössen und Prozente","Quantities and percentages","Grandeurs et pourcentages"],["m7-percent","m5-decunits"]);
+ lmv(LMVZ1,"lmv1-3c",7,"3c",["Flächen und Volumen","Areas and volumes","Aires et volumes"],["m7-trianglearea","m5-areaunits","m6-volunits"]);
+ lmv(LMVZ1,"lmv1-4a",7,"4a",["Geometrische Körper und ihre Netze","Solids and their nets","Solides et leurs patrons"],["m4-nets"]);
+ lmv(LMVZ1,"lmv1-4b",7,"4b",["Körper und ihre Ansichten","Solids and their views","Solides et leurs vues"],["lm-ansichten"]);
+ lmv(LMVZ1,"lmv1-5",7,"5",["Regelmässigkeiten des Zufalls","Patterns in chance","Régularités du hasard"],["m7-laplace","m6-probability"]);
+ lmv(LMVZ1,"lmv1-6a",7,"6a",["Negative Zahlen","Negative numbers","Nombres négatifs"],["m6-negative"]);
+ lmv(LMVZ1,"lmv1-6b",7,"6b",["Koordinaten","Coordinates","Coordonnées"],["m6-coords4"]);
+ lmv(LMVZ1,"lmv1-6c",7,"6c",["Grundoperationen","The four operations","Les quatre opérations"],["m7-integers","m7-rationals"]);
+ lmv(LMVZ1,"lmv1-7a",7,"7a",["Umfang und Flächeninhalt von Rechtecken","Perimeter and area of rectangles","Périmètre et aire des rectangles"],["m4-area"]);
+ lmv(LMVZ1,"lmv1-7b",7,"7b",["Vielfalt der Vierecksformen","The family of quadrilaterals","La famille des quadrilatères"],["m6-quads"]);
+ lmv(LMVZ1,"lmv1-7c",7,"7c",["Dreiecke – die halben Vierecke","Triangles – half a quadrilateral","Triangles – la moitié d’un quadrilatère"],["m6-triangles","m6-anglesum"]);
+ lmv(LMVZ1,"lmv1-8a",7,"8a",["Terme und Termumformungen","Terms and rearranging them","Expressions et transformations"],["m7-distributive","m7-klammern-weg","m7-klammer-setzen","m7-rechenworte"]);
+ lmv(LMVZ1,"lmv1-8b",7,"8b",["Gleichungen","Equations","Équations"],["m7-equations"]);
+ lmv(LMVZ1,"lmv1-9b",7,"9b",["Volumen und Oberflächeninhalt","Volume and surface area","Volume et aire de la surface"],["m6-cuboid"]);
+ lmv(LMVZ2,"lmv2-1a",8,"1a",["Brüche","Fractions","Fractions"],["m5-fracequiv","m5-fraccompare","m5-fracsame"]);
+ lmv(LMVZ2,"lmv2-1b",8,"1b",["Grundoperationen mit Brüchen","Operations with fractions","Opérations avec les fractions"],["m6-fracadd","m6-fracmult"]);
+ lmv(LMVZ2,"lmv2-1c",8,"1c",["Gleichungen, Folgen und Wurzeln","Equations, sequences and roots","Équations, suites et racines"],["m8-equations","lm-folgen","m8-sqrt"]);
+ lmv(LMVZ2,"lmv2-2a",8,"2a",["Die Sätze von Thales und Pythagoras","The theorems of Thales and Pythagoras","Les théorèmes de Thalès et de Pythagore"],["lm-thales","m8-pythagoras"]);
+ lmv(LMVZ2,"lmv2-2b",8,"2b",["Der Satz des Pythagoras unter der Lupe","Pythagoras up close","Pythagore à la loupe"],["m8-pythagoras"]);
+ lmv(LMVZ2,"lmv2-2c",8,"2c",["Pythagoras praktisch","Pythagoras in practice","Pythagore en pratique"],["m8-pythagoras","m8-word"]);
+ lmv(LMVZ2,"lmv2-2d",8,"2d",["Anwendungen des Pythagoras","Applications of Pythagoras","Applications de Pythagore"],["m8-pythagoras","m9-pythagoras3d"]);
+ lmv(LMVZ2,"lmv2-3a",8,"3a",["Zuordnungen und Abhängigkeiten","Mappings and dependencies","Correspondances et dépendances"],["m7-proptable","m7-graph"]);
+ lmv(LMVZ2,"lmv2-3b",8,"3b",["Proportionalität","Proportionality","Proportionnalité"],["m5-proportion","m7-proptable"]);
+ lmv(LMVZ2,"lmv2-3c",8,"3c",["Umgekehrte Proportionalität","Inverse proportionality","Proportionnalité inverse"],["m6-inverse"]);
+ lmv(LMVZ2,"lmv2-4a",8,"4a",["Das gerade Prisma","The right prism","Le prisme droit"],["m8-prism"]);
+ lmv(LMVZ2,"lmv2-4b",8,"4b",["Volumen und Oberflächeninhalt beim geraden Prisma","Volume and surface area of a right prism","Volume et aire du prisme droit"],["m8-prism","m6-cuboid"]);
+ lmv(LMVZ2,"lmv2-4c",8,"4c",["Die Pyramide","The pyramid","La pyramide"],["m9-conesphere"]);
+ lmv(LMVZ2,"lmv2-5a",8,"5a",["Preise, Aktionen, Mehrwertsteuer","Prices, discounts, VAT","Prix, actions, TVA"],["m8-percent2","m7-percent"]);
+ lmv(LMVZ2,"lmv2-6a",8,"6a",["Der Kreisumfang und die Kreisfläche","Circumference and area of a circle","Circonférence et aire du cercle"],["m7-circle"]);
+ lmv(LMVZ2,"lmv2-6b",8,"6b",["Der Kreissektor","The circular sector","Le secteur circulaire"],["m9-sector"]);
+ lmv(LMVZ2,"lmv2-7a",8,"7a",["Baumdarstellungen","Tree diagrams","Arbres de probabilité"],["m8-tree"]);
+ lmv(LMVZ2,"lmv2-7b",8,"7b",["Statistische Kennwerte","Statistical measures","Indicateurs statistiques"],["m7-stats"]);
+ lmv(LMVZ2,"lmv2-7c",8,"7c",["Simulationen","Simulations","Simulations"],["m9-relfreq","m7-laplace"]);
+ lmv(LMVZ2,"lmv2-8",8,"8",["Der Zylinder","The cylinder","Le cylindre"],["m8-prism"]);
+ lmv(LMVZ2,"lmv2-9a",8,"9a",["Weg, Zeit, Geschwindigkeit","Distance, time, speed","Distance, temps, vitesse"],["m6-speed"]);
+ lmv(LMVZ2,"lmv2-9b",8,"9b",["Steigung und Gefälle","Gradient and slope","Pente et déclivité"],["m8-linear"]);
+ lmv(LMVZ3,"lmv3-1a",9,"1a",["Geraden","Straight lines","Droites"],["m9-lineq"]);
+ lmv(LMVZ3,"lmv3-1b",9,"1b",["Lineare und nicht lineare Funktionen","Linear and non-linear functions","Fonctions linéaires et non linéaires"],["m8-linear","m9-parabola"]);
+ lmv(LMVZ3,"lmv3-2a",9,"2a",["Ähnliche Figuren","Similar figures","Figures semblables"],["m8-similar","m5-scale"]);
+ lmv(LMVZ3,"lmv3-2b",9,"2b",["Die Streckung","Dilation","L’homothétie"],["lm-streckung","m9-scalearea"]);
+ lmv(LMVZ3,"lmv3-3a",9,"3a",["Potenzen und Wurzeln","Powers and roots","Puissances et racines"],["m9-powerlaws","m9-roots","m8-sci"]);
+ lmv(LMVZ3,"lmv3-3b",9,"3b",["Vom Bild zum Term","From picture to expression","De l’image à l’expression"],["m8-expand","m8-binomial","m8-factor"]);
+ lmv(LMVZ3,"lmv3-4a",9,"4a",["Jahreszins und Marchzins","Annual and pro-rata interest","Intérêt annuel et intérêt au prorata"],["m8-percent2"]);
+ lmv(LMVZ3,"lmv3-5a",9,"5a",["Der Kegel und die Kugel","The cone and the sphere","Le cône et la sphère"],["m9-conesphere"]);
+ lmv(LMVZ3,"lmv3-7a",9,"7a",["Gleichungen und Ungleichungen","Equations and inequalities","Équations et inéquations"],["m9-quadratic","m8-equations"]);
+ lmv(LMVZ3,"lmv3-7b",9,"7b",["Gleichungssysteme","Systems of equations","Systèmes d’équations"],["m9-systems"]);
+ lmv(LMVZ3,"lmv3-8b",9,"8b",["Fibonacci-Folge und Goldener Schnitt","Fibonacci and the golden ratio","Suite de Fibonacci et nombre d’or"],["lm-folgen"]);
+ lmv(LMVZ3,"lmv3-9b",9,"9b",["Kombinatorik","Combinatorics","Combinatoire"],["m9-combinatorics"]);
+ lmv(LMVZ3,"lmv3-9c",9,"9c",["Die Umfrage","The survey","L’enquête"],["m9-relfreq","m7-stats"]);
+const LM1_GAME={id:'lmvz-math1',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ1}};
+const LM2_GAME={id:'lmvz-math2',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ2}};
+const LM3_GAME={id:'lmvz-math3',builtin:true,subject:'math',kind:'math',items:[],gen:{topics:LMVZ3}};
+Object.defineProperty(LM1_GAME,'title',{get:()=>t('lm1_title'),enumerable:true});
+Object.defineProperty(LM2_GAME,'title',{get:()=>t('lm2_title'),enumerable:true});
+Object.defineProperty(LM3_GAME,'title',{get:()=>t('lm3_title'),enumerable:true});
+
 
 /* ================= Konstruieren mit digitalen Werkzeugen =================
    Objektliste: freie Punkte und abgeleitete Objekte. Abgeleitete Objekte
