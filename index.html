@@ -1153,6 +1153,8 @@ T.fr.playAdminNote="Sur l’iPad, les données sont dans Dropbox. Le dossier se 
 T.de.geo_title="Geometrie: Spiegeln und Konstruieren";
 T.en.geo_title="Geometry: reflections and constructions";
 T.fr.geo_title="Géométrie : symétries et constructions";
+T.de.dd7_title="dis donc! 7";T.en.dd7_title="dis donc! 7";T.fr.dd7_title="dis donc! 7";
+T.de.dd8_title="dis donc! 8";T.en.dd8_title="dis donc! 8";T.fr.dd8_title="dis donc! 8";
 T.de.cn3_title="LMVZ Connected 3";T.en.cn3_title="LMVZ Connected 3";T.fr.cn3_title="LMVZ Connected 3";
 T.de.cn4_title="LMVZ Connected 4";T.en.cn4_title="LMVZ Connected 4";T.fr.cn4_title="LMVZ Connected 4";
 T.de.lm1_title="LMVZ Mathematik 1";T.en.lm1_title="LMVZ Mathematik 1";T.fr.lm1_title="LMVZ Mathematik 1";
@@ -1813,7 +1815,7 @@ async function disconnectDbx(){if(!confirm(t('confirmDisconnect')))return;await 
 async function updateSyncStatus(){const el=$('#syncstatus');if(!el||!PLAY_ONLY)return;const n=(await IDB.keys('outbox')).length;el.textContent=n?t('pending',{n}):'';}
 async function loadGames(){const out=[];for(const n of(await S.store.list('games')).filter(n=>n.endsWith('.json'))){try{const g=await S.store.read('games/'+n);if(g&&Array.isArray(g.items))out.push(g);}catch(e){console.warn(n,e);}}
  sammelMappen(out);
- out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME].concat(out);}
+ out.sort((a,b)=>a.title.localeCompare(b.title));return[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME].concat(out);}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -1858,7 +1860,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V124';
+const APPVER='V125';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -1936,7 +1938,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -11972,6 +11974,393 @@ function condItem(lv){const V=[['parler','parler'],['manger','manger'],['finir',
   [X('Stamm plus -ais, -ais, -ait, -ions, -iez, -aient.','Stem plus -ais, -ais, -ait, -ions, -iez, -aient.','Radical + -ais, -ais, -ait, -ions, -iez, -aient.'),full]);
  const it=choiceItem(X('Wie bittest du höflich um ein Glas Wasser?','How do you politely ask for a glass of water?','Comment demander poliment un verre d’eau ?'),'Je voudrais un verre d’eau.',['Je veux un verre d’eau.','J’ai voulu un verre d’eau.']);
  return steps(it,[X('Das Conditionnel macht die Bitte höflich.','The conditional makes the request polite.','Le conditionnel rend la demande polie.'),'Je voudrais …']);}
+/* ================= dis donc! 7 und 8 =================
+   Gebaut aus der Erfassung vom 29.11.2026. Aus dem Lehrmittel stammt,
+   welcher Stoff geprueft wird und welche Loesung richtig ist - die
+   Erfassung nennt beides ausdruecklich. Die Aufgabentexte und die
+   Beispielsaetze sind hier selbst geschrieben: die Uebungen des Verlags
+   gehoeren ihm, und dieses Projekt liegt oeffentlich.
+
+   Erfasst ist je eine Unité, nicht der ganze Band: in dis donc! 7 die
+   Unité 1 (Histoires de sons, Schulmorgen), in dis donc! 8 die Unité 1
+   (Schule und Internat). Mehr gaben die Daten nicht her. */
+const DD7=[],DD8=[];
+function dtop(liste,id,jahr,n,c,gen){
+ const tp={id,y:jahr,a:2,n:n.split('|'),c:c.split('|'),terms:[],fr:true,g:gen};
+ FRG.push(tp);liste.push(id);}
+
+/* ---------- dis donc! 7 ---------- */
+/* Die rueckbezueglichen Verben der Unité, aus den Uebungen der
+   Erfassung: se disputer, se maquiller, s'habiller, s'amuser,
+   se depecher, se raser, se reveiller, se coiffer, se brosser,
+   se lever, se laver, se preparer. */
+const DD7V=[
+ ['se réveiller','aufwachen','to wake up'],['se lever','aufstehen','to get up'],
+ ['se dépêcher','sich beeilen','to hurry'],['se raser','sich rasieren','to shave'],
+ ['se coiffer','sich frisieren','to do one’s hair'],['s’habiller','sich anziehen','to get dressed'],
+ ['se préparer','sich fertig machen','to get ready'],['se laver','sich waschen','to wash'],
+ ['se maquiller','sich schminken','to put on make-up'],['s’amuser','sich amüsieren','to have fun'],
+ ['se disputer','sich streiten','to quarrel'],['se brosser les dents','sich die Zähne putzen','to brush one’s teeth']];
+const DD7RP=['me','te','se','nous','vous','se'];
+/* Der Rumpf ohne «se» bzw. «s’», die Endung nach Person. */
+function dd7Form(inf,i){
+ const rest=inf.replace(/^se /,'').replace(/^s’/,'');
+ const kern=rest.split(' ')[0], schwanz=rest.slice(kern.length);
+ const stamm=kern.slice(0,-2)+['e','es','e','ons','ez','ent'][i];
+ const vokal=/^[aeiouéèêh]/i.test(kern);
+ const r=DD7RP[i];
+ /* me, te, se kuerzen sich vor einem Vokal; nous und vous nie. */
+ const rp=(vokal&&r.length===2)?r[0]+'’':r+' ';
+ return rp+stamm+schwanz;}
+dtop(DD7,'dd7-pron',7,
+ 'Grammatik — Rückbezügliche Verben|Grammar — Reflexive verbs|Grammaire — Verbes pronominaux',
+ 'Rückbezügliche Verben tragen ein zweites Fürwort, das auf dieselbe Person zeigt: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Vor einem Vokal werden me, te und se zu m’, t’ und s’: je m’habille. Nous und vous kürzen sich nie.|'+
+ 'Reflexive verbs carry a second pronoun pointing back to the same person: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Before a vowel me, te and se become m’, t’ and s’: je m’habille. Nous and vous never shorten.|'+
+ 'Les verbes pronominaux portent un second pronom qui renvoie à la même personne : je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Devant une voyelle, me, te et se deviennent m’, t’ et s’ : je m’habille. Nous et vous ne s’élident jamais.',
+ lv=>{
+  const v=pick(DD7V), i=lv===1?pick([0,1,2]):ri(0,5);
+  const p=PRON[i], f=dd7Form(v[0],i), ganz=p+' '+f;
+  if(lv===3&&Math.random()<0.45){
+   const falsch=[p+' '+dd7Form(v[0],(i+1)%6), p+' '+DD7RP[i]+' '+v[0].replace(/^se |^s’/,''),
+    p+' '+dd7Form(v[0],i).replace(/^(me|te|se|nous|vous)\s?’?/,'')];
+   return steps(choiceItem(X('Welche Form ist richtig?','Which form is correct?','Quelle forme est correcte ?')+
+    ' ('+v[0]+', '+p+')',ganz,[...new Set(falsch)].filter(x=>x!==ganz).slice(0,3)),
+    [X('Das Fürwort richtet sich nach der Person.','The pronoun follows the person.','Le pronom suit la personne.'),
+     X('Und das Verb bekommt seine Endung.','And the verb takes its ending.','Et le verbe prend sa terminaison.'),ganz]);}
+  return fillItem(X('Setze ein: ','Fill in: ','Complète : ')+v[0]+' ('+X(v[1],v[2],v[0])+')\n'+p+' ______',
+   f,[],[X('Zuerst das Fürwort: ','First the pronoun: ','D’abord le pronom : ')+DD7RP[i],
+    X('Dann die Endung der -er-Verben.','Then the -er ending.','Puis la terminaison des verbes en -er.'),ganz]);});
+
+/* Welche Endung hoert man? Bei den Verben auf -er sind nur -ons und -ez
+   hoerbar; -e, -es und -ent bleiben stumm. Genau das pruefen die
+   Uebungen «Choisis les verbes qui ont une terminaison prononcée». */
+const DD7ER=['chercher','trouver','oublier','manger','glander','sonner','rester','préparer','parler','écouter'];
+dtop(DD7,'dd7-son',7,
+ 'Grammatik — Hörbare Endungen|Grammar — Endings you hear|Grammaire — Terminaisons prononcées',
+ 'Bei den Verben auf -er hörst du nur zwei Endungen: -ons bei nous und -ez bei vous. Die Formen mit -e, -es und -ent klingen alle gleich, obwohl sie verschieden geschrieben werden. Darum verrät das Ohr allein nicht, ob «il cherche» oder «ils cherchent» gemeint ist.|'+
+ 'With -er verbs you hear only two endings: -ons with nous and -ez with vous. The forms in -e, -es and -ent all sound the same although they are written differently. So the ear alone does not tell you whether “il cherche” or “ils cherchent” is meant.|'+
+ 'Avec les verbes en -er, on n’entend que deux terminaisons : -ons avec nous et -ez avec vous. Les formes en -e, -es et -ent se prononcent toutes pareil bien qu’elles s’écrivent différemment. L’oreille seule ne dit donc pas si c’est « il cherche » ou « ils cherchent ».',
+ lv=>{
+  const hoer=[3,4], stumm=[0,1,2,5];
+  const mach=(i)=>{const v=pick(DD7ER);
+   return PRON[i]+' '+v.slice(0,-2)+['e','es','e','ons','ez','ent'][i];};
+  if(lv===1){
+   const r=mach(pick(hoer)), f=[mach(pick(stumm)),mach(pick(stumm)),mach(pick(stumm))];
+   return steps(choiceItem(X('Bei welcher Form hörst du die Endung?','In which form do you hear the ending?',
+    'Dans quelle forme entends-tu la terminaison ?'),r,[...new Set(f)].slice(0,3)),
+    [X('Nur nous und vous tragen eine hörbare Endung.','Only nous and vous have an audible ending.','Seuls nous et vous ont une terminaison audible.'),
+     X('-ons und -ez hört man, -e, -es und -ent nicht.','-ons and -ez are heard, -e, -es and -ent are not.','On entend -ons et -ez, pas -e, -es ni -ent.')]);}
+  if(lv===2){
+   const v=pick(DD7ER), i=pick(stumm);
+   return steps(choiceItem(X('Hörst du bei «','Do you hear the ending in “','Entends-tu la terminaison dans « ')+
+    PRON[i]+' '+v.slice(0,-2)+['e','es','e','ons','ez','ent'][i]+
+    X('» die Endung?','”?',' » ?'),
+    X('Nein','No','Non'),[X('Ja','Yes','Oui')]),
+    [X('Die Endungen -e, -es und -ent bleiben stumm.','The endings -e, -es and -ent stay silent.','Les terminaisons -e, -es et -ent sont muettes.')]);}
+  const v=pick(DD7ER);
+  return steps(choiceItem(X('«','“','« ')+v.slice(0,-2)+'ent'+X('» ','” ',' » ')+
+   X('– welche Person steht da?','– which person is this?','– quelle personne est-ce ?'),
+   'ils / elles',['il / elle','tu','nous']),
+   [X('Die Endung -ent gehört zur dritten Person Mehrzahl.','The ending -ent belongs to the third person plural.','La terminaison -ent appartient à la 3e personne du pluriel.'),
+    X('Gehört klingt sie wie «il».','To the ear it sounds like “il”.','À l’oreille, elle sonne comme « il ».')]);});
+
+/* ---------- dis donc! 8 ---------- */
+/* Die Verneinung, wie die Uebungen der Unité sie pruefen: ne ... plus,
+   ne ... jamais, ne ... rien, und personne ne ... als Satzgegenstand.
+   Geprueft wird ueber drei Zeiten: Praesens, passé composé und futur
+   proche. Im passé composé und im futur proche klammert die Verneinung
+   nur das gebeugte Verb ein, nicht das Partizip oder die Grundform. */
+const DD8NEG=[['plus','nicht mehr','no longer'],['jamais','nie','never'],['rien','nichts','nothing']];
+const DD8V=[['travailler','arbeiten','to work'],['fumer','rauchen','to smoke'],
+ ['glander','herumlungern','to laze about'],['manger','essen','to eat'],
+ ['regarder','schauen','to watch'],['parler','sprechen','to speak'],['oublier','vergessen','to forget']];
+function dd8Praes(v,i){return v.slice(0,-2)+['e','es','e','ons','ez','ent'][i];}
+function dd8Part(v){return v.slice(0,-2)+'é';}
+const DD8AV=['ai','as','a','avons','avez','ont'];
+const DD8AL=['vais','vas','va','allons','allez','vont'];
+dtop(DD8,'dd8-neg',8,
+ 'Grammatik — Verneinung|Grammar — Negation|Grammaire — La négation',
+ 'Die Verneinung klammert das gebeugte Verb ein: ne ... plus, ne ... jamais, ne ... rien. Vor einem Vokal wird ne zu n’. Im passé composé und im futur proche steht die Klammer um das Hilfsverb, nicht um das Partizip oder die Grundform: je n’ai jamais travaillé, je ne vais plus aller. «Personne» steht als Satzgegenstand vorn und zieht ne nach sich: personne ne comprend.|'+
+ 'Negation brackets the conjugated verb: ne ... plus, ne ... jamais, ne ... rien. Before a vowel ne becomes n’. In the passé composé and the futur proche the bracket goes round the auxiliary, not the participle or the infinitive: je n’ai jamais travaillé, je ne vais plus aller. “Personne” as the subject comes first and pulls ne after it: personne ne comprend.|'+
+ 'La négation encadre le verbe conjugué : ne ... plus, ne ... jamais, ne ... rien. Devant une voyelle, ne devient n’. Au passé composé et au futur proche, l’encadrement porte sur l’auxiliaire, pas sur le participe ni l’infinitif : je n’ai jamais travaillé, je ne vais plus aller. « Personne » sujet se place devant et entraîne ne : personne ne comprend.',
+ lv=>{
+  const v=pick(DD8V), n=pick(DD8NEG), i=ri(0,5), p=PRON[i];
+  const ne=(f)=>/^[aeiouéèêh]/i.test(f)?'n’':'ne ';
+  if(lv===1){
+   const f=dd8Praes(v[0],i), satz=p+' '+ne(f)+f+' '+n[0];
+   return fillItem(X('Verneine mit «','Negate with “','Nie avec « ')+n[0]+
+    X('»: ','”: ',' » : ')+p+' '+f+' ______',
+    ne(f)+f+' '+n[0],[],
+    [X('ne steht vor dem Verb, ','ne goes before the verb, ','ne précède le verbe, ')+n[0]+
+      X(' dahinter.',' after it.',' le suit.'),satz]);}
+  if(lv===2){
+   const f=dd8Part(v[0]), hilf=DD8AV[i];
+   const satz=p+' '+ne(hilf)+hilf+' '+n[0]+' '+f;
+   const falsch=[p+' '+ne(hilf)+hilf+' '+f+' '+n[0], p+' '+ne(f)+f+' '+n[0], elide(p,hilf)+' '+ne(f)+f+' '+n[0]];
+   /* Die Anfuehrungszeichen gehoeren zur Sprache: im Englischen schliesst
+      ein ”, im Franzoesischen ein ». Vorher stand hier immer das
+      franzoesische, auch mitten im englischen Satz. */
+   const zu=X('»','”','»');
+   /* elide macht aus «je ai» ein «j’ai»; in der Frage stand es vorher roh. */
+   return steps(choiceItem(X('Wie heisst «','How does “','Comment dit-on « ')+elide(p,hilf)+' '+f+
+    X('» verneint mit «','” negated with “','» nié avec « ')+n[0]+zu+'?',
+    satz,[...new Set(falsch)].filter(x=>x!==satz).slice(0,3)),
+    [X('Die Klammer umschliesst das Hilfsverb.','The bracket encloses the auxiliary.','L’encadrement entoure l’auxiliaire.'),
+     X('Das Partizip steht hinter der Klammer.','The participle stands after the bracket.','Le participe suit l’encadrement.'),satz]);}
+  if(Math.random()<0.5){
+   const hilf=DD8AL[i], satz=p+' '+ne(hilf)+hilf+' '+n[0]+' '+v[0];
+   return fillItem(X('Setze ins futur proche und verneine mit «','Put into the futur proche and negate with “',
+    'Mets au futur proche et nie avec « ')+n[0]+X('»: ','”: ',' » : ')+p+' ______ ('+v[0]+')',
+    ne(hilf)+hilf+' '+n[0]+' '+v[0],[],
+    [X('Nur aller wird eingeklammert.','Only aller is bracketed.','Seul aller est encadré.'),
+     X('Die Grundform bleibt dahinter.','The infinitive stays behind it.','L’infinitif reste derrière.'),satz]);}
+  const f3=dd8Praes(v[0],2), satz='personne ne '+f3;
+  return steps(choiceItem(X('Wie sagst du «niemand ','How do you say “nobody ','Comment dis-tu « personne ne ')+
+   X(v[1],v[2],v[0])+X('»?','”?',' » ?'),satz,['ne personne '+f3,'personne '+f3,'il ne '+f3+' personne']),
+   [X('«Personne» steht hier als Satzgegenstand vorn.','“Personne” is the subject here and comes first.','« Personne » est ici sujet et se place devant.'),
+    X('Das ne bleibt trotzdem beim Verb.','The ne still stays with the verb.','Le ne reste tout de même avec le verbe.'),satz]);});
+
+/* Possessivbegleiter mit Angleichung an das Nomen, nicht an den
+   Besitzer. Vor einem weiblichen Nomen mit Vokal steht mon, ton, son. */
+const DD8N=[['sac','m','Tasche','bag'],['vélo','m','Velo','bike'],['prof','m','Lehrer','teacher'],
+ ['classe','f','Klasse','class'],['chambre','f','Zimmer','room'],['soeur','f','Schwester','sister'],
+ ['parents','p','Eltern','parents'],['devoirs','p','Hausaufgaben','homework'],['notes','p','Noten','marks'],
+ ['école','fv','Schule','school'],['amie','fv','Freundin','friend']];
+const DD8POS=[['je','mon','ma','mes'],['tu','ton','ta','tes'],['il','son','sa','ses'],
+ ['nous','notre','notre','nos'],['vous','votre','votre','vos'],['ils','leur','leur','leurs']];
+function dd8Poss(pi,genus){const r=DD8POS[pi];
+ if(genus==='p')return r[3];
+ if(genus==='m')return r[1];
+ /* Weibliches Nomen mit Vokal: bei je, tu, il steht die maennliche Form. */
+ if(genus==='fv')return pi<3?r[1]:r[2];
+ return r[2];}
+dtop(DD8,'dd8-poss',8,
+ 'Grammatik — Possessivbegleiter|Grammar — Possessive adjectives|Grammaire — Adjectifs possessifs',
+ 'Der Possessivbegleiter richtet sich nach dem Nomen, das folgt, nicht nach dem Besitzer: son sac heisst sein oder ihr Sack. In der Mehrzahl gilt eine Form für beide Geschlechter: mes, tes, ses, nos, vos, leurs. Vor einem weiblichen Nomen, das mit einem Vokal beginnt, steht mon, ton oder son: mon école.|'+
+ 'The possessive agrees with the noun that follows, not with the owner: son sac means his or her bag. In the plural one form serves both genders: mes, tes, ses, nos, vos, leurs. Before a feminine noun starting with a vowel you use mon, ton or son: mon école.|'+
+ 'L’adjectif possessif s’accorde avec le nom qui suit, pas avec le possesseur : son sac veut dire son sac à lui ou à elle. Au pluriel, une seule forme pour les deux genres : mes, tes, ses, nos, vos, leurs. Devant un nom féminin commençant par une voyelle : mon école.',
+ lv=>{
+  const nn=lv===1?pick(DD8N.filter(x=>x[1]!=='fv')):pick(DD8N);
+  const pi=lv===1?ri(0,2):ri(0,5);
+  const r=dd8Poss(pi,nn[1]), satz=r+' '+nn[0];
+  if(lv===3&&nn[1]==='fv'){
+   return steps(choiceItem(X('Welche Form steht vor «','Which form goes before “','Quelle forme précède « ')+
+    nn[0]+X('» bei ','” for ',' » pour ')+DD8POS[pi][0]+'?',satz,
+    [...new Set([DD8POS[pi][2]+' '+nn[0],DD8POS[pi][3]+' '+nn[0],DD8POS[pi][1]+' '+nn[0]])].filter(x=>x!==satz).slice(0,3)),
+    [X('Das Nomen ist weiblich, beginnt aber mit einem Vokal.','The noun is feminine but starts with a vowel.','Le nom est féminin mais commence par une voyelle.'),
+     X('Dann steht die männliche Form, der Aussprache wegen.','Then the masculine form is used, for the sound.','On prend alors la forme masculine, pour la prononciation.'),satz]);}
+  return fillItem(X('Setze den Possessivbegleiter ein (','Insert the possessive (','Mets l’adjectif possessif (')+
+   DD8POS[pi][0]+'): ______ '+nn[0]+' ('+X(nn[2],nn[3],nn[0])+')',r,[],
+   [X('Nicht der Besitzer entscheidet, sondern das Nomen.','Not the owner decides, but the noun.','Ce n’est pas le possesseur qui décide, mais le nom.'),
+    nn[1]==='p'?X('Das Nomen steht in der Mehrzahl.','The noun is plural.','Le nom est au pluriel.')
+     :X('Das Nomen ist '+(nn[1]==='m'?'männlich':'weiblich')+'.','The noun is '+(nn[1]==='m'?'masculine':'feminine')+'.',
+        'Le nom est '+(nn[1]==='m'?'masculin':'féminin')+'.'),satz]);});
+
+/* Die Laute, die die Unité uebt: die Nasale, die Reihe e / ai / è / é
+   und die Reihe ou / u / eu. Geprueft wird am geschriebenen Wort, weil
+   das Spiel keinen Ton braucht. */
+const DD8NAS=['dans','enfant','temps','maman','chambre','content','pendant','grand',
+ 'bon','maison','pardon','nom','question','mon','non','leçon',
+ 'matin','copain','demain','important','fin','pain','bien','rien'];
+const DD8OHNE=['école','midi','livre','parole','salut','numéro','musique','journée','vélo','classe'];
+dtop(DD8,'dd8-son',8,
+ 'Grammatik — Laute und Schreibung|Grammar — Sounds and spelling|Grammaire — Sons et orthographe',
+ 'Ein Nasal entsteht, wenn auf einen Vokal ein n oder m folgt und keine weitere Silbe mit Vokal: dans, bon, matin. Folgt ein Vokal, ist der Laut kein Nasal mehr: bonne, année. Die Reihe é – è – ai klingt eng verwandt, aber é ist geschlossen, è und ai sind offen. Bei ou – u – eu unterscheidet die Lippenstellung.|'+
+ 'A nasal arises when a vowel is followed by n or m and no further syllable with a vowel: dans, bon, matin. If a vowel follows, the sound is no longer nasal: bonne, année. The series é – è – ai sounds closely related, but é is closed while è and ai are open. In ou – u – eu the lips make the difference.|'+
+ 'Une nasale apparaît quand une voyelle est suivie de n ou m sans autre syllabe à voyelle : dans, bon, matin. Si une voyelle suit, le son n’est plus nasal : bonne, année. La série é – è – ai se ressemble, mais é est fermé, è et ai sont ouverts. Pour ou – u – eu, c’est la position des lèvres qui distingue.',
+ lv=>{
+  if(lv===1){
+   const r=pick(DD8NAS), f=[];
+   while(f.length<3){const x=pick(DD8OHNE); if(f.indexOf(x)<0)f.push(x);}
+   return steps(choiceItem(X('In welchem Wort hörst du einen Nasal?','In which word do you hear a nasal?',
+    'Dans quel mot entends-tu une nasale ?'),r,f),
+    [X('Ein Nasal steht, wo auf den Vokal ein n oder m folgt.','A nasal stands where n or m follows the vowel.',
+      'Une nasale apparaît quand n ou m suit la voyelle.'),
+     X('Folgt danach noch ein Vokal, ist es keiner mehr.','If a vowel follows after it, it is no longer nasal.',
+      'Si une voyelle suit encore, ce n’en est plus une.')]);}
+  if(lv===2){
+   const paare=[['bon','bonne'],['an','année'],['plein','pleine'],['copain','copine'],['matin','matinée']];
+   const p=pick(paare);
+   return steps(choiceItem(X('Welches der beiden Wörter trägt einen Nasal?','Which of the two words has a nasal?',
+    'Lequel des deux mots porte une nasale ?')+' ('+p[0]+' / '+p[1]+')',p[0],[p[1]]),
+    [X('Im zweiten Wort folgt auf das n ein Vokal.','In the second word a vowel follows the n.',
+      'Dans le second mot, une voyelle suit le n.'),
+     X('Damit wird der Nasal aufgelöst.','That dissolves the nasal.','La nasale se défait alors.')]);}
+  const reihen=[
+   [X('Welches Wort hat den geschlossenen Laut é?','Which word has the closed sound é?','Quel mot a le son fermé é ?'),
+    'écouter',['père','mère','frère']],
+   [X('Welches Wort hat den offenen Laut è?','Which word has the open sound è?','Quel mot a le son ouvert è ?'),
+    'mère',['été','école','café']],
+   [X('In welchem Wort hörst du «ou»?','In which word do you hear “ou”?','Dans quel mot entends-tu « ou » ?'),
+    'jour',['jeu','rue','bleu']],
+   [X('In welchem Wort hörst du «eu»?','In which word do you hear “eu”?','Dans quel mot entends-tu « eu » ?'),
+    'deux',['dous','du','doux']]];
+  const r=pick(reihen);
+  return steps(choiceItem(r[0],r[1],r[2]),
+   [X('Sprich die Wörter leise mit.','Say the words quietly to yourself.','Prononce les mots à voix basse.'),
+    X('Bei ou, u und eu entscheidet die Lippenstellung.','With ou, u and eu the lips decide.',
+      'Pour ou, u et eu, ce sont les lèvres qui décident.')]);});
+
+/* ---------- Der Wortschatz der Unité, im Satz ----------
+   Nicht als Vokabelpaar, sondern als Satz: die Erfassung liefert keine
+   Wortliste des Verlags, und eine erfundene Uebersetzung waere
+   schlechter als keine. Gefragt wird, welcher deutsche Satz dasselbe
+   sagt. Die franzoesischen Saetze sind hier geschrieben, die Woerter
+   stammen aus den Texten der erfassten Unité. */
+/* Die Antwortsaetze stehen in allen drei Sprachen: [fr, [de,en,fr],
+   [drei falsche de], [drei falsche en], [drei falsche fr]]. Zuerst
+   waren sie nur deutsch - in der englischen Oberflaeche standen dann
+   deutsche Antworten unter einer englischen Frage. */
+const DD7S=[
+ ['Le réveil sonne à six heures et demie.',
+  ['Der Wecker klingelt um halb sieben.','The alarm clock rings at half past six.','Le réveil sonne à six heures et demie.'],
+  ['Der Wecker klingelt um halb acht.','Die Schule beginnt um halb sieben.','Ich stehe um sechs Uhr auf.'],
+  ['The alarm clock rings at half past seven.','School starts at half past six.','I get up at six o’clock.'],
+  ['Le réveil sonne à sept heures et demie.','L’école commence à six heures et demie.','Je me lève à six heures.']],
+ ['Je me lève et je vais dans la salle de bains.',
+  ['Ich stehe auf und gehe ins Badezimmer.','I get up and go to the bathroom.','Je me lève et je vais dans la salle de bains.'],
+  ['Ich stehe auf und gehe in die Küche.','Ich lege mich hin und lese.','Ich wasche mich im Badezimmer.'],
+  ['I get up and go to the kitchen.','I lie down and read.','I wash in the bathroom.'],
+  ['Je me lève et je vais à la cuisine.','Je me couche et je lis.','Je me lave dans la salle de bains.']],
+ ['Mon frère se rase pendant vingt minutes.',
+  ['Mein Bruder rasiert sich zwanzig Minuten lang.','My brother shaves for twenty minutes.','Mon frère se rase pendant vingt minutes.'],
+  ['Mein Bruder duscht zwanzig Minuten lang.','Meine Schwester schminkt sich.','Mein Bruder schläft noch zwanzig Minuten.'],
+  ['My brother showers for twenty minutes.','My sister puts on make-up.','My brother sleeps another twenty minutes.'],
+  ['Mon frère se douche pendant vingt minutes.','Ma sœur se maquille.','Mon frère dort encore vingt minutes.']],
+ ['Je me brosse les dents avant de partir.',
+  ['Ich putze mir die Zähne, bevor ich gehe.','I brush my teeth before leaving.','Je me brosse les dents avant de partir.'],
+  ['Ich kämme mich, bevor ich gehe.','Ich putze mir die Zähne, wenn ich zurückkomme.','Ich frühstücke, bevor ich gehe.'],
+  ['I comb my hair before leaving.','I brush my teeth when I come back.','I have breakfast before leaving.'],
+  ['Je me coiffe avant de partir.','Je me brosse les dents quand je rentre.','Je prends le petit déjeuner avant de partir.']],
+ ['Nous nous dépêchons parce que le bus arrive.',
+  ['Wir beeilen uns, weil der Bus kommt.','We hurry because the bus is coming.','Nous nous dépêchons parce que le bus arrive.'],
+  ['Wir warten, weil der Bus kommt.','Wir beeilen uns, weil die Schule beginnt.','Wir laufen, weil es regnet.'],
+  ['We wait because the bus is coming.','We hurry because school is starting.','We run because it is raining.'],
+  ['Nous attendons parce que le bus arrive.','Nous nous dépêchons parce que l’école commence.','Nous courons parce qu’il pleut.']],
+ ['Les élèves entrent en classe en silence.',
+  ['Die Schülerinnen und Schüler kommen still ins Klassenzimmer.','The pupils enter the classroom in silence.','Les élèves entrent en classe en silence.'],
+  ['Die Schüler verlassen das Klassenzimmer.','Die Schüler reden laut im Klassenzimmer.','Der Lehrer kommt ins Klassenzimmer.'],
+  ['The pupils leave the classroom.','The pupils talk loudly in the classroom.','The teacher enters the classroom.'],
+  ['Les élèves quittent la classe.','Les élèves parlent fort en classe.','Le prof entre en classe.']],
+ ['J’aime le bruit de la pluie sur le toit.',
+  ['Ich mag das Geräusch des Regens auf dem Dach.','I like the sound of the rain on the roof.','J’aime le bruit de la pluie sur le toit.'],
+  ['Ich mag den Regen nicht.','Ich höre den Wind im Dach.','Ich mag das Geräusch der Vögel am Morgen.'],
+  ['I do not like the rain.','I hear the wind in the roof.','I like the sound of the birds in the morning.'],
+  ['Je n’aime pas la pluie.','J’entends le vent dans le toit.','J’aime le bruit des oiseaux le matin.']],
+ ['Je déteste le son des klaxons.',
+  ['Ich hasse den Klang der Hupen.','I hate the sound of car horns.','Je déteste le son des klaxons.'],
+  ['Ich mag den Klang der Hupen.','Ich hasse den Lärm der Züge.','Ich höre keine Hupen.'],
+  ['I like the sound of car horns.','I hate the noise of trains.','I hear no car horns.'],
+  ['J’aime le son des klaxons.','Je déteste le bruit des trains.','Je n’entends pas de klaxons.']],
+ ['Le matin, je prends le métro pour aller à l’école.',
+  ['Am Morgen nehme ich die Metro zur Schule.','In the morning I take the metro to school.','Le matin, je prends le métro pour aller à l’école.'],
+  ['Am Morgen nehme ich den Bus zur Schule.','Am Abend nehme ich die Metro nach Hause.','Ich gehe zu Fuss zur Schule.'],
+  ['In the morning I take the bus to school.','In the evening I take the metro home.','I walk to school.'],
+  ['Le matin, je prends le bus pour aller à l’école.','Le soir, je prends le métro pour rentrer.','Je vais à l’école à pied.']],
+ ['D’abord je m’habille, ensuite je prends le petit déjeuner.',
+  ['Zuerst ziehe ich mich an, dann frühstücke ich.','First I get dressed, then I have breakfast.','D’abord je m’habille, ensuite je prends le petit déjeuner.'],
+  ['Zuerst frühstücke ich, dann ziehe ich mich an.','Zuerst wasche ich mich, dann gehe ich.','Ich ziehe mich an und gehe sofort.'],
+  ['First I have breakfast, then I get dressed.','First I wash, then I leave.','I get dressed and leave at once.'],
+  ['D’abord je prends le petit déjeuner, ensuite je m’habille.','D’abord je me lave, ensuite je pars.','Je m’habille et je pars tout de suite.']],
+ ['C’est la rentrée et je suis un peu stressé.',
+  ['Es ist Schulanfang und ich bin etwas gestresst.','It is the first day back and I am a bit stressed.','C’est la rentrée et je suis un peu stressé.'],
+  ['Es sind Ferien und ich bin entspannt.','Es ist Schulanfang und ich freue mich.','Ich bin gestresst wegen der Prüfung.'],
+  ['It is the holidays and I am relaxed.','It is the first day back and I am glad.','I am stressed because of the test.'],
+  ['Ce sont les vacances et je suis détendu.','C’est la rentrée et je suis content.','Je suis stressé à cause du test.']],
+ ['Mes parents restent au lit le samedi matin.',
+  ['Meine Eltern bleiben am Samstagmorgen im Bett.','My parents stay in bed on Saturday morning.','Mes parents restent au lit le samedi matin.'],
+  ['Meine Eltern stehen am Samstag früh auf.','Meine Eltern bleiben am Sonntag im Bett.','Ich bleibe am Samstag im Bett.'],
+  ['My parents get up early on Saturday.','My parents stay in bed on Sunday.','I stay in bed on Saturday.'],
+  ['Mes parents se lèvent tôt le samedi.','Mes parents restent au lit le dimanche.','Je reste au lit le samedi.']]];
+const DD8S=[
+ ['Je vis à l’internat depuis trois ans.',
+  ['Ich lebe seit drei Jahren im Internat.','I have lived at boarding school for three years.','Je vis à l’internat depuis trois ans.'],
+  ['Ich lebe seit drei Monaten im Internat.','Ich besuche das Internat seit drei Jahren nicht mehr.','Ich wohne drei Jahre bei meinen Eltern.'],
+  ['I have lived at boarding school for three months.','I have not attended boarding school for three years.','I live with my parents for three years.'],
+  ['Je vis à l’internat depuis trois mois.','Je ne vais plus à l’internat depuis trois ans.','J’habite chez mes parents depuis trois ans.']],
+ ['Les cours commencent à huit heures et finissent à quatre heures.',
+  ['Der Unterricht beginnt um acht und endet um vier.','Lessons start at eight and finish at four.','Les cours commencent à huit heures et finissent à quatre heures.'],
+  ['Der Unterricht beginnt um vier und endet um acht.','Die Schule dauert bis halb fünf.','Der Unterricht beginnt um acht und dauert bis zwölf.'],
+  ['Lessons start at four and finish at eight.','School lasts until half past four.','Lessons start at eight and last until twelve.'],
+  ['Les cours commencent à quatre heures et finissent à huit heures.','L’école dure jusqu’à quatre heures et demie.','Les cours commencent à huit heures et durent jusqu’à midi.']],
+ ['La pause de midi dure trente-cinq minutes.',
+  ['Die Mittagspause dauert fünfunddreissig Minuten.','The lunch break lasts thirty-five minutes.','La pause de midi dure trente-cinq minutes.'],
+  ['Die Mittagspause dauert eine Stunde.','Die Pause am Morgen dauert fünfunddreissig Minuten.','Wir essen um halb eins.'],
+  ['The lunch break lasts an hour.','The morning break lasts thirty-five minutes.','We eat at half past twelve.'],
+  ['La pause de midi dure une heure.','La pause du matin dure trente-cinq minutes.','Nous mangeons à midi et demi.']],
+ ['Je partage ma chambre avec une fille japonaise.',
+  ['Ich teile mein Zimmer mit einem japanischen Mädchen.','I share my room with a Japanese girl.','Je partage ma chambre avec une fille japonaise.'],
+  ['Ich habe ein Zimmer für mich allein.','Ich teile mein Zimmer mit einer Freundin aus China.','Ein japanisches Mädchen wohnt im Nachbarzimmer.'],
+  ['I have a room to myself.','I share my room with a friend from China.','A Japanese girl lives in the next room.'],
+  ['J’ai une chambre pour moi seul.','Je partage ma chambre avec une amie chinoise.','Une fille japonaise habite à côté.']],
+ ['Mes parents ne me manquent plus.',
+  ['Meine Eltern fehlen mir nicht mehr.','I no longer miss my parents.','Mes parents ne me manquent plus.'],
+  ['Meine Eltern fehlen mir sehr.','Ich vermisse meine Eltern manchmal.','Meine Eltern besuchen mich nicht mehr.'],
+  ['I miss my parents very much.','I sometimes miss my parents.','My parents no longer visit me.'],
+  ['Mes parents me manquent beaucoup.','Mes parents me manquent parfois.','Mes parents ne me rendent plus visite.']],
+ ['Personne ne peut choisir sa place en classe.',
+  ['Niemand darf seinen Platz in der Klasse wählen.','Nobody may choose their seat in class.','Personne ne peut choisir sa place en classe.'],
+  ['Jeder darf seinen Platz wählen.','Niemand sitzt gern in der ersten Reihe.','Der Lehrer wählt die Plätze nicht.'],
+  ['Everyone may choose their seat.','Nobody likes sitting in the front row.','The teacher does not choose the seats.'],
+  ['Chacun peut choisir sa place.','Personne n’aime le premier rang.','Le prof ne choisit pas les places.']],
+ ['Je ne fais jamais mes devoirs le soir.',
+  ['Ich mache meine Hausaufgaben nie am Abend.','I never do my homework in the evening.','Je ne fais jamais mes devoirs le soir.'],
+  ['Ich mache meine Hausaufgaben immer am Abend.','Ich mache am Abend nichts.','Ich vergesse meine Hausaufgaben oft.'],
+  ['I always do my homework in the evening.','I do nothing in the evening.','I often forget my homework.'],
+  ['Je fais toujours mes devoirs le soir.','Je ne fais rien le soir.','J’oublie souvent mes devoirs.']],
+ ['À mon avis, les notes ne disent pas tout.',
+  ['Meiner Meinung nach sagen die Noten nicht alles.','In my view marks do not say everything.','À mon avis, les notes ne disent pas tout.'],
+  ['Meiner Meinung nach sind die Noten das Wichtigste.','Ich habe gute Noten.','Die Noten sagen nichts über mich.'],
+  ['In my view marks are the most important thing.','I have good marks.','Marks say nothing about me.'],
+  ['À mon avis, les notes sont le plus important.','J’ai de bonnes notes.','Les notes ne disent rien de moi.']],
+ ['Je ne suis pas d’accord avec toi.',
+  ['Ich bin nicht deiner Meinung.','I do not agree with you.','Je ne suis pas d’accord avec toi.'],
+  ['Ich bin ganz deiner Meinung.','Ich verstehe dich nicht.','Ich habe keine Meinung dazu.'],
+  ['I completely agree with you.','I do not understand you.','I have no opinion on it.'],
+  ['Je suis tout à fait d’accord avec toi.','Je ne te comprends pas.','Je n’ai pas d’avis là-dessus.']],
+ ['Les élèves arrivent plus tôt pour travailler ensemble.',
+  ['Die Schüler kommen früher, um zusammen zu arbeiten.','The pupils arrive earlier to work together.','Les élèves arrivent plus tôt pour travailler ensemble.'],
+  ['Die Schüler kommen später, weil sie müde sind.','Die Schüler arbeiten zu Hause zusammen.','Die Schüler kommen früher, um zu essen.'],
+  ['The pupils arrive later because they are tired.','The pupils work together at home.','The pupils arrive earlier to eat.'],
+  ['Les élèves arrivent plus tard parce qu’ils sont fatigués.','Les élèves travaillent ensemble à la maison.','Les élèves arrivent plus tôt pour manger.']],
+ ['Ses notes sont meilleures que les miennes.',
+  ['Seine Noten sind besser als meine.','His marks are better than mine.','Ses notes sont meilleures que les miennes.'],
+  ['Meine Noten sind besser als seine.','Unsere Noten sind gleich gut.','Seine Noten sind schlechter geworden.'],
+  ['My marks are better than his.','Our marks are equally good.','His marks have got worse.'],
+  ['Mes notes sont meilleures que les siennes.','Nos notes sont aussi bonnes.','Ses notes sont devenues moins bonnes.']],
+ ['Nous n’allons plus manger à la cantine.',
+  ['Wir werden nicht mehr in der Mensa essen.','We are not going to eat in the canteen any more.','Nous n’allons plus manger à la cantine.'],
+  ['Wir essen jetzt immer in der Mensa.','Wir werden nie in der Mensa essen.','Wir gehen heute nicht in die Mensa.'],
+  ['We now always eat in the canteen.','We are never going to eat in the canteen.','We are not going to the canteen today.'],
+  ['Nous mangeons maintenant toujours à la cantine.','Nous n’allons jamais manger à la cantine.','Nous n’allons pas à la cantine aujourd’hui.']]];
+function dd8SatzItem(liste){
+ const s=pick(liste);
+ /* Richtig und falsch in der Sprache der Oberflaeche. */
+ const k=S.lang==='en'?1:(S.lang==='fr'?2:0);
+ const richtig=s[1][k], falsch=[s[2],s[3],s[4]][k];
+ return steps(choiceItem(X('Welcher Satz sagt dasselbe?','Which sentence says the same?','Quelle phrase dit la même chose ?')+
+  '\n«'+s[0]+'»',richtig,falsch.slice(0,3)),
+  [X('Lies den Satz zuerst ganz.','Read the whole sentence first.','Lis d’abord toute la phrase.'),
+   X('Achte auf die kleinen Wörter: Zeit, Verneinung, Reihenfolge.',
+     'Watch the small words: time, negation, order.','Observe les petits mots : temps, négation, ordre.')]);}
+dtop(DD7,'dd7-mots',7,
+ 'Wortschatz — Die Wörter der Unité im Satz|Vocabulary — The unit’s words in a sentence|Vocabulaire — Les mots de l’unité en phrase',
+ 'Die Wörter dieser Unité stehen hier in ganzen Sätzen, nicht als Liste. Erfasst sind der Schulmorgen und die Geräusche: réveil, se lever, se dépêcher, dents, bruit, son, métro, rentrée. Wer den Satz versteht, kennt das Wort da, wo es gebraucht wird.|'+
+ 'This unit’s words appear here in whole sentences, not as a list. The captured material covers the school morning and sounds: réveil, se lever, se dépêcher, dents, bruit, son, métro, rentrée. Understanding the sentence means knowing the word where it is used.|'+
+ 'Les mots de cette unité apparaissent ici dans des phrases entières, pas en liste. La matière couvre le matin à l’école et les sons : réveil, se lever, se dépêcher, dents, bruit, son, métro, rentrée. Comprendre la phrase, c’est connaître le mot là où il sert.',
+ lv=>dd8SatzItem(DD7S));
+dtop(DD8,'dd8-mots',8,
+ 'Wortschatz — Die Wörter der Unité im Satz|Vocabulary — The unit’s words in a sentence|Vocabulaire — Les mots de l’unité en phrase',
+ 'Die Wörter dieser Unité stehen in ganzen Sätzen: Schule und Internat — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Mehrere Sätze tragen zugleich die Verneinung der Unité, du übst also beides auf einmal.|'+
+ 'This unit’s words appear in whole sentences: school and boarding school — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Several sentences also carry the unit’s negation, so you practise both at once.|'+
+ 'Les mots de cette unité apparaissent en phrases entières : l’école et l’internat — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Plusieurs phrases portent aussi la négation de l’unité : tu travailles les deux à la fois.',
+ lv=>dd8SatzItem(DD8S));
+
+const DD7_GAME={id:'disdonc-7',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD7}};
+const DD8_GAME={id:'disdonc-8',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD8}};
+Object.defineProperty(DD7_GAME,'title',{get:()=>t('dd7_title'),enumerable:true});
+Object.defineProperty(DD8_GAME,'title',{get:()=>t('dd8_title'),enumerable:true});
+
 const FRG_GAME={id:'fr-gram',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:FRG.map(x=>x.id)}};
 Object.defineProperty(FRG_GAME,'title',{get:()=>t('frg_title'),enumerable:true});
 
