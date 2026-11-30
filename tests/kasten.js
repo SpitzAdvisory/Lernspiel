@@ -180,6 +180,44 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   JSON.stringify(r.formen));
  pruef('keine Seitenfehler',seitenfehler.length===0,seitenfehler.slice(0,3).join(' | '));
 
+ /* ---- Die Rechnung am Rand ist als Rechnung erkennbar und von der
+        Gleichung wie von den Kaestchen sichtbar getrennt. ---- */
+ {
+  await pg.evaluate(()=>{
+   stiftGeraetSet('ja');S.lang='de';
+   const R={id:'t',players:[TEST_PLAYER],game:MATH_GAME,mode:'play',diff:'medium',adaptive:false,
+    started:new Date(),pool:[],used:new Set(),answers:[],score:[0],streak:[0],best:[0],lives:3,
+    level:2,up:0,down:0,q:0,masteries:{[TEST_PLAYER.id]:{}},timer:null,ended:false,target:12,
+    retry:[],extra:0,gen:true,topics:null,cards:new Set(),sub:null,wcur:{},jokes:[],jokeAt:Infinity};
+   S.run=R;
+   const tp=mtopic('m7-gleichung-kasten');let it=null;
+   for(let n=0;n<40&&!it;n++){const x=genItem(tp,3,{});if(x&&x.gitter)it=x;}
+   const Q=prepare(it,'medium');Q.t0=performance.now();
+   R.cur=Q;R.ended=false;renderQuestion(R,Q);});
+  await pg.waitForTimeout(300);
+  const m=await pg.evaluate(()=>{
+   const n=document.querySelector('.znach');
+   const andere=[...document.querySelectorAll('.zfix')].filter(x=>!x.classList.contains('znach'))[0];
+   const kaesten=[...document.querySelectorAll('.zbox')];
+   if(!n||!andere)return null;
+   const sn=getComputedStyle(n), sa=getComputedStyle(andere);
+   const nr=n.getBoundingClientRect();
+   const rechts=Math.max.apply(null,kaesten.map(k=>k.getBoundingClientRect().right));
+   const g=document.querySelector('.zscroll');
+   const karte=g&&(g.closest('.card')||g.parentElement);
+   return {rand:parseFloat(sn.borderLeftWidth),
+    farbeAnders:sn.color!==sa.color,
+    kleiner:parseFloat(sn.fontSize)<parseFloat(sa.fontSize),
+    abstand:Math.round(nr.left-rechts),
+    rollt:g?g.scrollWidth>g.clientWidth+2:null,
+    drin:karte?nr.right<=karte.getBoundingClientRect().right:null};});
+  pruef('die Rechnung steht hinter einem senkrechten Strich',!!m&&m.rand>=2,m&&m.rand);
+  pruef('sie ist kleiner und anders gefärbt als die Gleichung',!!m&&m.farbeAnders&&m.kleiner);
+  pruef('sie hat Abstand zu den Kästchen',!!m&&m.abstand>=10,m&&m.abstand);
+  pruef('das Gitter passt in die Karte',!!m&&m.rollt===false&&m.drin===true,
+   m&&JSON.stringify([m.rollt,m.drin]));
+ }
+
  /* ---- Ein Gitter wirklich ausfuellen und vom Spiel urteilen lassen.
         Erst das zeigt, dass die Reihenfolge der Kaestchen am Schirm
         dieselbe ist wie die im Gitter. ---- */

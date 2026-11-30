@@ -252,6 +252,17 @@ svg.map circle.tapdot{stroke:#fff;stroke-width:2;vector-effect:non-scaling-strok
 .zgrid{display:inline-grid;gap:2px 0;margin:4px 0 0;justify-items:center;align-items:end}
 .zscroll{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .znach{padding-left:10px;white-space:nowrap}
+/* Die Rechnung am Zeilenende ist keine Fortsetzung der Gleichung,
+   sondern die Anweisung dazu. Sie steht darum hinter einem senkrechten
+   Strich, mit Abstand zu den Kaestchen, kleiner und in gedaempfter
+   Farbe - wie im Heft, wo man sie rechts neben den Rand schreibt. */
+.zcell.zfix.znach{align-self:stretch;justify-self:stretch;display:flex;align-items:center;
+ margin-left:calc(var(--zb)*.26);padding:2px 0 2px calc(var(--zb)*.22);
+ border-left:3px solid var(--grid);color:var(--muted);
+ font:700 calc(var(--zb)*.50)/1.15 ui-monospace,monospace,system-ui;
+ letter-spacing:.04em;
+ /* Eine lange Anweisung bricht um, statt die Karte zu sprengen. */
+ white-space:normal;max-width:calc(var(--zb)*2.8);overflow-wrap:anywhere}
 .zstelle{font:700 calc(var(--zb)*.44)/1 system-ui,sans-serif;letter-spacing:.04em;padding-bottom:3px;align-self:end}
 .zcell{display:flex;align-items:flex-end;justify-content:center}
 /* Das Minuszeichen der Divisionstreppe steht nicht mittig in seiner
@@ -4987,7 +4998,8 @@ function stiftGeraet(){
    faellt das Thema weg; schriftlich addieren und subtrahieren bleibt als
    getipptes Thema (m3-written) erhalten. */
 const STIFTTHEMEN=['m3-stellen','m4-malschriftlich','m4-geteiltschriftlich',
- 'm7-gleichung-kasten','m7-term-kasten'];
+ 'm7-gleichung-kasten','m7-term-kasten',
+ 'm8-bruch-kasten','m8-bruchgleichung-kasten','m8-pythagoras-kasten'];
 function padVisGet(d){try{const v=parseInt(localStorage.getItem('spitz.padvis'),10);if(PADVIS.indexOf(v)>=0)return v;}catch(_){}
  return PADVIS[1];}
 function padVisSet(v){try{localStorage.setItem('spitz.padvis',String(v));}catch(_){}}
@@ -5722,8 +5734,10 @@ function renderQuestion(R,Q){
     const z=feld(zeile.art==='klein',v,zeile.art==='klein'?'ueb':'erg',i,farbeVon(i,zeile));
     if(zeile.erg)ergF.push(z);
     zellen.push(h('div',{class:'zcell',style:'grid-row:'+r+';grid-column:'+(i+2)},z.el));}
+   /* Keine Farbe hier: die Anweisung am Rand soll gedaempft stehen, und
+      eine Farbe an dieser Stelle schlaegt die Regel im Stilblatt. */
    if(zeile.nach)zellen.push(h('div',{class:'zcell zfix znach',
-    style:'grid-row:'+r+';grid-column:'+(N+2)+';color:'+INK},zeile.nach));});
+    style:'grid-row:'+r+';grid-column:'+(N+2)},zeile.nach));});
   let zb=zboxGet();
   /* Mehr Zeilen und Spalten brauchen kleinere Kaestchen - sonst steht die
      Rechnung halb ausserhalb der Karte. */
@@ -10064,6 +10078,179 @@ topic('m7-term-kasten',7,1,
    [X('Suche die grösste Zahl, die in ','Find the largest number that divides ','Cherche le plus grand nombre qui divise ')+p+X(' und in ',' and ',' et ')+q+X(' aufgeht.','.','.'),
     p+' : '+gg+' = '+p1+', '+q+' : '+gg+' = '+q1+'.',
     gg+'('+p1+bu+' + '+q1+bu2+')']);});
+/* ---------- Kaestchen fuer Mathematik 2 ----------
+   Dieselbe Linie wie bei Band 7: das Geruest steht gedruckt da, von Hand
+   geschrieben wird nur, was gerechnet werden muss, und die Rechnung
+   steht abgesetzt am rechten Rand hinter einem senkrechten Strich.
+
+   Neu dabei ist der Bruch. Eine Strichzeile kann mehrere kurze Striche
+   nebeneinander ziehen und dabei Plus und Gleich auf ihrer Hoehe
+   tragen - so steht der Bruchterm wie im Heft und nicht als «3/4». */
+
+/* Ein Bruch belegt eine Spaltengruppe: Zaehler oben, Nenner unten,
+   dazwischen der Strich. Die Gruppe ist so breit wie die laengere der
+   beiden Zahlen. */
+function kgBruchBreite(z,n){return Math.max(String(z).length,String(n).length);}
+function kgRechts(wert,breite,alsKasten){
+ const s=String(wert), out=new Array(breite).fill(null);
+ for(let i=0;i<s.length;i++)out[breite-s.length+i]=alsKasten?+s[i]:s[i];
+ return out;}
+
+/* kgv und ggT fuer die Bruchrechnung. */
+function kgKgv(a,b){return a/gcd(a,b)*b;}
+
+/* ---------- 1b: Brüche addieren und subtrahieren ----------
+   Der Bruch steht als 3/12 in einer Zeile, nicht gestapelt: das Gitter
+   ist ein Ziffernraster, und ein Bruchstrich ueber mehreren
+   Ziffernspalten wird so breit, dass der Term auseinanderfaellt.
+   Zaehler und Nenner bekommen je ihre eigenen Kaestchen. */
+topic('m8-bruch-kasten',8,1,
+ ['Brüche in Kästchen','Fractions in boxes','Fractions en cases'],
+ ['Zähler und Nenner kommen je in eigene Kästchen, der Bruchstrich steht schon da. Zuerst werden die Brüche gleichnamig gemacht, dann gerechnet. Am rechten Rand steht hinter dem senkrechten Strich, was in dieser Zeile zu tun ist. Das Ergebnis ist immer schon gekürzt.',
+  'Numerator and denominator each go into their own boxes; the fraction bar is already there. First make the fractions share a denominator, then calculate. At the right edge, behind the vertical rule, you see what to do in that line. The result is always already in lowest terms.',
+  'Le numérateur et le dénominateur vont chacun dans leurs cases ; la barre de fraction est déjà là. On met d’abord les fractions au même dénominateur, puis on calcule. À droite, derrière le trait vertical, figure ce qu’il faut faire dans cette ligne. Le résultat est toujours déjà irréductible.'],
+ ['fraction','denominator','numerator'],
+ lv=>{
+  const plus=Math.random()<0.6;
+  let b,d,a,c;
+  if(lv===1){ b=d=pick([4,5,6,8,9,10,12]); a=ri(1,b-1); c=ri(1,b-1); }
+  else if(lv===2){ b=pick([2,3,4,5,6]); d=b*ri(2,4); a=ri(1,b-1); c=ri(1,d-1); }
+  else { b=pick([3,4,5,6,7]); d=pick([2,3,4,5,8,9].filter(x=>gcd(x,b)===1)); a=ri(1,b-1); c=ri(1,d-1); }
+  const n=kgKgv(b,d), az=a*(n/b), cz=c*(n/d);
+  const zaehler=plus?az+cz:az-cz;
+  /* Das Ergebnis soll ein echter, gekuerzter Bruch sein: sonst stuende
+     die Kuerzung als weiterer Schritt da, und die Aufgabe waere eine
+     andere als die hier gestellte. */
+  if(zaehler<=0||zaehler===n||gcd(zaehler,n)!==1)
+   return genItem(mtopic('m8-bruch-kasten'),lv);
+  const op=plus?'+':'−';
+  const tun=plus?X('zusammenzählen','add them up','additionner')
+                :X('abziehen','subtract','soustraire');
+  const frage=X('Rechne die Brüche zusammen. Schreibe Zähler und Nenner in die Kästchen.',
+                'Work out the fractions. Write numerator and denominator into the boxes.',
+                'Calcule les fractions. Écris numérateur et dénominateur dans les cases.');
+  const wz=String(Math.max(az,cz,zaehler)).length, wn=String(n).length;
+  const leer=k=>new Array(k).fill(null);
+  const bruchK=(z,nn)=>[].concat(kgRechts(z,wz,true),['/'],kgRechts(nn,wn,true));
+  const bruchP=(z,nn)=>[String(z),'/',String(nn)];
+
+  if(lv===1){
+   const g=kastenGitter([
+    {zellen:[].concat(bruchP(a,b),[op],bruchP(c,d),['='],bruchK(zaehler,n)),
+     nach:tun,erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(zaehler)+String(n),prompt:frage},
+    [X('Die Nenner sind schon gleich: nur die Zähler werden gerechnet.','The denominators already match: only the numerators are calculated.','Les dénominateurs sont déjà égaux : seuls les numérateurs se calculent.'),
+     a+' '+op+' '+c+' = '+zaehler, zaehler+'/'+n]);}
+
+  /* Drei kurze Zeilen statt einer langen - sonst laeuft der Term aus
+     der Karte und muss gerollt werden:
+       a/b + c/d                | gleichnamig auf n
+     = ⬚/⬚ + ⬚/⬚                | zusammenzählen
+     = ⬚/⬚                                            */
+  const g=kastenGitter([
+   {zellen:[null].concat(bruchP(a,b),[op],bruchP(c,d)),
+    nach:X('gleichnamig auf ','same denominator ','même dénominateur ')+n},
+   {zellen:['='].concat(bruchK(az,n),[op],bruchK(cz,n)),nach:tun},
+   {zellen:['='].concat(bruchK(zaehler,n)),erg:true}]);
+  return steps({type:'stellen',gitter:g,answer:String(zaehler)+String(n),prompt:frage},
+   [X('Der gemeinsame Nenner ist das kleinste gemeinsame Vielfache: ','The common denominator is the lowest common multiple: ','Le dénominateur commun est le plus petit multiple commun : ')+n+'.',
+    a+'/'+b+' = '+az+'/'+n+',  '+c+'/'+d+' = '+cz+'/'+n,
+    az+' '+op+' '+cz+' = '+zaehler+',  '+zaehler+'/'+n]);});
+/* ---------- 1c: Gleichungen mit Brüchen ----------
+   Hier steht der Bruch nicht gestapelt, sondern als x/3: die Leiter
+   soll Zeile fuer Zeile dieselbe Gestalt haben wie bei Band 7, und ein
+   gestapelter Bruch nur in der ersten Zeile braeche sie auf. */
+topic('m8-bruchgleichung-kasten',8,1,
+ ['Gleichungen mit Brüchen in Kästchen','Equations with fractions in boxes','Équations avec fractions en cases'],
+ ['Der erste Schritt bei einer Gleichung mit Brüchen ist immer derselbe: mit dem gemeinsamen Nenner multiplizieren, dann sind die Brüche weg. Danach läuft die Leiter wie gewohnt. Am rechten Rand steht hinter dem senkrechten Strich, was mit beiden Seiten geschieht.',
+  'The first step with an equation containing fractions is always the same: multiply by the common denominator and the fractions are gone. After that the ladder runs as usual. At the right edge, behind the vertical rule, you see what happens to both sides.',
+  'Avec une équation à fractions, le premier pas est toujours le même : multiplier par le dénominateur commun et les fractions disparaissent. Ensuite l’échelle se déroule comme d’habitude. À droite, derrière le trait vertical, figure ce qui est fait des deux côtés.'],
+ ['equation','denominator','step'],
+ lv=>{
+  const v=pick(['x','y']);
+  const a=pick(lv===1?[2,3,4]:[2,3,4,5,6]);
+  const c=pick([2,3,4,6,8].filter(z=>z!==a));
+  const m=kgKgv(a,c);
+  const k=m/a;                     /* Beiwert von v nach dem Multiplizieren */
+  /* Zwei Wuensche auf einmal: der gegebene Bruch soll gekuerzt dastehen
+     («2/6» schreibt kein Buch), und die rechte Seite soll eine ganze
+     Zahl sein. Beides zusammen geht nicht immer auf. Darum werden alle
+     Paare (b, x) aufgezaehlt, die die ganze Zahl liefern, und unter
+     ihnen die gekuerzten bevorzugt. */
+  const obergrenze=lv===1?12:20;
+  const paare=[];
+  for(let bb=1;bb<c;bb++){
+   const bmm=bb*(m/c);
+   for(let xx=2;xx<=obergrenze;xx++)if((k*xx+bmm)%m===0)paare.push([bb,xx]);}
+  if(!paare.length)return genItem(mtopic('m8-bruchgleichung-kasten'),lv);
+  const gekuerzt=paare.filter(p=>gcd(p[0],c)===1);
+  const [b,x]=pick(gekuerzt.length?gekuerzt:paare);
+  const bm=b*(m/c);                /* der Summand nach dem Multiplizieren */
+  const links=k*x+bm;              /* die linke Seite nach dem Multiplizieren */
+  const d=links/m;                 /* die gegebene rechte Seite */
+  const br=Math.max(String(links).length,String(k*x).length,String(x).length);
+  const fuell=n=>kgRechts(n,br,true);
+  const frage=X('Löse die Gleichung. Schreibe jede Zeile in die Kästchen.',
+                'Solve the equation. Write each line into the boxes.',
+                'Résous l’équation. Écris chaque ligne dans les cases.');
+  /* Drei Spalten: die linke Seite, das Gleichheitszeichen, die
+     Kaestchen. Die linke Seite zeigt, was aus dem Bruch geworden ist. */
+  const bei=(k===1?'':String(k))+v;
+  const zeilen=[
+   {zellen:[v+'/'+a+' + '+b+'/'+c,'=',String(d)].concat(new Array(br-1).fill(null)),nach:'· '+m},
+   {zellen:[bei+' + '+bm,'='].concat(fuell(links)),nach:'− '+bm},
+   {zellen:[bei,'='].concat(fuell(k*x)),nach:': '+k},
+   {zellen:[v,'='].concat(fuell(x)),erg:true}];
+  /* Ist der Beiwert 1, hiesse die vorletzte Zeile «x = 18 | : 1» und
+     die letzte noch einmal dasselbe. Dann faellt sie weg. */
+  if(k===1){zeilen.splice(2,1);zeilen[2].erg=true;}
+  const g=kastenGitter(zeilen);
+  return steps({type:'stellen',gitter:g,answer:String(x),prompt:frage},
+   [X('Der gemeinsame Nenner ist ','The common denominator is ','Le dénominateur commun est ')+m+
+     X('. Damit wird jede Seite multipliziert.','. Multiply each side by it.','. Multiplie chaque côté par lui.'),
+    bei+' + '+bm+' = '+links+', also '+bei+' = '+(k*x)+'.',
+    v+' = '+x]);});
+
+/* ---------- 2a und 2d: Pythagoras Schritt fuer Schritt ---------- */
+const M2TRIPEL=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],
+ [7,24,25],[20,21,29],[10,24,26],[15,20,25],[9,40,41],[18,24,30],[14,48,50],[30,40,50]];
+topic('m8-pythagoras-kasten',8,1,
+ ['Pythagoras in Kästchen','Pythagoras in boxes','Pythagore en cases'],
+ ['Der Satz des Pythagoras wird Zeile für Zeile gerechnet, nicht in einem Zug: zuerst die beiden Quadrate, dann ihre Summe, dann die Wurzel. Jede Zeile kommt in die Kästchen. Am rechten Rand steht hinter dem senkrechten Strich, was in dieser Zeile gerechnet wird.',
+  'Pythagoras is worked out line by line, not in one go: first the two squares, then their sum, then the root. Every line goes into the boxes. At the right edge, behind the vertical rule, you see what is calculated in that line.',
+  'Le théorème de Pythagore se calcule ligne par ligne, pas d’un seul coup : d’abord les deux carrés, puis leur somme, puis la racine. Chaque ligne va dans les cases. À droite, derrière le trait vertical, figure ce qui se calcule dans cette ligne.'],
+ ['hypotenuse','cathetus','square'],
+ lv=>{
+  const t=pick(lv===1?M2TRIPEL.slice(0,4):M2TRIPEL);
+  const [a,b,c]=t;
+  const gesucht=lv>=3&&Math.random()<0.5?'kathete':'hypotenuse';
+  const br=String(c*c).length;
+  const fuell=n=>kgRechts(n,br,true);
+  if(gesucht==='hypotenuse'){
+   const g=kastenGitter([
+    {zellen:['a²','='].concat(fuell(a*a)),nach:a+' · '+a},
+    {zellen:['b²','='].concat(fuell(b*b)),nach:b+' · '+b},
+    {zellen:['c²','='].concat(fuell(c*c)),nach:'a² + b²'},
+    {zellen:['c','='].concat(fuell(c)),nach:X('Wurzel ziehen','take the root','extraire la racine'),erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(c),
+    prompt:X('Die Katheten sind a = ','The legs are a = ','Les cathètes valent a = ')+a+
+            X(' und b = ',' and b = ',' et b = ')+b+
+            X('. Berechne die Hypotenuse Zeile für Zeile.','. Work out the hypotenuse line by line.','. Calcule l’hypoténuse ligne par ligne.')},
+    [X('Zuerst die beiden Quadrate: ','First the two squares: ','D’abord les deux carrés : ')+a+'² = '+(a*a)+', '+b+'² = '+(b*b)+'.',
+     X('Ihre Summe ist das Quadrat der Hypotenuse: ','Their sum is the square of the hypotenuse: ','Leur somme est le carré de l’hypoténuse : ')+(a*a)+' + '+(b*b)+' = '+(c*c)+'.',
+     'c = '+c]);}
+  const g=kastenGitter([
+   {zellen:['c²','='].concat(fuell(c*c)),nach:c+' · '+c},
+   {zellen:['a²','='].concat(fuell(a*a)),nach:a+' · '+a},
+   {zellen:['b²','='].concat(fuell(b*b)),nach:'c² − a²'},
+   {zellen:['b','='].concat(fuell(b)),nach:X('Wurzel ziehen','take the root','extraire la racine'),erg:true}]);
+  return steps({type:'stellen',gitter:g,answer:String(b),
+   prompt:X('Die Hypotenuse ist c = ','The hypotenuse is c = ','L’hypoténuse vaut c = ')+c+
+           X(', eine Kathete ist a = ',', one leg is a = ',', une cathète vaut a = ')+a+
+           X('. Berechne die andere Kathete Zeile für Zeile.','. Work out the other leg line by line.','. Calcule l’autre cathète ligne par ligne.')},
+   [X('Hier wird abgezogen statt addiert: ','Here you subtract instead of adding: ','Ici on soustrait au lieu d’additionner : ')+(c*c)+' − '+(a*a)+' = '+(b*b)+'.',
+    X('Dann die Wurzel.','Then the root.','Puis la racine.'),
+    'b = '+b]);});
 const LMVZ1=[],LMVZ2=[],LMVZ3=[];
 function lmv(liste,id,jahr,nr,namen,quellen){
  /* Nicht mtopic: das schaut auch in Listen, die weiter unten erst
@@ -10101,12 +10288,12 @@ function lmv(liste,id,jahr,nr,namen,quellen){
  lmv(LMVZ1,"lmv1-8b",7,"8b",["Gleichungen","Equations","Équations"],["m7-gleichung-kasten","m7-equations"]);
  lmv(LMVZ1,"lmv1-9b",7,"9b",["Volumen und Oberflächeninhalt","Volume and surface area","Volume et aire de la surface"],["m6-cuboid"]);
  lmv(LMVZ2,"lmv2-1a",8,"1a",["Brüche","Fractions","Fractions"],["m5-fracequiv","m5-fraccompare","m5-fracsame"]);
- lmv(LMVZ2,"lmv2-1b",8,"1b",["Grundoperationen mit Brüchen","Operations with fractions","Opérations avec les fractions"],["m6-fracadd","m6-fracmult"]);
- lmv(LMVZ2,"lmv2-1c",8,"1c",["Gleichungen, Folgen und Wurzeln","Equations, sequences and roots","Équations, suites et racines"],["m8-equations","lm-folgen","m8-sqrt"]);
- lmv(LMVZ2,"lmv2-2a",8,"2a",["Die Sätze von Thales und Pythagoras","The theorems of Thales and Pythagoras","Les théorèmes de Thalès et de Pythagore"],["lm-thales","m8-pythagoras"]);
+ lmv(LMVZ2,"lmv2-1b",8,"1b",["Grundoperationen mit Brüchen","Operations with fractions","Opérations avec les fractions"],["m8-bruch-kasten","m6-fracadd","m6-fracmult"]);
+ lmv(LMVZ2,"lmv2-1c",8,"1c",["Gleichungen, Folgen und Wurzeln","Equations, sequences and roots","Équations, suites et racines"],["m8-bruchgleichung-kasten","m8-equations","lm-folgen","m8-sqrt"]);
+ lmv(LMVZ2,"lmv2-2a",8,"2a",["Die Sätze von Thales und Pythagoras","The theorems of Thales and Pythagoras","Les théorèmes de Thalès et de Pythagore"],["m8-pythagoras-kasten","lm-thales","m8-pythagoras"]);
  lmv(LMVZ2,"lmv2-2b",8,"2b",["Der Satz des Pythagoras unter der Lupe","Pythagoras up close","Pythagore à la loupe"],["m8-pythagoras"]);
  lmv(LMVZ2,"lmv2-2c",8,"2c",["Pythagoras praktisch","Pythagoras in practice","Pythagore en pratique"],["m8-pythagoras","m8-word"]);
- lmv(LMVZ2,"lmv2-2d",8,"2d",["Anwendungen des Pythagoras","Applications of Pythagoras","Applications de Pythagore"],["m8-pythagoras","m9-pythagoras3d"]);
+ lmv(LMVZ2,"lmv2-2d",8,"2d",["Anwendungen des Pythagoras","Applications of Pythagoras","Applications de Pythagore"],["m8-pythagoras-kasten","m8-pythagoras","m9-pythagoras3d"]);
  lmv(LMVZ2,"lmv2-3a",8,"3a",["Zuordnungen und Abhängigkeiten","Mappings and dependencies","Correspondances et dépendances"],["m7-proptable","m7-graph"]);
  lmv(LMVZ2,"lmv2-3b",8,"3b",["Proportionalität","Proportionality","Proportionnalité"],["m5-proportion","m7-proptable"]);
  lmv(LMVZ2,"lmv2-3c",8,"3c",["Umgekehrte Proportionalität","Inverse proportionality","Proportionnalité inverse"],["m6-inverse"]);
