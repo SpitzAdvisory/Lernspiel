@@ -11,10 +11,17 @@ Der Wortschatz von dis donc! ist die Zusammenstellung des
 Lehrmittelverlags Zürich und steht darum nicht lesbar darin. Er reist
 als `vocabulaire.enc` mit, AES-256-GCM, und wird im Gerät entschlüsselt.
 
-Den Schlüssel hält der Vermittler. Die App fragt einmal je Gerät nach
-dem Kennwort der Familie, holt den Schlüssel über `/wortschatz` und
-legt ihn lokal ab; danach stehen die Themen bei jedem Start bereit.
-Ohne Freischaltung fehlen genau diese Themen, alles andere läuft.
+Den Schlüssel hält der Vermittler. Das Kennwort der Familie wird
+**einmal für die ganze Familie** eingegeben, auf einem beliebigen Gerät:
+die App holt den Schlüssel über `/wortschatz`, legt ihn lokal ab und
+schreibt ihn zusätzlich als `schluessel.json` in die Datenablage. Jedes
+andere Gerät findet ihn beim Start dort, sobald es mit Dropbox verbunden
+ist, und fragt nicht mehr nach. Ohne Freischaltung fehlen genau diese
+Themen, alles andere läuft.
+
+Der Schlüssel steht damit im Klartext im privaten Dropbox-App-Ordner,
+neben den Profilen und Protokollen der Kinder. Geschützt werden muss das
+offene Repository, und dort bleibt der Wortschatz verschlüsselt.
 
 | Datei | Ort | Inhalt |
 |---|---|---|

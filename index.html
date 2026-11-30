@@ -1858,6 +1858,7 @@ async function initPlay(){
  try{await flushOutbox();await loadAll();}
  catch(e){if(!await IDB.get('kv','dbxRefresh'))return viewConnect();toast(t('err',{e:e.message}),true);
   S.profiles=S.profiles||[];S.games=S.games||[];S.logMap=S.logMap||{};computeState();}
+ await wortschatzAusAblage();
  window.addEventListener('online',()=>flushOutbox().then(updateSyncStatus));
  S.lastRefresh=Date.now();viewHome(true);
 }
@@ -12533,7 +12534,30 @@ async function wortschatzFreischalten(wort){
  const liste=await wortschatzEntschluesseln(d.schluessel);
  const n=ddvAnmelden(liste);
  await IDB.set('kv','wortschatzSchluessel',d.schluessel);
+ await schluesselInAblage(d.schluessel);
  return n;}
+
+/* Der Schluessel liegt im Speicher des einzelnen Geraets, und kein Geraet
+   sieht den Speicher eines anderen. Damit das Kennwort nicht auf jedem
+   Telefon, jedem iPad und jedem Rechner neu eingegeben werden muss, legt
+   die Freischaltung ihn zusaetzlich in die Datenablage, an der alle
+   Geraete ohnehin haengen. Was dort steht, oeffnet nur die mitgelieferte
+   `vocabulaire.enc`; das offene Repository bleibt verschluesselt. */
+async function schluesselInAblage(sch){
+ try{if(S.store&&sch)await S.store.write('schluessel.json',{schluessel:sch});}
+ catch(e){console.warn('Schluessel nicht abgelegt',e);}}
+
+async function wortschatzAusAblage(){
+ try{
+  if(await IDB.get('kv','wortschatzSchluessel'))return 0;
+  if(!S.store)return 0;
+  const d=await S.store.read('schluessel.json');
+  const sch=d&&d.schluessel;
+  if(!sch)return 0;
+  const n=ddvAnmelden(await wortschatzEntschluesseln(sch));
+  await IDB.set('kv','wortschatzSchluessel',sch);
+  return n;
+ }catch(e){return 0;}}
 
 async function wortschatzAusSpeicher(){
  try{
