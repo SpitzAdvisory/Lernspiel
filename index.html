@@ -12917,54 +12917,97 @@ dtop(DD7,'dd7-mots',7,
  'This unit’s words appear here in whole sentences, not as a list. The captured material covers the school morning and sounds: réveil, se lever, se dépêcher, dents, bruit, son, métro, rentrée. Understanding the sentence means knowing the word where it is used.|'+
  'Les mots de cette unité apparaissent ici dans des phrases entières, pas en liste. La matière couvre le matin à l’école et les sons : réveil, se lever, se dépêcher, dents, bruit, son, métro, rentrée. Comprendre la phrase, c’est connaître le mot là où il sert.',
  lv=>dd8SatzItem(DD7S));
-/* ---------- Unité 1: die vier Aufgabenformen der Plattform ----------
+/* ---------- dis donc! 7: die Aufgabenformen der Plattform ----------
    Die Erfassung der Plattform fuehrt je Lernziel vier Niveaus und fuenf
-   Aufgabenformen. Vier davon kennt die App als Fragetyp schon: order,
-   input, single, multi. Die Saetze hier sind eigene; der Wortlaut des
-   Verlags bleibt im Repository. Die vier Niveaus der Erfassung liegen
-   auf den drei Stufen der App: * auf 1, ** auf 2, *** und **** auf 3. */
+   Aufgabenformen. Vier davon kennt die Anzeige als Fragetyp schon:
+   order, input, single, multi. Darum vier Bauer, die je ein Datenpaket
+   der Unité lesen, und sechs Pakete.
+
+   Die Saetze sind eigene. Der Wortlaut des Verlags liegt im Repository
+   und nicht hier; tests/wortschatz.js haelt die Grenze.
+
+   Die vier Niveaus der Erfassung liegen auf den drei Stufen der App:
+   * auf 1, ** auf 2, *** und **** auf 3. */
 
 /* Subjekt und Verbform, mit Elision bei «je». */
 function dd7Subj(i,form,subj){
  const s=subj||PRON[i];
  return (s==='je'&&/^[aeiouéèêh]/i.test(form))?'j’'+form:s+' '+form;}
 const DD7AV=['ai','as','a','avons','avez','ont'];
+const DD7ETRE=['suis','es','est','sommes','êtes','sont'];
+const DD7FAIRE=['fais','fais','fait','faisons','faites','font'];
+const DD7ALLER=['vais','vas','va','allons','allez','vont'];
 const DD7SUBJ=[['je','ich','I'],['tu','du','you'],['mon frère','mein Bruder','my brother'],
  ['nous','wir','we'],['vous','ihr','you'],['mes copains','meine Kollegen','my friends']];
+/* Weibliche Subjekte: nur sie zeigen die Angleichung beim passé composé. */
+const DD7SUBJF=[['ma sœur','f',1],['Léa','f',1],['mes copines','f',2]];
+/* Angleichung des Adjektivs: weiblich +e, Mehrzahl +s; endet es schon
+   auf -e, aendert das Weibliche nichts. */
+function ddAdj(base,g,n){
+ const f=/e$/.test(base)?base:base+'e';
+ const s=(g==='f')?f:base;
+ return n===2?s+'s':s;}
+/* Die vier Formen eines Adjektivs, fuer die Ablenker. */
+function ddAdjAlle(base){
+ return [...new Set([ddAdj(base,'m',1),ddAdj(base,'m',2),ddAdj(base,'f',1),ddAdj(base,'f',2)])];}
+/* Die Endung der Verben auf -er nach Person. */
+const DD7ERE=['e','es','e','ons','ez','ent'];
+function ddErForm(inf,i){return inf.slice(0,-2)+DD7ERE[i];}
+/* DD7RP und dd7Form stehen oben bei den rueckbezueglichen Verben. */
 
-/* A. Reihenfolge der Geschichte: d’abord, ensuite, la fin. */
-const DD7FOLGE=[
- ['Le réveil sonne.','Je me lève tout de suite.','Je prends mon petit déjeuner.'],
- ['La cloche sonne.','Les élèves entrent dans la salle de classe.','Le prof commence le cours.'],
- ['Il pleut très fort.','Nous restons dans la salle de classe.','Le soleil revient trop tard.'],
- ['Le métro arrive.','Les élèves montent dans le métro.','Le métro part vers l’école.'],
- ['Je me réveille à six heures.','Je me brosse les dents.','Je pars à l’école.'],
- ['Je cherche ma clé.','Je ne la trouve pas.','J’arrive à l’école en retard.'],
- ['Nous jouons au ballon.','Le ballon casse une fenêtre.','Le prof n’est pas content.'],
- ['Mon frère se douche longtemps.','Je me dépêche dans la salle de bains.','Nous arrivons ensemble à l’arrêt du bus.'],
- ['Papa prépare le petit déjeuner.','Ma sœur se maquille dans la salle de bains.','Tout le monde part à huit heures.'],
- ['J’oublie mon sac à la maison.','Je rentre vite le chercher.','Le prof m’attend devant la porte.'],
- ['Une voiture freine devant l’école.','Il y a un petit accident.','La police arrive après dix minutes.'],
- ['Nous écoutons un bruit bizarre.','Nous cherchons d’où il vient.','C’est le chat du voisin.']];
-const DD7FOLGE4=[
- ['Le réveil sonne à six heures.','Je me lave et je m’habille.','Je mange vite un croissant.','Je cours vers l’arrêt du bus.'],
- ['La cloche sonne à dix heures.','Nous sortons dans la cour.','Il commence à pleuvoir.','Nous rentrons dans la salle de classe.'],
- ['Le prof cherche la clé de la salle.','Il ne la trouve pas.','Nous attendons dix minutes devant la porte.','Le concierge ouvre enfin la porte.'],
- ['Mon amie se dispute avec son frère.','Elle part de la maison fâchée.','Dans le bus, elle s’amuse avec nous.','À l’école, elle ne pense plus à la dispute.']];
-dtop(DD7,'dd7-folge',7,
- 'Unité 1 — Die Geschichte ordnen|Unit 1 — Put the story in order|Unité 1 — Ranger l’histoire',
- 'Eine kleine Geschichte hat drei Teile: zuerst («d’abord»), dann («ensuite») und den Schluss («la fin»). Die Sätze stehen hier durcheinander. Wer die Wörter der Unité kennt — réveil, cloche, récréation, se lever, se dépêcher —, hört, welcher Satz zuerst kommt.|'+
- 'A short story has three parts: first (“d’abord”), then (“ensuite”) and the end (“la fin”). The sentences here are mixed up. Knowing the unit’s words — réveil, cloche, récréation, se lever, se dépêcher — tells you which sentence comes first.|'+
- 'Une petite histoire a trois parties : d’abord, ensuite et la fin. Les phrases sont mélangées. Connaître les mots de l’unité — réveil, cloche, récréation, se lever, se dépêcher — dit quelle phrase vient en premier.',
- lv=>{
-  const g=lv>=3?pick(DD7FOLGE4.concat(DD7FOLGE.slice(5))):(lv===1?pick(DD7FOLGE.slice(0,5)):pick(DD7FOLGE));
-  return steps({type:'order',fr:true,order:g.slice(),
-   prompt:X('Bringe die Sätze in die Reihenfolge der Geschichte:','Put the sentences into the order of the story:','Mets les phrases dans l’ordre de l’histoire :')},
-   [X('Der erste Satz sagt, womit alles anfängt.','The first sentence says how it all starts.','La première phrase dit comment tout commence.'),
-    X('Der letzte Satz ist die Folge davon.','The last sentence is the consequence.','La dernière phrase en est la suite.'),
-    g.join(' ')]);});
+/* A. Die Saetze einer Geschichte ordnen. */
+function ddFolge(p,lv){
+ const g=lv>=3?pick(p.folge4.concat(p.folge3.slice(5)))
+        :(lv===1?pick(p.folge3.slice(0,5)):pick(p.folge3));
+ return steps({type:'order',fr:true,order:g.slice(),
+  prompt:X('Bringe die Sätze in die Reihenfolge der Geschichte:','Put the sentences into the order of the story:','Mets les phrases dans l’ordre de l’histoire :')},
+  [X('Der erste Satz sagt, womit alles anfängt.','The first sentence says how it all starts.','La première phrase dit comment tout commence.'),
+   X('Der letzte Satz ist die Folge davon.','The last sentence is the consequence.','La dernière phrase en est la suite.'),
+   g.join(' ')]);}
 
-/* B. Lueckensatz: die Verbform selbst schreiben. */
+/* Der Luecksatz. Steht «je» vor der Luecke und beginnt die Form mit
+   einem Vokal, elidiert es: «j’______», nicht «je ______». */
+function ddGapSatz(sjName,form,rest){
+ const el=(sjName==='je'&&/^[aeiouéèêh]/i.test(form));
+ return (el?'j’':sjName+' ')+'______'+rest;}
+
+/* B. Die Form selbst schreiben. Jede Unité bringt ihre eigenen Bauer;
+      die Form wird gerechnet, nicht abgelesen. */
+function ddLueck(p,lv){
+ const bauer=lv===1?p.lueck.slice(0,1):p.lueck;
+ const b=pick(bauer);
+ const i=lv===1?pick([0,1,2]):ri(0,5);
+ const a=b(i,lv);
+ const satz=a.satz||ddGapSatz(a.subj,a.antwort,a.rest);
+ const ganz=satz.replace('______',a.antwort);
+ return steps({type:'input',fr:true,answer:a.antwort,accept:a.auch||[ganz],
+  prompt:a.frage+'\n'+satz},a.hinweise.concat([ganz]));}
+
+/* C. Welches Wort passt? Die Form ist ueberall richtig, der Sinn
+      entscheidet - oder umgekehrt die Form, wo der Sinn feststeht. */
+function ddWahl(p,lv){
+ const w=pick(lv===1?p.wahl.slice(0,8):p.wahl);
+ return steps(choiceItem(X('Was passt?','Which fits?','Qu’est-ce qui convient ?')+'\n'+w[0],
+  w[1],w[2].slice(),{fr:true}),
+  [X('Lies den ganzen Satz, nicht nur die Lücke.','Read the whole sentence, not just the gap.','Lis toute la phrase, pas seulement le trou.'),
+   X('Prüfe, was zum Rest des Satzes passt.','Check what fits the rest of the sentence.','Vérifie ce qui va avec le reste de la phrase.'),
+   w[0].replace('______',w[1])]);}
+
+/* D. Zwei von vier Aussagen treffen zu. Auf Stufe 3 stehen sie
+      franzoesisch, sonst in der Sprache der Oberflaeche. */
+function ddAussage(p,lv){
+ const t=pick(p.texte);
+ const k=lv>=3?2:(S.lang==='en'?1:(S.lang==='fr'?2:0));
+ const opt=shuffle(t[1].map(a=>({text:a[k],ok:a[3]===1})));
+ return steps({type:'multi',fr:lv>=3,
+  prompt:X('Lies den Text. Zwei Aussagen treffen zu:','Read the text. Two statements are true:','Lis le texte. Deux affirmations sont justes :')+
+   '\n«'+t[0]+'»',options:opt.map(o=>o.text),correct:opt.map((o,i)=>o.ok?i:-1).filter(i=>i>=0)},
+  [X('Lies den Text zweimal, bevor du wählst.','Read the text twice before choosing.','Lis le texte deux fois avant de choisir.'),
+   X('Zwei Aussagen stehen so nicht im Text.','Two statements are not in the text.','Deux affirmations ne figurent pas dans le texte.'),
+   t[1].filter(a=>a[3]===1).map(a=>a[k]).join(' / ')]);}
+/* ---------- Unité 1: Histoires de sons ----------
+   Grammatik der Unité: die rueckbezueglichen Verben, die Verben auf
+   -er, avoir. */
 const DD7ERS=[
  ['chercher',' ses affaires avant de partir.','seine Sachen suchen','to look for one’s things'],
  ['trouver',' la clé sous le journal.','den Schlüssel finden','to find the key'],
@@ -12977,115 +13020,656 @@ const DD7ERS=[
 const DD7AVS=[[' un test de français cet après-midi.','einen Französischtest haben','to have a French test'],
  [' un nouveau prof.','einen neuen Lehrer haben','to have a new teacher'],
  [' douze ans.','zwölf Jahre alt sein','to be twelve']];
-dtop(DD7,'dd7-lueck',7,
- 'Unité 1 — Die Verbform im Satz|Unit 1 — The verb form in the sentence|Unité 1 — La forme du verbe dans la phrase',
- 'Im Satz fehlt das Verb. Bei den rückbezüglichen Verben gehört das Fürwort dazu: «je me lève», nicht «lève». Bei den Verben auf -er zählt die Endung, auch wenn man sie nicht hört. «avoir» hat eigene Formen: ai, as, a, avons, avez, ont.|'+
- 'The verb is missing from the sentence. With reflexive verbs the pronoun belongs to the answer: “je me lève”, not “lève”. With -er verbs the ending counts even when you cannot hear it. “avoir” has its own forms: ai, as, a, avons, avez, ont.|'+
- 'Le verbe manque dans la phrase. Avec les verbes pronominaux, le pronom fait partie de la réponse : « je me lève », pas « lève ». Avec les verbes en -er, la terminaison compte même si on ne l’entend pas. « avoir » a ses propres formes : ai, as, a, avons, avez, ont.',
- lv=>{
-  const i=lv===1?pick([0,1,2]):ri(0,5);
-  const sj=DD7SUBJ[i], art=lv===1?0:ri(0,2);
-  const zeige=(inf,bed)=>lv>=3?X(bed[0],bed[1],inf):inf;
-  if(art===0){
-   const v=pick(DD7V), f=dd7Form(v[0],i);
-   return steps({type:'input',fr:true,answer:f,accept:[dd7Subj(i,f,sj[0])],
-    prompt:X('Setze das Verb ein — mit dem Fürwort:','Fill in the verb — with its pronoun:','Complète le verbe — avec son pronom :')+
-     ' '+zeige(v[0],[v[1],v[2]])+'\n'+sj[0]+' ______ tous les matins.'},
-    [X('Zuerst das Fürwort der Person: ','First the pronoun of the person: ','D’abord le pronom de la personne : ')+DD7RP[i],
-     X('Dann die Endung der -er-Verben.','Then the -er ending.','Puis la terminaison des verbes en -er.'),
-     dd7Subj(i,f,sj[0])+' tous les matins.']);}
-  if(art===1){
-   const e=pick(DD7ERS), f=e[0].slice(0,-2)+['e','es','e','ons','ez','ent'][i];
-   return steps({type:'input',fr:true,answer:f,accept:[dd7Subj(i,f,sj[0])],
-    prompt:X('Setze das Verb ein:','Fill in the verb:','Complète le verbe :')+' '+zeige(e[0],[e[2],e[3]])+
-     '\n'+sj[0]+' ______'+e[1]},
-    [X('Der Stamm bleibt, die Endung richtet sich nach der Person.','The stem stays, the ending follows the person.','Le radical reste, la terminaison suit la personne.'),
-     X('Hörbar sind nur -ons und -ez.','Only -ons and -ez are audible.','On n’entend que -ons et -ez.'),
-     dd7Subj(i,f,sj[0])+e[1]]);}
-  const a=pick(DD7AVS), f=DD7AV[i];
-  return steps({type:'input',fr:true,answer:f,accept:[dd7Subj(i,f,sj[0])],
-   prompt:X('Setze «avoir» ein:','Fill in “avoir”:','Complète « avoir » :')+'\n'+sj[0]+' ______'+a[0]},
-   [X('«avoir» folgt keiner Regel, die Formen lernt man auswendig.','“avoir” follows no rule, the forms are learnt by heart.','« avoir » ne suit aucune règle, on apprend les formes par cœur.'),
-    'ai, as, a, avons, avez, ont',
-    dd7Subj(i,f,sj[0])+a[0]]);});
-
-/* C. Verbwahl: welches Verb passt in den Satz? */
-const DD7WAHL=[
- ['Dans la salle de bains, je ______ le visage.','me lave',['me coiffe','me dispute','me dépêche']],
- ['À six heures, le réveil sonne et je ______ tout de suite.','me lève',['me rase','me dispute','me maquille']],
- ['Mon frère ______ parce qu’il a une barbe.','se rase',['se maquille','se dépêche','se dispute']],
- ['Ma sœur ______ devant le miroir.','se coiffe',['se dépêche','s’amuse','se lève']],
- ['Nous sommes en retard, alors nous ______.','nous dépêchons',['nous amusons','nous lavons','nous disputons']],
- ['Après le petit déjeuner, je ______ les dents.','me brosse',['me coiffe','me rase','me lave']],
- ['Les deux frères ne sont pas d’accord et ils ______.','se disputent',['s’habillent','se rasent','se coiffent']],
- ['Dans la cour, les élèves ______ avec le ballon.','s’amusent',['se rasent','se maquillent','se lèvent']],
- ['Je ______ vite parce que le bus part dans cinq minutes.','m’habille',['me maquille','me dispute','me rase']],
- ['Avant de partir, nous ______ le sac pour l’école.','préparons',['parlons','restons','oublions']],
- ['Le prof ______ la clé de la salle de classe.','cherche',['mange','sonne','reste']],
- ['Quand il pleut, nous ______ à la maison.','restons',['parlons','oublions','préparons']],
- ['J’______ mon sac dans le bus.','oublie',['prépare','reste','sonne']],
- ['Les élèves ______ un bruit bizarre dans le couloir.','écoutent',['mangent','restent','préparent']],
- ['Cet après-midi, nous ______ un test de français.','avons',['restons','parlons','oublions']],
- ['Tu ______ douze ans, non?','as',['manges','cherches','restes']]];
-dtop(DD7,'dd7-wahl',7,
- 'Unité 1 — Das passende Verb|Unit 1 — The verb that fits|Unité 1 — Le verbe qui convient',
- 'Drei Verben stehen zur Wahl, nur eines passt zum Satz. Die Form ist bei allen richtig; der Sinn entscheidet. «Je me lave le visage» geht, «je me coiffe le visage» nicht.|'+
- 'Three verbs are offered, only one fits the sentence. The form is right in all of them; the meaning decides. “Je me lave le visage” works, “je me coiffe le visage” does not.|'+
- 'Trois verbes sont proposés, un seul convient à la phrase. La forme est correcte partout ; c’est le sens qui décide. « Je me lave le visage » va, « je me coiffe le visage » non.',
- lv=>{
-  const w=pick(lv===1?DD7WAHL.slice(0,8):DD7WAHL);
-  return steps(choiceItem(X('Welches Verb passt?','Which verb fits?','Quel verbe convient ?')+'\n'+w[0],
-   w[1],w[2].slice(),{fr:true}),
-   [X('Lies den ganzen Satz, nicht nur die Lücke.','Read the whole sentence, not just the gap.','Lis toute la phrase, pas seulement le trou.'),
-    X('Frage dich, was die Person wirklich tut.','Ask yourself what the person is really doing.','Demande-toi ce que la personne fait vraiment.'),
-    w[0].replace('______',w[1])]);});
-
-/* D. Aussagenwahl: zwei von vier Aussagen treffen auf den Text zu. */
-const DD7TEXT=[
- ['Le matin, je me lève à six heures. Je n’aime pas arriver en retard, alors je me dépêche. J’arrive à l’école vingt minutes avant la cloche.',
-  [['Er steht um sechs Uhr auf.','He gets up at six.','Il se lève à six heures.',1],
-   ['Er ist vor der Glocke in der Schule.','He is at school before the bell.','Il est à l’école avant la cloche.',1],
-   ['Er kommt oft zu spät.','He is often late.','Il arrive souvent en retard.',0],
-   ['Er nimmt das Tram zur Schule.','He takes the tram to school.','Il prend le tram pour aller à l’école.',0]]],
- ['Le réveil ne sonne pas. Je me réveille à sept heures et demie et je cours dans la salle de bains. Je pars sans petit déjeuner.',
-  [['Der Wecker hat nicht geklingelt.','The alarm did not ring.','Le réveil n’a pas sonné.',1],
-   ['Er geht ohne Frühstück aus dem Haus.','He leaves without breakfast.','Il part sans petit déjeuner.',1],
-   ['Er steht um halb sieben auf.','He gets up at half past six.','Il se lève à six heures et demie.',0],
-   ['Er putzt sich in Ruhe die Zähne.','He brushes his teeth calmly.','Il se brosse les dents tranquillement.',0]]],
- ['À dix heures, nous jouons au ballon dans la cour. Le ballon casse une fenêtre de la salle de classe. Le prof n’est pas content.',
-  [['Sie spielen im Hof Ball.','They play ball in the yard.','Ils jouent au ballon dans la cour.',1],
-   ['Der Ball zerbricht ein Fenster.','The ball breaks a window.','Le ballon casse une fenêtre.',1],
-   ['Der Lehrer lacht über den Unfall.','The teacher laughs about it.','Le prof rit de l’accident.',0],
-   ['Sie spielen im Schulzimmer.','They play in the classroom.','Ils jouent dans la salle de classe.',0]]],
- ['Mon frère se rase pendant vingt minutes. Ma sœur se maquille devant le miroir. Moi, j’attends devant la porte de la salle de bains.',
-  [['Der Bruder rasiert sich lange.','The brother shaves for a long time.','Le frère se rase longtemps.',1],
-   ['Er wartet vor dem Badezimmer.','He waits outside the bathroom.','Il attend devant la salle de bains.',1],
-   ['Die Schwester rasiert sich.','The sister shaves.','La sœur se rase.',0],
-   ['Alle drei sind gleichzeitig im Badezimmer.','All three are in the bathroom at once.','Tous les trois sont dans la salle de bains en même temps.',0]]],
- ['Je cherche ma clé dans tout l’appartement. Je ne la trouve pas. Ma mère la trouve enfin sous le journal.',
-  [['Er sucht den Schlüssel in der ganzen Wohnung.','He looks for the key all over the flat.','Il cherche la clé dans tout l’appartement.',1],
-   ['Die Mutter findet den Schlüssel.','The mother finds the key.','La mère trouve la clé.',1],
-   ['Er findet den Schlüssel selbst.','He finds the key himself.','Il trouve la clé lui-même.',0],
-   ['Der Schlüssel liegt im Bus.','The key is in the bus.','La clé est dans le bus.',0]]],
- ['Il pleut très fort ce matin. Nous restons dans la salle de classe à dix heures. Nous parlons et nous nous amusons quand même.',
-  [['Es regnet stark.','It is raining hard.','Il pleut très fort.',1],
-   ['Sie bleiben um zehn Uhr im Schulzimmer.','They stay in the classroom at ten.','Ils restent dans la salle de classe à dix heures.',1],
-   ['Sie gehen in den Regen hinaus.','They go out into the rain.','Ils sortent sous la pluie.',0],
-   ['Sie spielen draussen Fussball.','They play football outside.','Ils jouent au football dehors.',0]]]];
-dtop(DD7,'dd7-aussage',7,
- 'Unité 1 — Zwei Aussagen treffen zu|Unit 1 — Two statements are true|Unité 1 — Deux affirmations sont justes',
- 'Ein kurzer Bericht aus dem Schulmorgen, danach vier Aussagen. Genau zwei treffen zu. Die beiden falschen klingen plausibel und stehen trotzdem nicht im Text — gelesen werden muss, was dasteht, nicht, was naheliegt.|'+
- 'A short report about a school morning, then four statements. Exactly two are true. The two false ones sound plausible but are not in the text — read what is there, not what seems likely.|'+
- 'Un court récit du matin à l’école, puis quatre affirmations. Deux exactement sont justes. Les deux fausses sonnent plausibles mais ne figurent pas dans le texte : il faut lire ce qui est écrit.',
- lv=>{
-  const t=pick(DD7TEXT);
-  const k=lv>=3?2:(S.lang==='en'?1:(S.lang==='fr'?2:0));
-  const opt=shuffle(t[1].map(a=>({text:a[k],ok:a[3]===1})));
-  return steps({type:'multi',fr:lv>=3,prompt:X('Lies den Text. Zwei Aussagen treffen zu:','Read the text. Two statements are true:','Lis le texte. Deux affirmations sont justes :')+
-    '\n«'+t[0]+'»',options:opt.map(o=>o.text),correct:opt.map((o,i)=>o.ok?i:-1).filter(i=>i>=0)},
-   [X('Lies den Text zweimal, bevor du wählst.','Read the text twice before choosing.','Lis le texte deux fois avant de choisir.'),
-    X('Zwei Aussagen stehen so nicht im Text.','Two statements are not in the text.','Deux affirmations ne figurent pas dans le texte.'),
-    t[1].filter(a=>a[3]===1).map(a=>a[k]).join(' / ')]);});
+const DD7U1={u:1,
+ titel:['Histoires de sons','Histoires de sons','Histoires de sons'],
+ woerter:'réveil, cloche, se lever, se dépêcher, avoir',
+ gram:['die rückbezüglichen Verben, die Verben auf -er und avoir',
+       'reflexive verbs, -er verbs and avoir',
+       'les verbes pronominaux, les verbes en -er et avoir'],
+ folge3:[
+  ['Le réveil sonne.','Je me lève tout de suite.','Je prends mon petit déjeuner.'],
+  ['La cloche sonne.','Les élèves entrent dans la salle de classe.','Le prof commence le cours.'],
+  ['Il pleut très fort.','Nous restons dans la salle de classe.','Le soleil revient trop tard.'],
+  ['Le métro arrive.','Les élèves montent dans le métro.','Le métro part vers l’école.'],
+  ['Je me réveille à six heures.','Je me brosse les dents.','Je pars à l’école.'],
+  ['Je cherche ma clé.','Je ne la trouve pas.','J’arrive à l’école en retard.'],
+  ['Nous jouons au ballon.','Le ballon casse une fenêtre.','Le prof n’est pas content.'],
+  ['Mon frère se douche longtemps.','Je me dépêche dans la salle de bains.','Nous arrivons ensemble à l’arrêt du bus.'],
+  ['Papa prépare le petit déjeuner.','Ma sœur se maquille dans la salle de bains.','Tout le monde part à huit heures.'],
+  ['J’oublie mon sac à la maison.','Je rentre vite le chercher.','Le prof m’attend devant la porte.'],
+  ['Une voiture freine devant l’école.','Il y a un petit accident.','La police arrive après dix minutes.'],
+  ['Nous écoutons un bruit bizarre.','Nous cherchons d’où il vient.','C’est le chat du voisin.']],
+ folge4:[
+  ['Le réveil sonne à six heures.','Je me lave et je m’habille.','Je mange vite un croissant.','Je cours vers l’arrêt du bus.'],
+  ['La cloche sonne à dix heures.','Nous sortons dans la cour.','Il commence à pleuvoir.','Nous rentrons dans la salle de classe.'],
+  ['Le prof cherche la clé de la salle.','Il ne la trouve pas.','Nous attendons dix minutes devant la porte.','Le concierge ouvre enfin la porte.'],
+  ['Mon amie se dispute avec son frère.','Elle part de la maison fâchée.','Dans le bus, elle s’amuse avec nous.','À l’école, elle ne pense plus à la dispute.']],
+ wahl:[
+  ['Dans la salle de bains, je ______ le visage.','me lave',['me coiffe','me dispute','me dépêche']],
+  ['À six heures, le réveil sonne et je ______ tout de suite.','me lève',['me rase','me dispute','me maquille']],
+  ['Mon frère ______ parce qu’il a une barbe.','se rase',['se maquille','se dépêche','se dispute']],
+  ['Ma sœur ______ devant le miroir.','se coiffe',['se dépêche','s’amuse','se lève']],
+  ['Nous sommes en retard, alors nous ______.','nous dépêchons',['nous amusons','nous lavons','nous disputons']],
+  ['Après le petit déjeuner, je ______ les dents.','me brosse',['me coiffe','me rase','me lave']],
+  ['Les deux frères ne sont pas d’accord et ils ______.','se disputent',['s’habillent','se rasent','se coiffent']],
+  ['Dans la cour, les élèves ______ avec le ballon.','s’amusent',['se rasent','se maquillent','se lèvent']],
+  ['Je ______ vite parce que le bus part dans cinq minutes.','m’habille',['me maquille','me dispute','me rase']],
+  ['Avant de partir, nous ______ le sac pour l’école.','préparons',['parlons','restons','oublions']],
+  ['Le prof ______ la clé de la salle de classe.','cherche',['mange','sonne','reste']],
+  ['Quand il pleut, nous ______ à la maison.','restons',['parlons','oublions','préparons']],
+  ['J’______ mon sac dans le bus.','oublie',['prépare','reste','sonne']],
+  ['Les élèves ______ un bruit bizarre dans le couloir.','écoutent',['mangent','restent','préparent']],
+  ['Cet après-midi, nous ______ un test de français.','avons',['restons','parlons','oublions']],
+  ['Tu ______ douze ans, non?','as',['manges','cherches','restes']]],
+ texte:[
+  ['Le matin, je me lève à six heures. Je n’aime pas arriver en retard, alors je me dépêche. J’arrive à l’école vingt minutes avant la cloche.',
+   [['Er steht um sechs Uhr auf.','He gets up at six.','Il se lève à six heures.',1],
+    ['Er ist vor der Glocke in der Schule.','He is at school before the bell.','Il est à l’école avant la cloche.',1],
+    ['Er kommt oft zu spät.','He is often late.','Il arrive souvent en retard.',0],
+    ['Er nimmt das Tram zur Schule.','He takes the tram to school.','Il prend le tram pour aller à l’école.',0]]],
+  ['Le réveil ne sonne pas. Je me réveille à sept heures et demie et je cours dans la salle de bains. Je pars sans petit déjeuner.',
+   [['Der Wecker hat nicht geklingelt.','The alarm did not ring.','Le réveil n’a pas sonné.',1],
+    ['Er geht ohne Frühstück aus dem Haus.','He leaves without breakfast.','Il part sans petit déjeuner.',1],
+    ['Er steht um halb sieben auf.','He gets up at half past six.','Il se lève à six heures et demie.',0],
+    ['Er putzt sich in Ruhe die Zähne.','He brushes his teeth calmly.','Il se brosse les dents tranquillement.',0]]],
+  ['À dix heures, nous jouons au ballon dans la cour. Le ballon casse une fenêtre de la salle de classe. Le prof n’est pas content.',
+   [['Sie spielen im Hof Ball.','They play ball in the yard.','Ils jouent au ballon dans la cour.',1],
+    ['Der Ball zerbricht ein Fenster.','The ball breaks a window.','Le ballon casse une fenêtre.',1],
+    ['Der Lehrer lacht über den Unfall.','The teacher laughs about it.','Le prof rit de l’accident.',0],
+    ['Sie spielen im Schulzimmer.','They play in the classroom.','Ils jouent dans la salle de classe.',0]]],
+  ['Mon frère se rase pendant vingt minutes. Ma sœur se maquille devant le miroir. Moi, j’attends devant la porte de la salle de bains.',
+   [['Der Bruder rasiert sich lange.','The brother shaves for a long time.','Le frère se rase longtemps.',1],
+    ['Er wartet vor dem Badezimmer.','He waits outside the bathroom.','Il attend devant la salle de bains.',1],
+    ['Die Schwester rasiert sich.','The sister shaves.','La sœur se rase.',0],
+    ['Alle drei sind gleichzeitig im Badezimmer.','All three are in the bathroom at once.','Tous les trois sont dans la salle de bains en même temps.',0]]],
+  ['Je cherche ma clé dans tout l’appartement. Je ne la trouve pas. Ma mère la trouve enfin sous le journal.',
+   [['Er sucht den Schlüssel in der ganzen Wohnung.','He looks for the key all over the flat.','Il cherche la clé dans tout l’appartement.',1],
+    ['Die Mutter findet den Schlüssel.','The mother finds the key.','La mère trouve la clé.',1],
+    ['Er findet den Schlüssel selbst.','He finds the key himself.','Il trouve la clé lui-même.',0],
+    ['Der Schlüssel liegt im Bus.','The key is in the bus.','La clé est dans le bus.',0]]],
+  ['Il pleut très fort ce matin. Nous restons dans la salle de classe à dix heures. Nous parlons et nous nous amusons quand même.',
+   [['Es regnet stark.','It is raining hard.','Il pleut très fort.',1],
+    ['Sie bleiben um zehn Uhr im Schulzimmer.','They stay in the classroom at ten.','Ils restent dans la salle de classe à dix heures.',1],
+    ['Sie gehen in den Regen hinaus.','They go out into the rain.','Ils sortent sous la pluie.',0],
+    ['Sie spielen draussen Fussball.','They play football outside.','Ils jouent au football dehors.',0]]]],
+ lueck:[
+  /* rueckbezueglich: das Fuerwort gehoert zur Antwort */
+  (i,lv)=>{const sj=DD7SUBJ[i], v=pick(DD7V), f=dd7Form(v[0],i);
+   return {antwort:f, subj:sj[0], rest:' tous les matins.',
+    frage:X('Setze das Verb ein — mit dem Fürwort:','Fill in the verb — with its pronoun:','Complète le verbe — avec son pronom :')+
+     ' '+(lv>=3?X(v[1],v[2],v[0]):v[0]),
+    hinweise:[X('Zuerst das Fürwort der Person: ','First the pronoun of the person: ','D’abord le pronom de la personne : ')+DD7RP[i],
+     X('Dann die Endung der -er-Verben.','Then the -er ending.','Puis la terminaison des verbes en -er.')]};},
+  /* Verben auf -er */
+  (i,lv)=>{const sj=DD7SUBJ[i], e=pick(DD7ERS), f=ddErForm(e[0],i);
+   return {antwort:f, subj:sj[0], rest:e[1],
+    frage:X('Setze das Verb ein:','Fill in the verb:','Complète le verbe :')+' '+(lv>=3?X(e[2],e[3],e[0]):e[0]),
+    hinweise:[X('Der Stamm bleibt, die Endung richtet sich nach der Person.','The stem stays, the ending follows the person.','Le radical reste, la terminaison suit la personne.'),
+     X('Hörbar sind nur -ons und -ez.','Only -ons and -ez are audible.','On n’entend que -ons et -ez.')]};},
+  /* avoir */
+  (i,lv)=>{const sj=DD7SUBJ[i], a=pick(DD7AVS), f=DD7AV[i];
+   return {antwort:f, subj:sj[0], rest:a[0],
+    frage:X('Setze «avoir» ein:','Fill in “avoir”:','Complète « avoir » :'),
+    hinweise:[X('«avoir» folgt keiner Regel, die Formen lernt man auswendig.','“avoir” follows no rule, the forms are learnt by heart.','« avoir » ne suit aucune règle, on apprend les formes par cœur.'),
+     'ai, as, a, avons, avez, ont']};}]};
+/* ---------- Unité 2: Amis pour la vie ----------
+   Grammatik der Unité: das Adjektiv, être, faire. */
+const DD7U2ADJ=[['amusant','lustig','entertaining'],['grand','gross','tall'],['petit','klein','small'],
+ ['intelligent','intelligent','clever'],['content','zufrieden','pleased'],['fort','stark','strong'],
+ ['patient','geduldig','patient'],['méchant','böse','mean'],['fatigué','müde','tired'],
+ ['drôle','witzig','funny'],['calme','ruhig','calm'],['sympathique','sympathisch','likeable'],
+ ['agréable','angenehm','pleasant'],['timide','schüchtern','shy']];
+const DD7U2N=[['mon copain','m',1],['ma copine','f',1],['mes copains','m',2],['mes copines','f',2],
+ ['le film','m',1],['la classe','f',1],['les garçons','m',2],['les filles','f',2]];
+const DD7U2ETRE=[[' dans la même classe.','in derselben Klasse sein','to be in the same class'],
+ [' amis depuis deux ans.','seit zwei Jahren Freunde sein','to be friends for two years'],
+ [' très fatigué le soir.','abends sehr müde sein','to be very tired in the evening']];
+const DD7U2FAIRE=[[' du sport le mercredi.','am Mittwoch Sport machen','to do sport on Wednesdays'],
+ [' les devoirs ensemble.','die Aufgaben zusammen machen','to do homework together'],
+ [' une fête samedi soir.','am Samstagabend ein Fest machen','to throw a party on Saturday']];
+const DD7U2={u:2,
+ titel:['Amis pour la vie','Amis pour la vie','Amis pour la vie'],
+ woerter:'le copain, la copine, être, faire, gentil',
+ gram:['das Adjektiv, être und faire','the adjective, être and faire','l’adjectif, être et faire'],
+ folge3:[
+  ['Je rencontre Léa devant l’école.','Nous parlons de notre week-end.','Nous allons ensemble au cours de maths.'],
+  ['Mon copain est triste.','Je lui demande pourquoi.','Il me raconte toute l’histoire.'],
+  ['Nous faisons un match de football.','Mon équipe perd trois à un.','Mes copains sont quand même contents.'],
+  ['Léa est nouvelle dans la classe.','Je lui montre l’école.','À midi, nous mangeons ensemble.'],
+  ['Nous faisons les devoirs chez moi.','Ma mère apporte du jus de pomme.','Nous finissons à cinq heures.'],
+  ['Tom oublie son livre.','Je lui prête mon livre.','Il me dit merci.'],
+  ['Nous sommes dix amis dans la cour.','Nous faisons deux équipes.','Le match commence tout de suite.'],
+  ['Ma copine est malade.','Je lui envoie un message.','Elle me répond le soir.'],
+  ['Tom et Léa sont fâchés.','Ils ne parlent pas pendant deux jours.','Le mercredi, ils sont de nouveau amis.'],
+  ['Nous faisons une fête chez Léa.','Tout le monde apporte quelque chose.','La fête finit à dix heures.'],
+  ['Je cherche un copain pour le projet.','Tom est d’accord tout de suite.','Nous faisons le projet ensemble.'],
+  ['Mes copains sont très drôles.','Ils racontent des histoires pendant une heure.','Je ris beaucoup.']],
+ folge4:[
+  ['Léa arrive en retard au cours.','Le prof n’est pas content.','Léa explique qu’elle est malade.','Le prof est gentil avec elle.'],
+  ['Nous faisons un projet sur l’amitié.','Chacun écrit un petit texte.','Nous faisons une grande affiche.','La classe est très fière.'],
+  ['Tom est nouveau dans l’école.','Personne ne parle avec lui.','Je lui propose de jouer au football.','Maintenant, nous sommes amis.'],
+  ['Mes parents sont sévères le soir.','Je ne peux pas sortir après huit heures.','Mes copains sont déjà au parc.','Je leur écris un long message.']],
+ wahl:[
+  ['Mes copines sont très ______.','intelligentes',['intelligent','intelligente','intelligents']],
+  ['Mon copain est ______.','content',['contente','contents','contentes']],
+  ['Mes deux copains sont ______.','amusants',['amusant','amusante','amusantes']],
+  ['Ma copine est ______ avec moi.','patiente',['patient','patients','patientes']],
+  ['Nous ______ dans la même classe.','sommes',['êtes','sont','suis']],
+  ['Tu ______ mon meilleur ami.','es',['est','suis','êtes']],
+  ['Léa et Tom ______ fâchés.','sont',['est','sommes','êtes']],
+  ['Je ______ du sport le mercredi.','fais',['fait','faisons','font']],
+  ['Vous ______ les devoirs ensemble?','faites',['faisons','font','fais']],
+  ['Mes copains ______ une fête samedi.','font',['fait','faisons','faites']],
+  ['Nous ______ un match après l’école.','faisons',['faites','font','fais']],
+  ['Mon frère et ma sœur sont ______.','forts',['fort','forte','fortes']],
+  ['Les filles de ma classe sont ______.','grandes',['grand','grande','grands']],
+  ['Tu ______ gentil avec les nouveaux.','es',['est','suis','sont']],
+  ['Ma copine est ______ devant la classe.','timide',['timides','sympathiques','agréables']],
+  ['Mes copains ne ______ rien le dimanche.','font',['fait','faites','faisons']]],
+ texte:[
+  ['Léa est nouvelle dans ma classe. Elle est très gentille, mais elle ne parle pas beaucoup. À midi, nous mangeons ensemble et elle me raconte son ancienne école.',
+   [['Léa ist neu in der Klasse.','Léa is new in the class.','Léa est nouvelle dans la classe.',1],
+    ['Sie essen zusammen zu Mittag.','They eat lunch together.','Ils mangent ensemble à midi.',1],
+    ['Léa redet sehr viel.','Léa talks a lot.','Léa parle beaucoup.',0],
+    ['Léa ist seit zwei Jahren in der Klasse.','Léa has been in the class for two years.','Léa est dans la classe depuis deux ans.',0]]],
+  ['Tom et moi, nous faisons du sport le mercredi. Il est plus rapide que moi, mais je suis plus fort. Après le sport, nous sommes toujours fatigués et contents.',
+   [['Sie machen am Mittwoch Sport.','They do sport on Wednesdays.','Ils font du sport le mercredi.',1],
+    ['Tom ist schneller als er.','Tom is faster than him.','Tom est plus rapide que lui.',1],
+    ['Er ist schneller als Tom.','He is faster than Tom.','Il est plus rapide que Tom.',0],
+    ['Nach dem Sport sind sie wütend.','After sport they are angry.','Après le sport, ils sont fâchés.',0]]],
+  ['Ma copine est malade depuis lundi. Je lui envoie un message chaque soir. Aujourd’hui, elle me répond enfin: elle revient demain à l’école.',
+   [['Die Kollegin ist seit Montag krank.','His friend has been ill since Monday.','Sa copine est malade depuis lundi.',1],
+    ['Sie kommt morgen zurück.','She comes back tomorrow.','Elle revient demain.',1],
+    ['Die Kollegin antwortet nie.','His friend never answers.','Sa copine ne répond jamais.',0],
+    ['Er besucht sie jeden Abend.','He visits her every evening.','Il lui rend visite chaque soir.',0]]],
+  ['Dans ma classe, nous sommes vingt-quatre élèves. Les filles sont souvent plus calmes, les garçons plus bruyants. Le prof dit que nous sommes une classe difficile, mais drôle.',
+   [['Die Klasse hat vierundzwanzig Schüler.','The class has twenty-four pupils.','La classe a vingt-quatre élèves.',1],
+    ['Der Lehrer findet die Klasse schwierig.','The teacher finds the class difficult.','Le prof trouve la classe difficile.',1],
+    ['Die Buben sind ruhiger als die Mädchen.','The boys are calmer than the girls.','Les garçons sont plus calmes que les filles.',0],
+    ['Der Lehrer findet die Klasse langweilig.','The teacher finds the class boring.','Le prof trouve la classe ennuyeuse.',0]]],
+  ['Tom est fâché contre moi. Je ne sais pas pourquoi. Le mercredi, il vient quand même au football et nous faisons la même équipe. Le soir, nous sommes de nouveau amis.',
+   [['Tom ist wütend auf ihn.','Tom is angry with him.','Tom est fâché contre lui.',1],
+    ['Am Abend sind sie wieder Freunde.','In the evening they are friends again.','Le soir, ils sont de nouveau amis.',1],
+    ['Tom kommt nicht zum Fussball.','Tom does not come to football.','Tom ne vient pas au football.',0],
+    ['Er weiss genau, warum Tom wütend ist.','He knows exactly why Tom is angry.','Il sait exactement pourquoi Tom est fâché.',0]]]],
+ lueck:[
+  /* das Adjektiv angleichen */
+  (i,lv)=>{const n=pick(DD7U2N), a=pick(DD7U2ADJ), f=ddAdj(a[0],n[1],n[2]);
+   return {antwort:f, satz:n[0]+(n[2]===2?' sont ':' est ')+'______.',
+    frage:X('Setze das Adjektiv in der richtigen Form ein:','Insert the adjective in the right form:','Mets l’adjectif à la forme correcte :')+
+     ' '+(lv>=3?X(a[1],a[2],a[0]):a[0]),
+    hinweise:[X('Weiblich +e, Mehrzahl +s.','Feminine +e, plural +s.','Féminin +e, pluriel +s.'),
+     X('Endet das Adjektiv schon auf -e, ändert das Weibliche nichts.','If it already ends in -e, the feminine does not change.','S’il finit déjà par -e, le féminin ne change pas.')]};},
+  /* être */
+  (i,lv)=>{const sj=DD7SUBJ[i], e=pick(DD7U2ETRE), f=DD7ETRE[i];
+   return {antwort:f, subj:sj[0], rest:e[0],
+    frage:X('Setze «être» ein:','Fill in “être”:','Complète « être » :'),
+    hinweise:[X('«être» hat eigene Formen.','“être” has its own forms.','« être » a ses propres formes.'),
+     'suis, es, est, sommes, êtes, sont']};},
+  /* faire */
+  (i,lv)=>{const sj=DD7SUBJ[i], e=pick(DD7U2FAIRE), f=DD7FAIRE[i];
+   return {antwort:f, subj:sj[0], rest:e[0],
+    frage:X('Setze «faire» ein:','Fill in “faire”:','Complète « faire » :'),
+    hinweise:[X('«faire» hat eigene Formen.','“faire” has its own forms.','« faire » a ses propres formes.'),
+     'fais, fais, fait, faisons, faites, font']};}]};
+/* ---------- Unité 3: 3, 2, 1… feu! ----------
+   Grammatik der Unité: die Praepositionen à und de mit dem Artikel,
+   das futur proche, aller. */
+const DD7U3PREP=[
+ ['à','le stade','au stade'],['à','les vestiaires','aux vestiaires'],['à','la piscine','à la piscine'],
+ ['à','l’entraînement','à l’entraînement'],['de','le match','du match'],['de','les copains','des copains'],
+ ['de','la course','de la course'],['de','l’équipe','de l’équipe'],['à','le parc','au parc'],
+ ['de','le terrain','du terrain'],['à','les jeux','aux jeux'],['de','la finale','de la finale']];
+const DD7U3INF=[['gagner',' la course','das Rennen gewinnen','to win the race'],
+ ['perdre',' le match','das Spiel verlieren','to lose the match'],
+ ['courir',' mille mètres','tausend Meter laufen','to run a thousand metres'],
+ ['nager',' dans la piscine','im Schwimmbad schwimmen','to swim in the pool'],
+ ['regarder',' la finale','das Finale schauen','to watch the final'],
+ ['commencer',' l’entraînement','das Training beginnen','to start training']];
+const DD7U3ZIEL=[[' au stade.','ins Stadion gehen','to go to the stadium'],
+ [' à la piscine le samedi.','am Samstag ins Schwimmbad gehen','to go to the pool on Saturdays'],
+ [' aux vestiaires après le match.','nach dem Spiel in die Garderobe gehen','to go to the changing room after the match']];
+const DD7U3={u:3,
+ titel:['3, 2, 1… feu!','3, 2, 1… feu!','3, 2, 1… feu!'],
+ woerter:'le stade, la course, gagner, aller, au, du',
+ gram:['à und de mit dem Artikel, das futur proche und aller',
+       'à and de with the article, the futur proche and aller',
+       'à et de avec l’article, le futur proche et aller'],
+ folge3:[
+  ['Nous arrivons au stade.','Nous allons aux vestiaires.','Le match commence à deux heures.'],
+  ['Le départ de la course est à dix heures.','Je cours mille mètres.','J’arrive deuxième.'],
+  ['Il fait très chaud.','Nous allons à la piscine.','Nous nageons pendant deux heures.'],
+  ['L’entraîneur siffle.','Les joueurs entrent sur le terrain.','Le premier but tombe tout de suite.'],
+  ['Je vais acheter des billets.','Mon frère va venir avec moi.','Nous allons voir la finale ensemble.'],
+  ['Mon équipe perd le premier match.','Nous allons gagner le deuxième.','À la fin, nous sommes troisièmes.'],
+  ['Tom oublie ses chaussures de sport.','Je lui prête mes chaussures.','Il peut courir avec moi.'],
+  ['La pluie arrive pendant le match.','Le terrain devient très glissant.','L’arbitre arrête la partie.'],
+  ['Nous allons faire une course dans le parc.','Léa part trop vite.','À la fin, elle est très fatiguée.'],
+  ['Le bus de l’équipe part à sept heures.','Nous dormons presque tous dans le bus.','Nous arrivons au stade à neuf heures.'],
+  ['Je vais m’entraîner trois fois par semaine.','Mes temps deviennent meilleurs.','Je vais participer à la finale.'],
+  ['L’équipe des filles joue à midi.','Elles gagnent quatre à zéro.','Elles vont jouer la finale samedi.']],
+ folge4:[
+  ['Nous allons partir à six heures du matin.','Le voyage au stade dure deux heures.','Nous allons manger dans le bus.','Le match va commencer à neuf heures.'],
+  ['Je m’inscris à la course du village.','Je vais m’entraîner tous les soirs.','Le jour de la course, il pleut très fort.','Je finis quand même la course.'],
+  ['L’arbitre arrive en retard.','Les deux équipes attendent sur le terrain.','Le match commence avec vingt minutes de retard.','Personne n’est content.'],
+  ['Tom va nager cent mètres.','Il part très vite.','À la fin, il n’a plus de forces.','Il arrive quand même troisième.']],
+ wahl:[
+  ['Nous allons ______ pour le match.','au stade',['à le stade','aux stade','du stade']],
+  ['Après le sport, je vais ______.','aux vestiaires',['à les vestiaires','au vestiaires','des vestiaires']],
+  ['Le samedi, nous allons ______.','à la piscine',['à le piscine','au piscine','aux piscine']],
+  ['Je parle ______ avec mon frère.','du match',['de le match','des match','au match']],
+  ['Le capitaine ______ est mon copain.','de l’équipe',['du équipe','de la équipe','aux équipe']],
+  ['Demain, je ______ courir mille mètres.','vais',['va','allons','vont']],
+  ['Tu ______ gagner cette course.','vas',['va','vais','allez']],
+  ['Mes copains ______ regarder la finale.','vont',['va','allons','allez']],
+  ['Nous ______ commencer l’entraînement à cinq heures.','allons',['allez','vont','vais']],
+  ['Vous ______ nager dans la piscine?','allez',['allons','vont','vas']],
+  ['Mon frère ______ au stade tous les mercredis.','va',['vais','vas','vont']],
+  ['Je viens ______ et je suis tout mouillé.','de la piscine',['du piscine','de le piscine','aux piscine']],
+  ['L’entraîneur parle ______ avant le match.','aux joueurs',['à les joueurs','au joueurs','des joueurs']],
+  ['Nous rentrons ______ à six heures.','du terrain',['de le terrain','des terrain','au terrain']],
+  ['Ce soir, nous ne ______ pas perdre.','allons',['allez','vont','vais']],
+  ['Léa ______ participer à la finale.','va',['vais','vas','allons']]],
+ texte:[
+  ['Samedi, nous allons jouer la finale au stade du village. L’entraîneur dit que nous allons gagner. Moi, je ne suis pas si sûr: l’autre équipe est très forte.',
+   [['Das Finale ist am Samstag.','The final is on Saturday.','La finale est samedi.',1],
+    ['Der Trainer glaubt an den Sieg.','The coach believes they will win.','L’entraîneur croit à la victoire.',1],
+    ['Er ist sicher, dass sie gewinnen.','He is sure they will win.','Il est sûr qu’ils vont gagner.',0],
+    ['Die andere Mannschaft ist schwach.','The other team is weak.','L’autre équipe est faible.',0]]],
+  ['Le départ de la course est à dix heures. Je cours mille mètres sans m’arrêter. J’arrive deuxième et je suis très content de mon temps.',
+   [['Das Rennen startet um zehn Uhr.','The race starts at ten.','La course part à dix heures.',1],
+    ['Er wird Zweiter.','He comes second.','Il arrive deuxième.',1],
+    ['Er bleibt zweimal stehen.','He stops twice.','Il s’arrête deux fois.',0],
+    ['Er ist mit seiner Zeit unzufrieden.','He is unhappy with his time.','Il n’est pas content de son temps.',0]]],
+  ['Le bus de l’équipe part à sept heures du matin. Le voyage au stade dure deux heures et presque tous dorment dans le bus. Nous allons manger juste avant le match.',
+   [['Der Bus fährt um sieben Uhr ab.','The bus leaves at seven.','Le bus part à sept heures.',1],
+    ['Die Fahrt dauert zwei Stunden.','The trip takes two hours.','Le voyage dure deux heures.',1],
+    ['Alle bleiben im Bus wach.','Everybody stays awake.','Tout le monde reste éveillé.',0],
+    ['Sie essen nach dem Spiel.','They eat after the match.','Ils mangent après le match.',0]]],
+  ['La pluie arrive pendant le match. Le terrain devient très glissant et deux joueurs tombent. L’arbitre arrête la partie après vingt minutes.',
+   [['Es beginnt während des Spiels zu regnen.','It starts raining during the match.','La pluie arrive pendant le match.',1],
+    ['Der Schiedsrichter bricht das Spiel ab.','The referee stops the match.','L’arbitre arrête la partie.',1],
+    ['Das Spiel geht bis zum Schluss.','The match goes to the end.','Le match va jusqu’à la fin.',0],
+    ['Der Platz bleibt trocken.','The pitch stays dry.','Le terrain reste sec.',0]]],
+  ['Je vais m’entraîner trois fois par semaine. Mes temps deviennent meilleurs chaque mois. L’entraîneur dit que je vais participer à la finale du canton.',
+   [['Er trainiert dreimal pro Woche.','He trains three times a week.','Il s’entraîne trois fois par semaine.',1],
+    ['Seine Zeiten werden besser.','His times are getting better.','Ses temps deviennent meilleurs.',1],
+    ['Er trainiert jeden Tag.','He trains every day.','Il s’entraîne tous les jours.',0],
+    ['Der Trainer verbietet ihm das Finale.','The coach keeps him out of the final.','L’entraîneur lui interdit la finale.',0]]]],
+ lueck:[
+  /* à und de mit dem Artikel */
+  (i,lv)=>{const c=pick(DD7U3PREP);
+   return {antwort:c[2], satz:c[0]+' + '+c[1]+' = ______',
+    frage:X('Verbinde richtig:','Join correctly:','Relie correctement :'),
+    hinweise:[X('Nur le und les verschmelzen, la und l’ nicht.','Only le and les merge; la and l’ do not.','Seuls le et les se contractent.'),
+     'à + le = au, à + les = aux, de + le = du, de + les = des']};},
+  /* futur proche: aller + Grundform */
+  (i,lv)=>{const sj=DD7SUBJ[i], v=pick(DD7U3INF), f=DD7ALLER[i]+' '+v[0];
+   return {antwort:f, subj:sj[0], rest:v[1]+' demain.',
+    frage:X('Setze das futur proche ein:','Fill in the futur proche:','Complète le futur proche :')+
+     ' '+(lv>=3?X(v[2],v[3],v[0]):v[0]),
+    hinweise:[X('Das futur proche ist aller und die Grundform.','The futur proche is aller plus the infinitive.','Le futur proche, c’est aller et l’infinitif.'),
+     'vais, vas, va, allons, allez, vont']};},
+  /* aller allein */
+  (i,lv)=>{const sj=DD7SUBJ[i], z=pick(DD7U3ZIEL), f=DD7ALLER[i];
+   return {antwort:f, subj:sj[0], rest:z[0],
+    frage:X('Setze «aller» ein:','Fill in “aller”:','Complète « aller » :'),
+    hinweise:[X('«aller» folgt keiner Regel.','“aller” follows no rule.','« aller » ne suit aucune règle.'),
+     'vais, vas, va, allons, allez, vont']};}]};
+/* ---------- Unité 4: Faits divers ----------
+   Grammatik der Unité: das passé composé mit avoir und mit être.
+   Mit être gleicht sich das Partizip an wie ein Adjektiv. */
+const DD7U4A=[['regarder','regardé',' la télévision hier soir','gestern Abend Fernsehen schauen','to watch television last night'],
+ ['parler','parlé',' avec la police','mit der Polizei reden','to talk to the police'],
+ ['trouver','trouvé',' un portemonnaie dans la rue','ein Portemonnaie auf der Strasse finden','to find a wallet in the street'],
+ ['perdre','perdu',' les clés de la maison','die Hausschlüssel verlieren','to lose the house keys'],
+ ['voir','vu',' un accident devant l’école','einen Unfall vor der Schule sehen','to see an accident'],
+ ['faire','fait',' une grosse bêtise','einen groben Unsinn machen','to do something silly'],
+ ['prendre','pris',' le mauvais bus','den falschen Bus nehmen','to take the wrong bus'],
+ ['entendre','entendu',' un bruit dans la nuit','in der Nacht ein Geräusch hören','to hear a noise at night']];
+const DD7U4E=[['arriver','arrivé',' à huit heures','um acht Uhr ankommen','to arrive at eight'],
+ ['partir','parti',' sans rien dire','ohne ein Wort gehen','to leave without a word'],
+ ['rester','resté',' à la maison tout le week-end','das ganze Wochenende zu Hause bleiben','to stay at home all weekend'],
+ ['tomber','tombé',' devant le magasin','vor dem Laden hinfallen','to fall in front of the shop'],
+ ['entrer','entré',' dans le mauvais train','in den falschen Zug steigen','to get on the wrong train'],
+ ['aller','allé',' au poste de police','auf den Polizeiposten gehen','to go to the police station']];
+/* Subjekt, Geschlecht, Zahl - die Angleichung haengt daran. */
+const DD7U4SUBJ=[['mon frère','m',1],['ma sœur','f',1],['Léa','f',1],['Tom','m',1],
+ ['mes copains','m',2],['mes copines','f',2]];
+const DD7U4ETRE=['est','est','est','est','sont','sont'];
+function ddPcEtre(part,g,n){return part+(g==='f'?'e':'')+(n===2?'s':'');}
+const DD7U4={u:4,
+ titel:['Faits divers','Faits divers','Faits divers'],
+ woerter:'la police, l’accident, trouver, perdre, hier',
+ gram:['das passé composé mit avoir und mit être',
+       'the passé composé with avoir and with être',
+       'le passé composé avec avoir et avec être'],
+ folge3:[
+  ['Hier, j’ai trouvé un portemonnaie dans la rue.','Je l’ai apporté au poste de police.','Le soir, le propriétaire m’a téléphoné.'],
+  ['Un chien est entré dans la salle de classe.','Tout le monde a crié.','Le concierge a sorti le chien.'],
+  ['Ma sœur est tombée devant le magasin.','Une dame l’a aidée.','Elle est rentrée à la maison en taxi.'],
+  ['J’ai pris le mauvais bus.','Je suis arrivé dans un autre village.','Mon père est venu me chercher.'],
+  ['Nous avons entendu un bruit dans la nuit.','Mon père a allumé toutes les lumières.','C’était seulement le chat.'],
+  ['Léa a perdu ses clés à l’école.','Nous avons cherché partout.','Le prof les a trouvées sous une chaise.'],
+  ['Un camion a bloqué la rue ce matin.','Les bus sont restés derrière.','Toute la classe est arrivée en retard.'],
+  ['Mes copains ont vu un accident devant l’école.','Ils ont appelé la police.','La police est arrivée après cinq minutes.'],
+  ['J’ai oublié mon sac dans le train.','J’ai téléphoné à la gare.','Deux jours après, j’ai récupéré mon sac.'],
+  ['Il a neigé toute la nuit.','Les voitures sont restées dans la neige.','L’école a commencé une heure plus tard.'],
+  ['Tom a cassé la fenêtre avec le ballon.','Il a tout raconté au prof.','Le prof a téléphoné à ses parents.'],
+  ['Mes copines sont parties à vélo après l’école.','Un pneu a éclaté dans la forêt.','Elles sont rentrées à pied.']],
+ folge4:[
+  ['Hier soir, un chat est entré dans notre cuisine.','Il a mangé le poisson sur la table.','Ma mère a crié très fort.','Le chat est parti par la fenêtre.'],
+  ['Un vélo a disparu devant l’école.','Le propriétaire a appelé la police.','La police a trouvé le vélo dans le parc.','Le voleur est resté inconnu.'],
+  ['Nous sommes allés au cinéma samedi.','Le film a commencé avec vingt minutes de retard.','Nous sommes rentrés à onze heures.','Mes parents n’ont pas été contents.'],
+  ['Léa est arrivée à l’école sans son sac.','Elle a cherché dans tout le bus.','Le chauffeur a trouvé le sac le soir.','Elle a récupéré le sac le lendemain.']],
+ wahl:[
+  ['Hier, j’______ la télévision toute la soirée.','ai regardé',['suis regardé','ai regardés','a regardé']],
+  ['Ma sœur ______ devant le magasin.','est tombée',['a tombée','est tombé','a tombé']],
+  ['Mes copains ______ la police.','ont appelé',['sont appelés','a appelé','ont appelés']],
+  ['Léa ______ sans rien dire.','est partie',['a partie','est parti','a parti']],
+  ['Nous ______ un bruit dans la nuit.','avons entendu',['sommes entendus','avons entendus','ont entendu']],
+  ['Mes copines ______ à la maison tout le week-end.','sont restées',['ont restées','sont restés','ont resté']],
+  ['Tom ______ le mauvais bus.','a pris',['est pris','a prise','ont pris']],
+  ['Je ______ au poste de police avec le portemonnaie.','suis allé',['ai allé','suis allés','ai été allé']],
+  ['Le prof ______ les clés sous une chaise.','a trouvé',['est trouvé','a trouvés','ont trouvé']],
+  ['Vous ______ un accident devant l’école?','avez vu',['êtes vus','avez vus','ont vu']],
+  ['Mon frère ______ dans le mauvais train.','est entré',['a entré','est entrée','a entrés']],
+  ['Nous ______ les clés de la maison.','avons perdu',['sommes perdus','avons perdus','ont perdu']],
+  ['Les deux filles ______ à huit heures.','sont arrivées',['ont arrivées','sont arrivés','ont arrivé']],
+  ['J’______ une grosse bêtise hier.','ai fait',['suis fait','ai faite','a fait']],
+  ['Tu ______ avec la police?','as parlé',['es parlé','as parlés','a parlé']],
+  ['Mes copains ______ au cinéma samedi.','sont allés',['ont allés','est allés','ont allé']]],
+ texte:[
+  ['Hier, j’ai trouvé un portemonnaie dans la rue. Je l’ai apporté tout de suite au poste de police. Le soir, le propriétaire m’a téléphoné pour dire merci.',
+   [['Er hat ein Portemonnaie gefunden.','He found a wallet.','Il a trouvé un portemonnaie.',1],
+    ['Der Besitzer hat angerufen.','The owner telephoned.','Le propriétaire a téléphoné.',1],
+    ['Er hat das Geld behalten.','He kept the money.','Il a gardé l’argent.',0],
+    ['Er ist zum Fundbüro gegangen.','He went to the lost property office.','Il est allé au bureau des objets trouvés.',0]]],
+  ['Un camion a bloqué la rue de l’école ce matin. Les bus sont restés derrière pendant une demi-heure. Toute la classe est arrivée en retard et le prof n’a rien dit.',
+   [['Ein Lastwagen hat die Strasse blockiert.','A lorry blocked the street.','Un camion a bloqué la rue.',1],
+    ['Die ganze Klasse kam zu spät.','The whole class arrived late.','Toute la classe est arrivée en retard.',1],
+    ['Der Lehrer hat geschimpft.','The teacher told them off.','Le prof a crié.',0],
+    ['Die Busse haben einen anderen Weg genommen.','The buses took another route.','Les bus ont pris un autre chemin.',0]]],
+  ['Un vélo a disparu devant l’école. Le propriétaire a appelé la police et la police a trouvé le vélo dans le parc. Le voleur est resté inconnu.',
+   [['Ein Velo ist verschwunden.','A bicycle disappeared.','Un vélo a disparu.',1],
+    ['Die Polizei hat das Velo gefunden.','The police found the bicycle.','La police a trouvé le vélo.',1],
+    ['Der Dieb wurde verhaftet.','The thief was arrested.','Le voleur a été arrêté.',0],
+    ['Das Velo blieb verschwunden.','The bicycle stayed lost.','Le vélo est resté perdu.',0]]],
+  ['Ma sœur est tombée devant le magasin. Une dame l’a aidée et a appelé un taxi. Ma sœur est rentrée à la maison avec un pansement au genou.',
+   [['Die Schwester ist hingefallen.','The sister fell.','La sœur est tombée.',1],
+    ['Eine Frau hat ihr geholfen.','A lady helped her.','Une dame l’a aidée.',1],
+    ['Die Schwester ist zu Fuss heimgegangen.','The sister walked home.','La sœur est rentrée à pied.',0],
+    ['Niemand hat etwas gesehen.','Nobody saw anything.','Personne n’a rien vu.',0]]],
+  ['Il a neigé toute la nuit. Le matin, les voitures sont restées dans la neige et les bus n’ont pas roulé. L’école a commencé une heure plus tard.',
+   [['Es hat die ganze Nacht geschneit.','It snowed all night.','Il a neigé toute la nuit.',1],
+    ['Die Schule hat später angefangen.','School started later.','L’école a commencé plus tard.',1],
+    ['Die Busse sind normal gefahren.','The buses ran normally.','Les bus ont roulé normalement.',0],
+    ['Die Schule ist ausgefallen.','School was cancelled.','L’école a été annulée.',0]]]],
+ lueck:[
+  /* passé composé mit avoir: das Partizip bleibt */
+  (i,lv)=>{const sj=DD7SUBJ[i], v=pick(DD7U4A), f=DD7AV[i]+' '+v[1];
+   return {antwort:f, subj:sj[0], rest:v[2]+'.',
+    frage:X('Setze das passé composé ein:','Fill in the passé composé:','Complète le passé composé :')+
+     ' '+(lv>=3?X(v[3],v[4],v[0]):v[0]),
+    hinweise:[X('Mit avoir bleibt das Partizip unverändert.','With avoir the participle does not change.','Avec avoir, le participe ne change pas.'),
+     'ai, as, a, avons, avez, ont + '+v[1]]};},
+  /* passé composé mit être: das Partizip gleicht sich an */
+  (i,lv)=>{const s=pick(DD7U4SUBJ), k=DD7U4SUBJ.indexOf(s), v=pick(DD7U4E),
+    f=DD7U4ETRE[k]+' '+ddPcEtre(v[1],s[1],s[2]);
+   return {antwort:f, subj:s[0], rest:v[2]+'.',
+    frage:X('Setze das passé composé mit «être» ein:','Fill in the passé composé with “être”:','Complète le passé composé avec « être » :')+
+     ' '+(lv>=3?X(v[3],v[4],v[0]):v[0]),
+    hinweise:[X('Mit être gleicht sich das Partizip an wie ein Adjektiv.','With être the participle agrees like an adjective.','Avec être, le participe s’accorde comme un adjectif.'),
+     X('Weiblich +e, Mehrzahl +s.','Feminine +e, plural +s.','Féminin +e, pluriel +s.')]};}]};
+/* ---------- Unité 5: Coup de théâtre ----------
+   Grammatik der Unité: die Frage und der Imperativ. */
+const DD7U5Q=[['tu','viens au théâtre ce soir'],['il','connaît son texte'],
+ ['vous','avez les costumes'],['elles','jouent la première scène'],
+ ['nous','commençons à huit heures'],['on','a assez de chaises'],
+ ['tu','as peur devant le public'],['ils','arrivent avant le début'],
+ ['elle','parle assez fort'],['vous','êtes prêts']];
+/* Est-ce que, vor einem Vokal est-ce qu’. */
+function ddFrage(subj,rest){
+ const el=/^[aeiouéè]/i.test(subj);
+ return 'Est-ce qu'+(el?'’':'e ')+subj+' '+rest+'?';}
+/* Nur Verben ohne Stammwechsel: «commencer» und «répéter» aendern den
+   Stamm (commençons, répète) und werden nicht gerechnet. */
+const DD7U5IMPER=[['écouter',' bien le texte','gut zuhören','to listen carefully'],
+ ['parler',' plus fort','lauter sprechen','to speak louder'],
+ ['regarder',' le public','das Publikum anschauen','to look at the audience'],
+ ['continuer',' sans le livre','ohne Buch weitermachen','to carry on without the book'],
+ ['jouer',' la première scène','die erste Szene spielen','to play the first scene'],
+ ['chanter',' avec le groupe','mit der Gruppe singen','to sing with the group']];
+/* Der Imperativ der -er-Verben: die Du-Form ohne s. */
+const DD7IMPP=[['tu','e'],['nous','ons'],['vous','ez']];
+function ddImper(inf,k){return inf.slice(0,-2)+DD7IMPP[k][1];}
+/* Verben, die keiner Regel folgen: als Tafel, nicht gerechnet. */
+const DD7U5UNREG=[['faire','fais','faisons','faites','machen','to do'],
+ ['venir','viens','venons','venez','kommen','to come'],
+ ['prendre','prends','prenons','prenez','nehmen','to take'],
+ ['finir','finis','finissons','finissez','beenden','to finish'],
+ ['attendre','attends','attendons','attendez','warten','to wait']];
+const DD7U5={u:5,
+ titel:['Coup de théâtre','Coup de théâtre','Coup de théâtre'],
+ woerter:'la scène, le public, le texte, est-ce que, écoute!',
+ gram:['die Frage mit est-ce que und der Imperativ',
+       'the question with est-ce que and the imperative',
+       'la question avec est-ce que et l’impératif'],
+ folge3:[
+  ['Le public entre dans la salle.','Les lumières s’éteignent.','La première scène commence.'],
+  ['Léa oublie son texte.','Tom lui souffle les premiers mots.','Le public ne remarque rien.'],
+  ['Nous répétons la pièce tous les mardis.','Le prof corrige la prononciation.','À la fin, tout le monde connaît son texte.'],
+  ['Tom cherche son costume.','Il le trouve derrière la scène.','Il arrive juste avant le début.'],
+  ['Le rideau tombe.','Le public applaudit très longtemps.','Les acteurs reviennent sur la scène.'],
+  ['Je dois jouer le rôle du roi.','J’apprends mon texte pendant deux semaines.','Le jour de la pièce, je parle sans erreur.'],
+  ['La chaise du roi est cassée.','Le concierge apporte une autre chaise.','La scène peut commencer.'],
+  ['Léa a très peur avant le début.','Elle respire trois fois profondément.','Sur la scène, elle oublie sa peur.'],
+  ['Nous préparons le décor le matin.','Nous peignons une grande forêt.','Le soir, le décor est sec.'],
+  ['Le micro ne marche pas.','Les acteurs parlent plus fort.','Le public comprend quand même tout.'],
+  ['Tom arrive avec dix minutes de retard.','Le prof n’est pas content du tout.','La répétition commence sans lui.'],
+  ['Mes parents achètent deux billets.','Ils arrivent une heure avant la pièce.','Ils s’assoient au premier rang.']],
+ folge4:[
+  ['Le prof choisit la pièce en septembre.','Chacun reçoit un rôle.','Nous répétons pendant trois mois.','La pièce a lieu juste avant Noël.'],
+  ['Léa perd la voix le matin de la pièce.','Elle boit du thé toute la journée.','Le soir, elle parle encore très bas.','Tom lit son texte à sa place.'],
+  ['Le public remplit toute la salle.','Les premières scènes marchent très bien.','Dans la dernière scène, le décor tombe.','Le public applaudit encore plus fort.'],
+  ['Nous écrivons la pièce nous-mêmes.','Chacun apporte une idée.','Le prof met les idées ensemble.','La pièce parle du théâtre lui-même.']],
+ wahl:[
+  ['______ tu connais ton texte?','Est-ce que',['Est-ce qu’','Est que','Qu’est-ce']],
+  ['______ le décor! (préparer, nous)','Préparons',['Prépare','Préparez','Prépares']],
+  ['______ vous avez les costumes?','Est-ce que',['Est-ce qu’','Est que','Est-ce']],
+  ['______ avant la scène! (respirer, vous)','Respirez',['Respire','Respirons','Respires']],
+  ['______ bien le texte! (écouter, tu)','Écoute',['Écoutes','Écoutez','Écoutons']],
+  ['______ plus fort! (parler, vous)','Parlez',['Parle','Parles','Parlons']],
+  ['______ la scène! (commencer, nous)','Commençons',['Commence','Commencez','Commences']],
+  ['______ sans le livre! (continuer, tu)','Continue',['Continues','Continuez','Continuons']],
+  ['______ le public! (regarder, vous)','Regardez',['Regarde','Regardons','Regardes']],
+  ['______ la dernière phrase! (répéter, nous)','Répétons',['Répète','Répétez','Répètes']],
+  ['______ attention au décor! (faire, tu)','Fais',['Fait','Faites','Faisons']],
+  ['______ sur la scène! (venir, vous)','Venez',['Viens','Venons','Vient']],
+  ['______ ton costume! (prendre, tu)','Prends',['Prend','Prenez','Prenons']],
+  ['______ la scène! (finir, nous)','Finissons',['Finis','Finissez','Finit']],
+  ['______ derrière le rideau! (attendre, vous)','Attendez',['Attends','Attendons','Attend']],
+  ['______ tu as peur devant le public?','Est-ce que',['Est-ce qu’','Est que','Est-ce']]],
+ texte:[
+  ['Le public entre dans la salle à huit heures. Les lumières s’éteignent et la première scène commence. Léa oublie son texte, mais Tom lui souffle les premiers mots.',
+   [['Das Publikum kommt um acht Uhr.','The audience comes in at eight.','Le public entre à huit heures.',1],
+    ['Tom hilft Léa mit dem Text.','Tom helps Léa with her lines.','Tom aide Léa avec son texte.',1],
+    ['Léa kennt ihren Text auswendig.','Léa knows her lines by heart.','Léa connaît son texte par cœur.',0],
+    ['Die Lichter bleiben an.','The lights stay on.','Les lumières restent allumées.',0]]],
+  ['Je dois jouer le rôle du roi. J’apprends mon texte pendant deux semaines, chaque soir avant de dormir. Le jour de la pièce, je parle sans une seule erreur.',
+   [['Er spielt den König.','He plays the king.','Il joue le rôle du roi.',1],
+    ['Er lernt zwei Wochen lang.','He learns for two weeks.','Il apprend pendant deux semaines.',1],
+    ['Er macht am Abend drei Fehler.','He makes three mistakes.','Il fait trois erreurs.',0],
+    ['Er lernt den Text am Morgen.','He learns his lines in the morning.','Il apprend son texte le matin.',0]]],
+  ['Le micro ne marche pas le soir de la pièce. Les acteurs parlent donc beaucoup plus fort. Le public comprend quand même tout et applaudit longtemps.',
+   [['Das Mikrofon funktioniert nicht.','The microphone does not work.','Le micro ne marche pas.',1],
+    ['Die Schauspieler sprechen lauter.','The actors speak louder.','Les acteurs parlent plus fort.',1],
+    ['Das Publikum versteht nichts.','The audience understands nothing.','Le public ne comprend rien.',0],
+    ['Die Vorstellung wird abgesagt.','The performance is cancelled.','La pièce est annulée.',0]]],
+  ['Léa perd la voix le matin de la pièce. Elle boit du thé toute la journée, mais le soir elle parle encore très bas. Tom lit son texte à sa place.',
+   [['Léa verliert die Stimme.','Léa loses her voice.','Léa perd la voix.',1],
+    ['Tom liest ihren Text.','Tom reads her lines.','Tom lit son texte.',1],
+    ['Léa spricht am Abend wieder normal.','Léa speaks normally in the evening.','Léa parle normalement le soir.',0],
+    ['Die Rolle fällt weg.','The part is dropped.','Le rôle est supprimé.',0]]],
+  ['Nous écrivons la pièce nous-mêmes. Chacun apporte une idée et le prof met les idées ensemble. La pièce parle du théâtre lui-même, avec une scène sur la scène.',
+   [['Die Klasse schreibt das Stück selbst.','The class writes the play itself.','La classe écrit la pièce elle-même.',1],
+    ['Der Lehrer fügt die Ideen zusammen.','The teacher puts the ideas together.','Le prof met les idées ensemble.',1],
+    ['Der Lehrer schreibt das Stück allein.','The teacher writes the play alone.','Le prof écrit la pièce seul.',0],
+    ['Das Stück ist ein altes Theaterstück.','The play is an old one.','La pièce est une vieille pièce.',0]]]],
+ lueck:[
+  /* die Frage mit est-ce que */
+  (i,lv)=>{const q=pick(DD7U5Q), f=ddFrage(q[0],q[1]);
+   return {antwort:f, satz:'______',
+    frage:X('Mach eine Frage daraus:','Turn this into a question:','Transforme en question :')+
+     ' «'+q[0][0].toUpperCase()+q[0].slice(1)+' '+q[1]+'.»',
+    hinweise:[X('Die Frage beginnt mit «est-ce que».','The question begins with “est-ce que”.','La question commence par « est-ce que ».'),
+     X('Vor einem Vokal wird «que» zu «qu’».','Before a vowel “que” becomes “qu’”.','Devant une voyelle, « que » devient « qu’ ».')]};},
+  /* der Imperativ der -er-Verben */
+  (i,lv)=>{const v=pick(DD7U5IMPER), k=ri(0,2), f=ddImper(v[0],k);
+   return {antwort:f[0].toUpperCase()+f.slice(1), satz:'______'+v[1]+'!',
+    frage:X('Setze den Imperativ ein:','Fill in the imperative:','Complète l’impératif :')+
+     ' '+(lv>=3?X(v[2],v[3],v[0]):v[0])+' ('+DD7IMPP[k][0]+')',
+    hinweise:[X('Der Imperativ ist die Form ohne das Fürwort.','The imperative is the form without the pronoun.','L’impératif est la forme sans le pronom.'),
+     X('Bei den -er-Verben verliert die Du-Form das s.','With -er verbs the tu form loses its s.','Avec les verbes en -er, la forme tu perd son s.')]};},
+  /* die Verben ohne Regel */
+  (i,lv)=>{const v=pick(DD7U5UNREG), k=ri(0,2), f=v[1+k];
+   return {antwort:f[0].toUpperCase()+f.slice(1), satz:'______ tout de suite!',
+    frage:X('Setze den Imperativ ein:','Fill in the imperative:','Complète l’impératif :')+
+     ' '+(lv>=3?X(v[4],v[5],v[0]):v[0])+' ('+DD7IMPP[k][0]+')',
+    hinweise:[X('Diese Verben folgen keiner Regel.','These verbs follow no rule.','Ces verbes ne suivent aucune règle.'),
+     v[1]+', '+v[2]+', '+v[3]]};}]};
+/* ---------- Unité 6: Nous faisons notre pub ----------
+   Grammatik der Unité: das Adjektiv. Angleichung wie in Unité 2, dazu
+   die Stellung: ein paar kurze Adjektive stehen vor dem Nomen. */
+const DD7U6ADJ=[['pratique','praktisch','handy'],['moderne','modern','modern'],
+ ['rapide','schnell','fast'],['solide','solid','sturdy'],['léger','leicht','light'],
+ ['cher','teuer','expensive'],['utile','nützlich','useful'],['confortable','bequem','comfortable'],
+ ['silencieux','leise','quiet'],['original','originell','original']];
+const DD7U6N=[['ce vélo','m',1],['cette montre','f',1],['ces chaussures','f',2],
+ ['ces écouteurs','m',2],['notre produit','m',1],['notre affiche','f',1],
+ ['les couleurs','f',2],['les prix','m',2]];
+/* Vor dem Nomen stehen nur wenige, und sie sind unregelmaessig: darum
+   als Tafel. */
+const DD7U6VOR=[['beau','belle','beaux','belles','schön','beautiful'],
+ ['nouveau','nouvelle','nouveaux','nouvelles','neu','new'],
+ ['grand','grande','grands','grandes','gross','big'],
+ ['petit','petite','petits','petites','klein','small'],
+ ['bon','bonne','bons','bonnes','gut','good'],
+ ['joli','jolie','jolis','jolies','hübsch','pretty']];
+const DD7U6={u:6,
+ titel:['Nous faisons notre pub','Nous faisons notre pub','Nous faisons notre pub'],
+ woerter:'la pub, l’affiche, le produit, le prix, pratique',
+ gram:['das Adjektiv: Angleichung und Stellung',
+       'the adjective: agreement and position',
+       'l’adjectif : accord et place'],
+ folge3:[
+  ['Nous choisissons un produit pour la pub.','Nous écrivons un petit texte.','Le prof corrige les fautes.'],
+  ['Je dessine l’affiche au crayon.','Léa ajoute les couleurs.','Nous collons l’affiche au mur.'],
+  ['Tom cherche une bonne idée.','Il trouve un slogan très court.','Toute la classe aime le slogan.'],
+  ['Nous filmons la pub dans la cour.','Le vent fait trop de bruit.','Nous filmons encore une fois dans la salle.'],
+  ['La pub dure trente secondes.','Nous la montrons à la classe.','Les autres élèves applaudissent.'],
+  ['Notre produit est une montre légère.','Nous inventons un prix très bas.','Personne ne croit à ce prix.'],
+  ['Léa écrit le slogan en grandes lettres.','Les couleurs sont trop foncées.','Nous recommençons l’affiche en jaune.'],
+  ['Le prof explique ce qu’est un slogan.','Chaque groupe en écrit trois.','Nous choisissons le meilleur ensemble.'],
+  ['Nous comparons deux affiches.','La première est plus originale.','La deuxième est plus facile à lire.'],
+  ['Notre pub parle de chaussures de sport.','Tom court dans la cour pour le film.','La caméra le suit pendant dix secondes.'],
+  ['Nous présentons la pub aux parents.','Ils posent beaucoup de questions.','À la fin, ils veulent acheter le produit.'],
+  ['Le groupe de Léa oublie le prix sur l’affiche.','Le prof le remarque tout de suite.','Ils ajoutent le prix au crayon rouge.']],
+ folge4:[
+  ['Le prof donne le projet en janvier.','Chaque groupe choisit un produit.','Nous travaillons trois semaines sur la pub.','Les meilleures affiches restent dans le couloir.'],
+  ['Notre première affiche est trop chargée.','Le prof dit qu’on ne lit rien.','Nous enlevons la moitié du texte.','La deuxième affiche est beaucoup plus claire.'],
+  ['Tom propose un slogan très long.','Personne ne s’en souvient.','Léa le raccourcit à quatre mots.','Le nouveau slogan reste dans toutes les têtes.'],
+  ['Nous filmons la pub le matin.','Le son est mauvais à cause du vent.','L’après-midi, nous filmons dans la salle.','Le film est enfin utilisable.']],
+ wahl:[
+  ['Ces chaussures sont très ______.','légères',['léger','légère','légers']],
+  ['Cette montre est ______.','légère',['léger','légers','légères']],
+  ['Ces écouteurs sont ______.','légers',['léger','légère','légères']],
+  ['Notre produit est ______ et solide.','nouveau',['nouvelle','nouveaux','nouvelles']],
+  ['Les couleurs de l’affiche sont trop ______.','foncées',['foncé','foncée','foncés']],
+  ['Les prix de la pub sont trop ______.','hauts',['haut','haute','hautes']],
+  ['C’est une ______ idée pour la pub.','bonne',['bon','bons','bonnes']],
+  ['Nous cherchons un ______ slogan.','nouveau',['nouvelle','nouveaux','nouvelles']],
+  ['Léa écrit le slogan en ______ lettres.','grandes',['grand','grande','grands']],
+  ['Notre affiche montre une ______ montre.','belle',['beau','beaux','belles']],
+  ['Ces deux affiches sont très ______.','claires',['clair','claire','clairs']],
+  ['Ce vélo est ______ mais cher.','léger',['légère','légers','légères']],
+  ['Notre pub est plus ______ que la leur.','originale',['original','originaux','originales']],
+  ['Les chaussures de Tom sont ______.','chères',['cher','chère','chers']],
+  ['C’est un ______ produit pour les jeunes.','joli',['jolie','jolis','jolies']],
+  ['Cette affiche est ______ que la première.','meilleure',['meilleur','meilleurs','meilleures']]],
+ texte:[
+  ['Nous choisissons une montre légère pour notre pub. Le slogan tient en quatre mots. Le prof dit que c’est la meilleure affiche de la classe.',
+   [['Das Produkt ist eine leichte Uhr.','The product is a light watch.','Le produit est une montre légère.',1],
+    ['Der Slogan hat vier Wörter.','The slogan has four words.','Le slogan a quatre mots.',1],
+    ['Der Slogan ist sehr lang.','The slogan is very long.','Le slogan est très long.',0],
+    ['Der Lehrer findet das Plakat schlecht.','The teacher finds the poster bad.','Le prof trouve l’affiche mauvaise.',0]]],
+  ['Notre première affiche est trop chargée: on ne lit rien. Le prof nous dit d’enlever la moitié du texte. La deuxième affiche est beaucoup plus claire.',
+   [['Das erste Plakat ist überladen.','The first poster is too full.','La première affiche est trop chargée.',1],
+    ['Das zweite Plakat ist klarer.','The second poster is clearer.','La deuxième affiche est plus claire.',1],
+    ['Sie fügen mehr Text hinzu.','They add more text.','Ils ajoutent du texte.',0],
+    ['Der Lehrer findet das erste Plakat gut.','The teacher likes the first poster.','Le prof aime la première affiche.',0]]],
+  ['Nous filmons la pub le matin dans la cour. Le vent fait trop de bruit et le son est mauvais. L’après-midi, nous filmons dans la salle et le film est enfin utilisable.',
+   [['Am Morgen filmen sie im Hof.','In the morning they film in the yard.','Le matin, ils filment dans la cour.',1],
+    ['Der Wind verdirbt den Ton.','The wind spoils the sound.','Le vent abîme le son.',1],
+    ['Der Film vom Morgen ist brauchbar.','The morning film is usable.','Le film du matin est utilisable.',0],
+    ['Sie filmen nur einmal.','They film only once.','Ils filment une seule fois.',0]]],
+  ['Tom propose un slogan très long et personne ne s’en souvient. Léa le raccourcit à quatre mots. Le nouveau slogan reste dans toutes les têtes.',
+   [['Toms Slogan ist zu lang.','Tom’s slogan is too long.','Le slogan de Tom est trop long.',1],
+    ['Léa kürzt den Slogan.','Léa shortens the slogan.','Léa raccourcit le slogan.',1],
+    ['Alle behalten Toms Slogan.','Everybody remembers Tom’s slogan.','Tout le monde retient le slogan de Tom.',0],
+    ['Der Lehrer schreibt den Slogan.','The teacher writes the slogan.','Le prof écrit le slogan.',0]]],
+  ['Nous présentons notre pub aux parents. Ils posent beaucoup de questions sur le prix. À la fin, deux parents veulent vraiment acheter le produit.',
+   [['Die Werbung wird den Eltern gezeigt.','The advert is shown to the parents.','La pub est présentée aux parents.',1],
+    ['Zwei Eltern wollen das Produkt kaufen.','Two parents want to buy the product.','Deux parents veulent acheter le produit.',1],
+    ['Die Eltern stellen keine Fragen.','The parents ask no questions.','Les parents ne posent pas de questions.',0],
+    ['Das Produkt gibt es wirklich zu kaufen.','The product is really on sale.','Le produit est vraiment en vente.',0]]]],
+ lueck:[
+  /* die Angleichung */
+  (i,lv)=>{const n=pick(DD7U6N), a=pick(DD7U6ADJ), f=ddAdj(a[0],n[1],n[2]);
+   return {antwort:f, satz:n[0]+(n[2]===2?' sont ':' est ')+'______.',
+    frage:X('Setze das Adjektiv in der richtigen Form ein:','Insert the adjective in the right form:','Mets l’adjectif à la forme correcte :')+
+     ' '+(lv>=3?X(a[1],a[2],a[0]):a[0]),
+    hinweise:[X('Weiblich +e, Mehrzahl +s.','Feminine +e, plural +s.','Féminin +e, pluriel +s.'),
+     X('Endet das Adjektiv schon auf -e, ändert das Weibliche nichts.','If it already ends in -e, the feminine does not change.','S’il finit déjà par -e, le féminin ne change pas.')]};},
+  /* die Adjektive vor dem Nomen: eigene Formen, aus der Tafel */
+  (i,lv)=>{const v=pick(DD7U6VOR), n=pick(DD7U6N.filter(x=>/^(ce|cette|ces|notre|les)/.test(x[0]))),
+    k=(n[1]==='f'?1:0)+(n[2]===2?2:0), f=v[k];
+   const teile=n[0].split(' ');
+   return {antwort:f, satz:teile[0]+' ______ '+teile.slice(1).join(' ')+'.',
+    frage:X('Dieses Adjektiv steht vor dem Nomen. Setze es ein:','This adjective goes before the noun. Fill it in:','Cet adjectif se place devant le nom. Complète :')+
+     ' '+(lv>=3?X(v[4],v[5],v[0]):v[0]),
+    hinweise:[X('Diese Adjektive haben eigene Formen.','These adjectives have their own forms.','Ces adjectifs ont des formes propres.'),
+     v[0]+', '+v[1]+', '+v[2]+', '+v[3]]};}]};
+/* ---------- Die 24 Themen: vier Formen je Unité ----------
+   Die Namen tragen die Nummer der Unité, damit die Kinder in der
+   Themenwahl genau die Unité finden, die sie in der Schule haben. */
+const DD7U=[DD7U1,DD7U2,DD7U3,DD7U4,DD7U5,DD7U6];
+for(const p of DD7U){
+ const u=p.u;
+ dtop(DD7,'dd7-u'+u+'-folge',7,
+  'Unité '+u+' — Die Geschichte ordnen|Unit '+u+' — Put the story in order|Unité '+u+' — Ranger l’histoire',
+  'Eine kleine Geschichte hat drei Teile: zuerst («d’abord»), dann («ensuite») und den Schluss («la fin»). Die Sätze stehen hier durcheinander. Wer die Wörter der Unité kennt — '+p.woerter+' —, hört, welcher Satz zuerst kommt.|'+
+  'A short story has three parts: first (“d’abord”), then (“ensuite”) and the end (“la fin”). The sentences here are mixed up. Knowing the unit’s words — '+p.woerter+' — tells you which sentence comes first.|'+
+  'Une petite histoire a trois parties : d’abord, ensuite et la fin. Les phrases sont mélangées. Connaître les mots de l’unité — '+p.woerter+' — dit quelle phrase vient en premier.',
+  lv=>ddFolge(p,lv));
+ dtop(DD7,'dd7-u'+u+'-lueck',7,
+  'Unité '+u+' — Die Form im Satz|Unit '+u+' — The form in the sentence|Unité '+u+' — La forme dans la phrase',
+  'Im Satz fehlt die Form. Geübt wird '+p.gram[0]+'. Die Form wird gerechnet, nicht geraten: wer die Regel kennt, kommt bei jedem Wort der Unité zum Ziel.|'+
+  'A form is missing from the sentence. The practice covers '+p.gram[1]+'. The form follows a rule, not a guess: knowing the rule carries you through every word of the unit.|'+
+  'Une forme manque dans la phrase. On y travaille '+p.gram[2]+'. La forme se calcule, elle ne se devine pas : qui connaît la règle y arrive avec chaque mot de l’unité.',
+  lv=>ddLueck(p,lv));
+ dtop(DD7,'dd7-u'+u+'-wahl',7,
+  'Unité '+u+' — Das passende Wort|Unit '+u+' — The word that fits|Unité '+u+' — Le mot qui convient',
+  'Vier Möglichkeiten stehen da, eine passt. Manchmal entscheidet der Sinn, manchmal die Form — '+p.gram[0]+'. Der ganze Satz gibt die Antwort, nicht die Lücke allein.|'+
+  'Four possibilities are offered, one fits. Sometimes the meaning decides, sometimes the form — '+p.gram[1]+'. The whole sentence gives the answer, not the gap alone.|'+
+  'Quatre possibilités sont proposées, une convient. Parfois le sens décide, parfois la forme — '+p.gram[2]+'. C’est toute la phrase qui donne la réponse, pas le trou seul.',
+  lv=>ddWahl(p,lv));
+ dtop(DD7,'dd7-u'+u+'-aussage',7,
+  'Unité '+u+' — Zwei Aussagen treffen zu|Unit '+u+' — Two statements are true|Unité '+u+' — Deux affirmations sont justes',
+  'Ein kurzer Bericht aus der Unité, danach vier Aussagen. Genau zwei treffen zu. Die beiden falschen klingen plausibel und stehen trotzdem nicht im Text — gelesen werden muss, was dasteht, nicht, was naheliegt.|'+
+  'A short report from the unit, then four statements. Exactly two are true. The two false ones sound plausible but are not in the text — read what is there, not what seems likely.|'+
+  'Un court récit de l’unité, puis quatre affirmations. Deux exactement sont justes. Les deux fausses sonnent plausibles mais ne figurent pas dans le texte : il faut lire ce qui est écrit.',
+  lv=>ddAussage(p,lv));}
 dtop(DD8,'dd8-mots',8,
  'Wortschatz — Die Wörter der Unité im Satz|Vocabulary — The unit’s words in a sentence|Vocabulaire — Les mots de l’unité en phrase',
  'Die Wörter dieser Unité stehen in ganzen Sätzen: Schule und Internat — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Mehrere Sätze tragen zugleich die Verneinung der Unité, du übst also beides auf einmal.|'+
