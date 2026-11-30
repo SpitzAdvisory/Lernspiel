@@ -37,13 +37,17 @@ Der Schlüssel bleibt derselbe, der Vermittler braucht nichts.
 
 Am 30. November 2026 von drei Ablagen auf zwei zusammengelegt. Dropbox
 `usp\Lernspiel Source` ist geleert. Jede der 1628 Dateien war vorher
-bitgleich im Repository, in `Ablage\_Archive\Lernspiel` oder in
-`origin/main` nachgewiesen; 26 davon hatten keine zweite Kopie und liegen
-seit diesem Tag unter `Lernspiel\App`.
+bitgleich im Repository, im damaligen Ablage-Archiv oder in `origin/main`
+nachgewiesen; 26 davon hatten keine zweite Kopie und liegen seit diesem Tag
+unter `Lernspiel\App`. Am selben Tag kam das Versionsarchiv dazu: die 63
+Masterdateien V26 bis V102, der QR-Code V1 und das Zip der Spielstände
+lagen unter `OneDrive - spitz.org\Ablage\_Archive\Lernspiel`, also im
+verwaisten Zweig, den kein Konto synchronisiert. Sie liegen jetzt in
+`App\Archive\Master` und `App\Archive`.
 
 | Ort | Aufgabe |
 |---|---|
-| `Repository\7_Private\4_IT_and_Systems\Lernspiel` | Quellen: Captures, Gesamtsätze, `App\Card_Packs`, `App\Keys`, `App\Tools`, `App\Archive` |
+| `Repository\7_Private\4_IT_and_Systems\Lernspiel` | Quellen und Archiv: Captures, Gesamtsätze, `App\Card_Packs`, `App\Keys`, `App\Tools`, `App\Archive` |
 | `Dropbox\Apps\Lernspiel-Spitz` | der Betrieb: Profile, Protokolle, Spiele, Karten, Pause |
 | GitHub `SpitzAdvisory/Lernspiel` samt Pages | Code, Tests, Auslieferung |
 
