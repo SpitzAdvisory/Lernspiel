@@ -36,13 +36,14 @@ Der Schlüssel bleibt derselbe, der Vermittler braucht nichts.
 ## Zwei Ablagen und die Auslieferung
 
 Am 30. November 2026 von drei Ablagen auf zwei zusammengelegt. Dropbox
-`usp\Lernspiel Source` fällt weg; alles darin liegt im Git, im Repository
-oder in `Ablage\_Archive\Lernspiel`, bis auf dreizehn Dateien, die seit
-diesem Tag unter `Lernspiel\App` liegen.
+`usp\Lernspiel Source` ist geleert. Jede der 1628 Dateien war vorher
+bitgleich im Repository, in `Ablage\_Archive\Lernspiel` oder in
+`origin/main` nachgewiesen; 26 davon hatten keine zweite Kopie und liegen
+seit diesem Tag unter `Lernspiel\App`.
 
 | Ort | Aufgabe |
 |---|---|
-| `Repository\7_Private\4_IT_and_Systems\Lernspiel` | Quellen: Captures, Gesamtsätze, `App\Card_Packs`, `App\Keys`, `App\Archive` |
+| `Repository\7_Private\4_IT_and_Systems\Lernspiel` | Quellen: Captures, Gesamtsätze, `App\Card_Packs`, `App\Keys`, `App\Tools`, `App\Archive` |
 | `Dropbox\Apps\Lernspiel-Spitz` | der Betrieb: Profile, Protokolle, Spiele, Karten, Pause |
 | GitHub `SpitzAdvisory/Lernspiel` samt Pages | Code, Tests, Auslieferung |
 
