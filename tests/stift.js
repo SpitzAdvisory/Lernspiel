@@ -47,11 +47,14 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    const ids=genTopics(MATH_GAME).map(x=>x.id);
    return {stift:stiftGeraet(),
     uebrig:ids.filter(x=>STIFTTHEMEN.indexOf(x)>=0),
+    alle:STIFTTHEMEN.length,
     written:ids.indexOf('m3-written')>=0,
     gesamt:ids.length};});
   pruef('Stift erkannt ('+nm+')',r.stift===soll,'erwartet '+soll+', war '+r.stift);
+  /* Nicht gegen eine feste Zahl: STIFTTHEMEN waechst, zuletzt am
+     30.11.2026 um die Gleichungen und die Terme der Klasse 7. */
   pruef('Stiftthemen '+(soll?'vorhanden':'weg')+' ('+nm+')',
-   soll?r.uebrig.length===3:r.uebrig.length===0,r.uebrig.join(',')||'keine');
+   soll?r.uebrig.length===r.alle:r.uebrig.length===0,r.uebrig.join(',')||'keine');
   pruef('Schriftlich getippt bleibt ('+nm+')',r.written);
   await ctx.close();}
 
@@ -63,10 +66,11 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  {const {ctx,pg}=await lade(400,900,1920,1080);
   const r=await pg.evaluate(()=>({stift:stiftGeraet(),
    n:genTopics(MATH_GAME).filter(x=>STIFTTHEMEN.indexOf(x.id)>=0).length,
+   alle:STIFTTHEMEN.length,
    innen:window.innerWidth}));
   pruef('Ein schmales Fenster am grossen Schirm behält den Stift',r.stift===true,
    'Fenster '+r.innen+' px');
-  pruef('Die Stiftthemen bleiben im schmalen Fenster',r.n===3,r.n);
+  pruef('Die Stiftthemen bleiben im schmalen Fenster',r.n===r.alle,r.n+' von '+r.alle);
   await ctx.close();}
  /* Und umgekehrt: ein breites Fenster macht aus einem Telefon kein iPad. */
  {const {ctx,pg}=await lade(1200,800,390,844);
@@ -83,10 +87,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    for(const v of ['ja','nein','auto']){
     stiftGeraetSet(v);
     o[v]={gespeichert:stiftGeraetGet(),stift:stiftGeraet(),
-     n:genTopics(MATH_GAME).filter(x=>STIFTTHEMEN.indexOf(x.id)>=0).length};}
+     n:genTopics(MATH_GAME).filter(x=>STIFTTHEMEN.indexOf(x.id)>=0).length,
+     alle:STIFTTHEMEN.length};}
    stiftGeraetSet('auto');
    return o;});
-  pruef('Der Schalter schaltet den Stift am Telefon ein',r.ja.stift===true&&r.ja.n===3);
+  pruef('Der Schalter schaltet den Stift am Telefon ein',r.ja.stift===true&&r.ja.n===r.ja.alle,
+   r.ja.n+' von '+r.ja.alle);
   pruef('Der Schalter schaltet ihn auch aus',r.nein.stift===false&&r.nein.n===0);
   pruef('Ohne Schalter entscheidet der Bildschirm',r.auto.gespeichert==='auto'&&r.auto.stift===false);
   await ctx.close();}
@@ -170,7 +176,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   pruef('Kein scharfes s im Deutschen',r.scharf.length===0,r.scharf.join(', '));
   await ctx.close();}
 
- /* ---------- Die drei Themen gibt es wirklich ---------- */
+ /* ---------- Die Stiftthemen gibt es wirklich ---------- */
  {const {ctx,pg}=await lade(810,1080,810,1080);
   const r=await pg.evaluate(()=>{
    const fehlt=STIFTTHEMEN.filter(id=>!mtopic(id));
@@ -179,7 +185,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
     for(let k=0;k<12;k++)arten.add(tp.g(2).type);
     return arten.size===1&&arten.has('stellen');});
    return {fehlt,nurStift,kante:STIFT_KANTE};});
-  pruef('Alle drei Stiftthemen gibt es',r.fehlt.length===0,r.fehlt.join(','));
+  pruef('Jedes Stiftthema gibt es',r.fehlt.length===0,r.fehlt.join(','));
   pruef('Sie bestehen ganz aus Kästchenaufgaben',r.nurStift);
   pruef('Die Grenze liegt zwischen Telefon und iPad',
    r.kante>480&&r.kante<744,r.kante);

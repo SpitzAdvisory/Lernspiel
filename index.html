@@ -261,6 +261,7 @@ svg.map circle.tapdot{stroke:#fff;stroke-width:2;vector-effect:non-scaling-strok
    Kaestchenreihe. */
 .zcell.zminus{justify-self:stretch;justify-content:flex-end;padding-right:calc(var(--zb)*.16)}
 .zfix{font:700 calc(var(--zb)*.78)/1.1 ui-monospace,monospace,system-ui;color:var(--ink);padding:2px 0}
+.zfix.zauto{padding:2px calc(var(--zb)*.09);white-space:nowrap}
 /* Das Rechenzeichen steht allein und muss nicht in der Zifferbreite
    sitzen. Manche Monospace-Schriften zeichnen fuer den Malpunkt ein
    leeres Kaestchen - mit der Systemschrift kommt er sicher. */
@@ -788,8 +789,11 @@ T.de.hint_stellen="Eine Ziffer je Kästchen, von rechts nach links.";
 T.en.hint_stellen="One digit per box, working from right to left.";
 T.fr.hint_stellen="Un chiffre par case, de droite à gauche.";
 T.de.hint_stellenGeteilt="Eine Ziffer je Kästchen, von links nach rechts.";
+T.de.hint_stellenGleichung="Eine Ziffer je Kästchen. Jede Zeile zählt, auch die mittlere.";
 T.en.hint_stellenGeteilt="One digit per box, working from left to right.";
+T.en.hint_stellenGleichung="One digit per box. Every line counts, the middle one too.";
 T.fr.hint_stellenGeteilt="Un chiffre par case, de gauche à droite.";
+T.fr.hint_stellenGleichung="Un chiffre par case. Chaque ligne compte, la ligne du milieu aussi.";
 T.en.hint_speak="Tap, speak, tap again.";
 T.fr.hint_speak="Touche, parle, touche encore.";
 T.de.speakStart="Sprechen";
@@ -2502,7 +2506,7 @@ function prepare(item,diff){
  return Q;
 }
 function answerText(it){switch(it.type){case'single':return it.options[it.correct[0]];case'multi':return it.correct.map(i=>it.options[i]).join(', ');
- case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
+ case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
 const IMG_URLS={};
 async function imgURL(path){if(IMG_URLS[path])return IMG_URLS[path];const b=await S.store.readBlob(path);if(!b)throw new Error(t('imgErr'));return(IMG_URLS[path]=URL.createObjectURL(b));}
 function lazyImg(path,attrs){const im=h('img',Object.assign({alt:''},attrs||{}));imgURL(path).then(u=>{im.src=u;}).catch(()=>{im.alt=t('imgErr');});return im;}
@@ -3841,6 +3845,7 @@ function spielSchirm(R){
 function hinweisSchluessel(it){
  if(it.type==='map')return 'hint_map_'+it.map.task;
  if(it.type==='stellen'&&it.gitter&&it.gitter.op===':')return 'hint_stellenGeteilt';
+ if(it.type==='stellen'&&it.gitter&&it.gitter.op==='gl')return 'hint_stellenGleichung';
  return 'hint_'+it.type;}
 
 function zufall(a){return a[Math.floor(Math.random()*a.length)];}
@@ -4981,7 +4986,8 @@ function stiftGeraet(){
 /* Diese drei Themen bestehen ganz aus Kaestchenaufgaben. Ohne Stift
    faellt das Thema weg; schriftlich addieren und subtrahieren bleibt als
    getipptes Thema (m3-written) erhalten. */
-const STIFTTHEMEN=['m3-stellen','m4-malschriftlich','m4-geteiltschriftlich'];
+const STIFTTHEMEN=['m3-stellen','m4-malschriftlich','m4-geteiltschriftlich',
+ 'm7-gleichung-kasten','m7-term-kasten'];
 function padVisGet(d){try{const v=parseInt(localStorage.getItem('spitz.padvis'),10);if(PADVIS.indexOf(v)>=0)return v;}catch(_){}
  return PADVIS[1];}
 function padVisSet(v){try{localStorage.setItem('spitz.padvis',String(v));}catch(_){}}
@@ -5697,14 +5703,16 @@ function renderQuestion(R,Q){
     if(zeile.fix&&zeile.fix[i]!=null&&zeile.fix[i]!==''){
      const t=String(zeile.fix[i]);
      const f=/^[0-9]$/.test(t)?farbeVon(i,zeile):INK;
-     zellen.push(h('div',{class:'zcell zfix'+(t==='−'?' zminus':''),
+     zellen.push(h('div',{class:'zcell zfix'+(t==='−'?' zminus':'')
+      +((G.auto||[]).indexOf(i)>=0?' zauto':''),
       style:'grid-row:'+r+';grid-column:'+(i+2)+';color:'+f},t));
      continue;}
     if(zeile.art==='fest'){
      const txt=v==null?'':String(v);
      /* Rechenzeichen behalten die Schriftfarbe, Ziffern bekommen ihre Stelle. */
      const f=/^[0-9]$/.test(txt)?farbeVon(i,zeile):INK;
-     zellen.push(h('div',{class:'zcell zfix',style:'grid-row:'+r+';grid-column:'+(i+2)+';color:'+f},
+     zellen.push(h('div',{class:'zcell zfix'+((G.auto||[]).indexOf(i)>=0?' zauto':''),
+      style:'grid-row:'+r+';grid-column:'+(i+2)+';color:'+f},
       txt));continue;}
     /* undefined heisst: hier steht nichts. null in einer Kaestchenzeile
        heisst: ein Kaestchen, das leer bleiben muss - beim Uebertrag ist
@@ -5731,7 +5739,12 @@ function renderQuestion(R,Q){
       ist die Divisionstreppe breiter als ein iPad quer. */
    const schmal=G.schmal||[];
    const breiten=[];
-   for(let i=0;i<N;i++)breiten.push((schmal.indexOf(i)>=0?Math.round(zb*0.56):zb+10)+'px');
+   /* Spalten in G.auto richten sich nach ihrem Text: eine gedruckte 85
+      steht dort als eine Zahl und nicht als 8 und 5 mit einer
+      Kaestchenbreite dazwischen. Kaestchenspalten bleiben fest. */
+   const autoS=G.auto||[];
+   for(let i=0;i<N;i++)breiten.push(autoS.indexOf(i)>=0?'auto'
+    :((schmal.indexOf(i)>=0?Math.round(zb*0.56):zb+10)+'px'));
    gitterEl.style.gridTemplateColumns='auto '+breiten.join(' ')+(mitNach?' auto':'');
    felder.forEach(z=>{z.cv.width=0;setTimeout(()=>malen(z),0);});};
   stelleGroesse();
@@ -9899,6 +9912,158 @@ topic('lm-folgen',8,2,
    aus denen es zieht, und waehlt bei jedem Aufruf einen davon. Die
    Erklaerung nennt, woraus das Kapitel schoepft - gebaut aus den Namen
    der Quellen, damit sie nicht auseinanderlaufen koennen. */
+/* ---------- Kaestchen fuer Gleichungen und Terme ----------
+   Urs am 30.11.2026: Gleichungen und Algebra sollen in Kaestchen mit dem
+   Stift geschrieben werden, nicht am Telefon und nicht am Rechner.
+
+   Das Kaestchengitter der schriftlichen Addition nimmt pro Kaestchen
+   genau eine Ziffer; die Erkennung laeuft im Modus «ziffern» und
+   verwirft alles andere. Darum steht das Geruest gedruckt da - Variable,
+   Klammer, Rechenzeichen, die gegebenen Zahlen - und von Hand
+   geschrieben wird nur, was gerechnet werden muss. Die Zwischenzeile
+   zaehlt mit: wer sie ueberspringt, bekommt die Aufgabe nicht als
+   richtig gewertet.
+
+   Eine Zeile ist eine Liste von Zellen, eine Zelle je Spalte:
+     'x'   gedruckter Text, die Spalte richtet sich nach ihm
+     7     ein Kaestchen, in das diese Ziffer gehoert
+     null  bleibt leer
+   «nach» traegt die Rechnung am rechten Rand der Zeile, «erg» markiert
+   die Zeile mit dem Ergebnis. Spalten ohne jedes Kaestchen werden
+   schmal wie ihr Text - sonst stuende die gedruckte 85 als 8 und 5 mit
+   einer Kaestchenbreite dazwischen. */
+function kastenGitter(zeilen){
+ const N=Math.max.apply(null,zeilen.map(z=>(z.zellen||[]).length));
+ const hatKasten=new Array(N).fill(false);
+ zeilen.forEach(z=>(z.zellen||[]).forEach((c,i)=>{if(typeof c==='number')hatKasten[i]=true;}));
+ const auto=[];for(let i=0;i<N;i++)if(!hatKasten[i])auto.push(i);
+ return {op:'gl',breite:N,kopf:false,schmal:[],auto,
+  stellen:new Array(N).fill(null),   /* keine Stellenwerte, keine Farben */
+  zeilen:zeilen.map(z=>{
+   const fix=new Array(N).fill(undefined), zz=new Array(N).fill(undefined);
+   (z.zellen||[]).forEach((c,i)=>{
+    if(c===null||c===undefined)return;
+    if(typeof c==='number'){zz[i]=c;return;}
+    fix[i]=String(c);});
+   const r={art:'feld',fix,z:zz};
+   if(z.nach)r.nach=z.nach;
+   if(z.erg)r.erg=true;
+   return r;})};}
+
+/* Die Ziffern einer Zahl als einzelne Kaestchen. */
+function kgKasten(n){return String(n).split('').map(Number);}
+/* Ebenso viele leere Spalten, damit die Zeilen uebereinander stehen. */
+function kgLeer(n){return new Array(n).fill(null);}
+
+/* ---------- Gleichungen in Kaestchen ---------- */
+topic('m7-gleichung-kasten',7,1,
+ ['Gleichungen in Kästchen','Equations in boxes','Équations en cases'],
+ ['Die Gleichung steht gedruckt da. Am rechten Rand jeder Zeile steht, was mit beiden Seiten geschieht; das Ergebnis dieser Zeile schreibst du mit dem Stift in die Kästchen. Eine Ziffer je Kästchen. Auch die Zwischenzeile zählt — eine Gleichung löst man Schritt für Schritt, nicht im Kopf.',
+  'The equation is printed. At the right end of each line you see what happens to both sides; you write the result of that line into the boxes with the pen. One digit per box. The intermediate line counts too — an equation is solved step by step, not in your head.',
+  'L’équation est imprimée. Au bout de chaque ligne figure ce qui est fait des deux côtés ; tu écris le résultat de cette ligne dans les cases, au stylo. Un chiffre par case. La ligne intermédiaire compte aussi : une équation se résout pas à pas.'],
+ ['equation','variable','step'],
+ lv=>{
+  const v=pick(['x','y']);
+  const a=ri(2,9);
+  const frage=X('Löse die Gleichung. Schreibe jede Zeile in die Kästchen.',
+                'Solve the equation. Write each line into the boxes.',
+                'Résous l’équation. Écris chaque ligne dans les cases.');
+  if(lv===1){
+   /* a·v + b = c */
+   const x=ri(2,19), b=ri(3,40), ax=a*x, c=ax+b;
+   const br=Math.max(String(ax).length,String(x).length);
+   const g=kastenGitter([
+    {zellen:[String(a),v,'+',String(b),'=',String(c)].concat(kgLeer(br)),nach:'− '+b},
+    {zellen:[String(a),v,null,null,'=',null].concat(kgKasten(ax).length<br?kgLeer(br-String(ax).length).concat(kgKasten(ax)):kgKasten(ax)),nach:': '+a},
+    {zellen:[null,v,null,null,'=',null].concat(kgKasten(x).length<br?kgLeer(br-String(x).length).concat(kgKasten(x)):kgKasten(x)),erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(x),prompt:frage},
+    [X('Zuerst die Zahl auf die andere Seite: ','First move the number across: ','D’abord le nombre de l’autre côté : ')+c+' − '+b+' = '+ax+'.',
+     X('Dann durch den Faktor teilen: ','Then divide by the factor: ','Puis divise par le facteur : ')+ax+' : '+a+' = '+x+'.',
+     v+' = '+x]);}
+  if(lv===2){
+   /* a·(v + b) = c */
+   const x=ri(2,15), b=ri(2,12), s=x+b, c=a*s;
+   const br=Math.max(String(s).length,String(x).length);
+   const fuell=n=>kgKasten(n).length<br?kgLeer(br-String(n).length).concat(kgKasten(n)):kgKasten(n);
+   const g=kastenGitter([
+    {zellen:[String(a),'(',v,'+',String(b),')','=',String(c)].concat(kgLeer(br)),nach:': '+a},
+    {zellen:[null,null,v,'+',String(b),null,'=',null].concat(fuell(s)),nach:'− '+b},
+    {zellen:[null,null,v,null,null,null,'=',null].concat(fuell(x)),erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(x),prompt:frage},
+    [X('Die Klammer steht als Ganzes da: teile zuerst durch ','The bracket is one block: divide by ','La parenthèse est un bloc : divise d’abord par ')+a+'.',
+     c+' : '+a+' = '+s+X(', dann noch ',', then take away ',', puis enlève ')+b+X(' weg.','.','.'),
+     v+' = '+x]);}
+  /* lv 3: a·(v + b) ± c = d */
+  const x=ri(2,15), b=ri(2,12), c=ri(5,40), s=x+b, as=a*s;
+  const plus=Math.random()<0.5;
+  const d=plus?as+c:as-c;
+  if(d<=0)return genItem(mtopic('m7-gleichung-kasten'),lv);
+  const br=Math.max(String(as).length,String(s).length,String(x).length);
+  const fuell=n=>kgKasten(n).length<br?kgLeer(br-String(n).length).concat(kgKasten(n)):kgKasten(n);
+  const g=kastenGitter([
+   {zellen:[String(a),'(',v,'+',String(b),')',plus?'+':'−',String(c),'=',String(d)].concat(kgLeer(br)),
+    nach:(plus?'− ':'+ ')+c},
+   {zellen:[String(a),'(',v,'+',String(b),')',null,null,'=',null].concat(fuell(as)),nach:': '+a},
+   {zellen:[null,null,v,'+',String(b),null,null,null,'=',null].concat(fuell(s)),nach:'− '+b},
+   {zellen:[null,null,v,null,null,null,null,null,'=',null].concat(fuell(x)),erg:true}]);
+  return steps({type:'stellen',gitter:g,answer:String(x),prompt:frage},
+   [X('Drei Schritte: zuerst die Zahl ausserhalb der Klammer.','Three steps: start with the number outside the bracket.','Trois étapes : commence par le nombre hors de la parenthèse.'),
+    d+(plus?' − ':' + ')+c+' = '+as+', '+as+' : '+a+' = '+s+', '+s+' − '+b+' = '+x+'.',
+    v+' = '+x]);});
+
+/* ---------- Terme in Kaestchen ---------- */
+topic('m7-term-kasten',7,1,
+ ['Terme in Kästchen','Terms in boxes','Expressions en cases'],
+ ['Der Term steht gedruckt da, die Zahlen schreibst du mit dem Stift in die Kästchen. Drei Arten kommen vor: gleichartige Terme zusammenfassen, eine Klammer ausmultiplizieren und den grössten gemeinsamen Faktor ausklammern. Der Buchstabe bleibt stehen — gerechnet wird mit den Zahlen davor.',
+  'The term is printed, you write the numbers into the boxes with the pen. Three kinds appear: collecting like terms, multiplying out a bracket and taking out the greatest common factor. The letter stays where it is — the arithmetic is in the numbers in front of it.',
+  'L’expression est imprimée, tu écris les nombres dans les cases au stylo. Trois sortes : regrouper des termes semblables, développer une parenthèse et mettre en évidence le plus grand facteur commun. La lettre reste — le calcul porte sur les nombres devant elle.'],
+ ['term','factor','bracket'],
+ lv=>{
+  const art=lv===1?0:(lv===2?pick([0,1]):pick([0,1,2]));
+  const bu=pick(['a','b','x','y']);
+  if(art===0){
+   /* p·a + q·a − r·a = s·a */
+   /* Kein Faktor 1: «1x» schreibt man nicht, das steht in keinem Buch so. */
+   const p=ri(2,9), q=ri(2,9), r=ri(2,Math.min(p+q-1,9)), s=p+q-r;
+   if(s===1)return genItem(mtopic('m7-term-kasten'),lv);
+   const g=kastenGitter([
+    {zellen:[String(p),bu,'+',String(q),bu,'−',String(r),bu,'='].concat(kgKasten(s),[bu]),erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(s),
+    prompt:X('Fasse zusammen. Schreibe die Zahl in die Kästchen.',
+             'Collect the like terms. Write the number into the boxes.',
+             'Regroupe. Écris le nombre dans les cases.')},
+    [X('Alle drei Glieder tragen dasselbe ','All three parts carry the same ','Les trois termes portent le même ')+bu+X(': nur die Zahlen davor werden gerechnet.',': only the numbers in front are added.',' : seuls les nombres devant comptent.'),
+     p+' + '+q+' − '+r+' = '+s, s+bu]);}
+  if(art===1){
+   /* k·(a + m) = k·a + k·m */
+   const k=ri(2,9), m=ri(2,12), km=k*m;
+   const g=kastenGitter([
+    {zellen:[String(k),'(',bu,'+',String(m),')','=',k,bu,'+'].concat(kgKasten(km)),erg:true}]);
+   return steps({type:'stellen',gitter:g,answer:String(k)+String(km),
+    prompt:X('Multipliziere aus. Schreibe die Zahlen in die Kästchen.',
+             'Multiply out. Write the numbers into the boxes.',
+             'Développe. Écris les nombres dans les cases.')},
+    [X('Die Zahl vor der Klammer trifft jedes Glied darin.','The number in front of the bracket meets every part inside.','Le nombre devant la parenthèse touche chaque terme à l’intérieur.'),
+     k+' · '+bu+' = '+k+bu+', '+k+' · '+m+' = '+km+'.',
+     k+bu+' + '+km]);}
+  /* p·a + q·b = g·(p1·a + q1·b), und g ist der groesste gemeinsame Teiler */
+  const bu2=pick(['a','b','x','y'].filter(z=>z!==bu));
+  const gg=ri(2,9), p1=ri(2,9), q1=ri(2,9);
+  /* Die Aufgabe heisst «den gemeinsamen Faktor ausklammern», und gemeint
+     ist der groesste. Haetten p1 und q1 noch einen Teiler gemeinsam,
+     waere gg nicht der groesste - das Kind schriebe richtig und bekaeme
+     «falsch». Darum muessen p1 und q1 teilerfremd sein. */
+  if(p1===q1||gcd(p1,q1)!==1)return genItem(mtopic('m7-term-kasten'),lv);
+  const p=gg*p1, q=gg*q1;
+  const g=kastenGitter([
+   {zellen:[String(p),bu,'+',String(q),bu2,'=',gg,'(',p1,bu,'+',q1,bu2,')'],erg:true}]);
+  return steps({type:'stellen',gitter:g,answer:String(gg)+String(p1)+String(q1),
+   prompt:X('Klammere den grössten gemeinsamen Faktor aus. Schreibe die Zahlen in die Kästchen.',
+            'Take out the greatest common factor. Write the numbers into the boxes.',
+            'Mets en évidence le plus grand facteur commun. Écris les nombres dans les cases.')},
+   [X('Suche die grösste Zahl, die in ','Find the largest number that divides ','Cherche le plus grand nombre qui divise ')+p+X(' und in ',' and ',' et ')+q+X(' aufgeht.','.','.'),
+    p+' : '+gg+' = '+p1+', '+q+' : '+gg+' = '+q1+'.',
+    gg+'('+p1+bu+' + '+q1+bu2+')']);});
 const LMVZ1=[],LMVZ2=[],LMVZ3=[];
 function lmv(liste,id,jahr,nr,namen,quellen){
  /* Nicht mtopic: das schaut auch in Listen, die weiter unten erst
@@ -9932,8 +10097,8 @@ function lmv(liste,id,jahr,nr,namen,quellen){
  lmv(LMVZ1,"lmv1-7a",7,"7a",["Umfang und Flächeninhalt von Rechtecken","Perimeter and area of rectangles","Périmètre et aire des rectangles"],["m4-area"]);
  lmv(LMVZ1,"lmv1-7b",7,"7b",["Vielfalt der Vierecksformen","The family of quadrilaterals","La famille des quadrilatères"],["m6-quads"]);
  lmv(LMVZ1,"lmv1-7c",7,"7c",["Dreiecke – die halben Vierecke","Triangles – half a quadrilateral","Triangles – la moitié d’un quadrilatère"],["m6-triangles","m6-anglesum"]);
- lmv(LMVZ1,"lmv1-8a",7,"8a",["Terme und Termumformungen","Terms and rearranging them","Expressions et transformations"],["m7-distributive","m7-klammern-weg","m7-klammer-setzen","m7-rechenworte"]);
- lmv(LMVZ1,"lmv1-8b",7,"8b",["Gleichungen","Equations","Équations"],["m7-equations"]);
+ lmv(LMVZ1,"lmv1-8a",7,"8a",["Terme und Termumformungen","Terms and rearranging them","Expressions et transformations"],["m7-term-kasten","m7-distributive","m7-klammern-weg","m7-klammer-setzen","m7-rechenworte"]);
+ lmv(LMVZ1,"lmv1-8b",7,"8b",["Gleichungen","Equations","Équations"],["m7-gleichung-kasten","m7-equations"]);
  lmv(LMVZ1,"lmv1-9b",7,"9b",["Volumen und Oberflächeninhalt","Volume and surface area","Volume et aire de la surface"],["m6-cuboid"]);
  lmv(LMVZ2,"lmv2-1a",8,"1a",["Brüche","Fractions","Fractions"],["m5-fracequiv","m5-fraccompare","m5-fracsame"]);
  lmv(LMVZ2,"lmv2-1b",8,"1b",["Grundoperationen mit Brüchen","Operations with fractions","Opérations avec les fractions"],["m6-fracadd","m6-fracmult"]);
@@ -15328,10 +15493,12 @@ function gameUnits(g){return g.gen?genTopics(g).map(x=>x.id):g.items.map(i=>i.id
    Kopf, mit Notizen, schriftlich. Die Wahl gilt fuer den Durchgang und
    steht in der Auswahltabelle.
 
-   Schriftlich heisst: die drei Themen mit Kaestchengitter, und nur sie.
+   Schriftlich heisst: die Themen mit Kaestchengitter, und nur sie.
    Vorher waren sie je ein Thema unter zwanzig, das Gitter kam also nur
-   mit Glueck - genau die Klage.
-   Kopfrechnen heisst: diese drei fallen weg, das Notizblatt bleibt zu,
+   mit Glueck - genau die Klage. Welche Themen das sind, steht in
+   STIFTTHEMEN; seit dem 30.11.2026 gehoeren die Gleichungen und die
+   Terme der Klasse 7 dazu.
+   Kopfrechnen heisst: diese fallen weg, das Notizblatt bleibt zu,
    und fuenf Aufgaben stehen in einer Frage, weil es um Tempo geht.
    Mit Notizen ist der bisherige Zustand und bleibt die Vorgabe. */
 const RECHENARTEN=['kopf','notiz','schriftlich'];
