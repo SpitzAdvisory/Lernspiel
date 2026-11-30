@@ -19,8 +19,8 @@ Ohne Freischaltung fehlen genau diese Themen, alles andere läuft.
 | Datei | Ort | Inhalt |
 |---|---|---|
 | `vocabulaire.enc` | Repository | Geheimtext, 51 Themen, 1503 Einträge |
-| `vocabulaire.json` | Dropbox, `Lernspiel Source` | Klartext, in `.gitignore` ausgeschlossen |
-| `schluessel.txt` | Dropbox, `Lernspiel Source` | Schlüssel, in `.gitignore` ausgeschlossen |
+| `vocabulaire.json` | Repository, `Lernspiel\App\Keys` | Klartext, in `.gitignore` ausgeschlossen |
+| `schluessel.txt` | Repository, `Lernspiel\App\Keys` | Schlüssel, in `.gitignore` ausgeschlossen |
 | `WORTSCHATZ_SCHLUESSEL` | Vermittler, Geheimnis | derselbe Schlüssel |
 | `WORTSCHATZ_WORT` | Vermittler, Geheimnis | Kennwort der Familie |
 
@@ -32,6 +32,24 @@ python3 tools/wortschatz.py vocabulaire.json vocabulaire.enc schluessel.txt
 ```
 
 Der Schlüssel bleibt derselbe, der Vermittler braucht nichts.
+
+## Zwei Ablagen und die Auslieferung
+
+Am 30. November 2026 von drei Ablagen auf zwei zusammengelegt. Dropbox
+`usp\Lernspiel Source` fällt weg; alles darin liegt im Git, im Repository
+oder in `Ablage\_Archive\Lernspiel`, bis auf dreizehn Dateien, die seit
+diesem Tag unter `Lernspiel\App` liegen.
+
+| Ort | Aufgabe |
+|---|---|
+| `Repository\7_Private\4_IT_and_Systems\Lernspiel` | Quellen: Captures, Gesamtsätze, `App\Card_Packs`, `App\Keys`, `App\Archive` |
+| `Dropbox\Apps\Lernspiel-Spitz` | der Betrieb: Profile, Protokolle, Spiele, Karten, Pause |
+| GitHub `SpitzAdvisory/Lernspiel` samt Pages | Code, Tests, Auslieferung |
+
+Der Datenordner `Apps\Lernspiel-Spitz` ist ein Dropbox-App-Ordner. Die App
+adressiert alles relativ dazu, also `/logs/…` und `/pause/…`, und Dropbox
+setzt den Namen aus dem App-Namen. Umbenennen oder Verschieben trennt jedes
+verbundene Gerät.
 
 ## Spiele nach Anlass
 
