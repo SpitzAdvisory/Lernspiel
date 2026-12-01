@@ -51,10 +51,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
     try{const p=String(tp.g((k%3)+1,{}).prompt);
      if(worte.some(w=>p.includes(w)))o.buchstaben[schl]=true;}catch(e){}}}
 
-  /* 3. Aufgabentiefe je Kapitel. */
+  /* 3. Aufgabentiefe je Kapitel. 400 Zuege, nicht 150: bei 150 lag
+        Kapitel 2/6a einmal bei 39 und einmal bei 48, also auf der
+        Schwelle. Gemessen werden soll der Vorrat, nicht das Losglueck. */
   for(const liste of [LMVZ1,LMVZ2,LMVZ3])for(const id of liste){
    const tp=MT.find(x=>x.id===id);const kerne=new Set();
-   for(let k=0;k<150;k++){try{const it=tp.g((k%3)+1,{});
+   for(let k=0;k<400;k++){try{const it=tp.g((k%3)+1,{});
     kerne.add(JSON.stringify([it.type,it.prompt,it.options||null,it.answer||null,
      it.target||null,it.tx,it.ty,figText(it)]).slice(0,1200));}catch(e){}}
    if(kerne.size<40)o.duenn.push(id+': '+kerne.size);}

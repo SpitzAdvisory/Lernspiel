@@ -37,7 +37,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    const tp=ITT.find(x=>x.id===id);
    if(!tp){o.fehler.push(id+': Thema fehlt');continue;}
    o.fragen+=tp.qs.length;
-   if(tp.qs.length<6)o.klein.push(id+': '+tp.qs.length);
+   /* Seit dem 1.12.2026 steht je Unterkapitel eine eigene Bank (c3-1a,
+      c4-4l). Eine solche Bank deckt einen einzigen Lerninhalt ab; vier
+      Fragen sind dort die Untergrenze. Die Kapitelbaenke und die
+      Glossarbaenke bleiben bei sechs. */
+   const unter=/^c[34]-(\d[a-z](-[a-z]+)?|w\d)$/.test(id);
+   if(tp.qs.length<(unter?4:6))o.klein.push(id+': '+tp.qs.length);
    const gesehen=new Set();
    for(let i=0;i<tp.qs.length*3;i++){
     let it;try{it=tp.g(1);}catch(e){o.fehler.push(id+': '+e.message);break;}
