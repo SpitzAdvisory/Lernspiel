@@ -42,7 +42,7 @@ const SCHLUESSEL=fs.readFileSync(path.join(__dirname,'..','schluessel.txt'),'utf
    inf:DD9U3INF.length, buch:DD9.length};});
  pruef('Die vier Formen des Moduls sind angemeldet',da.fehlen.length===0,da.fehlen.join(','));
  pruef('Sie tragen das Jahr 9',da.jahr===9,da.jahr);
- pruef('Zwei Module sind gebaut',da.module.join(',')==='1,3',da.module.join(','));
+ pruef('Vier Module sind gebaut',da.module.join(',')==='1,2,3,4',da.module.join(','));
  pruef('Das Paket ist vollständig',da.paket&&da.paket.folge3>=12&&da.paket.folge4>=4
   &&da.paket.wahl>=16&&da.paket.texte>=5&&da.paket.lueck===2,JSON.stringify(da.paket));
  pruef('Zehn Vorhaben für das futur proche',da.inf===10,da.inf);

@@ -1939,7 +1939,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V131';
+const APPVER='V132';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -15025,7 +15025,276 @@ const DD9U3={u:3,
        'ne … pas entoure la forme, n’ devant une voyelle.')
       :X('Das Fürwort steht nicht dabei.','The pronoun is not used.','Le pronom ne s’emploie pas.')]};}]};
 
-const DD9U=[DD9U1,DD9U3];
+
+/* ---------- dis donc! 9, Modul «Bienvenue au cinéma» ----------
+   Vom Wortschatztrainer des Verlags gelesen am 1.12.2026: acht
+   Kartensets, 146 Karten. Die App fuehrt 144; die zwei Mehrkarten sind
+   das zweimal gefuehrte «drôle», einmal mit maennlichem und einmal mit
+   weiblichem Hinweis.
+   Lernziele: eine Bewerbung verstehen und schreiben, Personen und ihre
+   Beziehungen beschreiben, einen Film zusammenfassen und beurteilen.
+   Grammatik: die Angleichung des Adjektivs, Komparativ und Superlativ. */
+const DD9ADJ2=[
+ ['sérieux','sérieuse','zuverlässig','reliable'],['ouvert','ouverte','offen','open'],
+ ['ponctuel','ponctuelle','pünktlich','punctual'],['bavard','bavarde','geschwätzig','talkative'],
+ ['violent','violente','gewalttätig','violent'],['jaloux','jalouse','eifersüchtig','jealous'],
+ ['ambitieux','ambitieuse','ehrgeizig','ambitious'],['méticuleux','méticuleuse','pingelig','meticulous'],
+ ['charmant','charmante','charmant','charming'],['courageux','courageuse','mutig','brave'],
+ ['content','contente','zufrieden','content'],['malheureux','malheureuse','unglücklich','unhappy'],
+ ['méchant','méchante','böse','nasty'],['insolent','insolente','frech','cheeky'],
+ ['touchant','touchante','berührend','touching'],['passionnant','passionnante','fesselnd','gripping'],
+ ['ennuyeux','ennuyeuse','langweilig','boring'],['surpris','surprise','überrascht','surprised']];
+/* Diese Adjektive enden schon auf -e und bleiben unveraendert. */
+const DD9INV=[['calme','ruhig','calm'],['timide','schüchtern','shy'],['triste','traurig','sad'],
+ ['bizarre','seltsam','strange'],['drôle','lustig','funny'],['horrible','schrecklich','horrible'],
+ ['ridicule','lächerlich','ridiculous']];
+const DD9FILM=[['le film','m','der Film','the film'],['la série','f','die Serie','the series'],
+ ['le personnage','m','die Figur','the character'],['la scène','f','die Szene','the scene'],
+ ['les acteurs','p','die Schauspieler','the actors'],['la fin','f','das Ende','the ending'],
+ ['la musique','f','die Musik','the music'],['l’épisode','m','die Folge','the episode']];
+/* Nur Adjektive, die eine Geschichte beschreiben koennen. */
+const DD9FADJ=[['touchant','touchante','berührend','touching'],
+ ['passionnant','passionnante','fesselnd','gripping'],['ennuyeux','ennuyeuse','langweilig','boring'],
+ ['drôle','drôle','lustig','funny'],['horrible','horrible','schrecklich','horrible'],
+ ['ridicule','ridicule','lächerlich','ridiculous'],['triste','triste','traurig','sad'],
+ ['célèbre','célèbre','berühmt','famous'],['long','longue','lang','long'],
+ ['court','courte','kurz','short']];
+const DD9U2={u:2,
+ titel:['Bienvenue au cinéma','Bienvenue au cinéma','Bienvenue au cinéma'],
+ woerter:'le salaire, le stage, le point fort, la personne, le crime, la fin, l’épisode',
+ gram:['die Angleichung des Adjektivs, Komparativ und Superlativ',
+       'the agreement of the adjective, comparative and superlative',
+       'l’accord de l’adjectif, le comparatif et le superlatif'],
+ folge3:[
+  ['Léa lit une annonce pour un stage au cinéma.','Elle écrit une lettre le soir même.','Trois jours plus tard, le directeur l’invite.'],
+  ['Le directeur demande à Léa son point fort.','Elle répond qu’elle est ponctuelle et sérieuse.','Il note sa réponse et sourit.'],
+  ['Mon frère travaille quarante heures par semaine.','Il rentre le week-end chez nos parents.','Le dimanche soir, il repart avec une valise pleine.'],
+  ['Le film commence par une scène de guerre.','La personne principale perd sa famille.','À la fin, elle retrouve sa sœur dans un autre pays.'],
+  ['Nous regardons le premier épisode d’une série.','L’histoire est passionnante et nous rions beaucoup.','À minuit, nous avons vu quatre épisodes.'],
+  ['Paul arrive en retard au rendez-vous.','Son amie est fâchée et ne dit rien.','Il s’excuse et lui offre un café.'],
+  ['À la maison, chacun a ses tâches.','Mon frère fait la vaisselle, moi je passe l’aspirateur.','Le samedi, nous faisons les courses ensemble.'],
+  ['La critique du film paraît dans le journal.','Le journaliste le trouve ennuyeux et long.','Au cinéma, la salle est pourtant pleine.'],
+  ['Deux amis se disputent à cause d’un film.','L’un le trouve génial, l’autre ridicule.','Ils décident d’aller voir autre chose.'],
+  ['Le personnage principal est un criminel.','Au milieu du film, il sauve un enfant.','Le spectateur ne sait plus quoi penser de lui.'],
+  ['Léa garde des enfants le mercredi après-midi.','Elle gagne assez d’argent pour son voyage.','En juillet, elle part deux semaines en France.'],
+  ['Le réalisateur choisit une fin triste.','Beaucoup de spectateurs sortent de la salle en silence.','Le lendemain, tout le monde en parle à l’école.']],
+ folge4:[
+  ['Léa cherche un stage pour l’été.','Elle écrit six lettres en une semaine.','Deux entreprises l’invitent pour un entretien.','En mars, elle signe pour trois semaines au cinéma.'],
+  ['Nous choisissons un film pour la soirée de classe.','Chacun propose un titre et nous votons.','Le film le plus drôle gagne avec deux voix d’avance.','Le vendredi, quarante élèves rient dans la salle.'],
+  ['Le premier épisode de la série est lent.','Nous hésitons à regarder la suite.','Le deuxième épisode est beaucoup plus passionnant.','À la fin de la semaine, nous avons tout vu.'],
+  ['Mon frère commence son stage un lundi.','La première semaine, il ne fait que du café.','Peu à peu, on lui donne de vraies tâches.','À la fin, le directeur lui propose une place d’apprentissage.']],
+ wahl:[
+  ['Ma sœur est très ______ : elle arrive toujours à l’heure.','ponctuelle',['ponctuel','ponctuels','ponctuelles']],
+  ['Mon frère est ______ : il parle sans arrêt.','bavard',['bavarde','bavards','bavardes']],
+  ['Cette actrice est ______ dans tous ses films.','courageuse',['courageux','courageuses','courageuse de']],
+  ['Les deux garçons sont ______ de leur sœur.','jaloux',['jalouse','jalouses','jaloux de rien']],
+  ['Cette scène est ______ : j’ai pleuré.','touchante',['touchant','touchants','touchantes']],
+  ['Ce film est ______ que l’autre.','plus drôle',['le plus drôle','plus drôles','drôle plus']],
+  ['C’est ______ film de l’année.','le meilleur',['le plus bon','le mieux','la meilleure']],
+  ['Cette série est ______ de toutes.','la plus passionnante',['le plus passionnant','la plus passionnant','plus passionnante']],
+  ['Léa est ______ ambitieuse que son frère.','moins',['moindre','pire','peu']],
+  ['Ce poste m’intéresse ______ je veux travailler au cinéma.','parce que',['pourquoi','quand même','en plus']],
+  ['Je fais ______ le samedi matin.','les courses',['le point fort','un épisode','la scène']],
+  ['Mon père ______ la vaisselle chaque soir.','fait',['prend','met','passe']],
+  ['Je ______ l’aspirateur le vendredi.','passe',['fais',' prends','mets']],
+  ['Il a de ______ dans ce métier.','l’expérience',['le salaire','le stage','le point faible']],
+  ['Le héros ______ amoureux de sa voisine.','tombe',['fait','prend','met']],
+  ['À la fin, la police ______ le criminel.','arrête',['sauve','tue','aide']]],
+ texte:[
+  ['Léa lit une annonce pour un stage au cinéma et écrit une lettre le soir même. Trois jours plus tard, le directeur l’invite. Il lui demande son point fort et elle répond qu’elle est ponctuelle et sérieuse.',
+   [['Léa schreibt noch am selben Abend einen Brief.','Léa writes a letter the same evening.','Léa écrit une lettre le soir même.',1],
+    ['Sie nennt Pünktlichkeit als ihre Stärke.','She names punctuality as her strength.','Elle donne la ponctualité comme point fort.',1],
+    ['Der Direktor lädt sie nach drei Wochen ein.','The director invites her after three weeks.','Le directeur l’invite après trois semaines.',0],
+    ['Sie sucht eine Lehrstelle.','She is looking for an apprenticeship.','Elle cherche une place d’apprentissage.',0]]],
+  ['Le film commence par une scène de guerre. La personne principale perd sa famille. À la fin, elle retrouve sa sœur dans un autre pays.',
+   [['Der Film beginnt mit einer Kriegsszene.','The film begins with a war scene.','Le film commence par une scène de guerre.',1],
+    ['Am Ende findet sie ihre Schwester wieder.','In the end she finds her sister again.','À la fin, elle retrouve sa sœur.',1],
+    ['Die Hauptfigur verliert ihre Arbeit.','The main character loses her job.','Le personnage principal perd son travail.',0],
+    ['Der Film hat ein trauriges Ende.','The film has a sad ending.','Le film a une fin triste.',0]]],
+  ['À la maison, chacun a ses tâches: mon frère fait la vaisselle, moi je passe l’aspirateur. Le samedi, nous faisons les courses ensemble. Personne ne repasse, sauf notre mère.',
+   [['Der Bruder wäscht ab.','The brother does the washing-up.','Le frère fait la vaisselle.',1],
+    ['Am Samstag kaufen sie zusammen ein.','On Saturday they do the shopping together.','Le samedi, ils font les courses ensemble.',1],
+    ['Der Bruder saugt Staub.','The brother vacuums.','Le frère passe l’aspirateur.',0],
+    ['Alle bügeln abwechselnd.','Everyone takes turns ironing.','Tout le monde repasse à tour de rôle.',0]]],
+  ['La critique du film paraît dans le journal. Le journaliste le trouve ennuyeux et long. Au cinéma, la salle est pourtant pleine tous les soirs.',
+   [['Der Journalist findet den Film langweilig.','The journalist finds the film boring.','Le journaliste trouve le film ennuyeux.',1],
+    ['Der Saal ist trotzdem voll.','The cinema is full all the same.','La salle est pourtant pleine.',1],
+    ['Die Kritik steht im Internet.','The review is on the internet.','La critique paraît sur Internet.',0],
+    ['Niemand geht in den Film.','Nobody goes to see the film.','Personne ne va voir le film.',0]]],
+  ['Le premier épisode de la série est lent et nous hésitons à regarder la suite. Le deuxième est beaucoup plus passionnant. À la fin de la semaine, nous avons tout vu.',
+   [['Die erste Folge ist langsam.','The first episode is slow.','Le premier épisode est lent.',1],
+    ['Am Ende der Woche haben sie alles gesehen.','By the end of the week they have seen everything.','À la fin de la semaine, ils ont tout vu.',1],
+    ['Die zweite Folge ist noch langweiliger.','The second episode is even more boring.','Le deuxième épisode est encore plus ennuyeux.',0],
+    ['Sie hören nach der ersten Folge auf.','They stop after the first episode.','Ils arrêtent après le premier épisode.',0]]]],
+ lueck:[
+  /* Die Angleichung: weiblich hat bei diesen Adjektiven eine eigene Form,
+     einige sind unveraenderlich. */
+  (i,lv)=>{const weib=Math.random()<0.5;
+   if(Math.random()<0.25){const a=pick(DD9INV);
+    return {antwort:a[0], satz:(weib?'Ma sœur':'Mon frère')+' est ______.',
+     frage:X('Setze das Adjektiv ein (','Insert the adjective (','Mets l’adjectif (')+X(a[1],a[2],a[0])+'):',
+     hinweise:[X('Dieses Adjektiv endet schon auf -e.','This adjective already ends in -e.',
+        'Cet adjectif se termine déjà par -e.'),
+      X('Dann ändert sich nichts, weder weiblich noch männlich.','Then nothing changes, feminine or masculine.',
+        'Alors rien ne change, ni au féminin ni au masculin.')]};}
+   const a=pick(DD9ADJ2);
+   return {antwort:weib?a[1]:a[0], satz:(weib?'Ma sœur':'Mon frère')+' est ______.',
+    frage:X('Setze das Adjektiv ein (','Insert the adjective (','Mets l’adjectif (')+X(a[2],a[3],a[0])+'):',
+    hinweise:[weib?X('Das Nomen ist weiblich.','The noun is feminine.','Le nom est féminin.')
+       :X('Das Nomen ist männlich.','The noun is masculine.','Le nom est masculin.'),
+     a[0]+' / '+a[1]]};},
+  /* Der Superlativ: der Artikel richtet sich nach dem Nomen. */
+  (i,lv)=>{const n=pick(DD9FILM), a=pick(DD9FADJ);
+   const weib=n[1]==='f', mehr=n[1]==='p';
+   const art=mehr?'les plus':(weib?'la plus':'le plus');
+   const form=(weib?a[1]:a[0])+(mehr?(/x$/.test(a[0])?'':'s'):'');
+   return {antwort:art+' '+form,
+    satz:(mehr?'Ce sont ':'C’est ')+n[0]+' ______ de l’année.',
+    frage:X('Setze den Superlativ ein (','Insert the superlative (','Mets le superlatif (')+
+     X(a[2],a[3],a[0])+'):',
+    hinweise:[X('Der Artikel richtet sich nach dem Nomen: le, la oder les.',
+       'The article follows the noun: le, la or les.','L’article suit le nom : le, la ou les.'),
+     X('Dahinter plus und das Adjektiv in derselben Form.','Then plus and the adjective in the same form.',
+       'Puis plus et l’adjectif à la même forme.')]};}]};
+
+/* ---------- dis donc! 9, Modul «Rencontres» ----------
+   Vom Wortschatztrainer des Verlags gelesen am 1.12.2026: 19 Kartensets,
+   194 Karten. Die App fuehrt genau diese 194, Eintrag fuer Eintrag.
+   Lernziele: sich vorstellen (Wohnen, Orte, Arbeit), von Vorlieben
+   erzaehlen, ueber das Essen sprechen. Grammatik: die Praepositionen des
+   Ortes und das passé composé mit avoir und être. */
+/* Praeposition, Deutsch, Englisch, und ob sie auf de endet. */
+const DD9ORT=[
+ ['à côté de','neben','next to',1],['en face de','gegenüber von','opposite',1],
+ ['sur','auf','on',0],['sous','unter','under',0],['devant','vor','in front of',0],
+ ['derrière','hinter','behind',0],['au milieu de','in der Mitte von','in the middle of',1],
+ ['dans','in','in',0],['à droite de','rechts von','to the right of',1],
+ ['à gauche de','links von','to the left of',1]];
+const DD9MOEBEL=[['le canapé','m','das Sofa','the sofa'],['la table','f','der Tisch','the table'],
+ ['le lit','m','das Bett','the bed'],['l’armoire','v','der Schrank','the wardrobe'],
+ ['le miroir','m','der Spiegel','the mirror'],['la chaise','f','der Stuhl','the chair'],
+ ['le frigo','m','der Kühlschrank','the fridge'],['l’étagère','v','das Regal','the shelf']];
+/* de verschmilzt mit le zu du; vor la und vor einem Selbstlaut bleibt es. */
+function dd9OrtAusdruck(o,m){
+ if(!o[3]) return o[0]+' '+m[0];
+ const stamm=o[0].replace(/ de$/,'');
+ if(m[1]==='m') return stamm+' du '+m[0].slice(3);
+ if(m[1]==='v') return stamm+' de '+m[0];
+ return stamm+' de '+m[0];}
+/* Das passé composé: die Verben mit être gleichen das Partizip an. */
+const DD9PCA=[['manger','mangé','essen','to eat'],['regarder','regardé','schauen','to watch'],
+ ['goûter','goûté','probieren','to taste'],['choisir','choisi','wählen','to choose'],
+ ['réussir','réussi','schaffen','to manage'],['rencontrer','rencontré','treffen','to meet'],
+ ['acheter','acheté','kaufen','to buy'],['écouter','écouté','hören','to listen']];
+const DD9PCE=[['aller','allé','gehen','to go'],['rentrer','rentré','heimgehen','to go home'],
+ ['rester','resté','bleiben','to stay'],['devenir','devenu','werden','to become'],
+ ['tomber','tombé','fallen','to fall'],['arriver','arrivé','ankommen','to arrive']];
+/* Satzgegenstand, avoir-Form, être-Form, Angleichung des Partizips. */
+const DD9U4SUBJ=[['je','ai','suis','',0],['tu','as','es','',0],['il','a','est','',0],
+ ['elle','a','est','e',0],['nous','avons','sommes','s',0],['elles','ont','sont','es',0]];
+const DD9U4={u:4,
+ titel:['Rencontres','Rencontres','Rencontres'],
+ woerter:'la pièce, le meuble, le quartier, le métier, le repas, le plat, le goût',
+ gram:['die Präpositionen des Ortes und das passé composé mit avoir und être',
+       'the prepositions of place and the passé composé with avoir and être',
+       'les prépositions de lieu et le passé composé avec avoir et être'],
+ folge3:[
+  ['Nous emménageons dans un appartement de quatre pièces.','Le canapé ne passe pas par la porte.','Mon père enlève la porte et tout rentre.'],
+  ['Léa cherche un miroir pour sa chambre.','Elle en trouve un au marché pour dix francs.','Il est maintenant à droite de l’armoire.'],
+  ['Le quartier a une boulangerie et une pharmacie.','Le supermarché se trouve derrière la gare.','Pour le reste, nous allons en ville.'],
+  ['Mon frère veut devenir mécanicien.','Il fait un stage de trois jours au garage.','Le vendredi, il rentre très sale et très content.'],
+  ['Nous préparons un repas pour toute la classe.','Chacun apporte un plat de son pays.','À midi, la table est pleine de couleurs.'],
+  ['Je goûte un plat que je ne connais pas.','Au début, je trouve le goût bizarre.','À la fin, je reprends deux fois.'],
+  ['Le café du village ferme à six heures.','Les jeunes se retrouvent alors au bord du lac.','En hiver, ils vont à la maison des jeunes.'],
+  ['Ma sœur est allée au marché samedi matin.','Elle a acheté des tomates et du fromage.','À midi, nous avons mangé une salade.'],
+  ['Paul a rencontré une informaticienne à la fête.','Elle lui a expliqué son métier pendant une heure.','Depuis, il veut travailler avec des ordinateurs.'],
+  ['Le banc est resté devant la maison tout l’hiver.','Au printemps, mon grand-père l’a peint en vert.','Maintenant, les voisins s’y asseyent chaque soir.'],
+  ['Nous sommes arrivés au restaurant à midi.','Le serveur nous a placés à côté de la fenêtre.','Nous avons choisi le plat du jour.'],
+  ['Mon amie est tombée à vélo devant la pharmacie.','La pharmacienne est sortie tout de suite.','Une heure plus tard, elle est rentrée à la maison.']],
+ folge4:[
+  ['Nous cherchons un appartement dans le quartier.','Le premier est trop petit, le deuxième trop cher.','Le troisième a une cuisine au milieu de l’appartement.','Mes parents le prennent le jour même.'],
+  ['Léa est allée au marché avec sa grand-mère.','Elles ont acheté des fruits et du poisson.','À la maison, elles ont préparé le repas ensemble.','Le soir, toute la famille a goûté le plat.'],
+  ['Mon frère a commencé un stage chez un boulanger.','Il est resté debout de quatre heures à midi.','La première semaine, il est rentré épuisé.','Après un mois, il a décidé d’apprendre ce métier.'],
+  ['Le nouveau voisin est arrivé un samedi.','Il a monté son canapé tout seul par l’escalier.','Mon père est sorti et l’a aidé pour l’armoire.','Le soir, ils ont bu un café ensemble.']],
+ wahl:[
+  ['Le miroir est ______ l’armoire.','à droite de',['à droite','droite de','au droite de']],
+  ['Le chat dort ______ le canapé.','sous',['sur de','dans de','entre']],
+  ['La table est ______ la cuisine.','dans',['sur','sous','entre']],
+  ['La pharmacie est ______ la gare.','en face de',['en face','face de','en face à']],
+  ['Le banc est ______ les deux arbres.','entre',['au milieu','devant de','sous de']],
+  ['Hier, j’______ mangé une pizza.','ai',['suis','es','a']],
+  ['Ma sœur ______ allée au marché.','est',['a','sont','es']],
+  ['Nous ______ arrivés à midi.','sommes',['avons','sont','étions']],
+  ['Elles ______ resté______ à la maison.','sont … es',['ont … es','sont … s','ont … s']],
+  ['Paul a ______ une informaticienne.','rencontré',['rencontrée','rencontrés','rencontrer']],
+  ['Mon frère veut ______ mécanicien.','devenir',['devenu','devient','deviens']],
+  ['Le ______ du jour coûte quinze francs.','plat',['repas','goût','aliment']],
+  ['Je prends une ______ d’eau.','bouteille',['assiette','cuillère','fourchette']],
+  ['On mange la soupe avec une ______.','cuillère',['fourchette','couteau','assiette']],
+  ['Le matin, je prends le ______.','petit-déjeuner',['déjeuner','dîner','souper']],
+  ['Elle travaille ______ : elle est jardinière.','dehors',['dedans','derrière','entre']]],
+ texte:[
+  ['Nous emménageons dans un appartement de quatre pièces. Le canapé ne passe pas par la porte. Mon père enlève la porte et tout rentre.',
+   [['Die Wohnung hat vier Zimmer.','The flat has four rooms.','L’appartement a quatre pièces.',1],
+    ['Der Vater nimmt die Tür heraus.','The father takes the door out.','Le père enlève la porte.',1],
+    ['Das Sofa bleibt im Treppenhaus.','The sofa stays in the stairwell.','Le canapé reste dans l’escalier.',0],
+    ['Sie ziehen in ein Haus.','They move into a house.','Ils emménagent dans une maison.',0]]],
+  ['Ma sœur est allée au marché samedi matin. Elle a acheté des tomates et du fromage. À midi, nous avons mangé une salade.',
+   [['Die Schwester war am Samstagmorgen auf dem Markt.','The sister went to the market on Saturday morning.','La sœur est allée au marché samedi matin.',1],
+    ['Sie hat Tomaten gekauft.','She bought tomatoes.','Elle a acheté des tomates.',1],
+    ['Sie hat Fisch gekauft.','She bought fish.','Elle a acheté du poisson.',0],
+    ['Am Abend gab es Salat.','There was salad in the evening.','Le soir, il y a eu une salade.',0]]],
+  ['Mon frère veut devenir mécanicien. Il fait un stage de trois jours au garage. Le vendredi, il rentre très sale et très content.',
+   [['Der Bruder will Mechaniker werden.','The brother wants to become a mechanic.','Le frère veut devenir mécanicien.',1],
+    ['Am Freitag kommt er schmutzig heim.','On Friday he comes home dirty.','Le vendredi, il rentre sale.',1],
+    ['Das Praktikum dauert drei Wochen.','The placement lasts three weeks.','Le stage dure trois semaines.',0],
+    ['Er arbeitet in einer Bäckerei.','He works in a bakery.','Il travaille dans une boulangerie.',0]]],
+  ['Nous sommes arrivés au restaurant à midi. Le serveur nous a placés à côté de la fenêtre. Nous avons choisi le plat du jour.',
+   [['Sie kommen um zwölf im Restaurant an.','They arrive at the restaurant at midday.','Ils arrivent au restaurant à midi.',1],
+    ['Sie sitzen neben dem Fenster.','They sit next to the window.','Ils sont placés à côté de la fenêtre.',1],
+    ['Sie sitzen gegenüber der Tür.','They sit opposite the door.','Ils sont placés en face de la porte.',0],
+    ['Jeder wählt etwas anderes.','Everyone chooses something different.','Chacun choisit autre chose.',0]]],
+  ['Le quartier a une boulangerie et une pharmacie. Le supermarché se trouve derrière la gare. Pour le reste, nous allons en ville.',
+   [['Im Quartier gibt es eine Bäckerei.','There is a bakery in the quarter.','Le quartier a une boulangerie.',1],
+    ['Der Supermarkt liegt hinter dem Bahnhof.','The supermarket is behind the station.','Le supermarché se trouve derrière la gare.',1],
+    ['Es gibt kein Restaurant im Quartier.','There is no restaurant in the quarter.','Il n’y a pas de restaurant dans le quartier.',0],
+    ['Der Supermarkt steht neben der Apotheke.','The supermarket is next to the pharmacy.','Le supermarché est à côté de la pharmacie.',0]]]],
+ lueck:[
+  /* Die Praepositionen des Ortes, aus dem Kartenset der Unité. */
+  (i,lv)=>{
+   if(Math.random()<0.2){
+    const zwei=shuffle(DD9MOEBEL.slice()).slice(0,2);
+    return {antwort:'entre '+zwei[0][0]+' et '+zwei[1][0],
+     satz:'Le livre est ______.',
+     frage:X('Setze «zwischen» ein — ','Insert “between” — ','Mets « entre » — ')+
+      zwei.map(x=>x[0]).join(' / ')+':',
+     hinweise:[X('entre braucht zwei Dinge.','entre needs two things.','entre demande deux choses.'),
+      X('Dazwischen steht et.','They are joined by et.','On les relie par et.')]};}
+   const o=pick(DD9ORT), m=pick(DD9MOEBEL);
+   return {antwort:dd9OrtAusdruck(o,m), satz:'Le livre est ______.',
+    frage:X('Setze die Präposition und den Ort ein (','Insert the preposition and the place (',
+      'Mets la préposition et le lieu (')+X(o[1],o[2],o[0])+' — '+X(m[2],m[3],m[0])+'):',
+    hinweise:[X('Einige Präpositionen enden auf de, andere nicht.','Some prepositions end in de, others do not.',
+       'Certaines prépositions se terminent par de, d’autres non.'),
+     X('de und le werden zu du: à côté du canapé.','de and le become du: à côté du canapé.',
+       'de et le donnent du : à côté du canapé.')]};},
+  /* Das passé composé: avoir ohne Angleichung, être mit Angleichung. */
+  (i,lv)=>{const mitEtre=Math.random()<0.5, s2=DD9U4SUBJ[i];
+   const v=mitEtre?pick(DD9PCE):pick(DD9PCA);
+   const hilf=mitEtre?s2[2]:s2[1];
+   const part=v[1]+(mitEtre?s2[3]:'');
+   const el=(s2[0]==='je'&&/^[aeiouéèêh]/i.test(hilf));
+   return {antwort:hilf+' '+part, subj:s2[0], rest:' hier.',
+    frage:X('Setze ins passé composé (','Put into the passé composé (','Mets au passé composé (')+
+     v[0]+' — '+X(v[2],v[3],v[0])+'):',
+    hinweise:[mitEtre?X('Dieses Verb nimmt être.','This verb takes être.','Ce verbe prend être.')
+       :X('Dieses Verb nimmt avoir.','This verb takes avoir.','Ce verbe prend avoir.'),
+     mitEtre?X('Mit être gleicht sich das Partizip dem Satzgegenstand an.',
+        'With être the participle agrees with the subject.','Avec être, le participe s’accorde avec le sujet.')
+      :X('Mit avoir bleibt das Partizip unverändert.','With avoir the participle stays unchanged.',
+        'Avec avoir, le participe reste invariable.')]};}]};
+
+const DD9U=[DD9U1,DD9U2,DD9U3,DD9U4];
 for(const [band,reg,packs] of [[7,DD7,DD7U],[8,DD8,DD8U],[9,DD9,DD9U]])
 for(const p of packs){
  const u=p.u;
