@@ -80,17 +80,25 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 
  /* ---------- Die Stufe folgt dem Spieler, nicht dem Lernniveau ---------- */
  const koppel=await pg.evaluate(()=>{
+  /* spielSchirm zieht aus SPIELE.filter(anlassAktiv), nicht aus SPIELE.
+     Seit die Anlass-Spiele dazugekommen sind, treffen i/SPIELE.length und
+     der Topf nicht mehr denselben Eintrag. ALLE_SPIELE macht beide gleich
+     und haelt die Pruefung unabhaengig von Datum und Spielzahl. */
+  ALLE_SPIELE=true;
   window.__P.spielStufe=1;
   const R={id:'t',players:[window.__P],game:MATH_GAME,mode:'classic',diff:'hard',adaptive:true,
    started:new Date(),pool:[],used:new Set(),answers:[],score:[0],streak:[0],best:[0],lives:3,
    level:3,up:0,down:0,q:5,masteries:{},timer:null,ended:false,target:25,retry:[],extra:0,
    gen:true,topics:null,cards:new Set(),sub:null,wcur:{},jokes:[],jokeAt:Infinity,spielAt:0};
   S.run=R;window.__R=R;
-  const i=SPIELE.findIndex(s=>s.id==='geister');
-  const echt=Math.random;Math.random=()=>i/SPIELE.length;
+  const topf=SPIELE.filter(x=>anlassAktiv(x.anlass));
+  const i=topf.findIndex(s=>s.id==='geister');
+  const echt=Math.random;Math.random=()=>i/topf.length;
   nextQuestion(R);Math.random=echt;
   const txt=[...document.querySelectorAll('main p')].map(p=>p.textContent).join(' | ');
-  return {txt,z1:SPIELE[i].ziel(1).n,z3:SPIELE[i].ziel(3).n};});
+  return {txt,gewaehlt:i>=0?topf[i].id:'(keins)',
+   z1:topf[i].ziel(1).n,z3:topf[i].ziel(3).n};});
+ pruef('Der Prüfstand trifft das gemeinte Spiel',koppel.gewaehlt==='geister',koppel.gewaehlt);
  pruef('Stufe 1 trotz Lernniveau «schwer» und Niveau 3',
   koppel.txt.indexOf(String(koppel.z1))>=0&&koppel.txt.indexOf(String(koppel.z3))<0,
   koppel.txt.slice(0,60)+'  (Stufe1='+koppel.z1+', Stufe3='+koppel.z3+')');
