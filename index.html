@@ -1939,7 +1939,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V132';
+const APPVER='V133';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -7960,9 +7960,51 @@ topic('m4-area',4,2,['Fläche und Umfang von Rechtecken','Area and perimeter of 
    return steps(it,[X('Der Umfang ist der Weg rundherum: 2 Längen und 2 Breiten.','The perimeter is the way round: 2 lengths and 2 widths.','Le périmètre est le tour : 2 longueurs et 2 largeurs.'),'2 · '+a+' + 2 · '+b+'.',2*(a+b)+' cm']);}
   const it=numItem(X(`Ein Rechteck hat eine Fläche von ${a*b} cm² und ist ${a} cm lang. Wie breit ist es?`,`A rectangle has an area of ${a*b} cm² and is ${a} cm long. How wide is it?`,`Un rectangle a une aire de ${a*b} cm² et mesure ${a} cm de long. Quelle est sa largeur ?`),b);
   return steps(it,[X('Fläche = Länge · Breite, also Breite = Fläche : Länge.','Area = length · width, so width = area : length.','Aire = longueur · largeur, donc largeur = aire : longueur.'),a*b+' : '+a+'.',b+' cm']);});
+/* Flaechen, Kanten, Ecken. Geprueft mit der Eulerschen Formel F + E - K = 2. */
+const KOERPERZ=[
+ [['ein Würfel','a cube','un cube'],6,12,8,1],
+ [['ein Quader','a cuboid','un pavé droit'],6,12,8,1],
+ [['ein dreiseitiges Prisma','a triangular prism','un prisme triangulaire'],5,9,6,1],
+ [['eine quadratische Pyramide','a square pyramid','une pyramide à base carrée'],5,8,5,1],
+ [['ein fünfseitiges Prisma','a pentagonal prism','un prisme pentagonal'],7,15,10,2],
+ [['ein sechsseitiges Prisma','a hexagonal prism','un prisme hexagonal'],8,18,12,2],
+ [['eine dreiseitige Pyramide (Tetraeder)','a triangular pyramid (tetrahedron)','une pyramide triangulaire (tétraèdre)'],4,6,4,2],
+ [['eine fünfseitige Pyramide','a pentagonal pyramid','une pyramide pentagonale'],6,10,6,2],
+ [['ein Oktaeder','an octahedron','un octaèdre'],8,12,6,2],
+ [['ein Dodekaeder','a dodecahedron','un dodécaèdre'],12,30,20,3],
+ [['ein Ikosaeder','an icosahedron','un icosaèdre'],20,30,12,3]];
+const KZFRAGE=[[['Flächen','faces','faces'],1],[['Kanten','edges','arêtes'],2],[['Ecken','vertices','sommets'],3]];
+const NETZTEILE=[
+ [['6 Quadrate','6 squares','6 carrés'],['Würfel','cube','cube']],
+ [['2 Dreiecke und 3 Rechtecke','2 triangles and 3 rectangles','2 triangles et 3 rectangles'],['dreiseitiges Prisma','triangular prism','prisme triangulaire']],
+ [['1 Quadrat und 4 Dreiecke','1 square and 4 triangles','1 carré et 4 triangles'],['quadratische Pyramide','square pyramid','pyramide à base carrée']],
+ [['4 gleichseitige Dreiecke','4 equilateral triangles','4 triangles équilatéraux'],['Tetraeder','tetrahedron','tétraèdre']],
+ [['2 Kreise und 1 Rechteck','2 circles and 1 rectangle','2 cercles et 1 rectangle'],['Zylinder','cylinder','cylindre']],
+ [['1 Kreis und 1 Kreissektor','1 circle and 1 sector of a circle','1 cercle et 1 secteur circulaire'],['Kegel','cone','cône']],
+ [['2 Sechsecke und 6 Rechtecke','2 hexagons and 6 rectangles','2 hexagones et 6 rectangles'],['sechsseitiges Prisma','hexagonal prism','prisme hexagonal']],
+ [['8 gleichseitige Dreiecke','8 equilateral triangles','8 triangles équilatéraux'],['Oktaeder','octahedron','octaèdre']]];
 topic('m4-nets',4,2,['Würfelnetze','Nets of a cube','Patrons du cube'],
  ['Ein Würfelnetz besteht aus 6 Quadraten, die man zu einem Würfel falten kann. Es darf keine 2·2-Gruppe enthalten, und zwei Quadrate dürfen nicht übereinander klappen.','A cube net is made of 6 squares that fold into a cube. It must not contain a 2·2 block, and no two squares may fold onto the same face.','Un patron du cube est fait de 6 carrés qui se plient en cube. Il ne doit pas contenir de bloc 2·2, et deux carrés ne doivent pas se replier sur la même face.'],['net','cube'],
- lv=>{const good=pick(NETS_OK);const bad=shuffle(NETS_BAD).slice(0,2);const all=shuffle([good].concat(bad));const k=all.indexOf(good);const L=['A','B','C'];
+ lv=>{
+  const art=ri(0,2);
+  if(art===1){
+   /* Flaechen, Kanten oder Ecken eines benannten Koerpers. */
+   const K=KOERPERZ.filter(k=>k[4]<=(lv===1?1:lv===2?2:3)),k=pick(K),f=pick(KZFRAGE);
+   return steps(numItem(X('Wie viele '+X(f[0][0],f[0][1],f[0][2])+' hat '+k[0][0]+'?',
+    'How many '+X(f[0][0],f[0][1],f[0][2])+' does '+k[0][1]+' have?',
+    'Combien de '+X(f[0][0],f[0][1],f[0][2])+' a '+k[0][2]+' ?'),k[f[1]]),
+    [X('Zähle am Modell oder am Netz, nicht im Kopf allein.','Count on a model or on the net, not in your head alone.','Compte sur un modèle ou sur le patron.'),
+     X('Für jeden Körper gilt: Flächen + Ecken − Kanten = 2.','For every solid: faces + vertices − edges = 2.','Pour tout solide : faces + sommets − arêtes = 2.'),
+     String(k[f[1]])]);}
+  if(art===2){
+   const e=pick(NETZTEILE),andere=NETZTEILE.filter(x=>x[1][0]!==e[1][0]);
+   const f=[];while(f.length<3){const c=pick(andere)[1];const t=X(c[0],c[1],c[2]);if(!f.includes(t))f.push(t);}
+   const it=choiceItem(X('Ein Netz enthält ','A net contains ','Un patron comprend ')+X(e[0][0],e[0][1],e[0][2])+X('. Welcher Körper entsteht daraus?','. Which solid does it fold into?','. Quel solide obtient-on ?'),X(e[1][0],e[1][1],e[1][2]),f);
+   return steps(it,[X('Die Grundflächen verraten den Körper: zwei gleiche Vielecke deuten auf ein Prisma, eines auf eine Pyramide.',
+     'The bases give it away: two identical polygons point to a prism, one to a pyramid.',
+     'Les bases le trahissent : deux polygones identiques annoncent un prisme, un seul une pyramide.'),
+    X(e[0][0],e[0][1],e[0][2])+' → '+X(e[1][0],e[1][1],e[1][2])]);}
+  const good=pick(NETS_OK);const bad=shuffle(NETS_BAD).slice(0,2);const all=shuffle([good].concat(bad));const k=all.indexOf(good);const L=['A','B','C'];
   const it=choiceItem(X('Welches Netz lässt sich zu einem Würfel falten?','Which net can be folded into a cube?','Quel patron peut se plier en cube ?'),L[k],L.filter((x,i)=>i!==k),{fig:()=>figNets(all)});
   return steps(it,[X('Jedes Netz hat 6 Quadrate. Gibt es irgendwo 2 · 2 Quadrate als Block? Dann geht es nicht.','Each net has 6 squares. Is there a 2 · 2 block anywhere? Then it does not work.','Chaque patron a 6 carrés. Y a-t-il un bloc 2 · 2 ? Alors ça ne marche pas.'),X('Falte in Gedanken: Würde ein Quadrat doppelt auf dieselbe Seite fallen?','Fold it in your head: would two squares land on the same face?','Plie-le dans ta tête : deux carrés tomberaient-ils sur la même face ?'),L[k]]);});
 topic('m4-coords',4,2,['Punkte im Gitter','Points on a grid','Points sur un quadrillage'],
@@ -8081,7 +8123,30 @@ topic('m5-volume',5,2,['Volumen mit Würfeln','Volume with cubes','Volume avec d
   return steps(it,[X('Eine Schicht: ','One layer: ','Une couche : ')+a+' · '+b+' = '+a*b+X(' Würfel.',' cubes.',' cubes.'),X('Es gibt ','There are ','Il y a ')+c+X(' Schichten.',' layers.',' couches.'),a*b+' · '+c+' = '+a*b*c]);});
 topic('m5-symaxes',5,2,['Symmetrieachsen zählen','Counting lines of symmetry','Compter les axes de symétrie'],
  ['Eine Symmetrieachse teilt eine Figur in zwei spiegelgleiche Hälften. Manche Figuren haben mehrere, manche keine.','A line of symmetry splits a shape into two mirror-image halves. Some shapes have several, some none.','Un axe de symétrie partage une figure en deux moitiés identiques en miroir. Certaines figures en ont plusieurs, d’autres aucun.'],['axis'],
- lv=>{const F=[['square',4],['rectangle',2],['rhombus',2],['parallelogram',0],['kite',1],['trapezoid',1]];const f=pick(F);const it=numItem(X('Wie viele Symmetrieachsen hat diese Figur?','How many lines of symmetry does this shape have?','Combien d’axes de symétrie cette figure a-t-elle ?'),f[1],{fig:()=>figQuad(f[0])});
+ lv=>{
+  const art=ri(0,lv===1?1:2);
+  if(art===1){
+   /* Beim regelmaessigen Vieleck ist die Achsenzahl gleich der Eckenzahl. */
+   const n=pick(lv===1?[3,4,5,6]:[5,6,8,9,10,12]);
+   return steps(numItem(X('Wie viele Symmetrieachsen hat ein regelmässiges ','How many lines of symmetry does a regular ','Combien d’axes de symétrie a un ')+vnm(n)+X('?',' have?',' régulier ?'),n),
+    [X('Durch jede Ecke geht eine Achse.','There is an axis through every corner.','Un axe passe par chaque sommet.'),
+     X('Bei einem regelmässigen Vieleck sind es so viele Achsen wie Ecken.','A regular polygon has as many axes as corners.','Un polygone régulier a autant d’axes que de sommets.'),String(n)]);}
+  if(art===2){
+   /* Der Artikel steht in den Daten: die Raute ist weiblich. */
+   const B=[[['ein gleichseitiges Dreieck','an equilateral triangle','un triangle équilatéral'],3],
+    [['ein gleichschenkliges Dreieck','an isosceles triangle','un triangle isocèle'],1],
+    [['ein Dreieck mit drei verschieden langen Seiten','a triangle with three sides of different length','un triangle à trois côtés de longueurs différentes'],0],
+    [['ein Quadrat','a square','un carré'],4],
+    [['ein Rechteck, das kein Quadrat ist','a rectangle that is not a square','un rectangle qui n’est pas un carré'],2],
+    [['eine Raute, die kein Quadrat ist','a rhombus that is not a square','un losange qui n’est pas un carré'],2],
+    [['ein Parallelogramm, das keine Raute ist','a parallelogram that is not a rhombus','un parallélogramme qui n’est pas un losange'],0],
+    [['ein Drachen, der keine Raute ist','a kite that is not a rhombus','un cerf-volant qui n’est pas un losange'],1],
+    [['ein gleichschenkliges Trapez','an isosceles trapezium','un trapèze isocèle'],1],
+    [['ein Halbkreis','a semicircle','un demi-cercle'],1]];
+   const bb=pick(B);
+   return steps(numItem(X('Wie viele Symmetrieachsen hat '+bb[0][0]+'?','How many lines of symmetry does '+bb[0][1]+' have?','Combien d’axes de symétrie a '+bb[0][2]+' ?'),bb[1]),
+    [X('Zeichne die Figur und falte sie in Gedanken.','Draw the figure and fold it in your mind.','Dessine la figure et plie-la en pensée.'),String(bb[1])]);}
+  const F=[['square',4],['rectangle',2],['rhombus',2],['parallelogram',0],['kite',1],['trapezoid',1]];const f=pick(F);const it=numItem(X('Wie viele Symmetrieachsen hat diese Figur?','How many lines of symmetry does this shape have?','Combien d’axes de symétrie cette figure a-t-elle ?'),f[1],{fig:()=>figQuad(f[0])});
   return steps(it,[X('Probiere senkrechte und waagrechte Achsen.','Try vertical and horizontal lines.','Essaie des axes vertical et horizontal.'),X('Probiere auch die Diagonalen.','Also try the diagonals.','Essaie aussi les diagonales.'),String(f[1])]);});
 topic('m5-coords',5,2,['Koordinatensystem','Coordinate system','Repère'],
  ['Im Koordinatensystem gibst du zuerst x (waagrecht), dann y (senkrecht) an. Der Nullpunkt ist (0 | 0).','In a coordinate system you give x (horizontal) first, then y (vertical). The origin is (0 | 0).','Dans un repère, on donne d’abord x (horizontal), puis y (vertical). L’origine est (0 | 0).'],['coordinate'],
@@ -8330,6 +8395,16 @@ function figSimilar(k,a,b){const s1=Math.min(200/(Math.max(k,1)*a),150/(Math.max
 function figTree(p1,labels){const s=svgBox(420,220);const n=(x,y,t)=>s.append(stx(x,y,t,{'font-size':15,'font-weight':700}));const e=(x1,y1,x2,y2,t)=>{s.append(sv('line',{x1,y1,x2,y2,stroke:INK,'stroke-width':2}));s.append(stx((x1+x2)/2,(y1+y2)/2-6,t,{'font-size':13,fill:RED}));};
  e(30,110,150,50,p1[0]);e(30,110,150,170,p1[1]);n(165,55,labels[0]);n(165,175,labels[1]);
  e(180,50,330,20,p1[0]);e(180,50,330,80,p1[1]);e(180,170,330,140,p1[0]);e(180,170,330,200,p1[1]);n(355,25,labels[0]+labels[0]);n(355,85,labels[0]+labels[1]);n(355,145,labels[1]+labels[0]);n(355,205,labels[1]+labels[1]);return s;}
+/* Zweistufiger Baum, bei dem die zweite Stufe je Zweig eigene Werte traegt
+   (Ziehen ohne Zuruecklegen). */
+function figTree2(p1,p2,labels){const s=svgBox(420,220);
+ const n=(x,y,t)=>s.append(stx(x,y,t,{'font-size':15,'font-weight':700}));
+ const e=(x1,y1,x2,y2,t)=>{s.append(sv('line',{x1,y1,x2,y2,stroke:INK,'stroke-width':2}));
+  s.append(stx((x1+x2)/2,(y1+y2)/2-6,t,{'font-size':13,fill:RED}));};
+ e(30,110,150,50,p1[0]);e(30,110,150,170,p1[1]);n(165,55,labels[0]);n(165,175,labels[1]);
+ e(180,50,330,20,p2[0]);e(180,50,330,80,p2[1]);e(180,170,330,140,p2[2]);e(180,170,330,200,p2[3]);
+ n(355,25,labels[0]+labels[0]);n(355,85,labels[0]+labels[1]);
+ n(355,145,labels[1]+labels[0]);n(355,205,labels[1]+labels[1]);return s;}
 function figSector(r,deg){const s=svgBox(240,240);const a=deg*Math.PI/180;s.append(sv('circle',{cx:120,cy:120,r:100,fill:'#fff',stroke:INK,'stroke-width':2,'stroke-dasharray':'5 4'}),
  sv('path',{d:`M120 120 L220 120 A100 100 0 ${deg>180?1:0} 0 ${120+100*Math.cos(a)} ${120-100*Math.sin(a)} Z`,fill:'#C8D3DE',stroke:INK,'stroke-width':3}),stx(170,138,'r = '+fmtN(r)+' cm',{'font-size':13}),stx(142,112,deg+'°',{'font-size':13,fill:RED}));return s;}
 const PI_NOTE=()=>X(' (π ≈ 3,14; auf eine Dezimale runden)',' (π ≈ 3.14; round to one decimal place)',' (π ≈ 3,14 ; arrondis au dixième)');
@@ -8945,7 +9020,39 @@ topic('m8-linear',8,3,['Lineare Funktionen','Linear functions','Fonctions affine
   const it=numItem(X('Wo schneidet die Gerade die y-Achse? (q = ?)','Where does the line cross the y-axis? (q = ?)','Où la droite coupe-t-elle l’axe y ? (q = ?)'),q,{keys:'-',fig:()=>figPlot({fns:[t=>m*t+q],x0:-5,x1:5,y0:-6,y1:6})});return steps(it,[X('Schau auf die senkrechte y-Achse.','Look at the vertical y-axis.','Regarde l’axe vertical y.'),X('Dort ist x = 0.','There x = 0.','Là, x = 0.'),'q = '+fmtN(q)]);});
 topic('m8-tree',8,3,['Mehrstufige Zufallsexperimente','Multi-step probability','Expériences aléatoires à plusieurs étapes'],
  ['Im Baumdiagramm nimmst du die Wahrscheinlichkeiten entlang eines Pfades mal (Pfadregel) und addierst die Pfade, die zum Ereignis gehören (Summenregel).','In a tree diagram multiply the probabilities along a path (path rule) and add the paths that belong to the event (sum rule).','Dans un arbre, on multiplie les probabilités le long d’un chemin et on additionne les chemins de l’événement.'],['probability','treediagram'],
- lv=>{const n=pick([2,4,5,10]),k=ri(1,n-1);const p=[fracTxt(...red2(k,n)),fracTxt(...red2(n-k,n))];const both=Math.random()<.5;const lab=[X('R','R','R'),X('B','B','B')];
+ lv=>{
+  const art=ri(0,lv===1?1:2);
+  if(art===1){
+   /* Ziehen ohne Zuruecklegen: die zweite Stufe haengt vom ersten Zug ab. */
+   const n=pick([5,6,8,10]),k=ri(2,n-2);const both=Math.random()<.5;
+   const lab=['R','B'];
+   const p1=[fracTxt(...red2(k,n)),fracTxt(...red2(n-k,n))];
+   const p2=[fracTxt(...red2(k-1,n-1)),fracTxt(...red2(n-k,n-1)),
+    fracTxt(...red2(k,n-1)),fracTxt(...red2(n-k-1,n-1))];
+   const num=both?k*(k-1):2*k*(n-k),den=n*(n-1);
+   const it=numItem(X('Aus einer Urne mit '+k+' roten (R) und '+(n-k)+' blauen (B) Kugeln wird zweimal ohne Zurücklegen gezogen. Wahrscheinlichkeit für ',
+    'From an urn with '+k+' red (R) and '+(n-k)+' blue (B) balls you draw twice without replacement. Probability of ',
+    'On tire deux fois sans remise dans une urne contenant '+k+' boules rouges (R) et '+(n-k)+' bleues (B). Probabilité d’obtenir ')
+    +(both?X('zweimal Rot','red twice','deux fois rouge'):X('genau einmal Rot','exactly one red','exactement une rouge'))
+    +X('? (als Bruch)','? (as a fraction)',' ? (en fraction)'),
+    {re:num/den,im:0},{keys:'/',answer:fracTxt(...red2(num,den)),fig:()=>figTree2(p1,p2,lab)});
+   return steps(it,[X('Nach dem ersten Zug liegt eine Kugel weniger in der Urne.','After the first draw there is one ball fewer in the urn.','Après le premier tirage, il reste une boule de moins.'),
+    both?X('Pfad RR: ','Path RR: ','Chemin RR : ')+p1[0]+' · '+p2[0]+'.'
+        :X('Pfade RB und BR: ','Paths RB and BR: ','Chemins RB et BR : ')+p1[0]+' · '+p2[1]+X(' und ',' and ',' et ')+p1[1]+' · '+p2[2]+'.',
+    fracTxt(...red2(num,den))]);}
+  if(art===2){
+   /* Muenzwuerfe: der Baum hat 2^w Pfade, jeder gleich wahrscheinlich. */
+   const w=pick([2,3,4]),z=ri(0,w);
+   let c=1;for(let i=0;i<z;i++)c=c*(w-i)/(i+1);
+   const den=2**w,num=Math.round(c);
+   const it=numItem(X('Eine Münze wird '+w+'-mal geworfen. Wahrscheinlichkeit für genau '+z+'-mal Kopf? (als Bruch)',
+    'A coin is tossed '+w+' times. Probability of exactly '+z+' heads? (as a fraction)',
+    'On lance une pièce '+w+' fois. Probabilité d’obtenir exactement '+z+' fois face ? (en fraction)'),
+    {re:num/den,im:0},{keys:'/',answer:fracTxt(...red2(num,den))});
+   return steps(it,[X('Der Baum hat '+den+' Pfade, alle gleich wahrscheinlich.','The tree has '+den+' paths, all equally likely.','L’arbre a '+den+' chemins, tous équiprobables.'),
+    X('Davon zeigen '+num+' genau '+z+'-mal Kopf.','Of these, '+num+' show exactly '+z+' heads.','Parmi eux, '+num+' donnent exactement '+z+' fois face.'),
+    fracTxt(...red2(num,den))]);}
+  const n=pick([2,3,4,5,6,8,10]),k=ri(1,n-1);const p=[fracTxt(...red2(k,n)),fracTxt(...red2(n-k,n))];const both=Math.random()<.5;const lab=[X('R','R','R'),X('B','B','B')];
   const v=both?(k/n)**2:2*(k/n)*((n-k)/n);const num=both?k*k:2*k*(n-k),den=n*n;
   const it=numItem(X(`Aus einer Urne mit ${k} roten (R) und ${n-k} blauen (B) Kugeln wird zweimal mit Zurücklegen gezogen. Wahrscheinlichkeit für `,`From an urn with ${k} red (R) and ${n-k} blue (B) balls you draw twice with replacement. Probability of `,`On tire deux fois avec remise dans une urne contenant ${k} boules rouges (R) et ${n-k} bleues (B). Probabilité d’obtenir `)+(both?X('zweimal Rot','red twice','deux fois rouge'):X('genau einmal Rot','exactly one red','exactement une rouge'))+X('? (als Bruch)','? (as a fraction)',' ? (en fraction)'),{re:v,im:0},{keys:'/',answer:fracTxt(...red2(num,den)),fig:()=>figTree(p,lab)});
   return steps(it,[both?X('Pfad RR: ','Path RR: ','Chemin RR : ')+p[0]+' · '+p[0]+'.':X('Pfade RB und BR: ','Paths RB and BR: ','Chemins RB et BR : ')+p[0]+' · '+p[1]+X(' und ',' and ',' et ')+p[1]+' · '+p[0]+'.',both?X('Pfadregel: malnehmen.','Path rule: multiply.','Règle du chemin : multiplier.'):X('Summenregel: beide Pfade addieren.','Sum rule: add both paths.','Règle de la somme : additionner les deux chemins.'),fracTxt(...red2(num,den))]);});
@@ -9030,7 +9137,51 @@ topic('m9-growth',9,3,['Exponentielles Wachstum','Exponential growth','Croissanc
   return steps(it,[X('Wachstumsfaktor: 1 + ','Growth factor: 1 + ','Facteur de croissance : 1 + ')+p+'/100 = '+fmtN(1+p/100)+'.',fmtN(K)+' · '+fmtN(1+p/100)+'^'+n+'.',fmtN(v)]);});
 topic('m9-combinatorics',9,3,['Kombinatorik','Counting (combinatorics)','Dénombrement'],
  ['Anordnungen von n Dingen: n! = n · (n − 1) · … · 1. Auswahl mit Reihenfolge aus n: n · (n − 1) · … für jeden Platz.','Arrangements of n things: n! = n · (n − 1) · … · 1. Ordered selection from n: n · (n − 1) · … for each place.','Arrangements de n objets : n! = n · (n − 1) · … · 1. Choix ordonné parmi n : n · (n − 1) · … pour chaque place.'],['factorial','combination'],
- lv=>{const k=ri(0,lv===1?0:2);if(k===0){const n=ri(3,lv===1?5:7);let f=1;for(let i=2;i<=n;i++)f*=i;const it=numItem(X(`Auf wie viele Arten können sich ${n} Kinder in eine Reihe stellen?`,`In how many ways can ${n} children stand in a row?`,`De combien de façons ${n} enfants peuvent-ils se mettre en rang ?`),f);
+ lv=>{const k=ri(0,lv===1?1:lv===2?4:6);
+  if(k===3){
+   /* Handschlag: jedes Paar einmal, also n (n - 1) : 2. */
+   const n=ri(5,12),v=n*(n-1)/2;
+   return steps(numItem(X('Auf einem Fest begrüssen sich '+n+' Personen, jede mit jeder genau einmal per Handschlag. Wie viele Handschläge sind das?',
+    'At a party '+n+' people greet each other, every pair shaking hands exactly once. How many handshakes is that?',
+    'Lors d’une fête, '+n+' personnes se saluent, chaque paire une seule fois. Combien de poignées de main ?'),v),
+    [X('Jede Person gibt '+(n-1)+' Hände.','Each person shakes '+(n-1)+' hands.','Chaque personne serre '+(n-1)+' mains.'),
+     X('So wird jeder Handschlag doppelt gezählt.','That counts every handshake twice.','Ainsi chaque poignée est comptée deux fois.'),
+     n+' · '+(n-1)+' : 2 = '+v]);}
+  if(k===4){
+   /* Auswahl ohne Reihenfolge: n ueber 2. */
+   const n=ri(6,14),v=n*(n-1)/2;
+   return steps(numItem(X('Aus '+n+' Jugendlichen wird ein Zweierteam gelost. Die Reihenfolge spielt keine Rolle. Wie viele Teams sind möglich?',
+    'A team of two is drawn from '+n+' young people. The order does not matter. How many teams are possible?',
+    'On tire une équipe de deux parmi '+n+' jeunes. L’ordre ne compte pas. Combien d’équipes sont possibles ?'),v),
+    [X('Mit Reihenfolge wären es '+n+' · '+(n-1)+' = '+(n*(n-1))+'.','With order it would be '+n+' · '+(n-1)+' = '+(n*(n-1))+'.','Avec l’ordre, ce serait '+n+' · '+(n-1)+' = '+(n*(n-1))+'.'),
+     X('Jedes Team wird dabei zweimal gezählt.','Each team is counted twice there.','Chaque équipe est alors comptée deux fois.'),
+     (n*(n-1))+' : 2 = '+v]);}
+  if(k===5){
+   /* Auswahl von drei ohne Reihenfolge. */
+   const n=ri(5,9),v=n*(n-1)*(n-2)/6;
+   return steps(numItem(X('Aus '+n+' Sorten Eis wählst du 3 verschiedene aus. Die Reihenfolge im Becher spielt keine Rolle. Wie viele Zusammenstellungen gibt es?',
+    'From '+n+' kinds of ice cream you choose 3 different ones. The order in the cup does not matter. How many selections are there?',
+    'Parmi '+n+' parfums de glace, tu en choisis 3 différents. L’ordre ne compte pas. Combien de choix y a-t-il ?'),v),
+    [X('Mit Reihenfolge: ','With order: ','Avec l’ordre : ')+n+' · '+(n-1)+' · '+(n-2)+' = '+(n*(n-1)*(n-2))+'.',
+     X('Je 3 Sorten lassen sich 6-mal anordnen.','Any 3 kinds can be arranged in 6 ways.','Trois parfums s’ordonnent de 6 façons.'),
+     (n*(n-1)*(n-2))+' : 6 = '+v]);}
+  if(k===6){
+   /* Teilmengen: jedes Element ist drin oder nicht. */
+   const n=ri(3,8),v=2**n;
+   return steps(numItem(X('Auf einer Pizza können '+n+' Zutaten gewählt werden, jede einzeln dazu oder weg. Wie viele verschiedene Pizzas gibt es, die leere mitgezählt?',
+    'A pizza offers '+n+' toppings, each one on or off. How many different pizzas are there, counting the plain one?',
+    'Une pizza propose '+n+' ingrédients, chacun pris ou non. Combien de pizzas différentes, la nature comprise ?'),v),
+    [X('Jede Zutat bringt zwei Möglichkeiten: dazu oder weg.','Each topping gives two options: on or off.','Chaque ingrédient donne deux possibilités.'),
+     '2^'+n+'.',fmtN(v)]);}
+  if(k===1&&lv===1){
+   /* Produktregel in drei Stufen. */
+   const a1=ri(2,4),b1=ri(3,5),c1=ri(2,4),v=a1*b1*c1;
+   return steps(numItem(X('Ein Menü hat '+a1+' Vorspeisen, '+b1+' Hauptgerichte und '+c1+' Desserts. Wie viele verschiedene Menüs sind möglich?',
+    'A menu has '+a1+' starters, '+b1+' main courses and '+c1+' desserts. How many different menus are possible?',
+    'Un menu propose '+a1+' entrées, '+b1+' plats et '+c1+' desserts. Combien de menus différents ?'),v),
+    [X('Zu jeder Vorspeise passen alle Hauptgerichte.','Every starter goes with every main course.','Chaque entrée va avec chaque plat.'),
+     a1+' · '+b1+' · '+c1+' = '+v]);}
+  if(k===0){const n=ri(3,lv===1?5:7);let f=1;for(let i=2;i<=n;i++)f*=i;const it=numItem(X(`Auf wie viele Arten können sich ${n} Kinder in eine Reihe stellen?`,`In how many ways can ${n} children stand in a row?`,`De combien de façons ${n} enfants peuvent-ils se mettre en rang ?`),f);
    return steps(it,[X('Für den 1. Platz gibt es ','For the 1st place there are ','Pour la 1re place, il y a ')+n+X(' Möglichkeiten, für den 2. noch ',' options, for the 2nd ',' possibilités, pour la 2e encore ')+(n-1)+' …',Array.from({length:n},(_,i)=>n-i).join(' · ')+'.',fmtN(f)]);}
   if(k===1){const n=ri(5,10),r=3;const v=n*(n-1)*(n-2);const it=numItem(X(`${n} Läuferinnen starten. Wie viele Möglichkeiten gibt es für die Plätze 1, 2 und 3?`,`${n} runners start. How many possibilities are there for places 1, 2 and 3?`,`${n} coureuses prennent le départ. Combien de possibilités pour les places 1, 2 et 3 ?`),v);
    return steps(it,[X('Platz 1: ','1st place: ','1re place : ')+n+X(' Möglichkeiten.',' options.',' possibilités.'),X('Platz 2: ','2nd: ','2e : ')+(n-1)+', '+X('Platz 3: ','3rd: ','3e : ')+(n-2)+'.',n+' · '+(n-1)+' · '+(n-2)+' = '+v]);}
@@ -9693,7 +9844,17 @@ gtopic('g7-concepts',['Was bleibt beim Spiegeln gleich?','What stays the same in
   [X('Die Punktspiegelung ist dasselbe wie …','A point reflection is the same as …','La symétrie centrale équivaut à …'),['eine Drehung um 180° um Z|a rotation of 180° about Z|une rotation de 180° autour de Z','eine Verschiebung|a translation|une translation','eine Vergrösserung|an enlargement|un agrandissement'],
    X('Stell dir vor, du drehst das Blatt um Z.','Imagine turning the sheet about Z.','Imagine que tu fais tourner la feuille autour de Z.'),X('Eine Punktspiegelung ist eine Drehung um 180° um das Zentrum.','A point reflection is a rotation of 180° about the centre.','La symétrie centrale est une rotation de 180° autour du centre.')],
   [X('Wie liegt die Spiegelachse zur Strecke PP′?','How does the mirror axis lie relative to the segment PP′?','Comment l’axe se situe-t-il par rapport au segment PP′ ?'),['Sie ist die Mittelsenkrechte von PP′.|It is the perpendicular bisector of PP′.|C’est la médiatrice de PP′.','Sie ist parallel zu PP′.|It is parallel to PP′.|Elle est parallèle à PP′.','Sie geht durch P.|It passes through P.|Elle passe par P.'],
-   X('Die Achse steht senkrecht auf PP′ und halbiert die Strecke.','The axis is perpendicular to PP′ and halves it.','L’axe est perpendiculaire à PP′ et le coupe en son milieu.'),X('Die Achse ist die Mittelsenkrechte der Strecke PP′ – daraus findet man die Achse, wenn P und P′ gegeben sind.','The axis is the perpendicular bisector of PP′ – that is how you find the axis when P and P′ are given.','L’axe est la médiatrice de PP′ : c’est ainsi qu’on trouve l’axe quand P et P′ sont donnés.')]];
+   X('Die Achse steht senkrecht auf PP′ und halbiert die Strecke.','The axis is perpendicular to PP′ and halves it.','L’axe est perpendiculaire à PP′ et le coupe en son milieu.'),X('Die Achse ist die Mittelsenkrechte der Strecke PP′ – daraus findet man die Achse, wenn P und P′ gegeben sind.','The axis is the perpendicular bisector of PP′ – that is how you find the axis when P and P′ are given.','L’axe est la médiatrice de PP′ : c’est ainsi qu’on trouve l’axe quand P et P′ sont donnés.')],
+  [X('Eine Figur ist achsensymmetrisch. Das bedeutet:','A figure is axially symmetric. That means:','Une figure a une symétrie axiale. Cela signifie :'),['Eine Spiegelung an einer Geraden legt sie auf sich selbst.|A reflection in a line maps it onto itself.|Une symétrie par rapport à une droite l’applique sur elle-même.','Sie hat zwei gleich lange Seiten.|It has two sides of equal length.|Elle a deux côtés de même longueur.','Sie lässt sich verschieben.|It can be translated.|On peut la translater.'],
+   X('Prüfe, ob eine Faltlinie die beiden Hälften zur Deckung bringt.','Check whether a fold line brings the two halves together.','Vérifie si une ligne de pliage superpose les deux moitiés.'),X('Achsensymmetrie bedeutet: es gibt eine Achse, an der gespiegelt die Figur auf sich selbst fällt.','Axial symmetry means there is an axis whose reflection maps the figure onto itself.','La symétrie axiale signifie qu’il existe un axe dont la symétrie applique la figure sur elle-même.')],
+  [X('Welche Symmetrie hat ein Rechteck, das kein Quadrat ist?','Which symmetry does a rectangle that is not a square have?','Quelle symétrie a un rectangle qui n’est pas un carré ?'),['zwei Symmetrieachsen und ein Symmetriezentrum|two axes of symmetry and a centre of symmetry|deux axes de symétrie et un centre de symétrie','vier Symmetrieachsen|four axes of symmetry|quatre axes de symétrie','keine Symmetrie|no symmetry|aucune symétrie'],
+   X('Lege die Faltlinien durch die Seitenmitten.','Put the fold lines through the midpoints of the sides.','Place les lignes de pliage par les milieux des côtés.'),X('Das Rechteck hat zwei Achsen durch die Seitenmitten; der Diagonalenschnittpunkt ist das Zentrum.','The rectangle has two axes through the side midpoints; the intersection of the diagonals is its centre.','Le rectangle a deux axes par les milieux des côtés ; le point d’intersection des diagonales est son centre.')],
+  [X('Welche Figur ist punktsymmetrisch, aber nicht achsensymmetrisch?','Which figure is point symmetric but not axially symmetric?','Quelle figure a une symétrie centrale mais pas axiale ?'),['das Parallelogramm, das keine Raute ist|the parallelogram that is not a rhombus|le parallélogramme qui n’est pas un losange','das gleichschenklige Trapez|the isosceles trapezium|le trapèze isocèle','der Drachen|the kite|le cerf-volant'],
+   X('Drehe die Figur in Gedanken um 180°.','Turn the figure through 180° in your mind.','Fais tourner la figure de 180° en pensée.'),X('Das Parallelogramm fällt bei einer Drehung um 180° auf sich selbst, hat aber keine Spiegelachse.','The parallelogram maps onto itself under a turn of 180°, but it has no mirror line.','Le parallélogramme se superpose après une rotation de 180°, mais n’a pas d’axe.')],
+  [X('Wie viele Symmetrieachsen hat ein Kreis?','How many axes of symmetry does a circle have?','Combien d’axes de symétrie a un cercle ?'),['unendlich viele|infinitely many|une infinité','genau zwei|exactly two|exactement deux','genau vier|exactly four|exactement quatre'],
+   X('Jede Gerade durch den Mittelpunkt ist eine Achse.','Every line through the centre is an axis.','Toute droite passant par le centre est un axe.'),X('Beim Kreis gehen unendlich viele Achsen durch den Mittelpunkt.','Infinitely many axes pass through the centre of a circle.','Une infinité d’axes passent par le centre du cercle.')],
+  [X('Zwei Achsenspiegelungen an zwei parallelen Achsen hintereinander ergeben:','Two reflections in two parallel axes, one after the other, give:','Deux symétries axiales d’axes parallèles, l’une après l’autre, donnent :'),['eine Verschiebung|a translation|une translation','eine Drehung um 90°|a rotation of 90°|une rotation de 90°','wieder eine Achsenspiegelung|another axis reflection|encore une symétrie axiale'],
+   X('Spiegle einen Punkt zweimal und schau, wie weit er gewandert ist.','Reflect one point twice and see how far it has moved.','Réfléchis un point deux fois et regarde de combien il a bougé.'),X('Der Punkt wandert um das Doppelte des Achsenabstands: eine Verschiebung.','The point moves by twice the distance between the axes: a translation.','Le point se déplace du double de la distance entre les axes : une translation.')]];
   const q=pick(lv===1?Q.slice(0,3):Q);const opts=q[1].map(T3);const it=choiceItem(q[0],opts[0],opts.slice(1));return steps(it,[q[2],q[3]]);});
 const GLOSS_GEO=({
  geo_axismirror:['Achsenspiegelung','axis reflection','symétrie axiale','Spiegelung an einer Geraden; die Achse ist die Mittelsenkrechte jeder Strecke PP′.','Reflection in a line; the axis is the perpendicular bisector of every segment PP′.','Symétrie par rapport à une droite ; l’axe est la médiatrice de chaque segment PP′.'],
@@ -9755,6 +9916,36 @@ topic('lm-drehsym',7,2,
   'Une figure a une symétrie de rotation si, en la tournant autour de son centre, elle se superpose à elle-même avant le tour complet. Le nombre de positions est l’ordre. Le plus petit angle de rotation vaut 360° divisé par l’ordre.'],
  ['pattern','axis'],
  lv=>{
+  const art=ri(0,lv===1?1:4);
+  if(art===1){
+   /* Das regelmaessige n-Eck hat die Drehordnung n. */
+   const n=pick(lv===1?[3,4,5,6]:[5,6,8,9,10,12]);
+   return steps(numItem(X('Welche Ordnung hat die Drehsymmetrie eines regelmässigen '+vnm(n)+'s?','What is the order of the rotational symmetry of a regular '+vnm(n)+'?','Quel est l’ordre de la symétrie de rotation d’un '+vnm(n)+' régulier ?'),n),
+    [X('Dreh die Figur um eine Ecke weiter.','Turn the figure on by one corner.','Fais tourner la figure d’un sommet.'),
+     X('Das regelmässige Vieleck fällt bei jeder Ecke einmal auf sich selbst.','A regular polygon comes onto itself once for every corner.','Un polygone régulier se superpose une fois par sommet.'),String(n)]);}
+  if(art===2){
+   const n=pick([3,4,5,6,8,9,10,12]);
+   return steps(numItem(X('Wie gross ist der kleinste Drehwinkel eines regelmässigen '+vnm(n)+'s, in Grad?','What is the smallest angle of rotation of a regular '+vnm(n)+', in degrees?','Quel est le plus petit angle de rotation d’un '+vnm(n)+' régulier, en degrés ?'),360/n),
+    [X('Die Ordnung ist gleich der Eckenzahl.','The order equals the number of corners.','L’ordre égale le nombre de sommets.'),
+     '360 : '+n+' = '+(360/n)]);}
+  if(art===3){
+   /* Punktsymmetrie ist die Drehsymmetrie der Ordnung 2. */
+   const pt=PLETT.filter(e=>e[1]==='pt'),rest=PLETT.filter(e=>e[1]==='ax'||e[1]==='none');
+   const r=pick(pt),f=[];
+   while(f.length<3){const c=pick(rest)[0];if(!f.includes(c))f.push(c);}
+   const it=choiceItem(X('Welcher dieser Grossbuchstaben fällt bei einer Drehung um 180° auf sich selbst, hat aber keine Spiegelachse?',
+    'Which of these capital letters comes onto itself under a turn of 180° but has no mirror line?',
+    'Laquelle de ces majuscules se superpose après une rotation de 180° sans avoir d’axe ?'),r[0],f);
+   return steps(it,[X('Drehe jeden Buchstaben in Gedanken auf den Kopf.','Turn each letter upside down in your mind.','Retourne chaque lettre en pensée.'),
+    r[0]+': '+X('Ordnung 2, keine Achse.','order 2, no axis.','ordre 2, sans axe.')]);}
+  if(art===4){
+   const n=pick([3,4,5,6,8,9,10,12]),k=ri(2,n-1);
+   return steps(numItem(X('Eine Figur hat die Drehordnung '+n+'. Um welchen Winkel ist sie nach '+k+' Drehschritten gedreht, in Grad?',
+    'A figure has rotational order '+n+'. Through what angle is it turned after '+k+' steps, in degrees?',
+    'Une figure a l’ordre '+n+'. De quel angle est-elle tournée après '+k+' pas, en degrés ?'),k*360/n),
+    [X('Ein Schritt ist 360° geteilt durch die Ordnung.','One step is 360° divided by the order.','Un pas vaut 360° divisé par l’ordre.'),
+     '360 : '+n+' = '+(360/n)+'°',
+     k+' · '+(360/n)+' = '+(k*360/n)]);}
   if(lv===3){
    const n=pick([3,4,5,6,8,9,10,12]),w=360/n;
    return steps(numItem(X('Eine Figur hat den kleinsten Drehwinkel '+w+'°. Welche Ordnung hat sie?',
@@ -10279,17 +10470,29 @@ topic('m8-pythagoras-kasten',8,1,
 const LMVZ1=[],LMVZ2=[],LMVZ3=[];
 function lmv(liste,id,jahr,nr,namen,quellen){
  /* Nicht mtopic: das schaut auch in Listen, die weiter unten erst
-    angelegt werden, und wuerde hier beim Laden abbrechen. Alle Quellen
-    eines Kapitels stehen in MT, und MT ist an dieser Stelle fertig. */
+    angelegt werden, und wuerde hier beim Laden abbrechen.
+    Einzelne Quellen (die p-Themen) stehen erst weiter unten im Dokument.
+    Darum werden sie erst beim Anzeigen und beim Spielen aufgeloest; so
+    behaelt das Kapitel seinen Platz in der Liste. lmvPruefen() raeumt am
+    Ende auf, falls eine Quelle gar nicht existiert. */
  const q2t=q=>MT.find(x=>x.id===q);
- const da=quellen.filter(q2t);
- if(!da.length)return;
- const nm=i=>da.map(q=>q2t(q).n[i]).join(' · ');
+ const da=()=>quellen.filter(q2t);
  liste.push(id);
- topic(id,jahr,2,namen.map(x=>nr+' '+x),
-  ['Aufgaben aus: '+nm(0),'Exercises from: '+nm(1),'Exercices tirés de : '+nm(2)],
-  [],
-  (lv,o)=>{const tp=q2t(pick(da));return tp.g(lv,o||{});});}
+ topic(id,jahr,2,namen.map(x=>nr+' '+x),null,[],
+  (lv,o)=>{const tp=q2t(pick(da()));return tp.g(lv,o||{});});
+ const eintrag=MT[MT.length-1];
+ eintrag.quellen=quellen;
+ Object.defineProperty(eintrag,'c',{configurable:true,get(){
+  const d=da(),nm=i=>d.map(q=>q2t(q).n[i]).join(' · ');
+  return ['Aufgaben aus: '+nm(0),'Exercises from: '+nm(1),'Exercices tirés de : '+nm(2)];}});}
+/* Nach dem Laden: Kapitel ohne eine einzige vorhandene Quelle entfernen. */
+function lmvPruefen(){
+ for(const liste of [LMVZ1,LMVZ2,LMVZ3])
+  for(const id of [...liste]){
+   const tp=MT.find(x=>x.id===id);
+   if(!tp)continue;
+   if(!tp.quellen.some(q=>MT.some(x=>x.id===q))){
+    liste.splice(liste.indexOf(id),1);MT.splice(MT.indexOf(tp),1);}}}
  lmv(LMVZ1,"lmv1-1a",7,"1a",["Die Achsensymmetrie","Axial symmetry","La symétrie axiale"],["p-buchstaben","m5-symaxes","g7-concepts"]);
  lmv(LMVZ1,"lmv1-1b",7,"1b",["Die Drehsymmetrie","Rotational symmetry","La symétrie de rotation"],["lm-drehsym"]);
  lmv(LMVZ1,"lmv1-1c",7,"1c",["Die Achsenspiegelung","Reflection in a line","La symétrie axiale (image)"],["g7-axismirror","g7-billiard","g7-figure"]);
@@ -10558,6 +10761,34 @@ const VIELECK={3:['Dreieck','triangle','triangle'],4:['Viereck','square','carré
  6:['Sechseck','hexagon','hexagone'],8:['Achteck','octagon','octogone'],9:['Neuneck','nonagon','ennéagone'],
  10:['Zehneck','decagon','décagone'],12:['Zwölfeck','dodecagon','dodécagone']};
 function vnm(n){const v=VIELECK[n];return X(v[0],v[1],v[2]);}
+/* ---- Polyominos: zufaellige Figur aus n Einheitsquadraten ----
+   Der Umfang ergibt sich aus den Kanten, die an kein Nachbarfeld grenzen. */
+function neuesPolyomino(n){
+ const z=new Set(['0,0']);
+ let schutz=0;
+ while(z.size<n&&schutz++<400){
+  const a=[...z],q=a[Math.floor(Math.random()*a.length)].split(',').map(Number);
+  const d=pick([[1,0],[-1,0],[0,1],[0,-1]]);
+  z.add((q[0]+d[0])+','+(q[1]+d[1]));}
+ return [...z].map(t=>t.split(',').map(Number));}
+function polyUmfang(c){
+ const m=new Set(c.map(p=>p[0]+','+p[1]));let u=0;
+ for(const p of c)for(const d of [[1,0],[-1,0],[0,1],[0,-1]])
+  if(!m.has((p[0]+d[0])+','+(p[1]+d[1])))u++;
+ return u;}
+function figPolyomino(c){
+ const xs=c.map(p=>p[0]),ys=c.map(p=>p[1]);
+ const x0=Math.min(...xs),y0=Math.min(...ys);
+ const w=Math.max(...xs)-x0+1,hh=Math.max(...ys)-y0+1;
+ const k=Math.max(22,Math.min(50,Math.floor(250/Math.max(w,hh))));
+ const s=bildBox(300,k*hh+36),ox=150-w*k/2,oy=18;
+ for(const p of c)s.append(sv('rect',{x:ox+(p[0]-x0)*k,y:oy+(p[1]-y0)*k,
+  width:k,height:k,fill:MARK,stroke:INK,'stroke-width':2}));
+ return s;}
+/* Echte Eckenfiguren: die Innenwinkel ergeben zusammen 360°. */
+const PKECK=[[12,12,3],[8,8,4],[6,6,6],[4,4,4,4],[3,3,3,3,6],[3,3,3,4,4],
+ [3,3,4,3,4],[3,6,3,6],[3,4,6,4],[3,3,6,6],[3,4,4,6],[3,3,3,3,3,3],
+ [4,6,12],[3,12,12],[3,3,4,12]];
 topic('lm-parkett',9,2,
  ['Parkette aus regelmässigen Vielecken','Tessellations of regular polygons','Pavages de polygones réguliers'],
  ['Der Innenwinkel eines regelmässigen n-Ecks misst (n − 2) · 180° geteilt durch n. Ein Parkett aus lauter gleichen regelmässigen Vielecken geht nur auf, wenn 360° durch diesen Winkel restlos teilbar ist. Das trifft allein auf Dreieck, Viereck und Sechseck zu.',
@@ -10565,6 +10796,58 @@ topic('lm-parkett',9,2,
   'L’angle intérieur d’un n-gone régulier vaut (n − 2) · 180° divisé par n. Un pavage de polygones réguliers identiques n’est possible que si 360° est divisible exactement par cet angle. Cela ne vaut que pour le triangle, le carré et l’hexagone.'],
  ['pattern','rightangle'],
  lv=>{
+  const art=ri(0,lv===1?2:4);
+  if(art===1){
+   /* Anzahl Quadrate (Stufe 1) oder Umfang der Figur. */
+   const n=lv===1?ri(3,5):ri(4,7),c=neuesPolyomino(n);
+   if(lv===1)
+    return steps(numItem(X('Aus wie vielen Quadraten besteht dieses Polyomino?',
+     'How many squares does this polyomino consist of?',
+     'De combien de carrés ce polyomino est-il formé ?'),n,{fig:()=>figPolyomino(c)}),
+     [X('Zähle die Felder reihenweise.','Count the cells row by row.','Compte les cases rangée par rangée.'),String(n)]);
+   const u=polyUmfang(c);
+   return steps(numItem(X('Jedes Quadrat hat die Seitenlänge 1 cm. Wie gross ist der Umfang dieses Polyominos, in Zentimetern?',
+    'Each square has side 1 cm. What is the perimeter of this polyomino, in centimetres?',
+    'Chaque carré a 1 cm de côté. Quel est le périmètre de ce polyomino, en centimètres ?'),u,{fig:()=>figPolyomino(c)}),
+    [X('Zähle nur die Kanten am Rand.','Count only the edges on the boundary.','Compte seulement les arêtes du bord.'),
+     X('Jedes der '+n+' Quadrate hat 4 Kanten; die inneren zählen nicht.','Each of the '+n+' squares has 4 edges; the inner ones do not count.','Chacun des '+n+' carrés a 4 arêtes ; les arêtes intérieures ne comptent pas.'),
+     X('Der Umfang beträgt ','The perimeter is ','Le périmètre vaut ')+u+' cm.']);}
+  if(art===2){
+   /* Streifen aus n Quadraten mit Seitenlaenge a: Umfang 2a(n+1), Flaeche n a². */
+   const n=ri(3,9),aa=pick([1,2,3,5]);
+   if(ri(0,1))
+    return steps(numItem(X('Ein Polyomino besteht aus '+n+' Quadraten in einer Reihe. Jedes Quadrat hat die Seitenlänge '+aa+' cm. Wie gross ist der Umfang, in Zentimetern?',
+     'A polyomino is made of '+n+' squares in a row. Each square has side '+aa+' cm. What is the perimeter, in centimetres?',
+     'Un polyomino est formé de '+n+' carrés en ligne. Chaque carré a '+aa+' cm de côté. Quel est le périmètre, en centimètres ?'),2*aa*(n+1)),
+     [X('Die Reihe ist ein Rechteck.','The row is a rectangle.','La ligne forme un rectangle.'),
+      X('Länge ','Length ','Longueur ')+(n*aa)+' cm, '+X('Breite ','width ','largeur ')+aa+' cm.',
+      '2 · ('+(n*aa)+' + '+aa+') = '+(2*aa*(n+1))]);
+   return steps(numItem(X('Ein Polyomino besteht aus '+n+' Quadraten mit der Seitenlänge '+aa+' cm. Wie gross ist seine Fläche, in Quadratzentimetern?',
+    'A polyomino is made of '+n+' squares with side '+aa+' cm. What is its area, in square centimetres?',
+    'Un polyomino est formé de '+n+' carrés de '+aa+' cm de côté. Quelle est son aire, en centimètres carrés ?'),n*aa*aa),
+    [X('Ein Quadrat hat die Fläche ','One square has area ','Un carré a pour aire ')+aa+' · '+aa+' = '+(aa*aa)+' cm².',
+     n+' · '+(aa*aa)+' = '+(n*aa*aa)]);}
+  if(art===3){
+   /* An einer echten Ecke fehlt ein Vieleck: der Winkelrest bestimmt es. */
+   const e=pick(PKECK),i=ri(0,e.length-1);
+   const rest=e.filter((_,j)=>j!==i);
+   const liste=rest.map(vnm).join(', ');
+   return steps(numItem(X('An einer Ecke eines Parketts treffen diese regelmässigen Vielecke zusammen: '+liste+'. Wie viele Ecken hat das Vieleck, das die Lücke füllt?',
+    'At one point of a tessellation these regular polygons meet: '+liste+'. How many corners has the polygon that fills the gap?',
+    'En un point d’un pavage se rejoignent ces polygones réguliers : '+liste+'. Combien de sommets a le polygone qui comble le trou ?'),e[i]),
+    [X('An einer Ecke ergeben die Winkel zusammen 360°.','The angles at a point add up to 360°.','Les angles en un point font 360°.'),
+     X('Die gegebenen Winkel messen ','The given angles are ','Les angles donnés mesurent ')+rest.map(n=>innenwinkel(n)+'°').join(' + ')+' = '+rest.reduce((t,n)=>t+innenwinkel(n),0)+'°.',
+     X('Es fehlen ','Missing: ','Il manque ')+innenwinkel(e[i])+'° → '+vnm(e[i])+'.']);}
+  if(art===4){
+   const F=[[1,['Monomino','monomino','monomino'],1],[2,['Domino','domino','domino'],1],
+    [3,['Triomino','tromino','triomino'],2],[4,['Tetromino','tetromino','tétromino'],5],
+    [5,['Pentomino','pentomino','pentomino'],12]];
+   const f=pick(F);
+   return steps(numItem(X('Wie viele verschiedene Formen aus '+f[0]+' Quadraten gibt es, wenn gedrehte und gespiegelte Figuren als gleich gelten?',
+    'How many different shapes of '+f[0]+' squares are there if turned and mirrored figures count as the same?',
+    'Combien de formes différentes de '+f[0]+' carrés existe-t-il si les figures tournées ou retournées comptent pour une seule ?'),f[2]),
+    [X('Lege die Quadrate systematisch an: zuerst alle in einer Reihe, dann versetzt.','Lay the squares out systematically: all in a row first, then offset.','Place les carrés systématiquement : d’abord en ligne, puis décalés.'),
+     X('Diese Formen nennt man ','These shapes are called ','Ces formes s’appellent des ')+X(f[1][0],f[1][1],f[1][2])+'s.',String(f[2])]);}
   if(lv===1){
    const n=pick(PKN),w=innenwinkel(n);
    return steps(numItem(X('Wie gross ist der Innenwinkel eines regelmässigen '+vnm(n)+'s, in Grad?',
@@ -11753,8 +12036,15 @@ const KZEIG={
 
 /* ---------------- Wissensaufgaben aus der Prüfung ---------------- */
 /* Aufgabe 2: Symmetrie der Grossbuchstaben (Blockschrift) */
-const PLETT=[['A','ax'],['E','ax'],['H','both'],['I','both'],['L','none'],['N','pt'],
-             ['O','both'],['S','pt'],['T','ax'],['V','ax'],['X','both'],['Z','pt']];
+/* Blockschrift: B C D E K M T U V W Y und A haben eine Spiegelachse,
+   H I O X haben Achse und Zentrum, N S Z nur das Zentrum,
+   F G J L P Q R weder das eine noch das andere. */
+const PLETT=[['A','ax'],['B','ax'],['C','ax'],['D','ax'],['E','ax'],['K','ax'],
+             ['M','ax'],['T','ax'],['U','ax'],['V','ax'],['W','ax'],['Y','ax'],
+             ['H','both'],['I','both'],['O','both'],['X','both'],
+             ['N','pt'],['S','pt'],['Z','pt'],
+             ['F','none'],['G','none'],['J','none'],['L','none'],
+             ['P','none'],['Q','none'],['R','none']];
 const PSYMN={ax:['nur achsensymmetrisch','axially symmetric only','seulement symétrie axiale'],
  pt:['nur punktsymmetrisch','point symmetric only','seulement symétrie centrale'],
  both:['achsen- und punktsymmetrisch','both axially and point symmetric','symétrie axiale et centrale'],
@@ -17870,6 +18160,7 @@ async function adminSettings(body){
  ));
 }
 
+lmvPruefen();
 init();
 </script>
 </body>

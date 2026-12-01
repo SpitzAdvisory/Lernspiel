@@ -53,7 +53,8 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
    /* Ein Punkt gilt als Hintergrund, wenn kein Geist naeher als 40 liegt. */
    const weg=(x,y)=>z.geister.every(g=>Math.hypot(g.x-x,g.y-y)>40);
    const proben=[];
-   for(const g of z.geister){
+   for(let gi=0;gi<z.geister.length;gi++){
+    const g=z.geister[gi];
     const px=Math.round(g.x*dpr), py=Math.round(g.y*dpr);
     if(px<20||py<20||px>cv.width-20||py>cv.height-20)continue;
     /* Hellster Punkt der Gestalt */
@@ -76,19 +77,25 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
     if(ring.length<6)continue;
     ring.sort((x,y)=>x-y);
     const hg=ring[Math.floor(ring.length/2)];   /* Median, gegen Ausreisser */
-    proben.push({hell:+hell.toFixed(3),grund:+hg.toFixed(3),
+    proben.push({gi,hell:+hell.toFixed(3),grund:+hg.toFixed(3),
      v:+((hell+0.05)/(hg+0.05)).toFixed(2)});}
    reihen.push(proben);
    }
    F.ende&&F.ende();platz.remove();
-   /* Je Geist der Mittelwert der Lage ueber die Zeitpunkte. Die Geister
-      behalten ihre Reihenfolge, der Index ist also derselbe Geist. */
-   const zahl=Math.max.apply(null,reihen.map(x=>x.length));
+   /* Je Geist der Mittelwert der Lage ueber die Zeitpunkte.
+      Ein Geist am Bildrand oder mit zu wenig freiem Ring faellt aus der
+      Probe. Wird nach der Reihenfolge im Feld zusammengefasst, rutschen
+      danach alle weiteren Geister um einen Platz, und der Mittelwert
+      vermischt zwei Gestalten - das ergab am 1.12.2026 einmalig 1.21,
+      waehrend derselbe Lauf allein 4 bis 6 zeigte. Zusammengefasst wird
+      darum nach der Nummer des Geistes, nicht nach der Reihenfolge. */
    const median=a=>{const b2=a.slice().sort((u,v)=>u-v);
     return b2.length?b2[Math.floor(b2.length/2)]:null;};
+   const nummern=[...new Set([].concat.apply([],reihen).map(p=>p.gi))].sort((a,b)=>a-b);
    const jeGeist=[];
-   for(let i=0;i<zahl;i++){
-    const w=reihen.map(x=>x[i]&&x[i].v).filter(v=>typeof v==='number');
+   for(const gi of nummern){
+    const w=reihen.map(x=>{const p=x.find(y=>y.gi===gi);return p&&p.v;})
+     .filter(v=>typeof v==='number');
     if(w.length)jeGeist.push({lage:median(w),tiefst:Math.min.apply(null,w),n:w.length});}
    out.push({stufe:st,gemessen:jeGeist.length,
     schlechtestes:jeGeist.length?Math.min.apply(null,jeGeist.map(g=>g.lage)):null,
