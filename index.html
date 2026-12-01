@@ -517,6 +517,36 @@ T.de.spielEgal="Macht nichts. Weiter geht's.";
 T.fr.spielNochmal="Raté. Un deuxième essai, gratuit.";
 T.en.spielNochmal="Missed. One more try, and that one is free.";
 T.de.spielNochmal="Daneben. Ein zweiter Versuch, der ist gratis.";
+T.fr.goldName="Pièces d’or";
+T.en.goldName="Gold Coins";
+T.de.goldName="Goldmünzen";
+T.fr.goldDazu="+{n} pièces d’or";
+T.en.goldDazu="+{n} Gold Coins";
+T.de.goldDazu="+{n} Goldmünzen";
+T.fr.spielZuLeicht="Trop facile";
+T.en.spielZuLeicht="Too easy";
+T.de.spielZuLeicht="Zu leicht";
+T.fr.spielZuSchwer="Trop difficile";
+T.en.spielZuSchwer="Too hard";
+T.de.spielZuSchwer="Zu schwer";
+T.fr.spielStufeAuf="Niveau {n}. Une victoire rapporte {g} pièces d’or.";
+T.en.spielStufeAuf="Level {n}. A win is worth {g} Gold Coins.";
+T.de.spielStufeAuf="Stufe {n}. Ein Sieg bringt {g} Goldmünzen.";
+T.fr.spielStufeAb="Niveau {n}. Une victoire rapporte {g} pièces d’or.";
+T.en.spielStufeAb="Level {n}. A win is worth {g} Gold Coins.";
+T.de.spielStufeAb="Stufe {n}. Ein Sieg bringt {g} Goldmünzen.";
+T.fr.spielStufeOben="Niveau {n} est déjà le plus haut.";
+T.en.spielStufeOben="Level {n} is already the highest.";
+T.de.spielStufeOben="Stufe {n} ist schon die höchste.";
+T.fr.spielStufeUnten="Niveau {n} est déjà le plus bas.";
+T.en.spielStufeUnten="Level {n} is already the lowest.";
+T.de.spielStufeUnten="Stufe {n} ist schon die tiefste.";
+T.fr.spielWahlSchon="Le niveau est déjà réglé pour cette partie.";
+T.en.spielWahlSchon="The level is already set for this round.";
+T.de.spielWahlSchon="Die Stufe ist für diese Runde schon verstellt.";
+T.fr.goldWert="Une victoire rapporte {g} pièces d’or.";
+T.en.goldWert="A win is worth {g} Gold Coins.";
+T.de.goldWert="Ein Sieg bringt {g} Goldmünzen.";
 T.fr.spielZeit="{n} secondes";
 T.en.spielZeit="{n} seconds";
 T.de.spielZeit="{n} Sekunden";
@@ -1939,7 +1969,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V135';
+const APPVER='V136';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2416,7 +2446,7 @@ function pauseAus(R){
   abgelegt:new Date(jetzt).toISOString(),
   pool:R.pool,used:[...R.used],cards:[...R.cards],
   answers:R.answers,masteries:R.masteries,
-  score:R.score,streak:R.streak,best:R.best,lives:R.lives,
+  score:R.score,gold:R.gold||R.players.map(()=>0),streak:R.streak,best:R.best,lives:R.lives,
   level:R.level,up:R.up,down:R.down,q:R.q,extra:R.extra,
   target:isFinite(R.target)?R.target:null,
   spielAt:isFinite(R.spielAt)?R.spielAt:null,
@@ -2471,7 +2501,7 @@ async function startRun(o){
   :poolFor(Object.assign({},o.game,{items:o.game.items.filter(okItem)}),o.diff);
  const pool=rechenVorrat(pool0,o.rechenart,o.game);if(!pool.length)return toast(t(o.game.gen?'pickTopic':'noItems'),true);
  const R={id:uid(),players:o.players,game:o.game,mode:o.mode,diff:o.diff,adaptive:o.adaptive,sel:o.sel,started:new Date(),pool,used:new Set(),answers:[],
-  score:o.players.map(()=>0),streak:o.players.map(()=>0),best:o.players.map(()=>0),lives:3,level:DIFF_LEVEL[o.diff],up:0,down:0,q:0,masteries,timer:null,ended:false,
+  score:o.players.map(()=>0),gold:o.players.map(()=>0),streak:o.players.map(()=>0),best:o.players.map(()=>0),lives:3,level:DIFF_LEVEL[o.diff],up:0,down:0,q:0,masteries,timer:null,ended:false,
   rechenart:RECHENARTEN.indexOf(o.rechenart)>=0?o.rechenart:'notiz'};
  R.target=o.mode==='classic'?25:o.mode==='duel'?26:o.mode==='sprechen'?3:(o.mode==='learn'||o.mode==='hoeren')?12:Infinity;
  /* Fuenf Rechnungen je Frage: 25 Fragen waeren 125 Rechnungen. */
@@ -2485,7 +2515,7 @@ async function startRun(o){
   if(Array.isArray(F.pool)&&F.pool.length)R.pool=F.pool;
   R.used=new Set(F.used||[]);R.cards=new Set(F.cards||[]);
   R.answers=F.answers||[];R.masteries=F.masteries||R.masteries;
-  R.score=F.score||R.score;R.streak=F.streak||R.streak;R.best=F.best||R.best;
+  R.score=F.score||R.score;R.gold=F.gold||R.gold;R.streak=F.streak||R.streak;R.best=F.best||R.best;
   R.lives=typeof F.lives==='number'?F.lives:R.lives;
   R.level=typeof F.level==='number'?F.level:R.level;
   R.up=F.up||0;R.down=F.down||0;R.q=F.q||0;R.extra=F.extra||0;
@@ -3807,9 +3837,15 @@ function spielSchirm(R){
  const sp=topf[Math.floor(Math.random()*topf.length)];
  const i=Math.max(0,LANGS.indexOf(S.lang));
  const wer=R.players&&R.players[0]||null;
- const stufe=spielStufe(wer,sp.id);
- const z=sp.ziel(stufe);
- let versuch=0,F=null,begonnen=0;
+ let stufe=spielStufe(wer,sp.id);
+ let z=sp.ziel(stufe);
+ let versuch=0,F=null,begonnen=0,verstellt=false,gelaufen=false;
+ /* Die Muenzen haengen an der Stufe: wer hoeher spielt, verdient mehr.
+    Sie laufen in R.gold und nicht in R.score, weil der Punktestand des
+    Lauflogs die Gaming-Zeit bezahlt. Geschicklichkeit soll keine
+    Lernzeit ersetzen; Entscheid von Urs am 1.12.2026. */
+ const GOLD_JE_STUFE=10;
+ const goldWert=()=>GOLD_JE_STUFE*stufe;
  const platz=h('div',{class:'spielplatz',style:'margin-top:12px'});
  const ergebnis=h('p',{class:'hand',style:'font-size:1.25rem;margin:14px 0 0;min-height:1.4em','aria-live':'polite'});
  const losB=h('button',{class:'btn'},t('spielLos'));
@@ -3832,7 +3868,12 @@ function spielSchirm(R){
     const neu=spielStufeNachLauf({stufe,altersStufe:altersStufe(wer),gewonnen:true,
      verloren:versuch,schnell:gebraucht<grenze,schonGepatzt:spielPatzer(wer,sp.id)});
     if(neu!=null)spielStufeSetz(wer,sp.id,neu);}
-   ergebnis.style.color='var(--green)';ergebnis.textContent=zufall(t('spielGut').split('|'));
+   /* Erster Anlauf voll, zweiter halb. Verloren bringt nichts. */
+   {const muenzen=versuch===0?goldWert():Math.floor(goldWert()/2);
+    if(muenzen>0){if(!Array.isArray(R.gold))R.gold=R.players.map(()=>0);
+     R.gold[0]=(R.gold[0]||0)+muenzen;}
+    ergebnis.style.color='var(--green)';
+    ergebnis.textContent=zufall(t('spielGut').split('|'))+(muenzen>0?' '+t('goldDazu',{n:muenzen}):'');}
    weiterB.style.display='';weiterB.focus();S.onEnter=weiter;return;}
   const neuNach=spielStufeNachLauf({stufe,altersStufe:altersStufe(wer),gewonnen:false,
    verloren:versuch,schnell:false,schonGepatzt:spielPatzer(wer,sp.id)});
@@ -3851,6 +3892,35 @@ function spielSchirm(R){
   ergebnis.style.color='var(--red)';
   ergebnis.textContent=gesunken?t('spielLeichter'):t('spielEgal');
   weiterB.style.display='';weiterB.focus();S.onEnter=weiter;};
+ /* Die Stufe sagt das Kind selbst, wenn die Automatik sie verfehlt.
+    Ein Schritt je Runde: sonst klettert jemand in zehn Sekunden von
+    eins auf fuenf und raeumt die Muenzen ab, ohne zu spielen. */
+ const zielP=h('p',{style:'margin:0;font-weight:700'});
+ const wertP=h('p',{class:'muted',style:'margin:0;font-size:.95rem'});
+ const leichtB=h('button',{class:'btn ghost small',type:'button'},'↓ '+t('spielZuSchwer'));
+ const schwerB=h('button',{class:'btn ghost small',type:'button'},'↑ '+t('spielZuLeicht'));
+ const zielZeige=()=>{
+  zielP.textContent=t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben':z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n})
+   +(z.zeit?' · '+t('spielZeit',{n:z.zeit}):'');
+  wertP.textContent='🪙 '+t('goldWert',{g:goldWert()});};
+ const stufenZeige=()=>{
+  const aus=verstellt||gelaufen;
+  leichtB.disabled=aus||stufe<=spielBoden(wer);
+  schwerB.disabled=aus||stufe>=SPIELSTUFEN;
+  leichtB.style.display=schwerB.style.display=aus?'none':'';};
+ const stufeVerstellen=(richtung)=>{
+  if(verstellt||gelaufen){ergebnis.style.color='var(--ink)';ergebnis.textContent=t('spielWahlSchon');return;}
+  const ziel=stufe+richtung;
+  if(ziel>SPIELSTUFEN){ergebnis.style.color='var(--ink)';ergebnis.textContent=t('spielStufeOben',{n:stufe});stufenZeige();return;}
+  if(ziel<spielBoden(wer)){ergebnis.style.color='var(--ink)';ergebnis.textContent=t('spielStufeUnten',{n:stufe});stufenZeige();return;}
+  stufe=ziel;z=sp.ziel(stufe);verstellt=true;
+  spielStufeSetz(wer,sp.id,stufe);
+  zielZeige();stufenZeige();
+  ergebnis.style.color='var(--ink)';
+  ergebnis.textContent=t(richtung>0?'spielStufeAuf':'spielStufeAb',{n:stufe,g:goldWert()});};
+ leichtB.addEventListener('click',()=>stufeVerstellen(-1));
+ schwerB.addEventListener('click',()=>stufeVerstellen(1));
+ zielZeige();stufenZeige();
  const tonB=h('button',{class:'btn ghost small',type:'button'});
  const tonZeige=()=>{const an=klangDa();
   knopfText(tonB,an?'ton':'tonAus',t(an?'spielTonAn':'spielTonAus'));};
@@ -3858,6 +3928,7 @@ function spielSchirm(R){
  tonB.addEventListener('click',()=>{klangSchalter();tonZeige();if(klangDa())FX.punkt();});
  losB.addEventListener('click',()=>{
   losB.style.display='none';ergebnis.textContent='';platz.replaceChildren();
+  gelaufen=true;stufenZeige();
   begonnen=performance.now();
   klangAn();                       /* der Druck oeffnet den Tonkanal */
   stimme(sp.n[i]+'. '+t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben':z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n}));
@@ -3868,9 +3939,8 @@ function spielSchirm(R){
    h('div',{class:'card stack'},
     h('h2',{style:'margin:0'},'🎮 '+sp.n[i]),
     h('p',{class:'muted',style:'margin:0'},sp.kurz[i]),
-    h('p',{style:'margin:0;font-weight:700'},
-      t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben':z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n})
-      +(z.zeit?' · '+t('spielZeit',{n:z.zeit}):'')),
+    zielP,wertP,
+    h('div',{class:'row',style:'gap:10px;margin-top:2px'},leichtB,schwerB),
     platz,ergebnis,
     h('div',{class:'row',style:'gap:10px;margin-top:4px'},losB,weiterB,h('span',{class:'sp'}),tonB))));
 }
@@ -3920,6 +3990,7 @@ function hud(R){
  return h('div',{class:'hud'},
   R.mode==='duel'?R.players.map((pl,k)=>h('span',{style:k===i?'':'opacity:.5'},pl.avatar+' '+pl.name+': '+R.score[k])):h('span',{},p.avatar+' '+R.score[0]+' '+t('points')),
   h('span',{title:t('streak')},'🔥 '+R.streak[i]),
+  (R.gold&&R.gold[i])?h('span',{title:t('goldName')},'🪙 '+R.gold[i]):null,
   R.mode==='survival'?h('span',{'aria-label':t('lives')+': '+R.lives},'❤️'.repeat(R.lives)+'🤍'.repeat(3-R.lives)):null,
   R.mode==='timed'?h('span',{id:'timer'},'⏱ '+Math.max(0,Math.ceil((R.deadline-Date.now())/1000))+' s'):null,
   (R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen')?h('span',{},Math.min(R.q+1,R.target)+' / '+R.target):null,
@@ -6449,14 +6520,16 @@ async function finishRun(R,aborted){
  wachAus();
  if(!R.answers.length)return viewRunSetup(R.players[0],R.game,R.sel);
  const results=R.players.map((p,i)=>{const a=R.answers.filter(x=>x.player===p.id&&!x.joke);const c=a.filter(x=>x.correct).length;const lv=levelOf(st(p.id).xp);
-  return{p,i,answered:a.length,correct:c,acc:a.length?c/a.length:0,score:R.score[i],best:R.best[i],newBadges:[],unlocked:[],levelBefore:lv,levelAfter:lv};});
+  return{p,i,answered:a.length,correct:c,acc:a.length?c/a.length:0,score:R.score[i],gold:(R.gold&&R.gold[i])||0,best:R.best[i],newBadges:[],unlocked:[],levelBefore:lv,levelAfter:lv};});
  let winner=null,draw=false;if(R.mode==='duel'){if(R.score[0]===R.score[1])draw=true;else winner=R.score[0]>R.score[1]?0:1;}
  const ended=new Date();
  const log={id:R.id,version:3,device:PLAY_ONLY?'web':'desktop',game:{id:R.game.id,title:R.game.title},mode:R.mode,difficulty:R.diff,adaptive:R.adaptive,rechenart:R.rechenart,aborted:!!aborted,
   topics:R.topics||null,topicNames:(R.topics||[]).map(id=>{const tp=mtopic(id);return tp?tName(tp):id;}),years:[...new Set((R.topics||[]).map(id=>{const tp=mtopic(id);return tp?tp.y:null;}).filter(y=>y))].sort((a,b)=>a-b),
   target:isFinite(R.target)?R.target:null,hintsUsed:R.answers.reduce((a,x)=>a+(x.hints||0),0),durationSec:Math.round((ended-R.started)/1000),
   started:R.started.toISOString(),ended:ended.toISOString(),
-  players:results.map(r=>({id:r.p.id,name:r.p.name,score:r.score,answered:r.answered,correct:r.correct,accuracy:Math.round(r.acc*100),bestStreak:r.best})),
+  /* gold steht neben score und nicht darin: die Gaming-Zeit rechnet
+     nur score, die Muenzen aus den Minispielen zaehlen nicht mit. */
+  players:results.map(r=>({id:r.p.id,name:r.p.name,score:r.score,gold:r.gold||0,answered:r.answered,correct:r.correct,accuracy:Math.round(r.acc*100),bestStreak:r.best})),
   winner:R.mode==='duel'?(draw?'draw':R.players[winner].id):null,answers:R.answers};
  const eff=applyLog(S.state||(S.state={}),log);
  for(const r of results){const e=eff[r.p.id];if(e)Object.assign(r,{newBadges:e.newBadges,unlocked:e.unlocked,levelBefore:e.levelBefore,levelAfter:e.levelAfter});
@@ -6518,6 +6591,7 @@ function viewResult(R,results,winner,draw){
    h('div',{class:'row'},h('span',{style:'font-size:2.4rem'},r.p.avatar),h('b',{style:'font-size:1.2rem'},r.p.name)),
    h('div',{class:'row',style:'gap:28px;align-items:flex-end'},h('span',{class:'bigscore hand'},r.score),
     h('div',{},h('div',{},t('accuracy')+': '+Math.round(r.acc*100)+' % ('+r.correct+'/'+r.answered+')'),h('div',{},t('bestStreak')+': '+r.best),(()=>{const rs=runsFor(r.p.id,R.game.id);const last=rs[rs.length-1];return last?h('div',{title:t('chartExplain')},t('chartIndex')+': '+last.idx+' / 100'):null;})())),
+   r.gold?h('p',{class:'hand',style:'font-size:1.3rem;margin:0'},'🪙 '+t('goldName')+': '+r.gold):null,
    r.levelAfter>r.levelBefore?h('p',{class:'hand',style:'font-size:1.3rem;color:var(--green)'},'⬆ '+t('levelUp',{n:r.levelAfter})):null,
    r.unlocked.map(d=>h('p',{class:'hand',style:'font-size:1.2rem;color:var(--ink)'},'🔓 '+t('unlocked',{d:t('d_'+d)}))),
    r.newBadges.length?h('div',{},h('h3',{},t('newBadges')),h('div',{class:'stickers'},r.newBadges.map(badgeSticker))):null)),
