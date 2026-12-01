@@ -1939,7 +1939,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V128';
+const APPVER='V129';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -1999,7 +1999,9 @@ function viewHome(noRefresh){
      h('div',{class:'av','aria-hidden':'true'},p.avatar),h('div',{class:'nm'},p.name),h('div',{class:'muted small'},t('level',{n:levelOf(st(p.id).xp)})))))
    :h('p',{class:'muted'},PLAY_ONLY?t('noPlayersPlay'):t('noPlayers')),
    h('p',{class:'small muted',id:'syncstatus',style:'margin-top:16px'}),
-   PLAY_ONLY?h('p',{style:'margin-top:40px'},h('button',{class:'btn ghost small',onclick:disconnectDbx},t('disconnect'))):null,
+   /* Das Trennen der Dropbox-Verbindung gehoert nicht auf die Seite, auf
+      der die Kinder ihr Profil waehlen: ein Fehlgriff kostet sie Profil
+      und Punktestand. Es steht jetzt in der Verwaltung unter Ablage. */
    brandFoot()));
  updateSyncStatus();
  if(!noRefresh&&!S.refreshing&&Date.now()-(S.lastRefresh||0)>15000){const sid=S.sid;S.refreshing=true;
@@ -10596,6 +10598,10 @@ topic('lm-parkett',9,2,
  lmv(LMVZ3,"lmv3-5c",9,"5c",["Der Fussball","The football","Le ballon de football"],["lm-koerper"]);
  lmv(LMVZ3,"lmv3-5d",9,"5d",["Überblick und Anwendungen","Overview and applications","Vue d’ensemble et applications"],["m9-conesphere","m8-prism","m6-cuboid","lm-koerper"]);
  lmv(LMVZ3,"lmv3-6a",9,"6a",["Wiederholung und Vertiefung","Revision and consolidation","Révision et approfondissement"],["m9-lineq","m8-similar","m9-powerlaws","m8-percent2","m9-systems","m9-combinatorics","m8-binomial"]);
+ /* 6b war bisher nicht erfasst. Das Kapitel bringt zwei Sorten Aufgaben:
+    Figuren legen und zerlegen (Quadrate und Dreiecke) und Zahlen in
+    Terme und Gleichungen einsetzen. */
+ lmv(LMVZ3,"lmv3-6b",9,"6b",["Problemlösen","Problem solving","Résolution de problèmes"],["m9-combinatorics","m8-word","m8-expand","m8-equations","m9-scalearea"]);
  lmv(LMVZ3,"lmv3-8a",9,"8a",["Polyominos und Parkette","Polyominoes and tessellations","Polyominos et pavages"],["lm-parkett"]);
  lmv(LMVZ3,"lmv3-8c",9,"8c",["Der Schattenwurf","Casting a shadow","L’ombre portée"],["lm-schatten","lm-streckung"]);
  lmv(LMVZ3,"lmv3-9a",9,"9a",["Mobilität","Mobility","Mobilité"],["m6-speed","m7-stats","m7-graph"]);
@@ -12950,7 +12956,7 @@ function condItem(lv){const V=[['parler','parler'],['manger','manger'],['finir',
    Erfasst ist je eine Unité, nicht der ganze Band: in dis donc! 7 die
    Unité 1 (Histoires de sons, Schulmorgen), in dis donc! 8 die Unité 1
    (Schule und Internat). Mehr gaben die Daten nicht her. */
-const DD7=[],DD8=[];
+const DD7=[],DD8=[],DD9=[];
 function dtop(liste,id,jahr,n,c,gen){
  const tp={id,y:jahr,a:2,n:n.split('|'),c:c.split('|'),terms:[],fr:true,g:gen};
  FRG.push(tp);liste.push(id);}
@@ -14041,28 +14047,285 @@ const DD7U6={u:6,
 /* ---------- Die 24 Themen: vier Formen je Unité ----------
    Die Namen tragen die Nummer der Unité, damit die Kinder in der
    Themenwahl genau die Unité finden, die sie in der Schule haben. */
+/* ---------- dis donc! 8, Unité 1: Une école exceptionnelle ----------
+   Grammatik der Unité nach der Erfassung: die Possessivbegleiter, die
+   Verneinung, die Uhrzeit und die Verben dire, lire, écrire. Die Saetze
+   sind eigene; aus dem Lehrmittel stammt, was geuebt wird, nicht der
+   Wortlaut. */
+const DD8POSS=[['mon','ma','mes'],['ton','ta','tes'],['son','sa','ses'],
+ ['notre','notre','nos'],['votre','votre','vos'],['leur','leur','leurs']];
+/* Nomen ohne Vokal am Anfang: so bleibt die Regel sauber, «ma amie»
+   waere «mon amie» und wuerde das Muster verwischen. */
+const DD8NOM=[['cahier','m',1,' est sur la table.'],
+ ['chambre','f',1,' est au premier étage.'],
+ ['devoirs','m',2,' sont déjà finis.'],
+ ['note','f',1,' est meilleure que la dernière.'],
+ ['copains','m',2,' mangent à la cantine.'],
+ ['cours','m',1,' commence à huit heures.'],
+ ['pause','f',1,' dure quinze minutes.'],
+ ['livres','m',2,' restent dans le casier.']];
+/* dd8Poss gibt es oben schon, mit anderer Aufgabe; dieser hier nimmt
+   das Nomen samt Geschlecht und Zahl, wie die Unité es braucht. */
+function dd8U1Poss(i,nom){const p=DD8POSS[i];
+ return nom[2]===2?p[2]:(nom[1]==='f'?p[1]:p[0]);}
+/* Die Verneinung umschliesst das Verb. Vor einem Vokal wird ne zu n’.
+   DD8NEG oben traegt schon drei Formen fuer das Thema «dd8-neg»; hier
+   kommt «pas» dazu, weil die Unité damit anfaengt. */
+const DD8U1NEG=[['pas','nicht','not'],['jamais','nie','never'],
+ ['plus','nicht mehr','no longer'],['rien','nichts','nothing']];
+const DD8NV=[['regarde','regardons','la télévision le soir.'],
+ ['mange','mangeons','à la cantine le vendredi.'],
+ ['oublie','oublions','les devoirs du mercredi.'],
+ ['écoute','écoutons','la radio pendant la pause.']];
+const DD8IRR={dire:['dis','dis','dit','disons','dites','disent'],
+ lire:['lis','lis','lit','lisons','lisez','lisent'],
+ écrire:['écris','écris','écrit','écrivons','écrivez','écrivent']};
+const DD8IRRS=[['dire',' bonjour au surveillant.','dem Aufseher Guten Tag sagen','to say hello to the supervisor'],
+ ['lire',' le texte à voix haute.','den Text laut lesen','to read the text aloud'],
+ ['écrire',' une carte à la famille.','der Familie eine Karte schreiben','to write a card to the family']];
+
+const DD8U1={u:1,
+ titel:['Une école exceptionnelle','Une école exceptionnelle','Une école exceptionnelle'],
+ woerter:'internat, cours, devoirs, pause, cantine, note, avis, partager',
+ gram:['die Possessivbegleiter, die Verneinung und dire, lire, écrire',
+       'possessive adjectives, negation and dire, lire, écrire',
+       'les adjectifs possessifs, la négation et dire, lire, écrire'],
+ folge3:[
+  ['Le réveil sonne à six heures et demie.','Les élèves descendent à la cantine.','Le premier cours commence à huit heures.'],
+  ['Je range ma chambre avant le petit déjeuner.','Le surveillant contrôle les chambres.','Nous partons tous ensemble vers la salle de classe.'],
+  ['La cloche sonne pour la pause.','Nous partageons un sandwich dans la cour.','La cloche sonne une deuxième fois.'],
+  ['Le prof rend les tests de français.','Ma note est meilleure que la dernière.','J’écris le résultat dans mon cahier.'],
+  ['Mes copains discutent de l’internat.','Chacun donne son avis.','Nous ne sommes pas tous d’accord.'],
+  ['Après les cours, je fais mes devoirs.','Mon camarade de chambre écoute de la musique.','Je lui demande un peu de silence.'],
+  ['Le mercredi, il n’y a pas de cours l’après-midi.','Nous prenons le train pour la ville.','Nous rentrons à l’internat avant sept heures.'],
+  ['Un nouvel élève arrive à l’internat.','Il ne connaît encore personne.','À la cantine, nous l’invitons à notre table.'],
+  ['Je perds la clé de ma chambre.','Je la cherche dans tout le bâtiment.','Le surveillant ouvre la porte avec sa clé.'],
+  ['La cantine sert des pâtes à midi.','Mon copain n’aime pas les pâtes.','Il mange seulement la salade.'],
+  ['Le professeur explique la règle au tableau.','Nous écrivons la règle dans nos cahiers.','À la fin, chacun lit une phrase à voix haute.'],
+  ['Le samedi matin, nos parents arrivent.','Nous leur montrons nos chambres.','L’après-midi, nous rentrons à la maison.']],
+ folge4:[
+  ['Le réveil sonne à six heures et demie.','Je range ma chambre et je descends à la cantine.','Le premier cours commence à huit heures.','À dix heures, la cloche sonne pour la pause.'],
+  ['Le prof annonce un test pour vendredi.','Toute la semaine, nous révisons nos verbes.','Vendredi, le test dure quarante minutes.','Lundi, nos notes sont meilleures que d’habitude.'],
+  ['Un nouvel élève arrive dans notre classe.','Il ne dit rien pendant tout le cours.','À la pause, nous lui parlons dans la cour.','Le soir, il mange à notre table.'],
+  ['Le mercredi après-midi, il n’y a pas de cours.','Nous prenons le train pour la ville.','Nous partageons une glace devant la gare.','Nous rentrons à l’internat avant sept heures.']],
+ wahl:[
+  ['Je range ______ chambre avant le petit déjeuner.','ma',['mon','mes','ta']],
+  ['Tu cherches ______ cahier de français?','ton',['ta','tes','son']],
+  ['Léa raconte ______ journée à ses parents.','sa',['son','ses','ma']],
+  ['Nous finissons ______ devoirs avant le dîner.','nos',['notre','mes','vos']],
+  ['Vous oubliez souvent ______ livres à la cantine.','vos',['votre','nos','leurs']],
+  ['Les élèves rangent ______ affaires dans le casier.','leurs',['leur','ses','nos']],
+  ['Le premier cours commence à huit ______.','heures',['minutes','jours','fois']],
+  ['La pause ______ quinze minutes.','dure',['sonne','parle','range']],
+  ['À midi, nous mangeons à la ______.','cantine',['chambre','cour','gare']],
+  ['Je ne ______ rien pendant le test.','dis',['dit','disons','disent']],
+  ['Mes copains ______ le texte à voix haute.','lisent',['lit','lisons','lis']],
+  ['Vous ______ une carte à votre famille.','écrivez',['écris','écrivons','écrivent']],
+  ['Mon camarade n’aime ______ les pâtes.','pas',['rien','jamais plus','ne']],
+  ['Après dix heures, on ne parle ______ dans les chambres.','plus',['pas encore','rien de','jamais rien']],
+  ['Chacun donne son ______ sur l’internat.','avis',['heure','note','cours']],
+  ['À la pause, nous ______ un sandwich.','partageons',['partagez','partagent','partage']]],
+ texte:[
+  ['À l’internat, ma journée commence à six heures et demie. Je range ma chambre, puis je descends à la cantine. Le premier cours commence à huit heures.',
+   [['Der Tag beginnt um halb sieben.','The day starts at half past six.','La journée commence à six heures et demie.',1],
+    ['Der erste Unterricht beginnt um acht.','The first lesson starts at eight.','Le premier cours commence à huit heures.',1],
+    ['Er frühstückt in seinem Zimmer.','He has breakfast in his room.','Il prend le petit déjeuner dans sa chambre.',0],
+    ['Der erste Unterricht beginnt um halb neun.','The first lesson starts at half past eight.','Le premier cours commence à huit heures et demie.',0]]],
+  ['Le mercredi après-midi, il n’y a pas de cours. Nous prenons le train pour la ville et nous partageons une glace devant la gare. Nous rentrons avant sept heures.',
+   [['Am Mittwochnachmittag gibt es keinen Unterricht.','There are no lessons on Wednesday afternoon.','Le mercredi après-midi, il n’y a pas de cours.',1],
+    ['Sie fahren mit dem Zug in die Stadt.','They take the train to town.','Ils prennent le train pour la ville.',1],
+    ['Sie bleiben den ganzen Nachmittag im Internat.','They stay in the boarding school all afternoon.','Ils restent à l’internat tout l’après-midi.',0],
+    ['Sie kommen erst um neun Uhr zurück.','They come back only at nine.','Ils rentrent seulement à neuf heures.',0]]],
+  ['Mes copains discutent de l’internat pendant la pause. Chacun donne son avis et nous ne sommes pas tous d’accord. La cloche sonne avant la fin de la discussion.',
+   [['Sie sprechen in der Pause über das Internat.','They talk about the boarding school during the break.','Ils parlent de l’internat pendant la pause.',1],
+    ['Sie sind nicht alle einer Meinung.','They do not all agree.','Ils ne sont pas tous d’accord.',1],
+    ['Alle finden das Internat gleich gut.','They all like the boarding school equally.','Ils aiment tous l’internat de la même façon.',0],
+    ['Die Diskussion endet von selbst.','The discussion ends by itself.','La discussion se termine d’elle-même.',0]]],
+  ['Le prof rend les tests de français. Ma note est meilleure que la dernière fois et j’écris le résultat dans mon cahier. Mon voisin ne dit rien.',
+   [['Der Lehrer gibt die Französischtests zurück.','The teacher hands back the French tests.','Le prof rend les tests de français.',1],
+    ['Seine Note ist besser als beim letzten Mal.','His mark is better than last time.','Sa note est meilleure que la dernière fois.',1],
+    ['Der Nachbar erzählt von seiner Note.','His neighbour talks about his mark.','Son voisin parle de sa note.',0],
+    ['Der Lehrer liest alle Noten laut vor.','The teacher reads out all the marks.','Le prof lit toutes les notes à voix haute.',0]]],
+  ['Je perds la clé de ma chambre et je la cherche dans tout le bâtiment. Le surveillant ouvre enfin la porte avec sa clé. Je ne la perds plus jamais.',
+   [['Er verliert den Schlüssel zu seinem Zimmer.','He loses the key to his room.','Il perd la clé de sa chambre.',1],
+    ['Der Aufseher öffnet die Tür.','The supervisor opens the door.','Le surveillant ouvre la porte.',1],
+    ['Er findet den Schlüssel in der Cafeteria.','He finds the key in the canteen.','Il trouve la clé à la cantine.',0],
+    ['Er bekommt einen zweiten Schlüssel.','He gets a second key.','Il reçoit une deuxième clé.',0]]],
+  ['Un nouvel élève arrive à l’internat. Il ne connaît encore personne et il ne dit rien pendant le premier cours. À la cantine, nous l’invitons à notre table.',
+   [['Ein neuer Schüler kommt ins Internat.','A new pupil arrives at the boarding school.','Un nouvel élève arrive à l’internat.',1],
+    ['In der Kantine laden sie ihn an ihren Tisch ein.','In the canteen they invite him to their table.','À la cantine, ils l’invitent à leur table.',1],
+    ['Er kennt schon die halbe Klasse.','He already knows half the class.','Il connaît déjà la moitié de la classe.',0],
+    ['Er stellt sich im ersten Unterricht vor.','He introduces himself in the first lesson.','Il se présente pendant le premier cours.',0]]]],
+ lueck:[
+  /* Possessivbegleiter: die Person waehlt das Wort, das Nomen die Form. */
+  (i,lv)=>{const n=pick(DD8NOM), f=dd8U1Poss(i,n);
+   return {antwort:f, satz:'______ '+n[0]+n[3],
+    frage:X('Setze den Possessivbegleiter ein — für ','Fill in the possessive — for ','Complète le possessif — pour ')+
+     DD7SUBJ[i][0]+':',
+    hinweise:[X('Erst die Person: ','First the person: ','D’abord la personne : ')+DD8POSS[i][0]+'/'+DD8POSS[i][1]+'/'+DD8POSS[i][2],
+     X('Dann richtet sich die Form nach dem Nomen, nicht nach der Person.','Then the form follows the noun, not the person.','Ensuite la forme suit le nom, pas la personne.')]};},
+  /* Verneinung: ne … pas umschliesst das Verb, vor Vokal n’. */
+  (i,lv)=>{const v=pick(DD8NV), neg=pick(DD8U1NEG);
+   const sj=(i===3)?['nous','wir','we']:DD7SUBJ[i];
+   const form=(sj[0]==='nous')?v[1]:v[0];
+   const ne=/^[aeiouéèêh]/i.test(form)?'n’':'ne ';
+   return {antwort:ne+form+' '+neg[0], satz:sj[0]+' ______ '+v[2],
+    frage:X('Verneine den Satz mit «ne … ','Negate the sentence with “ne … ','Mets la phrase à la forme négative avec « ne … ')+neg[0]+
+     (S.lang==='de'?'»: ':(S.lang==='fr'?' » : ':'”: '))+form,
+    hinweise:[X('Die Verneinung umschliesst das Verb.','The negation wraps around the verb.','La négation entoure le verbe.'),
+     X('Vor einem Vokal wird «ne» zu «n’».','Before a vowel “ne” becomes “n’”.','Devant une voyelle, « ne » devient « n’ ».')]};},
+  /* dire, lire, écrire: unregelmaessig, die Formen lernt man auswendig. */
+  (i,lv)=>{const s=pick(DD8IRRS), f=DD8IRR[s[0]][i];
+   return {antwort:f, subj:DD7SUBJ[i][0], rest:s[1],
+    frage:X('Setze «','Fill in “','Complète « ')+s[0]+(S.lang==='de'?'» ein:':(S.lang==='fr'?' » :':'”:')),
+    hinweise:[X('Diese drei Verben folgen keiner Regel.','These three verbs follow no rule.','Ces trois verbes ne suivent aucune règle.'),
+     DD8IRR[s[0]].join(', ')]};}]};
+
+/* ---------- dis donc! 9, Unité 1: Notre coloc ----------
+   Grammatik der Unité nach der Erfassung: die Angleichung des
+   Adjektivs, der Komparativ und das Imparfait. Die Saetze sind eigene. */
+const DD9NOM=[['le salon','m',1],['la cuisine','f',1],['les chambres','f',2],
+ ['les voisins','m',2],['l’appartement','m',1],['la colocataire','f',1],
+ ['le loyer','m',1],['les règles','f',2]];
+const DD9ADJ=[['grand','gross','big'],['petit','klein','small'],
+ ['propre','sauber','clean'],['calme','ruhig','quiet'],
+ ['clair','hell','bright'],['bruyant','laut','noisy'],
+ ['cher','teuer','expensive'],['agréable','angenehm','pleasant']];
+const DD9CMP=[['plus','mehr / -er','more'],['moins','weniger','less'],['aussi','gleich','as']];
+const DD9CMPS=[['le salon','la cuisine','grand'],['ma chambre','ta chambre','clair'],
+ ['les voisins d’en haut','les voisins d’en bas','bruyant'],
+ ['le loyer de Lyon','le loyer de Paris','cher'],
+ ['la cuisine','la salle de bains','propre']];
+/* Imparfait der Verben auf -er: Stamm plus ais, ais, ait, ions, iez, aient. */
+const DD9IMPE=['ais','ais','ait','ions','iez','aient'];
+const DD9IMPV=[['habiter',' chez mes parents avant la coloc.','wohnen','to live'],
+ ['partager',' la chambre avec mon frère.','teilen','to share'],
+ ['ranger',' la cuisine tous les soirs.','aufräumen','to tidy'],
+ ['parler',' peu avec les voisins.','sprechen','to speak'],
+ ['chercher',' un appartement en ville.','suchen','to look for']];
+function dd9Imp(inf,i){return inf.slice(0,-2)+DD9IMPE[i];}
+
+const DD9U1={u:1,
+ titel:['Notre coloc','Notre coloc','Notre coloc'],
+ woerter:'coloc, colocataire, appartement, loyer, vaisselle, ranger, partager, règle',
+ gram:['die Angleichung des Adjektivs, den Komparativ und das Imparfait',
+       'the agreement of the adjective, the comparative and the imperfect',
+       'l’accord de l’adjectif, le comparatif et l’imparfait'],
+ folge3:[
+  ['Nous cherchons un appartement en ville.','Nous trouvons une coloc à quatre.','Chacun prend sa chambre le même jour.'],
+  ['La cuisine est sale le matin.','Personne ne veut faire la vaisselle.','Nous écrivons un plan sur la porte du frigo.'],
+  ['Le loyer arrive le premier du mois.','Chacun verse sa part.','La colocataire envoie l’argent au propriétaire.'],
+  ['Les voisins d’en haut font la fête.','Nous ne dormons pas de la nuit.','Le lendemain, nous leur parlons calmement.'],
+  ['Avant, j’habitais chez mes parents.','Maintenant, je partage un appartement.','Je trouve la coloc plus libre.'],
+  ['Un colocataire part à la fin du mois.','Nous cherchons quelqu’un pour sa chambre.','Une étudiante de Lyon arrive en septembre.'],
+  ['Le samedi, nous rangeons tout l’appartement.','Chacun nettoie une pièce.','Le soir, nous mangeons ensemble au salon.'],
+  ['La machine à laver tombe en panne.','Nous portons le linge à la laverie.','Le propriétaire envoie un technicien le jeudi.'],
+  ['Nous discutons des règles de la coloc.','Chacun donne son avis.','Nous écrivons cinq règles sur une feuille.'],
+  ['Mon amie cherche une chambre calme.','Je lui montre notre appartement.','Elle trouve le salon plus clair que le sien.'],
+  ['Le frigo est presque vide.','Deux colocataires partent faire les courses.','Le soir, nous cuisinons des pâtes pour tout le monde.'],
+  ['Avant, nous parlions peu avec les voisins.','Un jour, ils nous invitent à un café.','Depuis, nous nous disons bonjour chaque matin.']],
+ folge4:[
+  ['Avant, j’habitais chez mes parents dans un village.','Au mois d’août, je cherche un appartement en ville.','En septembre, je trouve une coloc à quatre.','Aujourd’hui, je partage la cuisine avec trois personnes.'],
+  ['La cuisine est sale depuis deux jours.','Personne ne veut faire la vaisselle.','Nous discutons longtemps au salon.','À la fin, nous écrivons un plan sur la porte du frigo.'],
+  ['Les voisins d’en haut font la fête jusqu’à trois heures.','Nous ne dormons presque pas.','Le lendemain, nous montons leur parler.','Depuis, ils baissent la musique après minuit.'],
+  ['Un colocataire annonce son départ.','Nous mettons une annonce à l’université.','Trois personnes visitent la chambre.','Une étudiante de Lyon emménage en septembre.']],
+ wahl:[
+  ['La cuisine est plus ______ que le salon.','petite',['petit','petits','petite s']],
+  ['Les chambres sont très ______.','claires',['clair','claire','clairs']],
+  ['Notre appartement n’est pas ______.','cher',['chère','chers','chères']],
+  ['Les voisins d’en haut sont ______ que nous.','plus bruyants',['plus bruyant','plus bruyante','le plus bruyant']],
+  ['Ma chambre est ______ grande que la tienne.','moins',['plus de','le moins','autant']],
+  ['Avant, j’______ chez mes parents.','habitais',['habite','habiterai','habitons']],
+  ['Quand nous étions petits, nous ______ la chambre.','partagions',['partageons','partagerons','partagez']],
+  ['Le loyer arrive le premier du ______.','mois',['jour','heure','semaine']],
+  ['Personne ne veut faire la ______.','vaisselle',['loyer','règle','coloc']],
+  ['Chacun ______ sa part du loyer.','verse',['versent','versons','versez']],
+  ['Nous écrivons cinq ______ sur une feuille.','règles',['règle','réglons','réglés']],
+  ['Le samedi, nous ______ tout l’appartement.','rangeons',['rangez','range','rangent']],
+  ['Ma colocataire est ______ sympathique que son frère.','aussi',['autant','le plus','très plus']],
+  ['Avant, les voisins ne nous ______ pas bonjour.','disaient',['disent','diront','dites']],
+  ['La salle de bains est la pièce ______ petite.','la plus',['plus la','le plus','la moins de']],
+  ['Je cherche une chambre ______.','calme',['calmes','calmement','le calme']]],
+ texte:[
+  ['Avant, j’habitais chez mes parents dans un village. En septembre, je trouve une coloc à quatre en ville. Je partage la cuisine et la salle de bains, mais j’ai ma propre chambre.',
+   [['Früher wohnte er bei seinen Eltern.','He used to live with his parents.','Avant, il habitait chez ses parents.',1],
+    ['Er hat ein eigenes Zimmer.','He has his own room.','Il a sa propre chambre.',1],
+    ['Er teilt sein Zimmer mit einem Mitbewohner.','He shares his room with a flatmate.','Il partage sa chambre avec un colocataire.',0],
+    ['Er wohnt allein in einer Wohnung.','He lives alone in a flat.','Il habite seul dans un appartement.',0]]],
+  ['La cuisine est sale depuis deux jours et personne ne veut faire la vaisselle. Nous discutons longtemps au salon. À la fin, nous écrivons un plan sur la porte du frigo.',
+   [['Niemand will abwaschen.','Nobody wants to do the washing-up.','Personne ne veut faire la vaisselle.',1],
+    ['Am Schluss schreiben sie einen Plan.','In the end they write a plan.','À la fin, ils écrivent un plan.',1],
+    ['Eine Reinigungskraft kommt am Freitag.','A cleaner comes on Friday.','Une femme de ménage vient le vendredi.',0],
+    ['Sie streiten und sprechen eine Woche nicht.','They quarrel and do not speak for a week.','Ils se disputent et ne se parlent plus pendant une semaine.',0]]],
+  ['Les voisins d’en haut font la fête jusqu’à trois heures du matin. Nous ne dormons presque pas. Le lendemain, nous montons leur parler calmement et ils baissent la musique après minuit.',
+   [['Die Nachbarn feiern bis drei Uhr.','The neighbours party until three.','Les voisins font la fête jusqu’à trois heures.',1],
+    ['Am nächsten Tag sprechen sie ruhig mit ihnen.','The next day they speak to them calmly.','Le lendemain, ils leur parlent calmement.',1],
+    ['Sie rufen in der Nacht die Polizei.','They call the police at night.','Ils appellent la police pendant la nuit.',0],
+    ['Die Nachbarn feiern seitdem jeden Abend weiter.','The neighbours keep partying every evening.','Les voisins continuent la fête chaque soir.',0]]],
+  ['Le loyer arrive le premier du mois. Chacun verse sa part et ma colocataire envoie l’argent au propriétaire. Ce mois-ci, le loyer est plus élevé que d’habitude.',
+   [['Jeder zahlt seinen Anteil.','Everyone pays their share.','Chacun verse sa part.',1],
+    ['Diesen Monat ist die Miete höher als sonst.','This month the rent is higher than usual.','Ce mois-ci, le loyer est plus élevé que d’habitude.',1],
+    ['Der Vermieter holt das Geld selbst ab.','The landlord collects the money himself.','Le propriétaire vient chercher l’argent lui-même.',0],
+    ['Die Miete kommt am Monatsende.','The rent is due at the end of the month.','Le loyer arrive à la fin du mois.',0]]],
+  ['Un colocataire annonce son départ pour la fin du mois. Nous mettons une annonce à l’université et trois personnes visitent la chambre. Une étudiante de Lyon emménage en septembre.',
+   [['Ein Mitbewohner zieht Ende Monat aus.','A flatmate is leaving at the end of the month.','Un colocataire part à la fin du mois.',1],
+    ['Drei Personen schauen das Zimmer an.','Three people view the room.','Trois personnes visitent la chambre.',1],
+    ['Das Zimmer bleibt den Winter über leer.','The room stays empty all winter.','La chambre reste vide tout l’hiver.',0],
+    ['Sie finden niemanden für das Zimmer.','They find nobody for the room.','Ils ne trouvent personne pour la chambre.',0]]],
+  ['Le samedi, nous rangeons tout l’appartement. Chacun nettoie une pièce et la cuisine prend le plus de temps. Le soir, nous mangeons ensemble au salon.',
+   [['Am Samstag räumen sie die ganze Wohnung auf.','On Saturday they tidy the whole flat.','Le samedi, ils rangent tout l’appartement.',1],
+    ['Die Küche braucht am meisten Zeit.','The kitchen takes the most time.','La cuisine prend le plus de temps.',1],
+    ['Jeder putzt nur sein eigenes Zimmer.','Everyone cleans only their own room.','Chacun nettoie seulement sa chambre.',0],
+    ['Am Abend geht jeder allein essen.','In the evening everyone eats alone.','Le soir, chacun mange seul.',0]]]],
+ lueck:[
+  /* Angleichung des Adjektivs: das Nomen bestimmt die Form. */
+  (i,lv)=>{const n=pick(DD9NOM), a=pick(DD9ADJ), f=ddAdj(a[0],n[1],n[2]);
+   return {antwort:f, satz:n[0]+(n[2]===2?' sont ':' est ')+'______.',
+    frage:X('Gleiche das Adjektiv an:','Make the adjective agree:','Accorde l’adjectif :')+' '+a[0],
+    hinweise:[X('Weiblich bekommt ein -e, Mehrzahl ein -s.','Feminine takes -e, plural takes -s.','Le féminin prend un -e, le pluriel un -s.'),
+     X('Endet es schon auf -e, ändert das Weibliche nichts.','If it already ends in -e, the feminine changes nothing.','S’il se termine déjà par -e, le féminin ne change rien.')]};},
+  /* Komparativ: plus/moins/aussi + Adjektiv + que. */
+  (i,lv)=>{const c=pick(DD9CMPS), g=pick(DD9CMP);
+   const weibl=/^(la|ma|ta|sa)\b/.test(c[0]), mehr=/^les\b/.test(c[0]);
+   const f=ddAdj(c[2], weibl?'f':'m', mehr?2:1);
+   return {antwort:g[0]+' '+f+' que', satz:c[0]+' est ______ '+c[1]+'.',
+    frage:X('Vergleiche mit «','Compare using “','Compare avec « ')+g[0]+(S.lang==='de'?'»: ':(S.lang==='fr'?' » : ':'”: '))+c[2],
+    hinweise:[X('Der Vergleich steht zwischen plus/moins/aussi und que.','The comparison sits between plus/moins/aussi and que.','La comparaison se place entre plus/moins/aussi et que.'),
+     X('Das Adjektiv richtet sich nach dem ersten Nomen.','The adjective agrees with the first noun.','L’adjectif s’accorde avec le premier nom.')]};},
+  /* Imparfait: was frueher war, nicht was einmal geschah. */
+  (i,lv)=>{const v=pick(DD9IMPV), f=dd9Imp(v[0],i);
+   return {antwort:f, subj:DD7SUBJ[i][0], rest:v[1],
+    frage:X('Setze das Imparfait ein:','Fill in the imperfect:','Complète à l’imparfait :')+' '+v[0],
+    hinweise:[X('Das Imparfait sagt, was früher war.','The imperfect says what used to be.','L’imparfait dit ce qui était avant.'),
+     'ais, ais, ait, ions, iez, aient']};}]};
+
+/* Die vier Aufgabenformate gelten fuer jeden Band. Band 7 bringt alle
+   sechs Unités mit, von Band 8 und 9 ist bis jetzt die Unité 1 erfasst. */
 const DD7U=[DD7U1,DD7U2,DD7U3,DD7U4,DD7U5,DD7U6];
-for(const p of DD7U){
+const DD8U=[DD8U1];
+const DD9U=[DD9U1];
+for(const [band,reg,packs] of [[7,DD7,DD7U],[8,DD8,DD8U],[9,DD9,DD9U]])
+for(const p of packs){
  const u=p.u;
- dtop(DD7,'dd7-u'+u+'-folge',7,
+ dtop(reg,'dd'+band+'-u'+u+'-folge',band,
   'Unité '+u+' — Die Geschichte ordnen|Unit '+u+' — Put the story in order|Unité '+u+' — Ranger l’histoire',
   'Eine kleine Geschichte hat drei Teile: zuerst («d’abord»), dann («ensuite») und den Schluss («la fin»). Die Sätze stehen hier durcheinander. Wer die Wörter der Unité kennt — '+p.woerter+' —, hört, welcher Satz zuerst kommt.|'+
   'A short story has three parts: first (“d’abord”), then (“ensuite”) and the end (“la fin”). The sentences here are mixed up. Knowing the unit’s words — '+p.woerter+' — tells you which sentence comes first.|'+
   'Une petite histoire a trois parties : d’abord, ensuite et la fin. Les phrases sont mélangées. Connaître les mots de l’unité — '+p.woerter+' — dit quelle phrase vient en premier.',
   lv=>ddFolge(p,lv));
- dtop(DD7,'dd7-u'+u+'-lueck',7,
+ dtop(reg,'dd'+band+'-u'+u+'-lueck',band,
   'Unité '+u+' — Die Form im Satz|Unit '+u+' — The form in the sentence|Unité '+u+' — La forme dans la phrase',
   'Im Satz fehlt die Form. Geübt wird '+p.gram[0]+'. Die Form wird gerechnet, nicht geraten: wer die Regel kennt, kommt bei jedem Wort der Unité zum Ziel.|'+
   'A form is missing from the sentence. The practice covers '+p.gram[1]+'. The form follows a rule, not a guess: knowing the rule carries you through every word of the unit.|'+
   'Une forme manque dans la phrase. On y travaille '+p.gram[2]+'. La forme se calcule, elle ne se devine pas : qui connaît la règle y arrive avec chaque mot de l’unité.',
   lv=>ddLueck(p,lv));
- dtop(DD7,'dd7-u'+u+'-wahl',7,
+ dtop(reg,'dd'+band+'-u'+u+'-wahl',band,
   'Unité '+u+' — Das passende Wort|Unit '+u+' — The word that fits|Unité '+u+' — Le mot qui convient',
   'Vier Möglichkeiten stehen da, eine passt. Manchmal entscheidet der Sinn, manchmal die Form — '+p.gram[0]+'. Der ganze Satz gibt die Antwort, nicht die Lücke allein.|'+
   'Four possibilities are offered, one fits. Sometimes the meaning decides, sometimes the form — '+p.gram[1]+'. The whole sentence gives the answer, not the gap alone.|'+
   'Quatre possibilités sont proposées, une convient. Parfois le sens décide, parfois la forme — '+p.gram[2]+'. C’est toute la phrase qui donne la réponse, pas le trou seul.',
   lv=>ddWahl(p,lv));
- dtop(DD7,'dd7-u'+u+'-aussage',7,
+ dtop(reg,'dd'+band+'-u'+u+'-aussage',band,
   'Unité '+u+' — Zwei Aussagen treffen zu|Unit '+u+' — Two statements are true|Unité '+u+' — Deux affirmations sont justes',
   'Ein kurzer Bericht aus der Unité, danach vier Aussagen. Genau zwei treffen zu. Die beiden falschen klingen plausibel und stehen trotzdem nicht im Text — gelesen werden muss, was dasteht, nicht, was naheliegt.|'+
   'A short report from the unit, then four statements. Exactly two are true. The two false ones sound plausible but are not in the text — read what is there, not what seems likely.|'+
@@ -14088,7 +14351,6 @@ Object.defineProperty(DD8_GAME,'title',{get:()=>t('dd8_title'),enumerable:true})
    Fragebildung. Imparfait, Conditionnel, Objektpronomen, Komparativ und
    die Adjektive stehen bereits unter frg6 bis frg9; die nennt das Spiel,
    statt sie zu doppeln. */
-const DD9=[];
 
 /* ---- Der Impératif ----
    Zwei Formen: tu und vous. Bei den Verben auf -er faellt im Singular
@@ -16328,6 +16590,7 @@ async function adminSettings(body){
 
   grp(t('grpAblage'),
    PLAY_ONLY?h('p',{class:'small muted'},t('playAdminNote')):null,
+   PLAY_ONLY?h('button',{class:'btn ghost',onclick:disconnectDbx},t('disconnect')):null,
    PLAY_ONLY?null:h('p',{},h('b',{},S.store.kind==='folder'?'📁 '+S.store.name:t('browserStorage'))),
    PLAY_ONLY?null:h('p',{class:'small muted'},t('folderHint')),
    PLAY_ONLY?null:h('button',{class:'btn ghost',onclick:async()=>{const hd=await pickFolder();if(!hd)return;const ns=new FolderStore(hd);

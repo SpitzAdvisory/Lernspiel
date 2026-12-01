@@ -40,6 +40,20 @@ python3 tools/wortschatz.py vocabulaire.json vocabulaire.enc schluessel.txt
 
 Der Schlüssel bleibt derselbe, der Vermittler braucht nichts.
 
+## dis donc! 8 und 9: die Unité 1
+
+Von Band 7 sind alle sechs Unités erfasst und gebaut. Von Band 8 hält die
+Erfassung vom 29. November nur die Unité 1 «Une école exceptionnelle», von
+Band 9 nur «Notre coloc»; beide haben seit dem 1. Dezember dieselben vier
+Aufgabenformen wie Band 7. Für die übrigen Unités braucht es eine neue
+Erfassung.
+
+Die Sätze in der App sind eigene. Aus dem Lehrmittel stammt, **was** geübt
+wird — bei Band 8 die Possessivbegleiter, die Verneinung und dire, lire,
+écrire; bei Band 9 die Angleichung des Adjektivs, der Komparativ und das
+Imparfait —, nicht der Wortlaut. Der Wortlaut des Verlags steht in den
+Gesamtsätzen im Repository.
+
 ## Zwei Ablagen und die Auslieferung
 
 Am 30. November 2026 von drei Ablagen auf zwei zusammengelegt. Dropbox
