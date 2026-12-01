@@ -1939,7 +1939,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V130';
+const APPVER='V131';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -14391,8 +14391,641 @@ const DD9U1={u:1,
 /* Die vier Aufgabenformate gelten fuer jeden Band. Band 7 bringt alle
    sechs Unités mit, von Band 8 und 9 ist bis jetzt die Unité 1 erfasst. */
 const DD7U=[DD7U1,DD7U2,DD7U3,DD7U4,DD7U5,DD7U6];
-const DD8U=[DD8U1];
-const DD9U=[DD9U1];
+
+/* ---------- dis donc! 8, Unité 2: Un objet plein d'histoires ----------
+   Grammatik der Unité: der Komparativ des Adjektivs und das direkte
+   Objektpronomen. Die Saetze sind eigene Saetze; der Wortschatz ist der
+   der Unité. */
+const DD8U2ADJ=[
+ ['cher','chère','teuer','expensive'],['lourd','lourde','schwer','heavy'],
+ ['léger','légère','leicht','light'],['long','longue','lang','long'],
+ ['court','courte','kurz','short'],['rond','ronde','rund','round'],
+ ['carré','carrée','quadratisch','square'],['vieux','vieille','alt','old'],
+ ['fort','forte','stark','strong'],['large','large','breit','wide'],
+ ['grand','grande','gross','big'],['beau','belle','schön','beautiful']];
+const DD8U2OBJ=[
+ ['le monument','le','das Denkmal','the monument'],['le bracelet','le','das Armband','the bracelet'],
+ ['le couteau','le','das Messer','the knife'],['le lit','le','das Bett','the bed'],
+ ['la montre','la','die Uhr','the watch'],['la fourchette','la','die Gabel','the fork'],
+ ['la voiture','la','das Auto','the car'],['la moto','la','das Motorrad','the motorbike'],
+ ['les baskets','les','die Turnschuhe','the trainers'],['les photos','les','die Fotos','the photos'],
+ ['l’objet','le','der Gegenstand','the object'],['l’escalier','le','die Treppe','the staircase']];
+const DD8U2V=[['regarde','anschauen','to look at'],['paie','bezahlen','to pay'],
+ ['prend','nehmen','to take'],['montre','zeigen','to show'],['ouvre','öffnen','to open'],
+ ['cherche','suchen','to look for'],['trouve','finden','to find']];
+const DD8U2={u:2,
+ titel:['Un objet plein d’histoires','Un objet plein d’histoires','Un objet plein d’histoires'],
+ woerter:'objet, matière, en bois, en métal, poids, hauteur, lourd, léger',
+ gram:['der Komparativ des Adjektivs und das direkte Objektpronomen',
+       'the comparative of the adjective and the direct object pronoun',
+       'le comparatif de l’adjectif et le pronom objet direct'],
+ folge3:[
+  ['Je cherche un cadeau pour l’anniversaire de ma sœur.','Je trouve un bracelet en argent dans la vitrine.','Je le paie et je rentre à la maison.'],
+  ['Le monument est en fer.','Il mesure trois cents mètres de haut.','Les touristes le photographient toute la journée.'],
+  ['Mon vieux vélo est trop lourd.','J’achète un vélo plus léger.','Maintenant, je monte la côte sans problème.'],
+  ['Ma montre tombe dans l’escalier.','Le verre est cassé.','Mon père la répare le soir.'],
+  ['Nous visitons un musée d’objets anciens.','Une fourchette en or coûte plus cher qu’une voiture.','Nous la regardons longtemps sans la toucher.'],
+  ['Grand-mère garde une boîte en bois.','À l’intérieur, il y a des photos de la guerre.','Elle nous les montre une fois par année.'],
+  ['Le paquet est rond et assez lourd.','Je l’ouvre devant toute la famille.','C’est un ballon de basket.'],
+  ['Les baskets de mon frère sont plus vieilles que les miennes.','Il les porte pourtant tous les jours.','Sa mère lui en achète des neuves pour son anniversaire.'],
+  ['Je pose mon livre sur le lit.','Mon chat se couche dessus.','Je le prends dans mes bras et je reprends mon livre.'],
+  ['L’objet est plat, rectangulaire et en plastique.','Personne ne le reconnaît.','C’est un lecteur de cassettes de 1985.'],
+  ['La lampe est en pierre et très lourde.','Deux personnes la portent jusqu’à la table.','Le soir, la lumière est magnifique.'],
+  ['Mon oncle collectionne les couteaux.','Le plus ancien est en cuir et en métal.','Il ne le montre qu’aux visiteurs patients.']],
+ folge4:[
+  ['Nous cherchons un cadeau pour l’anniversaire de papa.','Au marché, nous voyons une montre ancienne.','Elle est plus belle que toutes les autres.','Nous la payons ensemble, à cinq.'],
+  ['Le musée présente un objet en verre.','Personne ne sait à quoi il servait.','Les visiteurs écrivent leurs idées sur un papier.','À la fin de la semaine, le musée donne la réponse.'],
+  ['Mon sac est plus lourd que le tien.','Je le pose sur la table pour le vider.','Dedans, il y a douze livres et deux bouteilles.','Je ne prends plus que ce qui est nécessaire.'],
+  ['La construction de la tour commence en mars.','Les ouvriers la terminent après deux ans.','Elle mesure soixante mètres de haut.','Aujourd’hui, c’est le monument le plus visité de la ville.']],
+ wahl:[
+  ['Le bracelet est ______ cher que la montre.','moins',['moindre','pire','mieux']],
+  ['La tour est ______ haute que la montagne.','moins',['mieux','pire','bien']],
+  ['Mon vélo est ______ lourd que le tien.','plus',['très','beaucoup','autant']],
+  ['Les baskets sont ______ chères que les chaussures en cuir.','aussi',['autant','même','pareil']],
+  ['Cette montre marche ______ que l’autre.','mieux',['meilleur','plus bien','meilleure']],
+  ['Tu vois le monument? Oui, je ______ vois.','le',['la','les','lui']],
+  ['Tu prends les photos? Oui, je ______ prends.','les',['le','la','leur']],
+  ['Tu paies la montre? Oui, je ______ paie.','la',['le','les','lui']],
+  ['Tu ouvres le paquet? Non, je ne ______ ouvre pas.','l’',['le','la','les']],
+  ['Vous nous invitez? Oui, nous ______ invitons.','vous',['nous','les','leur']],
+  ['L’objet est ______ métal.','en',['de','du','dans']],
+  ['La table est ______ bois.','en',['de la','du','dans le']],
+  ['Le paquet est ______: il fait vingt kilos.','lourd',['léger','mou','court']],
+  ['La montre est ______: elle n’a pas de coins.','ronde',['carrée','rectangulaire','longue']],
+  ['Il ______ deux kilos.','pèse',['mesure','coûte','paie']],
+  ['La tour ______ trois cents mètres de haut.','fait',['pèse','paie','coûte']]],
+ texte:[
+  ['Le monument est en fer et il mesure trois cents mètres de haut. Sa construction a duré deux ans. Aujourd’hui, les touristes le photographient toute la journée.',
+   [['Das Denkmal ist aus Eisen.','The monument is made of iron.','Le monument est en fer.',1],
+    ['Der Bau dauerte zwei Jahre.','The construction took two years.','La construction a duré deux ans.',1],
+    ['Es ist dreissig Meter hoch.','It is thirty metres high.','Il fait trente mètres de haut.',0],
+    ['Die Touristen dürfen es nicht fotografieren.','Tourists may not photograph it.','Les touristes ne peuvent pas le photographier.',0]]],
+  ['Grand-mère garde une boîte en bois. À l’intérieur, il y a des photos de la guerre. Elle nous les montre une fois par année, en décembre.',
+   [['Die Schachtel ist aus Holz.','The box is made of wood.','La boîte est en bois.',1],
+    ['Sie zeigt die Fotos einmal im Jahr.','She shows the photos once a year.','Elle montre les photos une fois par année.',1],
+    ['In der Schachtel sind Briefe.','There are letters in the box.','Il y a des lettres dans la boîte.',0],
+    ['Sie zeigt sie jeden Monat.','She shows them every month.','Elle les montre chaque mois.',0]]],
+  ['Au musée, une fourchette en or coûte plus cher qu’une voiture. Elle est posée derrière un verre épais. Personne ne peut la toucher.',
+   [['Die Gabel ist aus Gold.','The fork is made of gold.','La fourchette est en or.',1],
+    ['Niemand darf sie berühren.','Nobody may touch it.','Personne ne peut la toucher.',1],
+    ['Sie kostet weniger als ein Auto.','It costs less than a car.','Elle coûte moins cher qu’une voiture.',0],
+    ['Sie liegt frei auf einem Tisch.','It lies openly on a table.','Elle est posée sur une table, sans verre.',0]]],
+  ['Mon sac est plus lourd que le tien. Je le pose sur la table pour le vider: dedans, il y a douze livres et deux bouteilles. Je ne prends plus que ce qui est nécessaire.',
+   [['Sein Sack ist schwerer als der andere.','His bag is heavier than the other one.','Son sac est plus lourd que l’autre.',1],
+    ['Im Sack sind zwölf Bücher.','There are twelve books in the bag.','Il y a douze livres dans le sac.',1],
+    ['Er nimmt alles wieder mit.','He takes everything with him again.','Il reprend tout avec lui.',0],
+    ['Der Sack ist leichter als der andere.','The bag is lighter than the other one.','Le sac est plus léger que l’autre.',0]]],
+  ['L’objet est plat, rectangulaire et en plastique. Personne dans la classe ne le reconnaît. C’est un lecteur de cassettes de 1985.',
+   [['Der Gegenstand ist aus Plastik.','The object is made of plastic.','L’objet est en plastique.',1],
+    ['Niemand in der Klasse erkennt ihn.','Nobody in the class recognises it.','Personne dans la classe ne le reconnaît.',1],
+    ['Er ist rund und schwer.','It is round and heavy.','Il est rond et lourd.',0],
+    ['Er stammt aus dem Jahr 2015.','It is from 2015.','Il date de 2015.',0]]]],
+ lueck:[
+  /* Der Komparativ: plus, moins oder aussi, dann das Adjektiv in der
+     Form des Nomens, dann que. */
+  (i,lv)=>{const a=pick(DD8U2ADJ), g=pick(['plus','moins','aussi']);
+   const paar=shuffle(DD8U2OBJ.slice()).slice(0,2);
+   const o=paar[0], o2=paar[1];
+   const weib=o[1]==='la'||o[0]==='les photos';
+   const mehr=o[1]==='les';
+   const form=(weib?a[1]:a[0])+(mehr?'s':'');
+   return {antwort:g+' '+form+' que', satz:gross(o[0])+' '+(mehr?'sont':'est')+' ______ '+o2[0]+'.',
+    frage:X('Setze den Vergleich ein (','Insert the comparison (','Mets la comparaison (')+
+     g+', '+X(a[2],a[3],a[0])+'):',
+    hinweise:[X('Zuerst plus, moins oder aussi.','First plus, moins or aussi.','D’abord plus, moins ou aussi.'),
+     X('Dann das Adjektiv in der Form des Nomens, dann que.','Then the adjective in the noun’s form, then que.',
+       'Puis l’adjectif à la forme du nom, puis que.')]};},
+  /* Das direkte Objektpronomen steht vor dem Verb. */
+  (i,lv)=>{const o=pick(DD8U2OBJ), v=pick(DD8U2V);
+   const vokal=/^[aeiouéèêh]/i.test(v[0]);
+   const pr=(o[1]==='les')?'les':(vokal?'l’':o[1]);
+   return {antwort:pr+(pr==='l’'?'':' ')+v[0], satz:'Paul ______ tous les jours.',
+    frage:X('Ersetze «','Replace “','Remplace « ')+o[0]+X('» durch das Pronomen (','” with the pronoun (',' » par le pronom (')+
+     v[0]+'):',
+    hinweise:[X('Das Pronomen steht vor dem Verb.','The pronoun goes before the verb.','Le pronom se place devant le verbe.'),
+     X('le, la, les — vor einem Vokal l’.','le, la, les — before a vowel l’.','le, la, les — devant une voyelle l’.')]};}]};
+
+/* ---------- dis donc! 8, Unité 3: Défilé des animaux ----------
+   Grammatik der Unité: der Demonstrativbegleiter und der
+   Teilungsartikel. Die Tafeln dazu stehen oben bei dd8-dem und
+   dd8-teil; das Paket greift darauf zu, statt sie zu doppeln. */
+const DD8U3={u:3,
+ titel:['Défilé des animaux','Défilé des animaux','Défilé des animaux'],
+ woerter:'animal, espèce, prédateur, nourriture, patte, plume, nageoire, graines',
+ gram:['der Demonstrativbegleiter und der Teilungsartikel',
+       'the demonstrative and the partitive article',
+       'le démonstratif et l’article partitif'],
+ folge3:[
+  ['Le requin nage lentement vers la cage.','Il ouvre la gueule devant la vitre.','Les visiteurs reculent tous ensemble.'],
+  ['La souris trouve un morceau de fromage.','Elle le porte dans son trou.','Toute la famille mange en silence.'],
+  ['Le chat a faim à six heures du matin.','Il se couche sur le lit de Paul.','Paul se lève et lui donne de la nourriture.'],
+  ['L’oiseau cherche des graines dans la neige.','Il n’en trouve pas assez.','Nous mettons une boîte de graines devant la fenêtre.'],
+  ['La vache mange du foin tout l’hiver.','Au printemps, elle sort dans le pré.','Elle nous donne du lait deux fois par jour.'],
+  ['Ce prédateur dort pendant la journée.','La nuit, il capture sa proie près de la rivière.','Au matin, il se cache dans la forêt.'],
+  ['Cette femelle pond un œuf au mois de mai.','Elle le garde pendant trois semaines.','Le petit sort de l’œuf au début de juin.'],
+  ['Les éléphants vivent dans des groupes.','Le plus vieux conduit le groupe vers l’eau.','Les petits marchent au milieu, à l’abri.'],
+  ['Ce poisson vit dans l’eau douce.','Il remonte la rivière au printemps.','À la fin du voyage, il atteint le lac.'],
+  ['Nous visitons le zoo avec la classe.','Devant la cage des singes, nous restons une demi-heure.','Le soir, chacun écrit un texte sur son animal.'],
+  ['Cet animal transmet des maladies.','Les paysans le trouvent dans leurs champs.','Ils construisent une barrière autour du jardin.'],
+  ['Mon chien entend un bruit dans la nuit.','Il se lève et aboie devant la porte.','Mon père allume la lumière et trouve un hérisson.']],
+ folge4:[
+  ['La classe prépare un défilé des animaux.','Chacun choisit une espèce et cherche des photos.','Nous écrivons un texte avec le poids et la hauteur.','Le jour du défilé, les parents devinent les animaux.'],
+  ['Le chat de la voisine disparaît un mardi.','Nous le cherchons dans tout le quartier.','Le jeudi, il revient tout seul, sale et fatigué.','Il mange de la viande et dort pendant douze heures.'],
+  ['L’oiseau se casse une aile contre la fenêtre.','Nous le mettons dans une boîte avec du foin.','Le vétérinaire soigne l’aile et nous attendons deux semaines.','Un matin, il s’envole vers la forêt.'],
+  ['Ce requin mesure trois mètres de long.','Il pèse environ deux cents kilos.','Il mange de la viande et capture sa proie la nuit.','En moyenne, il vit vingt-cinq ans.']],
+ wahl:[
+  ['______ oiseau construit son nid dans l’arbre.','Cet',['Ce','Cette','Ces']],
+  ['______ prédateur chasse pendant la nuit.','Ce',['Cet','Cette','Ces']],
+  ['______ nageoires sont très longues.','Ces',['Cette','Cet','Ce']],
+  ['______ nourriture est trop salée pour le chat.','Cette',['Ce','Cet','Ces']],
+  ['Le chat mange ______ viande.','de la',['du','des','de l’']],
+  ['L’oiseau mange ______ graines.','des',['du','de la','de l’']],
+  ['Je bois ______ eau après le sport.','de l’',['du','de la','des']],
+  ['Veux-tu ______ fromage avec ton pain?','du',['de la','des','de l’']],
+  ['La vache mange beaucoup ______ foin.','de',['du','de la','des']],
+  ['Il n’y a pas ______ lait dans le frigo.','de',['du','de la','des']],
+  ['Le requin est ______: il mange de la viande.','carnivore',['végétarien','sale','seul']],
+  ['La vache est ______: elle mange de l’herbe.','végétarienne',['carnivore','dangereuse','énorme']],
+  ['L’oiseau vole avec ses ______.','ailes',['pattes','nageoires','dents']],
+  ['Le poisson nage avec ses ______.','nageoires',['plumes','ailes','dents']],
+  ['Le prédateur ______ sa proie près de la rivière.','capture',['transmet','ressemble','sauve']],
+  ['Ce petit chien ______ à un renard.','ressemble',['capture','détruit','tue']]],
+ texte:[
+  ['Ce requin mesure trois mètres de long et pèse environ deux cents kilos. Il mange de la viande et capture sa proie la nuit. En moyenne, il vit vingt-cinq ans.',
+   [['Der Hai ist drei Meter lang.','The shark is three metres long.','Le requin fait trois mètres de long.',1],
+    ['Er jagt in der Nacht.','It hunts at night.','Il capture sa proie la nuit.',1],
+    ['Er frisst Körner.','It eats seeds.','Il mange des graines.',0],
+    ['Er lebt im Mittel fünf Jahre.','On average it lives five years.','En moyenne, il vit cinq ans.',0]]],
+  ['La souris trouve un morceau de fromage dans la cuisine. Elle le porte dans son trou derrière l’armoire. Toute la famille mange en silence.',
+   [['Die Maus findet ein Stück Käse.','The mouse finds a piece of cheese.','La souris trouve un morceau de fromage.',1],
+    ['Sie trägt es in ihr Loch.','It carries it into its hole.','Elle le porte dans son trou.',1],
+    ['Sie frisst es gleich in der Küche.','It eats it right there in the kitchen.','Elle le mange tout de suite dans la cuisine.',0],
+    ['Das Loch ist unter dem Bett.','The hole is under the bed.','Le trou est sous le lit.',0]]],
+  ['L’oiseau cherche des graines dans la neige et n’en trouve pas assez. Nous mettons une boîte de graines devant la fenêtre. Le lendemain, dix oiseaux arrivent ensemble.',
+   [['Der Vogel findet zu wenig Körner.','The bird does not find enough seeds.','L’oiseau ne trouve pas assez de graines.',1],
+    ['Am nächsten Tag kommen zehn Vögel.','The next day ten birds arrive.','Le lendemain, dix oiseaux arrivent.',1],
+    ['Wir stellen die Schachtel in den Garten.','We put the box in the garden.','Nous mettons la boîte dans le jardin.',0],
+    ['Der Vogel frisst Fleisch.','The bird eats meat.','L’oiseau mange de la viande.',0]]],
+  ['La vache mange du foin pendant tout l’hiver. Au printemps, elle sort dans le pré. Elle nous donne du lait deux fois par jour.',
+   [['Die Kuh frisst im Winter Heu.','The cow eats hay in winter.','La vache mange du foin en hiver.',1],
+    ['Sie gibt zweimal am Tag Milch.','It gives milk twice a day.','Elle donne du lait deux fois par jour.',1],
+    ['Im Frühling bleibt sie im Stall.','In spring it stays in the barn.','Au printemps, elle reste à l’étable.',0],
+    ['Sie frisst Körner und Früchte.','It eats seeds and fruit.','Elle mange des graines et des fruits.',0]]],
+  ['Cet animal transmet des maladies et détruit les champs. Les paysans le trouvent dans leurs champs chaque été. Ils construisent une barrière autour du jardin.',
+   [['Das Tier überträgt Krankheiten.','The animal transmits diseases.','L’animal transmet des maladies.',1],
+    ['Die Bauern bauen einen Zaun um den Garten.','The farmers build a fence around the garden.','Les paysans construisent une barrière autour du jardin.',1],
+    ['Das Tier ist im Winter da.','The animal is there in winter.','L’animal est là en hiver.',0],
+    ['Die Bauern fangen es mit einer Falle.','The farmers catch it with a trap.','Les paysans le capturent avec un piège.',0]]]],
+ lueck:[
+  /* Der Demonstrativbegleiter, aus der Tafel der Unité. */
+  (i,lv)=>{const n=pick(DD8DEM), r=dd8Dem(n[1]);
+   return {antwort:r+' '+n[0], satz:'Regarde ______!',
+    frage:X('Setze «dieser, diese, dieses» ein — ','Insert “this, these” — ','Mets le démonstratif — ')+n[0]+':',
+    hinweise:[X('Geschlecht, Zahl und erster Laut entscheiden.','Gender, number and the first sound decide.',
+       'Le genre, le nombre et le premier son décident.'),dd8DemGrund(n[1])]};},
+  /* Der Teilungsartikel, aus derselben Tafel. */
+  (i,lv)=>{const n=pick(DD8TEIL), art=dd8Teil(n[1]);
+   return {antwort:art+(art.endsWith('’')?'':' ')+n[0], satz:'Il y a ______ sur la table.',
+    frage:X('Setze die unbestimmte Menge ein — ','Insert the partitive — ','Mets l’article partitif — ')+
+     X(n[2],n[3],n[0])+':',
+    hinweise:[X('du, de la, de l’ oder des.','du, de la, de l’ or des.','du, de la, de l’ ou des.'),
+     dd8TeilGrund(n[1])]};},
+  /* Nach einem Mengenwort bleibt nur de. */
+  (i,lv)=>{const n=pick(DD8TEIL), m=pick(DD8MENGE);
+   return {antwort:dd8Menge(m[0],n[0]), satz:'Il y a ______ sur la table.',
+    frage:X('Setze mit dem Mengenwort «','Insert with the quantity word “','Complète avec « ')+m[0]+
+     (S.lang==='de'?'» ein — ':(S.lang==='fr'?' » — ':'” — '))+X(n[2],n[3],n[0])+':',
+    hinweise:[X('Nach einem Mengenwort fällt der Artikel weg.','After a quantity word the article disappears.',
+       'Après un mot de quantité, l’article disparaît.'),
+     X('Es bleibt nur de, vor einem Selbstlaut d’.','Only de remains, d’ before a vowel.',
+       'Il ne reste que de, d’ devant une voyelle.')]};}]};
+
+
+/* ---------- dis donc! 8, Unité 4: Tous fans de sport ----------
+   Grammatik der Unité: die Bezugswoerter qui und que und die Zahlen.
+   Die Tafel zu qui und que steht oben bei dd8-rel. */
+const DD8U4ORD=[['premier','première',1,'erster','first'],['deuxième','deuxième',2,'zweiter','second'],
+ ['troisième','troisième',3,'dritter','third'],['quatrième','quatrième',4,'vierter','fourth'],
+ ['cinquième','cinquième',5,'fünfter','fifth'],['dernier','dernière',0,'letzter','last']];
+const DD8U4={u:4,
+ titel:['Tous fans de sport','Tous fans de sport','Tous fans de sport'],
+ woerter:'compétition, joueur, équipe, match, entraînement, raquette, arbitre, règle',
+ gram:['die Bezugswörter qui und que und die Ordnungszahlen',
+       'the relative pronouns qui and que and the ordinal numbers',
+       'les pronoms relatifs qui et que et les nombres ordinaux'],
+ folge3:[
+  ['L’arbitre siffle le début du match.','Notre équipe marque deux buts en dix minutes.','À la mi-temps, nous menons deux à zéro.'],
+  ['Je cherche ma raquette dans la salle de gym.','Mon camarade me prête la sienne.','Je gagne le match en deux sets.'],
+  ['Le championnat commence au mois de mars.','Nous nous entraînons trois fois par semaine.','En juin, nous terminons à la troisième place.'],
+  ['Paul tombe pendant l’entraînement.','L’entraîneur regarde son genou.','Paul porte une genouillère pendant trois semaines.'],
+  ['La piscine ouvre à sept heures du matin.','Je fais vingt longueurs avant l’école.','À huit heures, je suis le premier en classe.'],
+  ['Mon frère veut essayer le hockey sur glace.','Il achète un casque et une crosse.','Le samedi suivant, il va à la patinoire.'],
+  ['Le joueur reçoit une passe au milieu du terrain.','Il court vers le but et tire.','Le gardien attrape le ballon à la dernière seconde.'],
+  ['Nous choisissons une nouvelle discipline pour l’hiver.','La luge est facile à apprendre.','Le dimanche, toute la famille descend la piste.'],
+  ['L’arbitre explique la règle aux deux équipes.','Un joueur n’est pas d’accord.','L’arbitre lui montre le carton jaune.'],
+  ['La course se compose de trois parties.','La première est la plus dure.','Les derniers participants arrivent après deux heures.'],
+  ['Le filet est trop bas pour la compétition.','Deux joueurs le montent de dix centimètres.','Le match commence avec une demi-heure de retard.'],
+  ['Mon équipe perd le premier match du championnat.','Nous nous entraînons deux fois plus la semaine suivante.','Le deuxième match, nous le gagnons cinq à un.']],
+ folge4:[
+  ['Le championnat du monde a lieu en été.','Notre club envoie deux joueuses.','Elles gagnent leurs trois premiers matchs.','En finale, elles terminent à la deuxième place.'],
+  ['Je m’inscris à la course de l’école.','La distance est de cinq kilomètres.','Je m’entraîne chaque matin pendant un mois.','Le jour de la course, j’arrive dixième sur cent.'],
+  ['Notre salle de gym est fermée pour des travaux.','L’équipe s’entraîne dehors, sur le terrain de football.','Il pleut pendant toute la semaine.','Le vendredi, le concierge ouvre enfin la nouvelle salle.'],
+  ['Mon père achète un VTT d’occasion.','Le vélo que nous trouvons est en bon état.','Nous le nettoyons et nous changeons les pneus.','Le dimanche, nous montons jusqu’au lac.']],
+ wahl:[
+  ['Le joueur ______ marque tous les paniers est mon voisin.','qui',['que','qu’','quoi']],
+  ['La raquette ______ mon frère m’a prêtée est trop lourde.','que',['qui','qu’','quoi']],
+  ['Le championnat ______ commence en mars dure trois mois.','qui',['que','qu’','dont']],
+  ['Le sport ______ j’aime le plus est la natation.','que',['qui','qu’','dont']],
+  ['L’arbitre ______ siffle est très strict.','qui',['que','qu’','quoi']],
+  ['Il arrive ______ de la course.','premier',['première','premiers','un']],
+  ['Elle arrive ______ de sa catégorie.','première',['premier','premiers','une']],
+  ['C’est le ______ match du championnat.','deuxième',['deux','second de','deuxièmes']],
+  ['Les ______ participants arrivent après deux heures.','derniers',['dernier','dernière','derniers de']],
+  ['Une mi-temps ______ quarante-cinq minutes.','dure',['fait','porte','marque']],
+  ['Notre équipe ______ un but à la dernière minute.','marque',['gagne','perd','tire']],
+  ['Avant le match, nous ______ une heure.','nous entraînons',['entraînons','nous entraîner','entraîner']],
+  ['Pour jouer au hockey, il faut ______ un casque.','porter',['prendre','marquer','tirer']],
+  ['Le gardien ______ le ballon.','attrape',['lance','court','saute']],
+  ['Le terrain ______ neuf mètres de large.','fait',['dure','porte','gagne']],
+  ['J’ai besoin ______ nouvelles baskets.','de',['des','du','à']]],
+ texte:[
+  ['L’arbitre siffle le début du match. Notre équipe marque deux buts en dix minutes. À la mi-temps, nous menons deux à zéro.',
+   [['Der Schiedsrichter pfeift den Anfang.','The referee whistles the start.','L’arbitre siffle le début.',1],
+    ['Unsere Mannschaft führt zur Halbzeit.','Our team is ahead at half-time.','Notre équipe mène à la mi-temps.',1],
+    ['Die Gegner schiessen zwei Tore.','The opponents score two goals.','Les adversaires marquent deux buts.',0],
+    ['Das Spiel endet unentschieden.','The match ends in a draw.','Le match se termine à égalité.',0]]],
+  ['Je m’inscris à la course de l’école. La distance est de cinq kilomètres. Je m’entraîne chaque matin pendant un mois et j’arrive dixième sur cent.',
+   [['Die Strecke ist fünf Kilometer lang.','The distance is five kilometres.','La distance est de cinq kilomètres.',1],
+    ['Er trainiert einen Monat lang jeden Morgen.','He trains every morning for a month.','Il s’entraîne chaque matin pendant un mois.',1],
+    ['Er gewinnt die Strecke.','He wins the race.','Il gagne la course.',0],
+    ['Er trainiert nur am Abend.','He trains only in the evening.','Il s’entraîne seulement le soir.',0]]],
+  ['Paul tombe pendant l’entraînement. L’entraîneur regarde son genou et appelle ses parents. Paul porte une genouillère pendant trois semaines.',
+   [['Paul stürzt im Training.','Paul falls during training.','Paul tombe pendant l’entraînement.',1],
+    ['Er trägt drei Wochen einen Knieschoner.','He wears a knee pad for three weeks.','Il porte une genouillère pendant trois semaines.',1],
+    ['Der Trainer schaut auf die Hand.','The coach looks at the hand.','L’entraîneur regarde la main.',0],
+    ['Paul spielt am nächsten Tag weiter.','Paul plays again the next day.','Paul rejoue le lendemain.',0]]],
+  ['La course se compose de trois parties et la première est la plus dure. Les derniers participants arrivent après deux heures. L’arbitre les attend jusqu’à la fin.',
+   [['Das Rennen hat drei Teile.','The race has three parts.','La course se compose de trois parties.',1],
+    ['Die Letzten kommen nach zwei Stunden an.','The last ones arrive after two hours.','Les derniers arrivent après deux heures.',1],
+    ['Der dritte Teil ist der härteste.','The third part is the hardest.','La troisième partie est la plus dure.',0],
+    ['Der Schiedsrichter geht vorher nach Hause.','The referee goes home before that.','L’arbitre rentre avant la fin.',0]]],
+  ['Mon père achète un VTT d’occasion. Le vélo que nous trouvons est en bon état. Nous le nettoyons, nous changeons les pneus et le dimanche, nous montons jusqu’au lac.',
+   [['Der Vater kauft ein gebrauchtes Mountainbike.','The father buys a second-hand mountain bike.','Le père achète un VTT d’occasion.',1],
+    ['Sie wechseln die Pneus.','They change the tyres.','Ils changent les pneus.',1],
+    ['Das Velo ist in schlechtem Zustand.','The bike is in bad condition.','Le vélo est en mauvais état.',0],
+    ['Am Samstag fahren sie zum See.','On Saturday they ride to the lake.','Le samedi, ils montent jusqu’au lac.',0]]]],
+ lueck:[
+  /* qui oder que, aus der Tafel der Unité. */
+  (i,lv)=>{const r=pick(DD8REL), sub=Math.random()<0.5, rest=sub?r[1]:r[2];
+   const w=sub?'qui':(/^[aeiouéèêh]/i.test(rest)?'qu’':'que');
+   return {antwort:w, satz:'Voilà '+r[0]+' ______ '+rest+'.',
+    frage:X('Setze das Bezugswort ein:','Insert the relative word:','Mets le pronom relatif :'),
+    hinweise:[sub?X('Dahinter steht gleich das Verb.','The verb follows straight away.','Le verbe suit immédiatement.')
+      :X('Dahinter steht ein neuer Satzgegenstand.','A new subject follows.','Un nouveau sujet suit.'),
+     X('qui ist der Satzgegenstand, que das Objekt.','qui is the subject, que the object.','qui est sujet, que est objet.')]};},
+  /* Die Ordnungszahl gleicht sich dem Nomen an. */
+  (i,lv)=>{const o=pick(DD8U4ORD), weib=Math.random()<0.5;
+   const nomen=weib?'la joueuse':'le joueur';
+   return {antwort:weib?o[1]:o[0], satz:gross(nomen)+' arrive ______.',
+    frage:X('Setze die Ordnungszahl ein (','Insert the ordinal number (','Mets le nombre ordinal (')+
+     X(o[3],o[4],o[0])+'):',
+    hinweise:[X('Die Ordnungszahl richtet sich nach dem Nomen.','The ordinal agrees with the noun.',
+       'Le nombre ordinal s’accorde avec le nom.'),
+     X('Nur premier und dernier haben eine eigene weibliche Form.','Only premier and dernier have their own feminine form.',
+       'Seuls premier et dernier ont une forme féminine propre.')]};}]};
+
+/* ---------- dis donc! 8, Unité 5: Aventures en photos ----------
+   Grammatik der Unité: die direkten und indirekten Objektpronomen und
+   das passé composé der rueckbezueglichen Verben. Die Tafel dazu steht
+   oben bei dd8-pcpr. */
+const DD8U5DIR=[
+ ['la lettre','la','der Brief','the letter'],['le secret','le','das Geheimnis','the secret'],
+ ['la surprise','la','die Überraschung','the surprise'],['les fleurs','les','die Blumen','the flowers'],
+ ['le message','le','die Nachricht','the message'],['l’histoire','la','die Geschichte','the story']];
+const DD8U5IND=[
+ ['à Lisa','lui','Lisa','Lisa'],['à mon copain','lui','meinem Kollegen','my friend'],
+ ['à ma copine','lui','meiner Kollegin','my friend'],['à mes parents','leur','meinen Eltern','my parents'],
+ ['aux filles','leur','den Mädchen','the girls'],['à l’arbitre','lui','dem Schiedsrichter','the referee']];
+const DD8U5V=[['donne','geben','to give'],['montre','zeigen','to show'],
+ ['raconte','erzählen','to tell'],['écrit','schreiben','to write'],['rend','zurückgeben','to give back']];
+const DD8U5={u:5,
+ titel:['Aventures en photos','Aventures en photos','Aventures en photos'],
+ woerter:'fête, invitation, rendez-vous, secret, surprise, menteur, raison, honte',
+ gram:['die Objektpronomen und das passé composé der rückbezüglichen Verben',
+       'the object pronouns and the passé composé of reflexive verbs',
+       'les pronoms objets et le passé composé des verbes pronominaux'],
+ folge3:[
+  ['Lisa reçoit une invitation pour la fête de samedi.','Elle cherche une robe pendant deux heures.','Le samedi soir, elle arrive la première.'],
+  ['Paul écrit une lettre à Lisa.','Il la met dans son casier le lundi matin.','Lisa lui répond le mercredi.'],
+  ['Je raconte un secret à mon copain.','Le lendemain, toute la classe le connaît.','Je ne lui raconte plus rien.'],
+  ['Lisa et Paul se disputent devant la cantine.','Lisa part sans dire un mot.','Le soir, Paul lui envoie un message.'],
+  ['Mon frère se prépare pour son rendez-vous.','Il se rase, se coiffe et change trois fois de chemise.','Il part enfin, une demi-heure trop tard.'],
+  ['Nous préparons une surprise pour l’anniversaire de Lisa.','Nous nous dépêchons de tout cacher.','À sept heures, elle ouvre la porte et crie de joie.'],
+  ['Paul oublie le rendez-vous de samedi.','Lisa l’attend une demi-heure devant le cinéma.','Le dimanche, il s’excuse par téléphone.'],
+  ['Lisa trouve une vieille photo de la classe.','Elle la montre à tout le monde pendant la pause.','Nous rions pendant dix minutes.'],
+  ['Deux filles se moquent de la coiffure de Paul.','Paul s’énerve et quitte la salle.','La prof leur demande de s’excuser.'],
+  ['Je perds le cadeau de Lisa dans le bus.','Je le cherche partout pendant trois jours.','Le chauffeur me le rend le jeudi.'],
+  ['Mon copain me ment sur ses notes.','Je trouve la vérité dans son cahier.','Nous nous disputons, puis nous rions ensemble.'],
+  ['La fête se termine à minuit.','Les parents de Lisa viennent nous chercher.','Nous nous endormons tous dans la voiture.']],
+ folge4:[
+  ['Paul veut inviter Lisa au cinéma.','Il lui écrit un message, puis il l’efface.','Le lendemain, il lui parle enfin devant l’école.','Ils vont au cinéma le samedi suivant.'],
+  ['Lisa prépare une surprise pour son frère.','Elle lui achète un maillot de son équipe.','Elle le cache dans l’armoire pendant deux semaines.','Le jour de l’anniversaire, il ne comprend rien.'],
+  ['Deux copines se disputent à cause d’une photo.','L’une la montre à toute la classe.','L’autre s’énerve et ne lui parle plus.','Après une semaine, elles s’excusent toutes les deux.'],
+  ['Je me suis trompé de jour pour le rendez-vous.','Je suis arrivé le dimanche au lieu du samedi.','Lisa m’a attendu une heure devant le cinéma.','Je lui ai offert des fleurs le lundi matin.']],
+ wahl:[
+  ['Tu écris à Lisa? Oui, je ______ écris.','lui',['la','le','les']],
+  ['Tu montres la photo à tes parents? Oui, je ______ montre la photo.','leur',['les','lui','la']],
+  ['Tu vois Lisa? Oui, je ______ vois.','la',['lui','le','leur']],
+  ['Tu prends les fleurs? Oui, je ______ prends.','les',['leur','la','lui']],
+  ['Tu racontes l’histoire à ton copain? Oui, je ______ raconte tout.','lui',['le','la','les']],
+  ['Hier, Lisa ______ pour la fête.','s’est préparée',['s’est préparé','a préparé','est préparée']],
+  ['Les deux copines ______ pendant la pause.','se sont disputées',['se sont disputé','ont disputé','sont disputées']],
+  ['Je ______ de jour pour le rendez-vous.','me suis trompé',['m’ai trompé','suis trompé','me suis trompés']],
+  ['Paul ______ devant le miroir.','s’est coiffé',['s’est coiffée','a coiffé','est coiffé']],
+  ['Nous ______ de rentrer avant minuit.','nous sommes dépêchés',['nous avons dépêchés','sommes dépêchés','nous sommes dépêché']],
+  ['Lisa est ______ contre Paul.','fâchée',['fâché','fâchés','fâcher']],
+  ['Paul ______ de la coiffure de Lisa.','se moque',['moque','se moquer','s’est moque']],
+  ['Je suis ______ , j’ai oublié le rendez-vous.','désolé',['désolée','désoler','désolés']],
+  ['Lisa ______ une lettre dans son casier.','a trouvé',['est trouvée','a trouvée','s’est trouvé']],
+  ['Il ______ honte devant toute la classe.','a',['est','se',"s’est"]],
+  ['______ pas! Tout va bien.','Ne t’inquiète',['N’inquiète','Ne inquiète','Ne t’inquiètes']]],
+ texte:[
+  ['Paul écrit une lettre à Lisa et la met dans son casier le lundi matin. Lisa lui répond le mercredi. Le samedi, ils vont au cinéma ensemble.',
+   [['Paul legt den Brief in ihr Fach.','Paul puts the letter in her locker.','Paul met la lettre dans son casier.',1],
+    ['Lisa antwortet am Mittwoch.','Lisa answers on Wednesday.','Lisa répond le mercredi.',1],
+    ['Lisa antwortet nicht.','Lisa does not answer.','Lisa ne répond pas.',0],
+    ['Sie gehen am Sonntag ins Kino.','They go to the cinema on Sunday.','Ils vont au cinéma le dimanche.',0]]],
+  ['Mon frère se prépare pour son rendez-vous. Il se rase, se coiffe et change trois fois de chemise. Il part enfin, une demi-heure trop tard.',
+   [['Der Bruder rasiert sich.','The brother shaves.','Le frère se rase.',1],
+    ['Er geht eine halbe Stunde zu spät los.','He leaves half an hour too late.','Il part une demi-heure trop tard.',1],
+    ['Er wechselt das Hemd nicht.','He does not change his shirt.','Il ne change pas de chemise.',0],
+    ['Er kommt zu früh.','He arrives too early.','Il arrive trop tôt.',0]]],
+  ['Je raconte un secret à mon copain. Le lendemain, toute la classe le connaît. Je ne lui raconte plus rien.',
+   [['Am nächsten Tag kennt die ganze Klasse das Geheimnis.','The next day the whole class knows the secret.','Le lendemain, toute la classe connaît le secret.',1],
+    ['Er erzählt ihm nichts mehr.','He tells him nothing any more.','Il ne lui raconte plus rien.',1],
+    ['Der Kollege behält das Geheimnis.','The friend keeps the secret.','Le copain garde le secret.',0],
+    ['Nur zwei Personen wissen davon.','Only two people know about it.','Seules deux personnes le savent.',0]]],
+  ['Je me suis trompé de jour pour le rendez-vous: je suis arrivé le dimanche au lieu du samedi. Lisa m’a attendu une heure devant le cinéma. Je lui ai offert des fleurs le lundi matin.',
+   [['Er hat den Tag verwechselt.','He got the day wrong.','Il s’est trompé de jour.',1],
+    ['Lisa hat eine Stunde gewartet.','Lisa waited for an hour.','Lisa a attendu une heure.',1],
+    ['Er ist am Samstag gekommen.','He came on Saturday.','Il est venu le samedi.',0],
+    ['Er hat sich nicht entschuldigt.','He did not apologise.','Il ne s’est pas excusé.',0]]],
+  ['Deux copines se disputent à cause d’une photo. L’une la montre à toute la classe, l’autre s’énerve et ne lui parle plus. Après une semaine, elles s’excusent toutes les deux.',
+   [['Eine zeigt das Foto der ganzen Klasse.','One shows the photo to the whole class.','L’une montre la photo à toute la classe.',1],
+    ['Nach einer Woche entschuldigen sich beide.','After a week both apologise.','Après une semaine, elles s’excusent toutes les deux.',1],
+    ['Die Lehrerin löscht das Foto.','The teacher deletes the photo.','La prof efface la photo.',0],
+    ['Sie sprechen nie wieder miteinander.','They never speak to each other again.','Elles ne se parlent plus jamais.',0]]]],
+ lueck:[
+  /* Direktes oder indirektes Objektpronomen: mit à steht lui oder leur. */
+  (i,lv)=>{const ind=Math.random()<0.5, v=pick(DD8U5V);
+   if(ind){const o=pick(DD8U5IND);
+    return {antwort:o[1], satz:'Paul ______ '+v[0]+' tout.',
+     frage:X('Ersetze «','Replace “','Remplace « ')+o[0]+X('» durch das Pronomen:','” with the pronoun:',' » par le pronom :'),
+     hinweise:[X('Mit à steht das indirekte Pronomen: lui oder leur.','With à you use the indirect pronoun: lui or leur.',
+        'Avec à on met le pronom indirect : lui ou leur.'),
+      X('lui für eine Person, leur für mehrere.','lui for one person, leur for several.','lui pour une personne, leur pour plusieurs.')]};}
+   const o=pick(DD8U5DIR);
+   const vokal=/^[aeiouéèêh]/i.test(v[0]);
+   const pr=(o[1]==='les')?'les':(vokal?'l’':o[1]);
+   return {antwort:pr+(pr==='l’'?'':' ')+v[0], satz:'Paul ______ à Lisa.',
+    frage:X('Ersetze «','Replace “','Remplace « ')+o[0]+X('» durch das Pronomen (','” with the pronoun (',' » par le pronom (')+v[0]+'):',
+    hinweise:[X('Ohne à steht das direkte Pronomen: le, la, les.','Without à you use the direct pronoun: le, la, les.',
+       'Sans à on met le pronom direct : le, la, les.'),
+     X('Vor einem Vokal wird le oder la zu l’.','Before a vowel le or la becomes l’.','Devant une voyelle, le ou la devient l’.')]};},
+  /* Das passé composé der rueckbezueglichen Verben, aus der Tafel. */
+  (i,lv)=>{const v=pick(DD8PRV), k=ri(0,7), pr=DD8PRS[k];
+   return {antwort:dd8PrvForm(v,k), satz:'Hier, ______ avant la fête.',
+    frage:X('Setze ins passé composé (','Put into the passé composé (','Mets au passé composé (')+
+     pr[0]+', '+v[0]+'):',
+    hinweise:[X('Rückbezüglich heisst être, nie avoir.','Reflexive means être, never avoir.','Pronominal veut dire être, jamais avoir.'),
+     X('Das Partizip gleicht sich dem Satzgegenstand an.','The participle agrees with the subject.',
+       'Le participe s’accorde avec le sujet.')]};}]};
+
+/* ---------- dis donc! 8, Unité 6: La vie en chansons ----------
+   Grammatik der Unité: das Imparfait. Der Stamm kommt von der
+   nous-Form des Praesens, dahinter sechs Endungen. être ist die
+   einzige Ausnahme: ét-. */
+const DD8U6V=[
+ ['chanter','chant','singen','to sing'],['habiter','habit','wohnen','to live'],
+ ['danser','dans','tanzen','to dance'],['rigoler','rigol','lachen','to laugh'],
+ ['porter','port','tragen','to wear'],['ranger','range','aufräumen','to tidy up'],
+ ['essayer','essay','versuchen','to try'],['aller','all','gehen','to go'],
+ ['faire','fais','machen','to do'],['prendre','pren','nehmen','to take'],
+ ['sortir','sort','ausgehen','to go out'],['finir','finiss','beenden','to finish'],
+ ['voir','voy','sehen','to see'],['avoir','av','haben','to have'],
+ ['être','ét','sein','to be']];
+const DD8U6END=['ais','ais','ait','ions','iez','aient'];
+function dd8Imparfait(v,i){return v[1]+DD8U6END[i];}
+const DD8U6={u:6,
+ titel:['La vie en chansons','La vie en chansons','La vie en chansons'],
+ woerter:'chanson, mélodie, rythme, voix, paroles, souvenir, jeunesse, passé',
+ gram:['das Imparfait: der Stamm der nous-Form und sechs Endungen',
+       'the imparfait: the nous stem and six endings',
+       'l’imparfait : le radical de la forme nous et six terminaisons'],
+ folge3:[
+  ['Grand-père met un vieux disque sur la table.','La mélodie remplit toute la cuisine.','Il nous raconte sa jeunesse pendant une heure.'],
+  ['Quand j’étais petit, je chantais dans la rue.','Les voisins ouvraient la fenêtre pour écouter.','Aujourd’hui, je chante encore, mais sous la douche.'],
+  ['Ma mère cherche une chanson de son enfance.','Elle ne se rappelle que trois mots des paroles.','Mon frère la trouve en deux minutes sur son portable.'],
+  ['Le groupe entre sur la scène à neuf heures.','La chanteuse salue le public et commence.','Après trois chansons, toute la salle danse.'],
+  ['Autrefois, nous allions chaque été au bord de la mer.','Nous rigolions du matin au soir.','Maintenant, nous partons chacun de son côté.'],
+  ['Mon idole sort un nouveau disque en mars.','J’écoute les paroles vingt fois de suite.','Le refrain ne quitte plus ma tête.'],
+  ['À quatorze ans, mon père portait les cheveux longs.','Sa mère lui demandait chaque semaine de les couper.','Il refusait chaque semaine, poliment.'],
+  ['La prof nous fait écouter une chanson en français.','Nous écrivons les mots que nous comprenons.','Ensemble, nous retrouvons presque tout le texte.'],
+  ['Mon petit frère essaie de chanter la mélodie.','Il se trompe à la même note chaque fois.','Après trois jours, il la chante sans faute.'],
+  ['Quand ma sœur était triste, elle mettait toujours la même chanson.','Elle la jouait dix fois de suite.','Le soir, elle était de bonne humeur.'],
+  ['Nous préparons une chanson pour la fête de l’école.','Chaque groupe écrit une strophe.','Le soir de la fête, cent personnes chantent le refrain.'],
+  ['Le chanteur oublie les paroles au milieu du concert.','Le public continue à sa place.','Il rigole et reprend avec la salle.']],
+ folge4:[
+  ['Grand-mère nous montre une photo de 1975.','Elle avait seize ans et portait une robe jaune.','Elle allait danser chaque samedi avec ses copines.','Aujourd’hui, elle danse encore, mais le dimanche après-midi.'],
+  ['La classe choisit une chanson pour la fête.','Nous écoutons dix chansons avant de décider.','Nous répétons deux fois par semaine pendant un mois.','Le soir de la fête, nous chantons sans une faute.'],
+  ['Mon père raconte son premier concert.','Il avait quinze ans et n’avait pas d’argent.','Il attendait devant la salle avec deux copains.','À la fin, un musicien leur a donné trois billets.'],
+  ['Quand nous habitions à la campagne, la route était vide.','Nous jouions au ballon devant la maison.','Après le déménagement, nous habitions près d’une rue bruyante.','Nous avons trouvé un terrain derrière l’école.']],
+ wahl:[
+  ['Quand j’étais petit, je ______ dans la rue.','chantais',['chantai','chantait','chanterais']],
+  ['Autrefois, nous ______ au bord de la mer.','allions',['allons','allaient','irions']],
+  ['À quatorze ans, mon père ______ les cheveux longs.','portait',['portais','portaient','porterait']],
+  ['Quand ils étaient jeunes, ils ______ chaque samedi.','sortaient',['sortait','sortais','sortiraient']],
+  ['Vous ______ beaucoup, à cette époque.','rigoliez',['rigolez','rigolaient','rigolerez']],
+  ['Elle ______ seize ans sur cette photo.','avait',['avais','avaient','aurait']],
+  ['Nous ______ très heureux, ce soir-là.','étions',['étaient','étions pas','serions']],
+  ['La mélodie me ______.','plaît',['plaise','plaisait pas','plais']],
+  ['Le rythme me donne envie de ______.','danser',['danse','dansais','dansé']],
+  ['Cette chanson me ______ heureux.','rend',['rends','rendait pas','rendre']],
+  ['Il a une belle ______.','voix',['parole','rythme','style']],
+  ['Je ne comprends pas les ______ de la chanson.','paroles',['voix','rythmes','mélodies']],
+  ['Mon frère est ______: il ne range jamais sa chambre.','paresseux',['travailleur','joyeux','timide']],
+  ['Elle est ______: elle travaille chaque soir.','travailleuse',['paresseuse','ringarde','méchante']],
+  ['Cette musique est ______, personne ne l’écoute plus.','ringarde',['joyeuse','libre','sage']],
+  ['Je garde un bon ______ de cette fête.','souvenir',['passé','avenir','métier']]],
+ texte:[
+  ['Quand j’étais petit, je chantais dans la rue devant la maison. Les voisins ouvraient la fenêtre pour écouter. Aujourd’hui, je chante encore, mais sous la douche.',
+   [['Als Kind sang er auf der Strasse.','As a child he sang in the street.','Enfant, il chantait dans la rue.',1],
+    ['Die Nachbarn öffneten das Fenster.','The neighbours opened the window.','Les voisins ouvraient la fenêtre.',1],
+    ['Er singt heute nicht mehr.','He does not sing any more.','Il ne chante plus aujourd’hui.',0],
+    ['Die Nachbarn schlossen die Fenster.','The neighbours closed the windows.','Les voisins fermaient les fenêtres.',0]]],
+  ['Grand-mère nous montre une photo de 1975. Elle avait seize ans et portait une robe jaune. Elle allait danser chaque samedi avec ses copines.',
+   [['Auf dem Foto war sie sechzehn.','In the photo she was sixteen.','Sur la photo, elle avait seize ans.',1],
+    ['Sie ging jeden Samstag tanzen.','She went dancing every Saturday.','Elle allait danser chaque samedi.',1],
+    ['Sie trug eine blaue Hose.','She wore blue trousers.','Elle portait un pantalon bleu.',0],
+    ['Das Foto ist von 1985.','The photo is from 1985.','La photo date de 1985.',0]]],
+  ['À quatorze ans, mon père portait les cheveux longs. Sa mère lui demandait chaque semaine de les couper. Il refusait chaque semaine, poliment.',
+   [['Mit vierzehn trug er lange Haare.','At fourteen he wore long hair.','À quatorze ans, il portait les cheveux longs.',1],
+    ['Er lehnte jede Woche höflich ab.','He refused politely every week.','Il refusait poliment chaque semaine.',1],
+    ['Er schnitt die Haare sofort.','He cut his hair at once.','Il coupait les cheveux tout de suite.',0],
+    ['Sein Vater fragte ihn jede Woche.','His father asked him every week.','Son père le lui demandait chaque semaine.',0]]],
+  ['Le chanteur oublie les paroles au milieu du concert. Le public continue à sa place pendant deux lignes. Il rigole et reprend avec la salle.',
+   [['Der Sänger vergisst den Text.','The singer forgets the lyrics.','Le chanteur oublie les paroles.',1],
+    ['Das Publikum singt weiter.','The audience carries on.','Le public continue.',1],
+    ['Das Konzert wird abgebrochen.','The concert is stopped.','Le concert s’arrête.',0],
+    ['Der Sänger wird wütend.','The singer gets angry.','Le chanteur s’énerve.',0]]],
+  ['Quand nous habitions à la campagne, la route était vide et nous jouions au ballon devant la maison. Après le déménagement, nous habitions près d’une rue bruyante. Nous avons trouvé un terrain derrière l’école.',
+   [['Auf dem Land war die Strasse leer.','In the countryside the road was empty.','À la campagne, la route était vide.',1],
+    ['Nach dem Umzug wohnten sie an einer lauten Strasse.','After moving they lived near a noisy street.','Après le déménagement, ils habitaient près d’une rue bruyante.',1],
+    ['Sie spielten hinter dem Haus.','They played behind the house.','Ils jouaient derrière la maison.',0],
+    ['Sie fanden keinen Platz zum Spielen.','They found no place to play.','Ils n’ont pas trouvé de terrain.',0]]]],
+ lueck:[
+  /* Das Imparfait: Stamm der nous-Form plus Endung. */
+  (i,lv)=>{const v=pick(DD8U6V), f=dd8Imparfait(v,i);
+   return {antwort:f, subj:DD7SUBJ[i][0], rest:' souvent, à cette époque.',
+    frage:X('Setze ins Imparfait (','Put into the imparfait (','Mets à l’imparfait (')+
+     v[0]+' — '+X(v[2],v[3],v[0])+'):',
+    hinweise:[X('Der Stamm kommt von der nous-Form: ','The stem comes from the nous form: ','Le radical vient de la forme nous : ')+v[1]+'-',
+     X('Die Endungen: -ais, -ais, -ait, -ions, -iez, -aient.','The endings: -ais, -ais, -ait, -ions, -iez, -aient.',
+       'Les terminaisons : -ais, -ais, -ait, -ions, -iez, -aient.')]};},
+  /* Imparfait oder Praesens: autrefois gegen aujourd’hui. */
+  (i,lv)=>{const v=pick(DD8U6V), f=dd8Imparfait(v,i);
+   return {antwort:f, satz:'Autrefois, '+DD7SUBJ[i][0]+' ______ chaque semaine.',
+    frage:X('Autrefois heisst Imparfait. Setze «','Autrefois means imparfait. Insert “','Autrefois demande l’imparfait. Mets « ')+
+     v[0]+(S.lang==='de'?'» ein:':(S.lang==='fr'?' » :':'”:')),
+    hinweise:[X('Autrefois erzählt von früher, also Imparfait.','Autrefois tells of the past, so imparfait.',
+       'Autrefois parle du passé, donc imparfait.'),
+     v[1]+'- + '+DD8U6END[i]]};}]};
+
+const DD8U=[DD8U1,DD8U2,DD8U3,DD8U4,DD8U5,DD8U6];
+
+/* ---------- dis donc! 9, Modul «Jour après jour» ----------
+   Aus der Erfassung vom 1.12.2026. Band 9 ist in Module geteilt, nicht
+   in Unités; erfasst sind «Notre Coloc» (oben als DD9U1), «Jour après
+   jour» und «Bienvenue au cinéma». Die Ordner «Rencontres» und «Tour de
+   France» tragen eine Wiederholung von «Jour après jour», erkennbar an
+   den Blockadressen der Plattform - von diesen zwei Modulen liegt
+   nichts vor.
+   Die Lernziele des Moduls: Blogtexte verstehen, Jugendliche und ihre
+   Lebensumstaende beschreiben, Vorschlaege und Ratschlaege geben, eine
+   Geschichte zu Ende schreiben. Die Grammatik: das futur proche und der
+   Imperativ samt Verneinung. Die Nummer 3 folgt dem Wortschatz
+   (dd9-3-1 bis dd9-3-3). */
+const DD9U3INF=[
+ ['chercher une place d’apprentissage','eine Lehrstelle suchen','to look for an apprenticeship'],
+ ['faire un stage','ein Praktikum machen','to do a work placement'],
+ ['gagner de l’argent','Geld verdienen','to earn money'],
+ ['faire des économies','sparen','to save up'],
+ ['quitter la maison','von zu Hause ausziehen','to leave home'],
+ ['changer de métier','den Beruf wechseln','to change job'],
+ ['parler à mes parents','mit meinen Eltern reden','to talk to my parents'],
+ ['terminer l’école','die Schule beenden','to finish school'],
+ ['voyager une année','ein Jahr reisen','to travel for a year'],
+ ['payer la facture','die Rechnung zahlen','to pay the bill']];
+const DD9U3={u:3,
+ titel:['Jour après jour','Jour après jour','Jour après jour'],
+ woerter:'avenir, rêve, stage, formation, conseil, décision, souci, vérité',
+ gram:['das futur proche und der Imperativ samt Verneinung',
+       'the futur proche and the imperative with its negation',
+       'le futur proche et l’impératif avec la négation'],
+ folge3:[
+  ['Léa écrit un article sur son blog.','Trois cents personnes le lisent en deux jours.','Le lendemain, un journal lui demande un texte.'],
+  ['Mon frère cherche une place d’apprentissage depuis janvier.','Il écrit vingt lettres en deux mois.','En mai, une entreprise l’invite pour un stage.'],
+  ['Je veux gagner de l’argent pendant les vacances.','Je distribue des journaux chaque matin à six heures.','À la fin du mois, je paie mon vélo moi-même.'],
+  ['Lisa a des doutes sur sa formation.','Elle en discute une heure avec sa mère.','Le soir, elle décide de continuer jusqu’à l’été.'],
+  ['Paul perd la motivation au milieu de l’année.','Son prof lui propose un projet à lui.','En juin, il termine l’année avec une bonne note.'],
+  ['Deux copains se disputent à cause d’un message.','Aucun des deux ne veut parler le premier.','Après une semaine, Léa les invite tous les deux chez elle.'],
+  ['Mon amie veut quitter la maison à dix-huit ans.','Elle fait des économies pendant deux ans.','En septembre, elle signe son premier contrat de location.'],
+  ['Nous préparons un blog sur la vie à l’école.','Chacun écrit un texte sur une journée.','Le vendredi, nous le mettons en ligne.'],
+  ['Mon frère dépense tout son argent en deux jours.','À la fin de la semaine, il n’a plus rien.','Il me demande de lui prêter vingt francs.'],
+  ['Léa ne s’entend pas bien avec son voisin de classe.','Elle en parle calmement avec lui pendant la pause.','Depuis, ils travaillent ensemble sans problème.'],
+  ['Je me pose des questions sur mon avenir.','Je parle à trois personnes de métiers différents.','À la fin, je choisis la formation qui me plaît le plus.'],
+  ['Un ado perd son téléphone dans le train.','Il appelle la police le soir même.','Trois jours plus tard, un employé le lui rend.']],
+ folge4:[
+  ['Lisa veut faire un stage dans un hôpital.','Elle écrit une lettre et attend trois semaines.','L’hôpital l’invite enfin pour un entretien.','Après le stage, elle sait quel métier elle veut apprendre.'],
+  ['Mon frère commence une formation en août.','Les premières semaines sont dures et il est fatigué.','Son chef lui explique chaque jour une chose nouvelle.','En décembre, il est content de son choix.'],
+  ['Deux amies ont des conflits depuis l’été.','L’une écrit un long message, l’autre ne répond pas.','En octobre, elles se retrouvent par hasard au cinéma.','Elles parlent deux heures et la dispute se termine.'],
+  ['Paul veut voyager une année après l’école.','Ses parents sont déçus et le trouvent déraisonnable.','Il fait des économies pendant dix-huit mois.','À la fin, son père lui donne son vieux sac de voyage.']],
+ wahl:[
+  ['Demain, je ______ parler à mes parents.','vais',['va','allons','irai']],
+  ['Nous ______ faire des économies cet été.','allons',['allez','vont','irons']],
+  ['Mes copains ______ chercher une place d’apprentissage.','vont',['va','allons','iront']],
+  ['Je ne ______ pas quitter la maison cette année.','vais',['va','vas','irai']],
+  ['Tu ______ terminer l’école en juin.','vas',['va','vais','iras']],
+  ['______ à tes parents! C’est plus simple.','Parle',['Parles','Parler','Parlez-tu']],
+  ['______ confiance à ton prof, il t’aidera.','Fais',['Fait','Faire','Faites-tu']],
+  ['Ne ______ pas tout ton argent en deux jours!','dépense',['dépenses','dépenser','dépensez-tu']],
+  ['Les enfants, ______ le texte à voix haute!','lisez',['lis','lire','lisent']],
+  ['N’______ pas de poser des questions!','ayez',['avez','avoir','ayons']],
+  ['Il ______ parler calmement, pas crier.','faut',['faudra','fait','a']],
+  ['Tu ______ demander conseil à ta sœur.','devrais',['devras','dois pas','devoir']],
+  ['Je suis ______ de ma décision.','sûr',['sûre','sûrement','sûrs']],
+  ['Elle est ______ parce que son stage est annulé.','déçue',['déçu','déçus','décevoir']],
+  ['Après deux ans, il a ______ sa décision.','pris',['prendre','prend','prenu']],
+  ['Il m’a dit la ______.','vérité',['punition','erreur','tâche']]],
+ texte:[
+  ['Mon frère cherche une place d’apprentissage depuis janvier. Il écrit vingt lettres en deux mois. En mai, une entreprise l’invite pour un stage.',
+   [['Der Bruder sucht seit Januar eine Lehrstelle.','The brother has been looking for an apprenticeship since January.','Le frère cherche une place d’apprentissage depuis janvier.',1],
+    ['Er schreibt zwanzig Briefe.','He writes twenty letters.','Il écrit vingt lettres.',1],
+    ['Im Mai beginnt er die Lehre.','In May he starts the apprenticeship.','En mai, il commence la formation.',0],
+    ['Er schreibt nur zwei Briefe.','He writes only two letters.','Il écrit seulement deux lettres.',0]]],
+  ['Je veux gagner de l’argent pendant les vacances. Je distribue des journaux chaque matin à six heures. À la fin du mois, je paie mon vélo moi-même.',
+   [['Er verteilt jeden Morgen Zeitungen.','He delivers newspapers every morning.','Il distribue des journaux chaque matin.',1],
+    ['Am Monatsende bezahlt er sein Velo selbst.','At the end of the month he pays for his bike himself.','À la fin du mois, il paie son vélo lui-même.',1],
+    ['Er arbeitet am Abend.','He works in the evening.','Il travaille le soir.',0],
+    ['Seine Eltern bezahlen das Velo.','His parents pay for the bike.','Ses parents paient le vélo.',0]]],
+  ['Lisa a des doutes sur sa formation. Elle en discute une heure avec sa mère. Le soir, elle décide de continuer jusqu’à l’été.',
+   [['Lisa hat Zweifel an ihrer Ausbildung.','Lisa has doubts about her training.','Lisa a des doutes sur sa formation.',1],
+    ['Sie entscheidet, bis zum Sommer weiterzumachen.','She decides to carry on until the summer.','Elle décide de continuer jusqu’à l’été.',1],
+    ['Sie bricht die Ausbildung ab.','She stops the training.','Elle arrête la formation.',0],
+    ['Sie spricht mit ihrem Vater.','She talks to her father.','Elle discute avec son père.',0]]],
+  ['Paul veut voyager une année après l’école. Ses parents sont déçus et le trouvent déraisonnable. Il fait des économies pendant dix-huit mois et son père lui donne enfin son vieux sac de voyage.',
+   [['Paul will nach der Schule ein Jahr reisen.','Paul wants to travel for a year after school.','Paul veut voyager une année après l’école.',1],
+    ['Er spart achtzehn Monate.','He saves up for eighteen months.','Il fait des économies pendant dix-huit mois.',1],
+    ['Die Eltern finden die Idee gut.','The parents like the idea.','Les parents trouvent l’idée bonne.',0],
+    ['Er kauft einen neuen Rucksack.','He buys a new rucksack.','Il achète un nouveau sac.',0]]],
+  ['Un ado perd son téléphone dans le train. Il appelle la police le soir même. Trois jours plus tard, un employé le lui rend.',
+   [['Der Jugendliche verliert sein Telefon im Zug.','The teenager loses his phone on the train.','L’ado perd son téléphone dans le train.',1],
+    ['Nach drei Tagen bekommt er es zurück.','After three days he gets it back.','Trois jours plus tard, on le lui rend.',1],
+    ['Er ruft am nächsten Morgen an.','He calls the next morning.','Il appelle le lendemain matin.',0],
+    ['Das Telefon bleibt verloren.','The phone stays lost.','Le téléphone reste perdu.',0]]]],
+ lueck:[
+  /* Das futur proche: aller im Praesens plus Grundform. Verneint wird
+     nur aller eingeklammert. */
+  (i,lv)=>{const inf=pick(DD9U3INF), hilf=DD8AL[i], verneint=lv>=3&&Math.random()<0.5;
+   const kern=verneint?((/^[aeiouéèêh]/i.test(hilf)?'n’':'ne ')+hilf+' pas'):hilf;
+   return {antwort:kern+' '+inf[0], subj:DD7SUBJ[i][0], rest:' demain.',
+    frage:(verneint
+      ?X('Setze ins futur proche und verneine: ','Put into the futur proche and negate: ','Mets au futur proche et nie : ')
+      :X('Setze ins futur proche: ','Put into the futur proche: ','Mets au futur proche : '))+
+     X(inf[1],inf[2],inf[0]),
+    hinweise:[X('aller im Präsens, dann die Grundform.','aller in the present, then the infinitive.',
+       'aller au présent, puis l’infinitif.'),
+     verneint?X('Nur aller wird eingeklammert, die Grundform bleibt dahinter.',
+       'Only aller is bracketed; the infinitive stays behind it.',
+       'Seul aller est encadré ; l’infinitif reste derrière.')
+      :X('Die Grundform ändert sich nicht.','The infinitive does not change.','L’infinitif ne change pas.')]};},
+  /* Der Imperativ, bejaht oder verneint, tu oder vous. */
+  (i,lv)=>{const v=pick(DD9IMP), viele=i>=3, f=viele?v[2]:v[1];
+   const verneint=Math.random()<0.5;
+   return {antwort:verneint?dd9Neg(f):f, satz:'______ maintenant!',
+    frage:(verneint
+      ?X('Verneinter Imperativ für ','Negative imperative for ','Impératif négatif pour ')
+      :X('Imperativ für ','Imperative for ','Impératif pour '))+
+     (viele?'vous':'tu')+' («'+v[0]+'» — '+X(v[3],v[4],v[0])+'):',
+    hinweise:[viele?X('Die vous-Form ist die Form des Präsens.','The vous form is the present-tense form.',
+       'La forme vous est celle du présent.')
+      :X('Bei den Verben auf -er fällt im Singular das s weg.','With -er verbs the s drops in the singular.',
+        'Pour les verbes en -er, le s tombe au singulier.'),
+     verneint?X('ne … pas umschliesst die Form, vor einem Vokal n’.','ne … pas wraps the form, n’ before a vowel.',
+       'ne … pas entoure la forme, n’ devant une voyelle.')
+      :X('Das Fürwort steht nicht dabei.','The pronoun is not used.','Le pronom ne s’emploie pas.')]};}]};
+
+const DD9U=[DD9U1,DD9U3];
 for(const [band,reg,packs] of [[7,DD7,DD7U],[8,DD8,DD8U],[9,DD9,DD9U]])
 for(const p of packs){
  const u=p.u;
@@ -14452,6 +15085,244 @@ dtop(DD7,'dd7-pays',7,
 for(const alt of ['frg5-etre','frg5-avoir','frg6-quest','frg6-adj','frg7-aller','frg7-faire',
  'frg7-irre','frg7-prep','frg8-fp','frg8-pc','frg8-comp'])
  if(FRG.some(x=>x.id===alt))DD7.push(alt);
+
+/* ================= dis donc! 8: die Grammatik der Unités 3 bis 5 =============
+   Aus der Erfassung vom 1.12.2026: 257 Uebungsserien mit 2271 Aufgaben,
+   Ordner «dis donc! 8» und 81 bis 86. Die Unités nennen ihre Grammatik
+   selbst, in den Serien «LZ S». Gebaut wird, was der App fehlte:
+   der Demonstrativbegleiter und der Teilungsartikel (Unité 3), die
+   Bezugswoerter qui und que (Unité 4) und das passé composé der
+   rueckbezueglichen Verben (Unité 5). Possessivbegleiter, Verneinung,
+   Komparativ, Objektpronomen, Zahlen und Imparfait stehen schon. */
+
+/* ---- Der Demonstrativbegleiter ----
+   ce vor maennlich mit Mitlaut, cet vor maennlich mit Selbstlaut oder
+   stummem h, cette vor weiblich, ces in der Mehrzahl. Die Nomen stehen
+   so in den Uebungen der Unité 3 (Defile des animaux). */
+const DD8DEM=[
+ ['prédateur','m','das Raubtier','the predator'],['mâle','m','das Männchen','the male'],
+ ['poisson','m','der Fisch','the fish'],['bec','m','der Schnabel','the beak'],
+ ['chat','m','die Katze','the cat'],['foin','m','das Heu','the hay'],
+ ['oiseau','mv','der Vogel','the bird'],['animal','mv','das Tier','the animal'],
+ ['éléphant','mv','der Elefant','the elephant'],['insecte','mv','das Insekt','the insect'],
+ ['nourriture','f','das Futter','the food'],['dent','f','der Zahn','the tooth'],
+ ['montagne','f','der Berg','the mountain'],['plume','f','die Feder','the feather'],
+ ['espèce','f','die Art','the species'],['nageoire','f','die Flosse','the fin'],
+ ['pattes','p','die Beine','the legs'],['nageoires','p','die Flossen','the fins'],
+ ['plumes','p','die Federn','the feathers'],['graines','p','die Körner','the seeds'],
+ ['animaux','p','die Tiere','the animals']];
+const gross=z=>z.charAt(0).toUpperCase()+z.slice(1);
+function dd8Dem(g){return g==='p'?'ces':g==='f'?'cette':g==='mv'?'cet':'ce';}
+function dd8DemGrund(g){return X(
+ {m:'ce, weil das Nomen männlich ist und mit einem Mitlaut beginnt',
+  mv:'cet, weil das männliche Nomen mit einem Selbstlaut beginnt',
+  f:'cette, weil das Nomen weiblich ist',
+  p:'ces, weil das Nomen in der Mehrzahl steht'}[g],
+ {m:'ce, because the noun is masculine and starts with a consonant',
+  mv:'cet, because the masculine noun starts with a vowel',
+  f:'cette, because the noun is feminine',
+  p:'ces, because the noun is plural'}[g],
+ {m:'ce, parce que le nom est masculin et commence par une consonne',
+  mv:'cet, parce que le nom masculin commence par une voyelle',
+  f:'cette, parce que le nom est féminin',
+  p:'ces, parce que le nom est au pluriel'}[g]);}
+dtop(DD8,'dd8-dem',8,
+ 'Grammatik — Dieser, diese, dieses|Grammar — This and these|Grammaire — Le démonstratif',
+ 'Vier Formen, eine Entscheidung: ce vor einem männlichen Nomen mit Mitlaut (ce chat), cet vor einem männlichen Nomen mit Selbstlaut (cet oiseau), cette vor einem weiblichen Nomen (cette plume), ces in der Mehrzahl, für beide Geschlechter (ces graines). Das cet gibt es nur, damit zwei Selbstlaute nicht aufeinandertreffen.|'+
+ 'Four forms, one decision: ce before a masculine noun with a consonant (ce chat), cet before a masculine noun with a vowel (cet oiseau), cette before a feminine noun (cette plume), ces in the plural for both genders (ces graines). The form cet exists only to keep two vowels apart.|'+
+ 'Quatre formes, une décision : ce devant un nom masculin à consonne (ce chat), cet devant un nom masculin à voyelle (cet oiseau), cette devant un nom féminin (cette plume), ces au pluriel pour les deux genres (ces graines). Le cet n’existe que pour éviter deux voyelles de suite.',
+ lv=>{
+  const n=pick(DD8DEM), r=dd8Dem(n[1]), satz=r+' '+n[0];
+  const w=Math.random();
+  if(w<0.45){
+   const falsch=['ce','cet','cette','ces'].filter(x=>x!==r).slice(0,3).map(x=>x+' '+n[0]);
+   return steps(choiceItem(X('Welche Form passt?','Which form fits?','Quelle forme convient ?')+
+    '\n______ '+n[0]+' ('+X(n[2],n[3],n[0])+')',satz,falsch),
+    [X('Erst das Geschlecht, dann der erste Laut.','Gender first, then the first sound.','D’abord le genre, puis le premier son.'),
+     dd8DemGrund(n[1]),satz]);}
+  if(w<0.80)
+   return fillItem(X('Setze die Form ein:','Insert the form:','Mets la forme :')+
+    '\n______ '+n[0]+' ('+X(n[2],n[3],n[0])+')',satz,[r],
+    [dd8DemGrund(n[1]),satz]);
+  const zwei=shuffle(DD8DEM.filter(x=>dd8Dem(x[1])!==r)).slice(0,2);
+  return steps(choiceItem(X('Bei welchem Nomen steht «','With which noun do you use “','Avec quel nom met-on « ')+
+   r+X('»?','”?',' » ?'),n[0],zwei.map(x=>x[0])),
+   [X('Jede Form hat ihren Fall: ce, cet, cette, ces.','Each form has its case: ce, cet, cette, ces.',
+      'Chaque forme a son cas : ce, cet, cette, ces.'),
+    [n].concat(zwei).map(x=>dd8Dem(x[1])+' '+x[0]).join('   ')]);});
+
+/* ---- Der Teilungsartikel ----
+   du, de la, de l’, des vor einer unbestimmten Menge. Nach einem
+   Mengenwort faellt der Artikel weg und es bleibt de: beaucoup de
+   viande. Die Nomen stehen so in den Uebungen der Unité 3. */
+const DD8TEIL=[
+ ['fromage','m','der Käse','the cheese'],['pain','m','das Brot','the bread'],
+ ['sucre','m','der Zucker','the sugar'],['thé','m','der Tee','the tea'],
+ ['lait','m','die Milch','the milk'],['miel','m','der Honig','the honey'],
+ ['poisson','m','der Fisch','the fish'],['foin','m','das Heu','the hay'],
+ ['viande','f','das Fleisch','the meat'],['salade','f','der Salat','the salad'],
+ ['confiture','f','die Konfitüre','the jam'],['herbe','fv','das Gras','the grass']/* l’herbe: stummes h */,
+ ['eau','fv','das Wasser','the water'],['huile','fv','das Öl','the oil'],
+ ['argent','mv','das Geld','the money'],
+ ['fruits','p','die Früchte','the fruit'],['légumes','p','das Gemüse','the vegetables'],
+ ['graines','p','die Körner','the seeds'],['feuilles','p','die Blätter','the leaves'],
+ ['pâtes','p','die Teigwaren','the pasta']];
+const DD8MENGE=[['beaucoup de','viel','a lot of'],['un peu de','ein wenig','a little'],
+ ['trop de','zu viel','too much'],['assez de','genug','enough'],['trop peu de','zu wenig','too little']];
+function dd8Teil(g){return g==='p'?'des':(g==='fv'||g==='mv')?'de l’':g==='f'?'de la':'du';}
+/* Ein Mengenwort endet auf de. Vor einem Selbstlaut wird daraus d’:
+   beaucoup d’eau, trop peu d’herbe. */
+function dd8Menge(m,nomen){
+ return /^[aeiouéèêh]/i.test(nomen)?m.replace(/de$/,'d’')+nomen:m+' '+nomen;}
+function dd8TeilGrund(g){return X(
+ {m:'du, weil das Nomen männlich ist',f:'de la, weil das Nomen weiblich ist',
+  mv:'de l’, weil das Nomen mit einem Selbstlaut beginnt',
+  fv:'de l’, weil das Nomen mit einem Selbstlaut beginnt',
+  p:'des, weil das Nomen in der Mehrzahl steht'}[g],
+ {m:'du, because the noun is masculine',f:'de la, because the noun is feminine',
+  mv:'de l’, because the noun starts with a vowel',fv:'de l’, because the noun starts with a vowel',
+  p:'des, because the noun is plural'}[g],
+ {m:'du, parce que le nom est masculin',f:'de la, parce que le nom est féminin',
+  mv:'de l’, parce que le nom commence par une voyelle',fv:'de l’, parce que le nom commence par une voyelle',
+  p:'des, parce que le nom est au pluriel'}[g]);}
+/* Ein Rahmen, der zu Speise, Getraenk und Geld passt. */
+function dd8TeilSatz(n,art){return 'Il y a '+art+(art.endsWith('’')?'':' ')+n[0]+' sur la table.';}
+dtop(DD8,'dd8-teil',8,
+ 'Grammatik — Eine unbestimmte Menge|Grammar — An unspecified amount|Grammaire — L’article partitif',
+ 'Vor einer unbestimmten Menge steht du, de la, de l’ oder des: du pain, de la viande, de l’eau, des graines. Nach einem Mengenwort verschwindet der Artikel und es bleibt nur de: beaucoup de viande, un peu de sucre, trop de sel. Die Mengenwörter und die Nomen stammen aus der Unité 3.|'+
+ 'Before an unspecified amount you use du, de la, de l’ or des: du pain, de la viande, de l’eau, des graines. After a word of quantity the article disappears and only de remains: beaucoup de viande, un peu de sucre, trop de sel. The quantity words and the nouns come from Unité 3.|'+
+ 'Devant une quantité indéterminée on met du, de la, de l’ ou des : du pain, de la viande, de l’eau, des graines. Après un mot de quantité, l’article disparaît et il ne reste que de : beaucoup de viande, un peu de sucre, trop de sel. Les mots de quantité et les noms viennent de l’unité 3.',
+ lv=>{
+  const n=pick(DD8TEIL), art=dd8Teil(n[1]);
+  const w=Math.random();
+  if(w<0.38){
+   const falsch=['du','de la','de l’','des'].filter(x=>x!==art).slice(0,3);
+   return steps(choiceItem(X('Welcher Artikel passt?','Which article fits?','Quel article convient ?')+
+    '\nIl y a ______ '+n[0]+' sur la table.',art,falsch),
+    [X('Geschlecht, Zahl und erster Laut entscheiden.','Gender, number and the first sound decide.',
+       'Le genre, le nombre et le premier son décident.'),dd8TeilGrund(n[1]),dd8TeilSatz(n,art)]);}
+  if(w<0.70)
+   return fillItem(X('Setze den Artikel der Menge ein:','Insert the partitive article:','Mets l’article partitif :')+
+    '\n'+(S.lang==='en'?n[3]:n[2])+' → Il y a ______ '+n[0]+' sur la table.',art,[art.replace('’',"'")],
+    [dd8TeilGrund(n[1]),dd8TeilSatz(n,art)]);
+  /* Nach dem Mengenwort bleibt nur de. */
+  const m=pick(DD8MENGE), ganz=dd8Menge(m[0],n[0]);
+  if(Math.random()<0.5)
+   return fillItem(X('Setze mit dem Mengenwort «','Insert with the quantity word “','Complète avec « ')+m[0]+
+    X('» ein:','”:',' » :')+'\nIl y a ______ sur la table.',ganz,[m[0]],
+    [X('Nach einem Mengenwort fällt der Artikel weg.','After a quantity word the article disappears.',
+       'Après un mot de quantité, l’article disparaît.'),
+     X('Es bleibt nur de, bei jedem Geschlecht.','Only de remains, whatever the gender.','Il ne reste que de, quel que soit le genre.'),
+     'Il y a '+ganz+' sur la table.']);
+  return steps(choiceItem(X('Welcher Satz ist richtig?','Which sentence is correct?','Quelle phrase est correcte ?'),
+   'Il y a '+ganz+' sur la table.',
+   ['Il y a '+m[0]+' '+art+(art.endsWith('’')?'':' ')+n[0]+' sur la table.',
+    'Il y a '+m[0].replace(/ de$/,'')+' '+n[0]+' sur la table.']),
+   [X('Das Mengenwort ersetzt den Artikel.','The quantity word replaces the article.','Le mot de quantité remplace l’article.'),
+    'Je mange '+ganz+'.']);});
+
+/* ---- qui und que ----
+   qui ist der Satzgegenstand des Nebensatzes, dahinter steht gleich das
+   Verb. que ist das Satzobjekt, dahinter steht ein neuer Satzgegenstand.
+   Die Saetze gehoeren zur Unité 4 (Tous fans de sport). */
+const DD8REL=[
+ ['le joueur','marque tous les paniers','je connais depuis l’école','der Spieler','the player'],
+ ['la raquette','est trop lourde pour moi','mon frère m’a prêtée','das Racket','the racket'],
+ ['le championnat','commence en mars','nous regardons chaque année','die Meisterschaft','the championship'],
+ ['la patinoire','ouvre à huit heures','nous aimons le plus','die Eisbahn','the ice rink'],
+ ['les genouillères','protègent les genoux','j’ai achetées samedi','die Knieschoner','the knee pads'],
+ ['la compétition','a lieu à Berne','les filles ont gagnée','der Wettkampf','the competition'],
+ ['le sport','me plaît le plus','je fais depuis deux ans','der Sport','the sport'],
+ ['les passes','arrivent trop tard','le capitaine donne','die Pässe','the passes'],
+ ['l’obstacle','est le plus haut','le cheval a sauté','das Hindernis','the obstacle'],
+ ['la salle de gym','se trouve derrière l’école','nous réservons le jeudi','die Sporthalle','the gym']];
+dtop(DD8,'dd8-rel',8,
+ 'Grammatik — qui oder que|Grammar — qui or que|Grammaire — qui ou que',
+ 'Beide heissen auf Deutsch «der, die, das». Entscheidend ist, was dahinter kommt: nach qui steht gleich das Verb, denn qui ist der Satzgegenstand des Nebensatzes (le joueur qui marque). Nach que steht ein neuer Satzgegenstand, denn que ist das Objekt (le joueur que je connais). Vor einem Selbstlaut wird que zu qu’, qui bleibt immer qui.|'+
+ 'Both mean “who, which, that”. What follows decides: after qui the verb comes straight away, because qui is the subject of the relative clause (le joueur qui marque). After que a new subject follows, because que is the object (le joueur que je connais). Before a vowel que becomes qu’, while qui never changes.|'+
+ 'Les deux se traduisent par « qui, que ». C’est la suite qui décide : après qui vient directement le verbe, car qui est le sujet de la relative (le joueur qui marque). Après que vient un nouveau sujet, car que est l’objet (le joueur que je connais). Devant une voyelle, que devient qu’ ; qui ne change jamais.',
+ lv=>{
+  const r=pick(DD8REL), sub=Math.random()<0.5;
+  const rest=sub?r[1]:r[2];
+  const wort=sub?'qui':(/^[aeiouéèêh]/i.test(rest)?'qu’':'que');
+  const satz=r[0]+' '+wort+(wort.endsWith('’')?'':' ')+rest;
+  const w=Math.random();
+  if(w<0.45)
+   return steps(choiceItem(X('qui oder que?','qui or que?','qui ou que ?')+'\n'+r[0]+' ______ '+rest,
+    wort,[wort==='qui'?'que':'qui',wort==='qui'?'qu’':'qui'].filter((x,i,a)=>a.indexOf(x)===i&&x!==wort)),
+    [X('Schau, was gleich dahinter steht.','Look at what comes right after.','Regarde ce qui suit immédiatement.'),
+     sub?X('Ein Verb: also ist das Bezugswort der Satzgegenstand, qui.','A verb: so the relative word is the subject, qui.',
+          'Un verbe : le relatif est donc sujet, qui.')
+        :X('Ein neuer Satzgegenstand: also ist das Bezugswort das Objekt, que.','A new subject: so the relative word is the object, que.',
+          'Un nouveau sujet : le relatif est donc objet, que.'),satz]);
+  if(w<0.78)
+   return fillItem(X('Setze das Bezugswort ein:','Insert the relative word:','Mets le pronom relatif :')+
+    '\n'+r[0]+' ______ '+rest,wort,[wort.replace('’',"'")],
+    [sub?X('Dahinter steht das Verb.','The verb follows.','Le verbe suit.')
+        :X('Dahinter steht ein neuer Satzgegenstand.','A new subject follows.','Un nouveau sujet suit.'),satz]);
+  return steps({type:'order',prompt:X('Bilde den Satz:','Build the sentence:','Construis la phrase :'),
+   order:[r[0],wort,rest]},
+   [X('Zuerst das Nomen, dann das Bezugswort, dann der Nebensatz.','The noun first, then the relative word, then the clause.',
+      'D’abord le nom, puis le relatif, puis la relative.'),satz]);});
+
+/* ---- Das passé composé der rueckbezueglichen Verben ----
+   Immer mit être, und das Partizip gleicht sich dem Satzgegenstand an:
+   elle s’est lavée, ils se sont lavés, elles se sont lavées. Folgt ein
+   Objekt, bleibt das Partizip unveraendert: elle s’est lavé les mains.
+   Die Verben stehen so in den Uebungen der Unité 5. */
+const DD8PRV=[
+ ['se laver','lavé','sich waschen','to wash'],['se maquiller','maquillé','sich schminken','to put on make-up'],
+ ['se raser','rasé','sich rasieren','to shave'],['se dépêcher','dépêché','sich beeilen','to hurry'],
+ ['s’amuser','amusé','sich amüsieren','to have fun'],['se disputer','disputé','sich streiten','to quarrel'],
+ ['se tromper','trompé','sich täuschen','to be mistaken'],['s’excuser','excusé','sich entschuldigen','to apologise'],
+ ['se coiffer','coiffé','sich frisieren','to do one’s hair'],['s’énerver','énervé','sich aufregen','to get annoyed'],
+ ['se moquer','moqué','sich lustig machen','to make fun'],['s’intéresser','intéressé','sich interessieren','to be interested']];
+const DD8PRS=[
+ ['je','me suis','','j’ai'],['tu','t’es','','tu as'],['il','s’est','','il a'],['elle','s’est','e','elle a'],
+ ['nous','nous sommes','s','nous avons'],['vous','vous êtes','s','vous avez'],
+ ['ils','se sont','s','ils ont'],['elles','se sont','es','elles ont']];
+function dd8PrvForm(v,i){const p=DD8PRS[i];
+ const rp=(p[0]==='je')?'me suis':p[1];
+ return p[0]+' '+rp+' '+v[1]+p[2];}
+dtop(DD8,'dd8-pcpr',8,
+ 'Grammatik — Rückbezüglich in der Vergangenheit|Grammar — Reflexive verbs in the past|Grammaire — Le passé composé des verbes pronominaux',
+ 'Rückbezügliche Verben nehmen im passé composé immer être, nie avoir: je me suis lavé, elle s’est lavée, ils se sont lavés. Das Partizip gleicht sich dem Satzgegenstand an, wie bei den être-Verben. Folgt dem Verb ein eigenes Objekt, bleibt das Partizip unverändert: elle s’est lavé les mains.|'+
+ 'Reflexive verbs always take être in the passé composé, never avoir: je me suis lavé, elle s’est lavée, ils se sont lavés. The participle agrees with the subject, as with the être verbs. If the verb is followed by its own object, the participle stays unchanged: elle s’est lavé les mains.|'+
+ 'Les verbes pronominaux prennent toujours être au passé composé, jamais avoir : je me suis lavé, elle s’est lavée, ils se sont lavés. Le participe s’accorde avec le sujet, comme pour les verbes avec être. Si un objet suit le verbe, le participe reste invariable : elle s’est lavé les mains.',
+ lv=>{
+  const v=pick(DD8PRV), i=ri(0,7), p=DD8PRS[i], ganz=dd8PrvForm(v,i);
+  const w=Math.random();
+  if(w<0.40){
+   const falsch=[...new Set([p[0]+' '+p[1]+' '+v[1],p[0]+' '+p[1]+' '+v[1]+'es',
+    p[3]+' '+v[1]+p[2]])].filter(x=>x!==ganz).slice(0,3);
+   return steps(choiceItem(X('Welche Form ist richtig?','Which form is correct?','Quelle forme est correcte ?')+
+    '\n'+p[0]+' … ('+v[0]+')',ganz,falsch),
+    [X('Rückbezüglich heisst être, nie avoir.','Reflexive means être, never avoir.','Pronominal veut dire être, jamais avoir.'),
+     p[2]?X('Das Partizip gleicht sich an: '+v[1]+p[2]+'.','The participle agrees: '+v[1]+p[2]+'.',
+            'Le participe s’accorde : '+v[1]+p[2]+'.')
+        :X('Hier bleibt das Partizip ohne Endung.','Here the participle takes no ending.','Ici le participe ne prend pas de terminaison.'),
+     ganz]);}
+  if(w<0.76)
+   return fillItem(X('Setze ins passé composé:','Put into the passé composé:','Mets au passé composé :')+
+    '\n'+p[0]+' ______ ('+v[0]+')',ganz,[],
+    [X('Erst das Hilfsverb être, dann das Partizip.','The auxiliary être first, then the participle.',
+       'D’abord l’auxiliaire être, puis le participe.'),
+     X('Angleichung an den Satzgegenstand.','Agreement with the subject.','Accord avec le sujet.'),ganz]);
+  /* Mit eigenem Objekt faellt die Angleichung weg. */
+  const ohne=p[0]+' '+p[1]+' lavé les mains';
+  const mit=p[0]+' '+p[1]+' lavé'+p[2];
+  return steps(choiceItem(X('Welcher Satz ist richtig?','Which sentence is correct?','Quelle phrase est correcte ?'),
+   ohne,[p[0]+' '+p[1]+' lavé'+(p[2]||'e')+' les mains',p[3]+' lavé les mains']),
+   [X('Hinter dem Verb steht ein eigenes Objekt: les mains.','The verb is followed by its own object: les mains.',
+      'Le verbe est suivi de son propre objet : les mains.'),
+    X('Dann bleibt das Partizip unverändert.','Then the participle stays unchanged.','Le participe reste alors invariable.'),
+    ohne+X('  —  ohne Objekt: ','  —  without an object: ','  —  sans objet : ')+mit]);});
+
+/* Was Band 8 schon hatte: der Komparativ, die Objektpronomen, das
+   passé composé, das Imparfait und die Angleichung des Adjektivs
+   stehen unter frg6 bis frg9. Das Buch nennt sie. */
+for(const alt of ['frg6-adj','frg8-comp','frg8-obj','frg8-pc','frg9-imp'])
+ if(FRG.some(x=>x.id===alt)&&DD8.indexOf(alt)<0)DD8.push(alt);
 
 const DD7_GAME={id:'disdonc-7',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD7}};
 const DD8_GAME={id:'disdonc-8',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD8}};
