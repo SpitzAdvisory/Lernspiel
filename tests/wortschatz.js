@@ -65,7 +65,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   pruef('Mit dem Schlüssel wird der Geheimtext lesbar',!nach.fehler,nach.fehler);
   if(!nach.fehler){
    pruef('Alle Themen sind angemeldet',nach.themen===51,nach.themen+' von 51');
-   pruef('Alle Einträge sind da',nach.eintraege===1503,nach.eintraege+' von 1503');
+   pruef('Alle Einträge sind da',nach.eintraege===1633,nach.eintraege+' von 1633');
    pruef('Das Spiel kennt die Themen jetzt',nach.imSpiel===51,nach.imSpiel+' von 51');
    pruef('Eine Aufgabe daraus lässt sich bauen',nach.aufgabe===true,nach.aufgabe);
    /* Zweimal anmelden darf die Themen nicht doppeln. */

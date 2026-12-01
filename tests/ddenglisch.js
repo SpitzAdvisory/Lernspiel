@@ -43,13 +43,17 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
    if(d.length>3&&d[3])langHinweis++;
    if(d.length>4)falschePlaetze.push(d[0]);
   }
-  /* 1503 seit dem 29.11.2026: die Unité 1 der Baende 7 und 8 stand nur
+  /* 1633 seit dem 1.12.2026: der Wortschatz von «dis donc! 7» steht
+     neu aus den 19 Kartensets aller sechs Unités, 535 statt 405
+     Eintraege. Zuvor 1503: die Unité 1 der Baende 7 und 8 stand nur
      zu drei Vierteln da, die Kartensets der Lernplattform haben sie
      vervollstaendigt (46 Eintraege mehr). */
-  pruef('Alle Eintraege da',ges===1503,ges);
+  pruef('Alle Eintraege da',ges===1633,ges);
   pruef('Jeder Eintrag hat Deutsch',ohneDe.length===0,ohneDe.slice(0,3).join(' | '));
   pruef('Jeder Eintrag hat Englisch',ohneEn.length===0,ohneEn.slice(0,3).join(' | '));
-  pruef('Hinweise stehen auf Platz vier',langHinweis===123,langHinweis);
+  /* 142 seit dem 1.12.2026: der neue Wortschatz von «dis donc! 7»
+     bringt die Geschlechtsangabe der Kartensets mit, zuvor 123. */
+  pruef('Hinweise stehen auf Platz vier',langHinweis===142,langHinweis);
   pruef('Kein Eintrag ist laenger als vier',falschePlaetze.length===0,falschePlaetze.slice(0,3).join(' | '));
 
   /* Ein Eintrag mit Hinweis und einer ohne */

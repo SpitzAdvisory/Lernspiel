@@ -75,15 +75,49 @@ const namen=manifest.map(x=>x.file);
      spricht sie darum mit der Geraetestimme statt mit der Aufnahme.
      Geprueft wird genau diese Liste - jede weitere Luecke faellt auf.
      Wer die Aufnahmen erzeugt, streicht die Eintraege hier. */
-  const OHNE_TON=new Set(['die Pause','schliesslich','er ist müde','sie ist müde','aufwachen',
-   'sich rasieren','so schnell wie möglich','die Zeit','es lustig haben','auf dem Schulweg',
-   'es ist schrecklich','in Panik geraten','sich schminken','die Schulsachen',
-   'für den Englischtest üben','zu spät','schreien','Meine Familie fehlt mir.','die Nationalität',
-   'genug Geld haben','Man kann seinen Platz wählen.','die Fremdsprache',
-   'lustige Schulstunden vorbereiten','er ist spannend','sie ist spannend','er ist kreativ',
-   'sie ist kreativ','das Tablet','Ich auch nicht.','Doch!','um zehn nach fünf',
-   'ein freier Nachmittag','eine Berufslehre','das Personal','individuell',
-   'Es ist verboten zu rauchen.','Ich finde das schade.','jmdm. etw. sagen']);
+  /* Die Warteliste: deutsche Texte des Wortschatzes, zu denen noch keine
+     Tondatei erzeugt ist. Gesprochen wird die erste Nennung eines
+     Eintrags, darum stehen hier genau diese. Stand 1.12.2026, nach dem
+     neuen Wortschatz von «dis donc! 7» (535 statt 405 Eintraege): 149
+     von 1318. Die Liste entsteht aus vocabulaire.enc gegen
+     de_audio_manifest.json und schrumpft mit jedem Lauf des Sprechers. */
+  const OHNE_TON=new Set([
+   'Ausflüge mit dem Velo machen','Bleib ruhig.','Das ist das teuerste Messer der Welt.',
+   'Das macht süchtig.','Doch!','Er bringt mich zum Lachen.','Er hilft mir oft.',
+   'Er ist verschwunden.','Es hat mehrere Funktionen.','Es ist minus zehn Grad.',
+   'Es ist verboten zu rauchen.','Geh ins Spital.','Hast du gut geschlafen?','Ich auch nicht.',
+   'Ich finde das schade.','Ich gehe an den Hockeymatch.','Ich habe mir den Fuss verstaucht.',
+   'Ich habe mir in den Finger geschnitten.','Ich habe zweimal erbrochen.',
+   'Ich kann ihm/ihr alles erzählen.','Ich kann ihm/ihr vertrauen.','Ich kenne ihn',
+   'Ihr müsst nicht lange warten.','Ihr werdet es lieben!','Leg dich ins Bett.',
+   'Man kann seinen Platz wählen.','Meine Familie fehlt mir.','Setzen Sie sich.',
+   'Sie bleibt immer in Kontakt mit mir.','Sie hat gelogen, was ihr Alter betrifft.',
+   'Tiere beobachten','Trinken Sie Tee.','Tut das weh?','Wir gehen an den See.',
+   'Wir senden uns Clips zu.','Wir werden Abenteuer erleben.','Wo tut es Ihnen weh?',
+   'abgereist','angeben','auf dem Schulweg','aufwachen','bei','bemerken','bewegen (sich)',
+   'das Eis','das Gesicht','das Missverständnis','das Personal','das Tablet',
+   'den Puls kontrollieren','der Durchfall','der Husten','der Planet','der Schnee',
+   'der Unterschied','der beste','die Fremdsprache','die Nationalität','die Pause',
+   'die Sachen (persönliche Gegenstände)','die Schulsachen','die Socken','die Sonnencreme',
+   'die Unterwäsche','die Zeit','die beste','ein Fotoapparat','ein Schal','ein Schmerzmittel',
+   'ein freier Nachmittag','eine Berufslehre','eine Ferienwohnung','eine Freinacht machen',
+   'eine Nachricht an die falsche Person senden','eine Sprache lernen',
+   'eine berühmte Person treffen','einen Streich spielen','empfohlen von','entscheiden',
+   'er ist aufmerksam','er ist bequem','er ist ehrlich','er ist fleissig','er ist geschwätzig',
+   'er ist gesund','er ist kreativ','er ist müde','er ist ordentlich','er ist respektvoll',
+   'er ist schlimm','er ist spannend','er ist spektakulär','er ist umweltverschmutzend',
+   'er ist wichtig','es ist schrecklich','es lustig haben','für den Englischtest üben',
+   'gekommen','gelegt','gelesen','genommen','genug Geld haben','geschrieben','gleichzeitig',
+   'hinausgegangen','hinausgehen','hinuntergestiegen','hinuntersteigen','in Panik geraten',
+   'in den Vereinigten Staaten','in der Nähe des Strandes','individuell',
+   'jmdm. etw. mitbringen','jmdm. etw. sagen','leider','lesen','letzten Samstag',
+   'lustige Schulstunden vorbereiten','mit diesem Gegenstand können Sie...','reiten','schlafen',
+   'schliessen','schliesslich','schreiben','sich bräunen','sich einprägen','sich rasieren',
+   'sich schminken','sie ist aufmerksam','sie ist bequem','sie ist ehrlich','sie ist fleissig',
+   'sie ist geschwätzig','sie ist gesund','sie ist kreativ','sie ist müde','sie ist ordentlich',
+   'sie ist respektvoll','sie ist schlimm','sie ist spannend','sie ist spektakulär',
+   'sie ist umweltverschmutzend','sie ist wichtig','so schnell wie möglich','um zehn nach fünf',
+   'vom aussergewöhnlichen Preis profitieren','wohingegen (während)','zu spät','überqueren']);
   const neuLuecke=ohneDatei.filter(x=>!OHNE_TON.has(String(x).split(' -> ')[0]));
   pruef('Jede davon hat eine erzeugte Tondatei oder steht auf der Warteliste',
    neuLuecke.length===0,neuLuecke.slice(0,3).join(' | '));

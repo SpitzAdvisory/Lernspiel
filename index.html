@@ -1939,7 +1939,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V129';
+const APPVER='V130';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -12665,7 +12665,96 @@ const IRR={
  etre:{inf:'être',de:'sein',en:'to be',f:['suis','es','est','sommes','êtes','sont'],el:'je suis'},
  avoir:{inf:'avoir',de:'haben',en:'to have',f:['ai','as','a','avons','avez','ont'],el:'j’ai'},
  aller:{inf:'aller',de:'gehen, fahren',en:'to go',f:['vais','vas','va','allons','allez','vont'],el:'je vais'},
- faire:{inf:'faire',de:'machen, tun',en:'to do, to make',f:['fais','fais','fait','faisons','faites','font'],el:'je fais'}};
+ faire:{inf:'faire',de:'machen, tun',en:'to do, to make',f:['fais','fais','fait','faisons','faites','font'],el:'je fais'},
+ /* Die Verben, die «dis donc! 7» im Verbentrainer uebt: 480 Aufgaben der
+    Erfassung vom 1.12.2026, 173 Formen daraus gegen diese Tafel geprueft.
+    etre, avoir, aller und faire stehen schon darueber. */
+ mettre:{inf:'mettre',de:'legen, stellen, anziehen',en:'to put',f:['mets','mets','met','mettons','mettez','mettent'],el:'je mets'},
+ partir:{inf:'partir',de:'abfahren, weggehen',en:'to leave',f:['pars','pars','part','partons','partez','partent'],el:'je pars'},
+ prendre:{inf:'prendre',de:'nehmen',en:'to take',f:['prends','prends','prend','prenons','prenez','prennent'],el:'je prends'},
+ apprendre:{inf:'apprendre',de:'lernen',en:'to learn',f:['apprends','apprends','apprend','apprenons','apprenez','apprennent'],el:'j’apprends'},
+ comprendre:{inf:'comprendre',de:'verstehen',en:'to understand',f:['comprends','comprends','comprend','comprenons','comprenez','comprennent'],el:'je comprends'},
+ savoir:{inf:'savoir',de:'wissen, können',en:'to know',f:['sais','sais','sait','savons','savez','savent'],el:'je sais'},
+ venir:{inf:'venir',de:'kommen',en:'to come',f:['viens','viens','vient','venons','venez','viennent'],el:'je viens'},
+ voir:{inf:'voir',de:'sehen',en:'to see',f:['vois','vois','voit','voyons','voyez','voient'],el:'je vois'},
+ vouloir:{inf:'vouloir',de:'wollen',en:'to want',f:['veux','veux','veut','voulons','voulez','veulent'],el:'je veux'},
+ pouvoir:{inf:'pouvoir',de:'können, dürfen',en:'to be able to',f:['peux','peux','peut','pouvons','pouvez','peuvent'],el:'je peux'},
+ devoir:{inf:'devoir',de:'müssen',en:'to have to',f:['dois','dois','doit','devons','devez','doivent'],el:'je dois'},
+ ecrire:{inf:'écrire',de:'schreiben',en:'to write',f:['écris','écris','écrit','écrivons','écrivez','écrivent'],el:'j’écris'},
+ lire:{inf:'lire',de:'lesen',en:'to read',f:['lis','lis','lit','lisons','lisez','lisent'],el:'je lis'},
+ dormir:{inf:'dormir',de:'schlafen',en:'to sleep',f:['dors','dors','dort','dormons','dormez','dorment'],el:'je dors'}};
+/* Der Verbentrainer des Bandes 7 mischt alle diese Verben. */
+const DD7IRR=['etre','avoir','aller','faire','mettre','partir','prendre','apprendre','comprendre',
+ 'savoir','venir','voir','vouloir','pouvoir','devoir','ecrire','lire','dormir'];
+/* Praepositionen bei Orten: en beim weiblichen Land und beim Erdteil,
+   au beim maennlichen Land, aux beim Land in der Mehrzahl, à bei der
+   Stadt. Die Orte stehen so in den Uebungen der Erfassung. */
+const DD7ORT=[
+ ['la France','en France','f','Frankreich','France'],
+ ['l’Angleterre','en Angleterre','f','England','England'],
+ ['la Suisse','en Suisse','f','die Schweiz','Switzerland'],
+ ['l’Allemagne','en Allemagne','f','Deutschland','Germany'],
+ ['l’Italie','en Italie','f','Italien','Italy'],
+ ['l’Espagne','en Espagne','f','Spanien','Spain'],
+ ['la Chine','en Chine','f','China','China'],
+ ['la Namibie','en Namibie','f','Namibia','Namibia'],
+ ['l’Afrique','en Afrique','k','Afrika','Africa'],
+ ['l’Asie','en Asie','k','Asien','Asia'],
+ ['l’Europe','en Europe','k','Europa','Europe'],
+ ['l’Amérique','en Amérique','k','Amerika','America'],
+ ['le Portugal','au Portugal','m','Portugal','Portugal'],
+ ['le Canada','au Canada','m','Kanada','Canada'],
+ ['le Maroc','au Maroc','m','Marokko','Morocco'],
+ ['le Brésil','au Brésil','m','Brasilien','Brazil'],
+ ['le Mexique','au Mexique','m','Mexiko','Mexico'],
+ ['les États-Unis','aux États-Unis','p','die Vereinigten Staaten','the United States'],
+ ['les Pays-Bas','aux Pays-Bas','p','die Niederlande','the Netherlands'],
+ ['Paris','à Paris','s','Paris','Paris'],
+ ['Lausanne','à Lausanne','s','Lausanne','Lausanne'],
+ ['Genève','à Genève','s','Genf','Geneva'],
+ ['Moscou','à Moscou','s','Moskau','Moscow'],
+ ['Tokyo','à Tokyo','s','Tokio','Tokyo'],
+ ['Lisbonne','à Lisbonne','s','Lissabon','Lisbon'],
+ ['Toronto','à Toronto','s','Toronto','Toronto'],
+ ['Rome','à Rome','s','Rom','Rome'],
+ ['Marseille','à Marseille','s','Marseille','Marseille'],
+ ['Berlin','à Berlin','s','Berlin','Berlin'],
+ ['Londres','à Londres','s','London','London']];
+const DD7ORTR={f:['en',['Land','country','pays'],'weiblich'],k:['en',['Erdteil','continent','continent'],'Erdteil'],
+ m:['au',['Land','country','pays'],'männlich'],p:['aux',['Land','country','pays'],'Mehrzahl'],
+ s:['à',['Stadt','city','ville'],'Stadt']};
+function dd7OrtRegel(k){return X(
+ {f:'en, weil das Land weiblich ist',k:'en, weil es ein Erdteil ist',m:'au, weil das Land männlich ist',
+  p:'aux, weil das Land in der Mehrzahl steht',s:'à, weil es eine Stadt ist'}[k],
+ {f:'en, because the country is feminine',k:'en, because it is a continent',m:'au, because the country is masculine',
+  p:'aux, because the country is plural',s:'à, because it is a city'}[k],
+ {f:'en, parce que le pays est féminin',k:'en, parce que c’est un continent',m:'au, parce que le pays est masculin',
+  p:'aux, parce que le pays est au pluriel',s:'à, parce que c’est une ville'}[k]);}
+function dd7Ort(lv){
+ const o=pick(DD7ORT), prep=o[1].split(' ')[0], rest=o[1].slice(prep.length).trim();
+ const r=Math.random();
+ if(r<0.42){
+  const falsch=['en','au','aux','à'].filter(x=>x!==prep).slice(0,3);
+  return steps(choiceItem(X('Welche Präposition passt?','Which preposition fits?','Quelle préposition convient ?')+
+   '\nJe vais ______ '+rest,prep,falsch),
+   [X('Erst klären: Stadt, Land oder Erdteil? Und welches Geschlecht?','First decide: city, country or continent? And which gender?',
+      'D’abord : ville, pays ou continent ? Et quel genre ?'),
+    o[0]+' → '+dd7OrtRegel(o[2]),'Je vais '+o[1]+'.']);}
+ if(r<0.78)
+  return fillItem(X('Setze die Präposition und den Ort ein:','Insert the preposition and the place:','Mets la préposition et le lieu :')+
+   '\n'+(S.lang==='en'?o[4]:o[3])+' → Je vais ______',o[1],[o[1].replace('’',"'")],
+   [X('Das Geschlecht des Landes entscheidet.','The gender of the country decides.','Le genre du pays décide.'),
+    dd7OrtRegel(o[2]),'Je vais '+o[1]+'.']);
+ /* Die falschen Orte muessen eine andere Praeposition verlangen, nicht
+    bloss eine andere Gruppe: en steht beim weiblichen Land und beim
+    Erdteil, also waeren sonst zwei Antworten richtig. */
+ const drei=shuffle(DD7ORT.filter(x=>x[1].split(' ')[0]!==prep)).slice(0,2).concat([o]);
+ return steps(choiceItem(X('Bei welchem Ort steht «','With which place do you use “','Avec quel lieu met-on « ')+prep+
+  X('»?','”?',' » ?'),o[0],drei.filter(x=>x!==o).map(x=>x[0])),
+  [X('Jede Gruppe hat ihre Präposition: en, au, aux, à.','Each group has its preposition: en, au, aux, à.',
+     'Chaque groupe a sa préposition : en, au, aux, à.'),
+   drei.map(x=>x[0]+' → '+x[1]).join('   ')]);}
+
 const ER=['parler/sprechen/to speak','chanter/singen/to sing','jouer/spielen/to play','regarder/anschauen/to watch',
  'habiter/wohnen/to live','travailler/arbeiten/to work','manger/essen/to eat','aimer/mögen/to like','danser/tanzen/to dance','chercher/suchen/to look for'];
 const IR=['finir/beenden/to finish','choisir/wählen/to choose','grandir/wachsen/to grow','réussir/gelingen/to succeed','remplir/füllen/to fill'];
@@ -12759,7 +12848,7 @@ function irrItem(V,lv){const i=ri(0,5);const p=PRON[i];const form=V.f[i];const f
  if(r<0.45){const wrong=shuffle(V.f.filter(x=>x!==form)).slice(0,2).map(x=>elide(p,x));
   const it=choiceItem(X('Welche Form ist richtig?','Which form is correct?','Quelle forme est correcte ?')+'\n'+p+' … ('+V.inf+')',full,wrong);
   return steps(it,[X('Welche Person ist gemeint?','Which person is meant?','Quelle personne est-ce ?')+' '+p+' = '+PRONL[p][{de:0,en:1,fr:2}[S.lang]||0],full]);}
- if(r<0.80)return fillItem(X('Setze ','Insert ','Mets ')+V.inf+X(' in der richtigen Form ein:','in the correct form:',' à la forme correcte :')+'\n'+p+' ______',full,[form],
+ if(r<0.80)return fillItem(X('Setze ','Insert ','Mets ')+V.inf+X(' in der richtigen Form ein:',' in the correct form:',' à la forme correcte :')+'\n'+p+' ______',full,[form],
   [X('Die Form von ','The form of ','La forme de ')+V.inf+X(' musst du auswendig können.',' has to be learnt by heart.',' s’apprend par cœur.'),full]);
  const idx=shuffle([0,1,2,3,4,5]).slice(0,3);
  const it={type:'order',prompt:X('Bringe die Formen in die richtige Reihenfolge (je, tu, il …):','Put the forms in the right order (je, tu, il …):','Mets les formes dans le bon ordre (je, tu, il …) :'),
@@ -14337,6 +14426,32 @@ dtop(DD8,'dd8-mots',8,
  'This unit’s words appear in whole sentences: school and boarding school — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Several sentences also carry the unit’s negation, so you practise both at once.|'+
  'Les mots de cette unité apparaissent en phrases entières : l’école et l’internat — internat, cours, devoirs, pause, notes, partager, avis, être d’accord. Plusieurs phrases portent aussi la négation de l’unité : tu travailles les deux à la fois.',
  lv=>dd8SatzItem(DD8S));
+
+/* ---- Was die Erfassung vom 1.12.2026 als Luecke zeigte ----
+   266 Uebungsserien mit 2216 Aufgaben, Ordner «dis donc! 7» und 71 bis
+   76. Der Verbentrainer und die Praepositionen bei Orten fehlten der
+   App; alles andere stand schon. */
+dtop(DD7,'dd7-verbes',7,
+ 'Grammatik — Die Verben der Unités|Grammar — The verbs of the units|Grammaire — Les verbes des unités',
+ 'Achtzehn Verben, die im ganzen Band wiederkehren: être, avoir, aller, faire, mettre, partir, prendre, apprendre, comprendre, savoir, venir, voir, vouloir, pouvoir, devoir, écrire, lire, dormir. Sie folgen keiner Regel, sie sitzen oder sitzen nicht. Geübt wird eine Person nach der anderen, und ab und zu die ganze Reihe von je bis ils.|'+
+ 'Eighteen verbs that come back through the whole book: être, avoir, aller, faire, mettre, partir, prendre, apprendre, comprendre, savoir, venir, voir, vouloir, pouvoir, devoir, écrire, lire, dormir. They follow no rule; you either know them or you do not. The practice takes one person at a time, and now and then the whole row from je to ils.|'+
+ 'Dix-huit verbes qui reviennent dans tout le volume : être, avoir, aller, faire, mettre, partir, prendre, apprendre, comprendre, savoir, venir, voir, vouloir, pouvoir, devoir, écrire, lire, dormir. Ils ne suivent aucune règle. On travaille une personne à la fois, et parfois toute la série de je à ils.',
+ lv=>irrItem(IRR[pick(DD7IRR)],lv));
+dtop(DD7,'dd7-pays',7,
+ 'Grammatik — Nach Paris, in die Schweiz|Grammar — To Paris, to Switzerland|Grammaire — À Paris, en Suisse',
+ 'Vier Präpositionen, vier Fälle: en beim weiblichen Land (en France) und beim Erdteil (en Europe), au beim männlichen Land (au Portugal), aux beim Land in der Mehrzahl (aux États-Unis), à bei der Stadt (à Genève). Gefragt ist nicht das Wort, sondern die Entscheidung davor: Stadt, Land oder Erdteil, und welches Geschlecht.|'+
+ 'Four prepositions, four cases: en with a feminine country (en France) and with a continent (en Europe), au with a masculine country (au Portugal), aux with a plural country (aux États-Unis), à with a city (à Genève). The question is not the word but the decision before it: city, country or continent, and which gender.|'+
+ 'Quatre prépositions, quatre cas : en devant un pays féminin (en France) et devant un continent (en Europe), au devant un pays masculin (au Portugal), aux devant un pays au pluriel (aux États-Unis), à devant une ville (à Genève). La question n’est pas le mot mais la décision qui précède : ville, pays ou continent, et quel genre.',
+ lv=>dd7Ort(lv));
+/* ---- Was die App schon kann ----
+   Die Erfassung uebt auch die Fragebildung, den Superlativ, das futur
+   proche, das passé composé, à und de mit dem Artikel, die Verben auf
+   -ir und -re und die Angleichung des Adjektivs. Die stehen seit
+   laengerem unter frg5 bis frg8. Das Spiel nennt sie, statt sie ein
+   zweites Mal zu bauen. */
+for(const alt of ['frg5-etre','frg5-avoir','frg6-quest','frg6-adj','frg7-aller','frg7-faire',
+ 'frg7-irre','frg7-prep','frg8-fp','frg8-pc','frg8-comp'])
+ if(FRG.some(x=>x.id===alt))DD7.push(alt);
 
 const DD7_GAME={id:'disdonc-7',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD7}};
 const DD8_GAME={id:'disdonc-8',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DD8}};
