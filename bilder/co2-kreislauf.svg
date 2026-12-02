@@ -25,8 +25,8 @@
 </g>
 <text class="m" x="150" y="344">Pflanze</text>
 <text class="s" x="150" y="364">Fotosynthese im Licht</text>
-<text class="s" x="150" y="382">nimmt CO₂ auf,</text>
-<text class="s" x="150" y="400">gibt O₂ ab</text>
+<text class="s" x="150" y="382">nimmt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
+<text class="s" x="150" y="400">gibt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
 
 <!-- Tier und Mensch -->
 <g transform="translate(600,250)">
@@ -36,15 +36,15 @@
 </g>
 <text class="m" x="600" y="344">Mensch und Tier</text>
 <text class="s" x="600" y="364">Atmung</text>
-<text class="s" x="600" y="382">nimmt O₂ auf,</text>
-<text class="s" x="600" y="400">gibt CO₂ ab</text>
+<text class="s" x="600" y="382">nimmt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
+<text class="s" x="600" y="400">gibt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
 
 <!-- Pfeile -->
 <path class="o2" d="M214 174C320 124 440 124 540 174"/>
-<text class="m" x="376" y="128" style="fill:#3A8F6C">Sauerstoff O₂</text>
+<text class="m" x="376" y="128" style="fill:#3A8F6C">Sauerstoff O<tspan dy="4" font-size="0.72em">2</tspan></text>
 
 <path class="co" d="M540 268C440 318 320 318 220 272"/>
-<text class="m" x="376" y="330" style="fill:#3F4A5C">Kohlenstoffdioxid CO₂</text>
+<text class="m" x="376" y="330" style="fill:#3F4A5C">Kohlenstoffdioxid CO<tspan dy="4" font-size="0.72em">2</tspan></text>
 
 <!-- Verbrennung -->
 <g transform="translate(376,214)">
@@ -54,5 +54,5 @@
 </g>
 <path class="co" d="M376 240v22" />
 
-<text class="s" x="380" y="432">Das Verbrennen fossiler Energieträger gibt zusätzliches CO₂ in die Luft. Der Kreislauf gerät aus dem Gleichgewicht.</text>
+<text class="s" x="380" y="432">Das Verbrennen fossiler Energieträger gibt zusätzliches CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> in die Luft. Der Kreislauf gerät aus dem Gleichgewicht.</tspan></text>
 </svg>

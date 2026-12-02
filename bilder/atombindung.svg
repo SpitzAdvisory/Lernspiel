@@ -18,7 +18,7 @@
  <circle cx="-5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
  <circle cx="5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
-<text class="f" x="140" y="188">H₂</text>
+<text class="f" x="140" y="188">H<tspan dy="4" font-size="0.72em">2</tspan></text>
 <text class="m" x="140" y="210">Wasserstoff</text>
 <text class="s" x="140" y="228">ein gemeinsames Paar</text>
 
@@ -30,7 +30,7 @@
  <circle cx="-5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
  <circle cx="5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
-<text class="f" x="340" y="188">Cl₂</text>
+<text class="f" x="340" y="188">Cl<tspan dy="4" font-size="0.72em">2</tspan></text>
 <text class="m" x="340" y="210">Chlor</text>
 <text class="s" x="340" y="228">ein gemeinsames Paar</text>
 
@@ -57,7 +57,7 @@
  <circle cx="34" cy="-8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
  <circle cx="34" cy="8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
-<text class="f" x="320" y="358">CO₂</text>
+<text class="f" x="320" y="358">CO<tspan dy="4" font-size="0.72em">2</tspan></text>
 <text class="m" x="440" y="294" style="text-anchor:start">Kohlenstoffdioxid</text>
 <text class="s" x="440" y="314" style="text-anchor:start">Zwischen C und je einem O liegen</text>
 <text class="s" x="440" y="332" style="text-anchor:start">zwei Paare, eine Doppelbindung.</text>

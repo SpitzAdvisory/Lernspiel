@@ -17,14 +17,17 @@
 
 <text class="st" x="24" y="76">Das einfachste Beispiel: Kohlenstoff verbrennt zu Kohlenstoffdioxid</text>
 <circle cx="120" cy="140" r="19" fill="#3F4A5C" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="120" y="144" style="font-size:12px">C</text>
+<text class="fo" x="120" y="192" style="text-anchor:middle">C</text>
 <text class="gl" x="186" y="146">+</text>
-<circle cx="236" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="236" y="144" style="font-size:12px">O</text><circle cx="270" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="270" y="144" style="font-size:12px">O</text><line x1="252" y1="140" x2="254" y2="140" stroke="#0A2D56" stroke-width="3"/>
-<text class="gl" x="330" y="146">→</text>
-<line x1="394" y1="140" x2="430" y2="140" stroke="#0A2D56" stroke-width="3"/><line x1="430" y1="140" x2="466" y2="140" stroke="#0A2D56" stroke-width="3"/>
-<circle cx="394" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="394" y="144" style="font-size:12px">O</text><circle cx="430" cy="140" r="19" fill="#3F4A5C" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="430" y="144" style="font-size:12px">C</text><circle cx="466" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="466" y="144" style="font-size:12px">O</text>
-<text class="gl" x="640" y="146">C + O<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan> → CO<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan></text>
-<text class="dm" x="640" y="176">links 1 C und 2 O, rechts 1 C und 2 O</text>
-<text class="dm" x="300" y="200">Die Atome werden nur neu angeordnet. Keines verschwindet, keines kommt hinzu.</text>
+<line x1="254" y1="136" x2="290" y2="136" stroke="#0A2D56" stroke-width="2.6"/><line x1="254" y1="144" x2="290" y2="144" stroke="#0A2D56" stroke-width="2.6"/><circle cx="234" cy="140" r="17" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="234" y="144" style="font-size:12px">O</text><circle cx="310" cy="140" r="17" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="310" y="144" style="font-size:12px">O</text>
+<text class="fo" x="272" y="192" style="text-anchor:middle">O<tspan dy="4" font-size="0.72em">2</tspan></text>
+<text class="gl" x="368" y="146">→</text>
+<line x1="448" y1="136" x2="470" y2="136" stroke="#0A2D56" stroke-width="2.6"/><line x1="448" y1="144" x2="470" y2="144" stroke="#0A2D56" stroke-width="2.6"/><line x1="504" y1="136" x2="526" y2="136" stroke="#0A2D56" stroke-width="2.6"/><line x1="504" y1="144" x2="526" y2="144" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="428" cy="140" r="17" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="428" y="144" style="font-size:12px">O</text><circle cx="487" cy="140" r="19" fill="#3F4A5C" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="487" y="144" style="font-size:12px">C</text><circle cx="546" cy="140" r="17" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="546" y="144" style="font-size:12px">O</text>
+<text class="fo" x="487" y="192" style="text-anchor:middle">CO<tspan dy="4" font-size="0.72em">2</tspan></text>
+<text class="gl" x="700" y="146">C + O<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan> → CO<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan></text>
+<text class="dm" x="700" y="176">links 1 C und 2 O, rechts 1 C und 2 O</text>
+<text class="dm" x="340" y="224">Die Atome werden nur neu angeordnet. Keines verschwindet, keines kommt hinzu.</text>
 
 <line x1="24" y1="236" x2="1016" y2="236" stroke="#C8D3DE" stroke-width="1.6"/>
 <text class="st" x="24" y="272">Eine Gleichung aufstellen: Eisen verbrennt zu rotem Eisenoxid</text>

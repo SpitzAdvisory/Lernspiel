@@ -19,7 +19,7 @@
  <text class="at" x="-44" y="6">H</text><text class="at" x="44" y="6">H</text>
 </g>
 <text class="m" x="110" y="232">Methan</text>
-<text class="f" x="110" y="252">CH₄</text>
+<text class="f" x="110" y="252">CH<tspan dy="4" font-size="0.72em">4</tspan></text>
 <text class="s" x="110" y="272">Erdgas</text>
 
 <!-- Ethan -->
@@ -30,7 +30,7 @@
  <text class="at" x="32" y="-40">H</text><text class="at" x="32" y="54">H</text><text class="at" x="76" y="6">H</text>
 </g>
 <text class="m" x="300" y="232">Ethan</text>
-<text class="f" x="300" y="252">C₂H₆</text>
+<text class="f" x="300" y="252">C<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">H</tspan><tspan dy="4" font-size="0.72em">6</tspan></text>
 
 <!-- Propan -->
 <g transform="translate(540,140)">
@@ -43,7 +43,7 @@
  <text class="at" x="64" y="-40">H</text><text class="at" x="64" y="54">H</text><text class="at" x="108" y="6">H</text>
 </g>
 <text class="m" x="540" y="232">Propan</text>
-<text class="f" x="540" y="252">C₃H₈</text>
+<text class="f" x="540" y="252">C<tspan dy="4" font-size="0.72em">3</tspan><tspan dy="-4">H</tspan><tspan dy="4" font-size="0.72em">8</tspan></text>
 
 <!-- Butan -->
 <g transform="translate(420,330)">
@@ -59,8 +59,8 @@
  <text class="at" x="96" y="-40">H</text><text class="at" x="96" y="54">H</text><text class="at" x="140" y="6">H</text>
 </g>
 <text class="m" x="420" y="404">Butan</text>
-<text class="f" x="420" y="424">C₄H₁₀</text>
+<text class="f" x="420" y="424">C<tspan dy="4" font-size="0.72em">4</tspan><tspan dy="-4">H</tspan><tspan dy="4" font-size="0.72em">10</tspan></text>
 
-<text class="s" x="110" y="456" style="text-anchor:start">Jedes Kohlenstoff-Atom bildet vier Bindungen. Mit jedem weiteren C-Atom wächst die Kette um CH₂.</text>
+<text class="s" x="110" y="456" style="text-anchor:start">Jedes Kohlenstoff-Atom bildet vier Bindungen. Mit jedem weiteren C-Atom wächst die Kette um CH<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">.</tspan></text>
 <text class="s" x="110" y="474" style="text-anchor:start">Je länger die Kette, desto höher die Siedetemperatur: Methan ist gasförmig, Pentan schon flüssig.</text>
 </svg>

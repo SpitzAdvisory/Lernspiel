@@ -42,8 +42,8 @@
 <!-- Parallelogramm -->
 <g transform="translate(700,0)">
  <circle cx="0" cy="170" r="7" fill="#0A2D56"/>
- <path class="kraft" d="M0 170 L84 142"/><text class="f" x="52" y="126">F₁</text>
- <path class="kraft" d="M0 170 L54 232"/><text class="f" x="20" y="232">F₂</text>
+ <path class="kraft" d="M0 170 L84 142"/><text class="f" x="52" y="126">F<tspan dy="4" font-size="0.72em">1</tspan></text>
+ <path class="kraft" d="M0 170 L54 232"/><text class="f" x="20" y="232">F<tspan dy="4" font-size="0.72em">2</tspan></text>
  <path class="hilf" d="M84 142 L138 204 M54 232 L138 204"/>
  <path class="summe" d="M0 170 L132 200"/><text class="m" x="112" y="178" style="fill:#3A8F6C">F</text>
 </g>
