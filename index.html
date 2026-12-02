@@ -1093,6 +1093,15 @@ T.fr.stiftJetztNein="Cet appareil n’affiche pas d’exercices au stylo.";
 T.fr.laut_title="Français : prononciation";
 T.en.laut_title="French: pronunciation";
 T.de.laut_title="Französisch: Aussprache";
+T.fr.ds7_title="Allemand : Die Sprachstarken 7";
+T.en.ds7_title="German: Die Sprachstarken 7";
+T.de.ds7_title="Deutsch: Die Sprachstarken 7";
+T.fr.ds8_title="Allemand : Die Sprachstarken 8";
+T.en.ds8_title="German: Die Sprachstarken 8";
+T.de.ds8_title="Deutsch: Die Sprachstarken 8";
+T.fr.ds9_title="Allemand : Die Sprachstarken 9";
+T.en.ds9_title="German: Die Sprachstarken 9";
+T.de.ds9_title="Deutsch: Die Sprachstarken 9";
 T.de.frv_title="Französisch: Wortschatz";
 T.en.frv_title="French: vocabulary";
 T.fr.frv_title="Français : vocabulaire";
@@ -1972,7 +1981,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2017,7 +2026,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V139';
+const APPVER='V141';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2097,7 +2106,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -13897,7 +13906,88 @@ async function ddvUndLaute(sch){
  const n=ddvAnmelden(await wortschatzEntschluesseln(sch));
  try{pronAnmelden(await pronEntschluesseln(sch));}
  catch(e){console.warn('prononciation.enc nicht gelesen',e);}
+ try{ds7Anmelden(await ds7Entschluesseln(sch));}
+ catch(e){console.warn('sprachstarken.enc nicht gelesen',e);}
  return n;}
+/* ---------- Deutsch: Die Sprachstarken 7 ----------
+   Der Wortlaut des Verlags reist verschluesselt, wie der Wortschatz und die
+   Aussprache. Freigeschaltet wird er mit demselben Familienkennwort.
+   Jeder Bereich wird ein Thema; der Merkkasten aus dem gelben «i» steht als
+   Beschreibung auf der Themenkarte und ist damit die Theorie vor der Uebung. */
+const DS7T=[];
+/* Zwei Bereiche haben im Lehrmittel keinen Merkkasten. Diese beiden Texte
+   sind meine Formulierung aus den Aufgaben, nicht die des Verlags. */
+const DS7_EIGEN={
+ 'Satzzeichen direkte Rede':
+  'Direkte Rede steht in Anführungszeichen. Der Redebegleitsatz sagt, wer spricht.\n\n'
+ +'Steht er vorn, folgt ein Doppelpunkt: Sie sagt: «Ich komme.»\n'
+ +'Steht er hinten, trennt ein Komma: «Ich komme», sagt sie.\n'
+ +'Steht er dazwischen, steht vor und nach ihm ein Komma: «Ich komme», sagt sie, «aber später.»\n\n'
+ +'Frage- und Ausrufezeichen der direkten Rede bleiben innerhalb der Anführungszeichen.\n'
+ +'(Eigene Formulierung, kein Merkkasten des Verlags.)',
+ 'Satzgrammatik':
+  'Ein Satzglied lässt sich als Ganzes verschieben. Das ist die Verschiebeprobe.\n\n'
+ +'Jedes Satzglied hat einen Kern:\n'
+ +'Nominalgruppe – Kern ist ein Nomen oder ein Pronomen.\n'
+ +'Adjektivgruppe – Kern ist ein Adjektiv.\n'
+ +'Präpositionalgruppe – Kern ist eine Präposition.\n\n'
+ +'(Eigene Formulierung, kein Merkkasten des Verlags.)'};
+async function ds7Entschluesseln(schluesselB64){
+ const r=await fetch('sprachstarken.enc',{cache:'no-store'});
+ if(!r.ok)throw new Error('sprachstarken.enc: HTTP '+r.status);
+ const buf=new Uint8Array(await r.arrayBuffer());
+ if(buf.length<28)throw new Error('sprachstarken.enc ist zu kurz');
+ const roh=Uint8Array.from(atob(schluesselB64),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',roh,'AES-GCM',false,['decrypt']);
+ const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12));
+ return JSON.parse(new TextDecoder().decode(klar));}
+function ds7Id(j,b){return 'ds'+j+'-'+b.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe')
+ .replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function ds7Anmelden(d){
+ if(!d||!Array.isArray(d.items)||!d.items.length)return 0;
+ if(DS7T.length)return 0;                /* zweimal anmelden doppelt die Themen */
+ const merk={};
+ for(const m of (d.merk||[]))if(m&&m.bereich)merk[(m.j||7)+'|'+m.bereich]=m.text;
+ const nach={};
+ for(const it of d.items){
+  if(!it||!it.b||!it.p||!it.a)continue;
+  const k=(it.j||7)+'|'+it.b;
+  (nach[k]=nach[k]||[]).push(it);}
+ for(const k of Object.keys(nach)){
+  const items=nach[k];
+  if(items.length<3)continue;
+  const j=parseInt(k.split('|')[0],10),b=k.slice(k.indexOf('|')+1);
+  const nm='Die Sprachstarken '+j+' · '+b;
+  const theorie=merk[k]||DS7_EIGEN[b]||'';
+  const kopf=theorie?theorie+'\n\n':'';
+  const c=kopf+items.length+' Aufgaben aus «Die Sprachstarken '+j+'».';
+  const tp={id:ds7Id(j,b),y:j,a:2,de:true,terms:[],n:[nm,nm,nm],c:[c,c,c],
+   g:(lv,o)=>{
+    const x=pick(items);
+    /* Der Aufgabentext des Verlags ist deutsch und bleibt unuebersetzt;
+       nur der Rahmen spricht die Sprache der Oberflaeche. */
+    let it;
+    if(x.k==='w'&&Array.isArray(x.o)&&x.o.length){
+     it=choiceItem(x.p,x.a,x.o.slice(0,4));
+    }else{
+     it={type:'input',prompt:x.p,answer:x.a,
+         accept:(x.z&&x.z.length?x.z:[x.a])};
+    }
+    it.topic=tp.id;it.difficulty=2;
+    const hinweis=x.h||T3('Lies den Satz zuerst ganz.|Read the whole sentence first.|Lis d’abord la phrase en entier.');
+    return steps(it,[hinweis,x.a]);}};
+  DS7T.push(tp);}
+ for(const g of DS_SPIELE)
+  g.gen.topics=DS7T.filter(tp=>tp.y===g.jahr).map(tp=>tp.id);
+ return DS7T.length;}
+function dsSpiel(j){
+ const g={id:'ds'+j+'-deutsch',builtin:true,subject:'lang',kind:'lang',
+          jahr:j,items:[],gen:{topics:[]}};
+ Object.defineProperty(g,'title',{get:()=>t('ds'+j+'_title'),enumerable:true});
+ return g;}
+const DS7_GAME=dsSpiel(7),DS8_GAME=dsSpiel(8),DS9_GAME=dsSpiel(9);
+const DS_SPIELE=[DS7_GAME,DS8_GAME,DS9_GAME];
+
 async function wortschatzEntschluesseln(schluesselB64){
  const r=await fetch('vocabulaire.enc',{cache:'no-store'});
  if(!r.ok)throw new Error('vocabulaire.enc: HTTP '+r.status);
@@ -17350,7 +17440,7 @@ const PRU_GAME={id:'fr-pruefung',builtin:true,subject:'lang',kind:'lang',items:[
 Object.defineProperty(PRU_GAME,'title',{get:()=>t('pru_title'),enumerable:true});
 
 const MATH_ARITH={id:'arith',y:0,a:1,n:['Freies Rechnen','Free arithmetic','Calcul libre'],c:['Rechnen mit den Zahlen und Rechenarten, die für dieses Spiel eingestellt sind.','Calculating with the numbers and operations set for this game.','Calculer avec les nombres et les opérations choisis pour ce jeu.'],terms:['sum','difference','product','quotient'],g:genArith};
-function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null));}
+function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null));}
 function genItem(tp,lv,o){let it;for(let k=0;k<6;k++){try{it=tp.g(lv,o||{});break;}catch(e){console.warn(tp.id,e);}}if(!it)return null;
  it.id=tp.id;it.topic=tp.id;it.difficulty=lv;it.gen=true;return it;}
 /* ---------- glossary ---------- */
