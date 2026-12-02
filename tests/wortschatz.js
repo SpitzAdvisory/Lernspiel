@@ -32,7 +32,8 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 
  const srv=http.createServer((q,r)=>{try{
   const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
-  r.writeHead(200);r.end(fs.readFileSync(f));}catch(e){r.writeHead(404);r.end();}}).listen(0);
+  let inhalt;try{inhalt=fs.readFileSync(f);}catch(e){r.writeHead(404);return r.end();}
+  r.writeHead(200);r.end(inhalt);}catch(e){try{r.writeHead(500);}catch(_){}r.end();}}).listen(0);
  const b=await chromium.launch();
  const pg=await b.newPage({viewport:{width:390,height:844}});
  const seitenfehler=[];pg.on('pageerror',e=>seitenfehler.push(String(e).slice(0,160)));

@@ -4,3 +4,5 @@ work/
 # Der Klartext des Wortschatzes gehoert nicht ins offene Repository.
 vocabulaire.json
 schluessel.txt
+prononciation.json
+__pycache__/

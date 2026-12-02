@@ -1090,6 +1090,9 @@ T.fr.stiftJetztJa="Cet appareil affiche les exercices au stylo.";
 T.de.stiftJetztNein="Dieses Gerät zeigt keine Stiftaufgaben.";
 T.en.stiftJetztNein="This device shows no pen exercises.";
 T.fr.stiftJetztNein="Cet appareil n’affiche pas d’exercices au stylo.";
+T.fr.laut_title="Français : prononciation";
+T.en.laut_title="French: pronunciation";
+T.de.laut_title="Französisch: Aussprache";
 T.de.frv_title="Französisch: Wortschatz";
 T.en.frv_title="French: vocabulary";
 T.fr.frv_title="Français : vocabulaire";
@@ -1969,7 +1972,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2014,7 +2017,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V137';
+const APPVER='V138';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2094,7 +2097,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -13780,6 +13783,114 @@ function ddvAnmelden(liste){
    Repository liegt offen, also liegt dort nur der Geheimtext; den
    Schluessel haelt der Vermittler und gibt ihn nach dem Kennwort der
    Familie heraus. Einmal je Geraet, danach steht er im Speicher. */
+/* ---------- Die Aussprache nach Lauten ----------
+   Die Erfassung des Lehrmittels haelt den Inhalt der Serien «Accent sur
+   la prononciation», nicht aber die angekreuzten Kaestchen. Wo der Verlag
+   seine Loesung im Text behalten hat, gilt sie; sonst leitet
+   tools/aussprache.py sie aus der Schreibweise ab, und was die Regel
+   nicht entscheidet, ist gar nicht erst gebaut. Die Woerter sind die
+   Zusammenstellung des Verlags und reisen darum verschluesselt, wie der
+   Wortschatz und mit demselben Schluessel. Gesprochen wird ueber den
+   Vermittler: Franzoesisch mit Emilie, Englisch mit der englischen
+   Stimme. Entscheid von Urs am 2.12.2026. */
+let LAUTE=[];
+/* Die Beschriftung der Kaestchen. Die Lautnamen bleiben in allen drei
+   Sprachen gleich; nur die Urteile werden uebersetzt. */
+const PLAB={
+ 'ja':['ja','yes','oui'],'nein':['nein','no','non'],
+ 'gesprochen':['gesprochen','pronounced','prononcée'],
+ 'stumm':['stumm','silent','muette'],
+ 'beide':['beide','both','les deux'],
+ 'français':['französisch','French','français'],
+ 'anglais':['englisch','English','anglais'],
+ 'g hart':['g hart','hard g','g dur'],'g weich':['g weich','soft g','g doux'],
+ 'c hart':['c hart','hard c','c dur'],'c weich':['c weich','soft c','c doux']};
+function plab(k){const x=PLAB[k];return x?x.join('|'):k+'|'+k+'|'+k;}
+/* Die Frage haengt an der Art der Aufgabe, nicht am Thema: die «Grande
+   finale» mischt Liaison, Nasal und Endung in einer Serie. */
+const LFRAGE={
+ 'ou-u':['Welcher Laut steckt darin?|Which sound is in it?|Quel son s’y trouve ?'],
+ 'ou-u-eu':['Welcher Laut steckt darin?|Which sound is in it?|Quel son s’y trouve ?'],
+ 'e-ai-e':['é oder è?|é or è?|é ou è ?'],
+ 'g-c':['Wie klingt der Buchstabe?|How does the letter sound?|Comment sonne la lettre ?'],
+ 'liaison':['Wird gebunden?|Is there a liaison?|Y a-t-il une liaison ?'],
+ 'nasal':['Steckt ein Nasal darin?|Is there a nasal in it?|Y a-t-il une nasale ?'],
+ 'endung':['Wird die Endung gesprochen?|Is the ending pronounced?|La terminaison est-elle prononcée ?'],
+ 'gleiche':['Französisch oder englisch gesprochen?|Pronounced in French or in English?|Prononcé en français ou en anglais ?']};
+async function pronEntschluesseln(schluesselB64){
+ const r=await fetch('prononciation.enc',{cache:'no-store'});
+ if(!r.ok)throw new Error('prononciation.enc: HTTP '+r.status);
+ const buf=new Uint8Array(await r.arrayBuffer());
+ if(buf.length<28)throw new Error('prononciation.enc ist zu kurz');
+ const roh=Uint8Array.from(atob(schluesselB64),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',roh,'AES-GCM',false,['decrypt']);
+ const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12));
+ return JSON.parse(new TextDecoder().decode(klar));}
+function pronAnmelden(d){
+ if(!d||!Array.isArray(d.themen)||!d.themen.length)return 0;
+ if(LAUTE.length)return 0;                /* zweimal anmelden doppelt die Themen */
+ LAUTE=d.themen;
+ for(const th of d.themen){
+  const items=th.items.filter(x=>x&&x.t&&x.k&&Array.isArray(x.o)&&x.o.length>1);
+  if(items.length<3)continue;
+  const nm='dis donc! '+th.jahr+' · '+th.titel;
+  const tp={id:th.id,y:th.jahr,a:2,fr:true,laut:true,terms:[],
+   n:[nm,nm,nm],
+   c:['Aussprache aus '+nm+'. '+items.length+' Aufgaben: hör zu und entscheide, welcher Laut gilt.',
+      'Pronunciation from '+nm+'. '+items.length+' tasks: listen and decide which sound applies.',
+      'Prononciation tirée de '+nm+'. '+items.length+' exercices : écoute et décide quel son s’applique.'],
+   g:(lv,o)=>{
+    const x=pick(items);
+    const spr=x.spr||'fr';
+    /* T3 muss hier selbst gerufen werden: choiceItem nimmt fertige Texte,
+       und itItem uebersetzt nur die Aufgaben aus der Datei. */
+    const frage=T3((LFRAGE[x.f]||LFRAGE['ou-u'])[0]);
+    const richtig=T3(plab(x.k));
+    const falsch=x.o.filter(k=>k!==x.k).map(k=>T3(plab(k)));
+    const it=choiceItem(frage,richtig,falsch,
+     {sound:x.t,soundPre:true,spr:spr,satz:x.t,
+      topic:th.id,difficulty:2});
+    /* Die Erklaerung nennt die Schreibweise, denn genau daran haengt
+       der Laut: «prononciation et orthographe». */
+    const lab=PLAB[x.k]||[x.k,x.k,x.k];
+    return steps(it,[T3('Hör zu und sprich es mit.|Listen and say it along.|Écoute et répète.'),
+      T3('«'+x.t+'» – '+lab[0]+'.|«'+x.t+'» – '+lab[1]+'.|« '+x.t+' » – '+lab[2]+'.')]);}};
+  FRTOPICS.push(tp);
+  LAUTIDS.push(th.id);}
+ /* Die virelangues sind Zungenbrecher und keine Auswahlfrage: Emilie
+    spricht vor, das Kind spricht nach. Bewertet wird das Nachsprechen
+    mit derselben Pruefung wie beim Wortschatz. */
+ const zungen=(d.virelangues||[]).filter(z=>typeof z==='string'&&z.length>8);
+ if(zungen.length>=3){
+  const nm='dis donc! · vire-langues';
+  const tp={id:'dd-virelangues',y:7,a:2,fr:true,laut:true,terms:[],
+   n:[nm,nm,nm],
+   c:['Zungenbrecher aus den Serien «Accent sur: vire-langues». '+zungen.length
+      +' Stück: hör zu und sprich nach, laut und nicht zu schnell.',
+      'Tongue twisters from the «Accent sur: vire-langues» series. '+zungen.length
+      +' of them: listen and repeat, aloud and not too fast.',
+      'Vire-langues des séries « Accent sur : vire-langues ». '+zungen.length
+      +' : écoute et répète, à voix haute et sans te presser.'],
+   g:(lv,o)=>{
+    const z=pick(zungen);
+    const it={type:'speak',mode:'repeat',rounds:1,fr:true,difficulty:3,
+     prompt:T3('Hör zu und sprich nach:|Listen and repeat:|Écoute et répète :')+'\n'+z,
+     answer:z,accept:[z],sound:z,autoSound:true,soundPre:true,
+     topic:'dd-virelangues'};
+    return steps(it,[T3('Langsam anfangen, dann schneller.|Start slowly, then speed up.|Commence lentement, puis accélère.'),z]);}};
+  FRTOPICS.push(tp);LAUTIDS.push(tp.id);}
+ /* Das Spiel haelt seine Themenliste als Abschrift, wie beim Wortschatz. */
+ if(typeof LAUT_GAME!=='undefined')LAUT_GAME.gen.topics=LAUTIDS.slice();
+ if(typeof FRV_GAME!=='undefined')FRV_GAME.gen.topics=FRTOPICS.map(x=>x.id);
+ return LAUTIDS.length;}
+const LAUT_GAME={id:'fr-laute',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:[]}};
+Object.defineProperty(LAUT_GAME,'title',{get:()=>t('laut_title'),enumerable:true});
+const LAUTIDS=[];
+async function ddvUndLaute(sch){
+ const n=ddvAnmelden(await wortschatzEntschluesseln(sch));
+ try{pronAnmelden(await pronEntschluesseln(sch));}
+ catch(e){console.warn('prononciation.enc nicht gelesen',e);}
+ return n;}
 async function wortschatzEntschluesseln(schluesselB64){
  const r=await fetch('vocabulaire.enc',{cache:'no-store'});
  if(!r.ok)throw new Error('vocabulaire.enc: HTTP '+r.status);
@@ -13797,8 +13908,7 @@ async function wortschatzFreischalten(wort){
   headers:{'content-type':'application/json'},body:JSON.stringify({wort:String(wort||'')})});
  const d=await r.json().catch(()=>({}));
  if(!r.ok||!d.schluessel)throw new Error(d.error||('HTTP '+r.status));
- const liste=await wortschatzEntschluesseln(d.schluessel);
- const n=ddvAnmelden(liste);
+ const n=await ddvUndLaute(d.schluessel);
  await IDB.set('kv','wortschatzSchluessel',d.schluessel);
  await schluesselInAblage(d.schluessel);
  return n;}
@@ -13820,7 +13930,7 @@ async function wortschatzAusAblage(){
   const d=await S.store.read('schluessel.json');
   const sch=d&&d.schluessel;
   if(!sch)return 0;
-  const n=ddvAnmelden(await wortschatzEntschluesseln(sch));
+  const n=await ddvUndLaute(sch);
   await IDB.set('kv','wortschatzSchluessel',sch);
   return n;
  }catch(e){return 0;}}
@@ -13829,7 +13939,7 @@ async function wortschatzAusSpeicher(){
  try{
   const sch=await IDB.get('kv','wortschatzSchluessel');
   if(!sch)return 0;
-  return ddvAnmelden(await wortschatzEntschluesseln(sch));
+  return await ddvUndLaute(sch);
  }catch(e){return 0;}}
 
 const FRV_GAME={id:'fr-vocab',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:FRTOPICS.map(x=>x.id)}};

@@ -29,10 +29,20 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  const encPfad=path.join(W,'vocabulaire.enc'), schlPfad=path.join(W,'schluessel.txt');
  const habeBeides=fs.existsSync(encPfad)&&fs.existsSync(schlPfad);
  if(habeBeides)fs.copyFileSync(encPfad,path.join(D,'vocabulaire.enc'));
+ /* Seit V138 holt die App auch prononciation.enc. Fehlt die Datei, bleibt
+    das ohne Folgen fuer diesen Test, aber sie gehoert mitkopiert. */
+ const lautPfad=path.join(W,'prononciation.enc');
+ if(fs.existsSync(lautPfad))fs.copyFileSync(lautPfad,path.join(D,'prononciation.enc'));
 
- const srv=http.createServer((q,r)=>{try{
-  const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
-  r.writeHead(200);r.end(fs.readFileSync(f));}catch(e){r.writeHead(404);r.end();}}).listen(0);
+ /* Erst lesen, dann den Kopf schreiben: umgekehrt stand der Kopf schon,
+    wenn eine Datei fehlte, und der zweite writeHead riss den Lauf ab. */
+ const srv=http.createServer((q,r)=>{
+  let inhalt=null;
+  try{
+   const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
+   inhalt=fs.readFileSync(f);
+  }catch(e){ r.writeHead(404); return r.end(); }
+  r.writeHead(200); r.end(inhalt);}).listen(0);
  const b=await chromium.launch();
  const pg=await b.newPage({viewport:{width:390,height:844}});
  const seitenfehler=[];pg.on('pageerror',e=>seitenfehler.push(String(e).slice(0,160)));
