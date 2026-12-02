@@ -25,6 +25,18 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  const enc=fs.readFileSync(path.join(W,'prononciation.enc'));
  pruef('Der Geheimtext traegt Nonce und Siegel',enc.length>28,enc.length+' Bytes');
  /* Kein Wort des Lehrmittels steht im offenen Baum. */
+ const KLARTEXT=path.join(W,'prononciation.json');
+ const ausgeben=()=>{let schlecht=0;
+  for(const [s,n,x] of aus){if(s==='FAIL')schlecht++;console.log(s+' '+n+(x?'  — '+x:''));}
+  console.log(schlecht?('FAIL '+schlecht+' von '+aus.length):('OK alle '+aus.length));
+  return schlecht;};
+ /* Der Klartext des Lehrmittels liegt nicht im offenen Repository. Ohne
+    ihn laeuft dieser Teil nicht, und der Lauf auf GitHub soll daran
+    nicht scheitern. Geprueft wird dort, was im Baum liegt. */
+ if(!fs.existsSync(KLARTEXT)){
+  const schlecht=ausgeben();
+  console.log('uebersprungen: '+path.basename(KLARTEXT)+' liegt nicht vor');
+  process.exit(schlecht?1:0);}
  const klar=JSON.parse(fs.readFileSync(path.join(W,'prononciation.json'),'utf8'));
  const proben=klar.themen.slice(0,3).flatMap(t=>t.items.slice(0,2).map(i=>i.t));
  pruef('Kein Aufgabentext steht im Klartext in der App',

@@ -20,6 +20,18 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Der Generator kennt die Stufen',/const vorrat=lv=>/.test(roh));
  pruef('Die Aussprache kennt die Stufen',/stufeVon:\(it\)=>/.test(roh));
 
+ const KLARTEXT=path.join(W,'sprachstarken.json');
+ const ausgeben=()=>{let schlecht=0;
+  for(const [s,n,x] of aus){if(s==='FAIL')schlecht++;console.log(s+' '+n+(x?'  — '+x:''));}
+  console.log(schlecht?('FAIL '+schlecht+' von '+aus.length):('OK alle '+aus.length));
+  return schlecht;};
+ /* Der Klartext des Lehrmittels liegt nicht im offenen Repository. Ohne
+    ihn laeuft dieser Teil nicht, und der Lauf auf GitHub soll daran
+    nicht scheitern. Geprueft wird dort, was im Baum liegt. */
+ if(!fs.existsSync(KLARTEXT)){
+  const schlecht=ausgeben();
+  console.log('uebersprungen: '+path.basename(KLARTEXT)+' liegt nicht vor');
+  process.exit(schlecht?1:0);}
  const daten=JSON.parse(fs.readFileSync(path.join(W,'sprachstarken.json'),'utf8'));
  pruef('Jede Aufgabe trägt eine Stufe',
   daten.items.every(x=>x.d===1||x.d===2||x.d===3),

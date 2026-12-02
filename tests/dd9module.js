@@ -18,7 +18,14 @@ fs.mkdirSync(D,{recursive:true});
 for(const f of ['index.html','vocabulaire.enc'])
  fs.copyFileSync(path.join(__dirname,'..',f),path.join(D,f==='index.html'?'app.html':f));
 const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
-const SCHLUESSEL=fs.readFileSync(path.join(__dirname,'..','schluessel.txt'),'utf8').trim();
+/* Der Schluessel liegt nicht im offenen Repository. Ohne ihn laesst sich
+   der Wortschatz nicht entsperren, und dieser Lauf hat nichts zu pruefen.
+   Auf GitHub wird die Datei darum uebersprungen statt abgebrochen. */
+const SCHLUESSELDATEI=path.join(__dirname,'..','schluessel.txt');
+if(!fs.existsSync(SCHLUESSELDATEI)){
+ console.log('uebersprungen: schluessel.txt liegt nicht vor');
+ process.exit(0);}
+const SCHLUESSEL=fs.readFileSync(SCHLUESSELDATEI,'utf8').trim();
 
 (async()=>{
  const srv=http.createServer((q,r)=>{try{r.writeHead(200);

@@ -1,0 +1,67 @@
+<svg id="bild-pumpspeicher" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="pumpspeicher-t">
+<title id="pumpspeicher-t">Aufbau und Betrieb eines Pumpspeicherkraftwerks</title>
+<style>
+ #bild-pumpspeicher .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-pumpspeicher .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-pumpspeicher .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-pumpspeicher .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-pumpspeicher .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+</style>
+<defs>
+ <marker id="pumpspeicher-ab" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+  <path d="M0 0 L13 5.5 L0 11z" fill="#3D6A9A"/></marker>
+ <marker id="pumpspeicher-auf" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+  <path d="M0 0 L13 5.5 L0 11z" fill="#D99A3C"/></marker>
+</defs>
+<rect width="960" height="480" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Das Pumpspeicherkraftwerk</text>
+
+<!-- Berg und Seen -->
+<path d="M40 372 L280 130 L620 372z" fill="#E4E8DC" stroke="#8A6A4A" stroke-width="2.5"/>
+<path d="M40 372h880" stroke="#8A6A4A" stroke-width="3" fill="none"/>
+<path d="M40 372h880v40H40z" fill="#D8DCCE" stroke="none"/>
+<path d="M40 372h880" stroke="#8A6A4A" stroke-width="3" fill="none"/>
+
+<path d="M248 164h78v26h-78z" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+<path d="M324 160v32" stroke="#0A2D56" stroke-width="5"/>
+<path class="l" d="M244 174 L150 192"/>
+<text class="b" x="144" y="197" style="text-anchor:end">oberer Speichersee</text>
+<path class="l" d="M330 176 L372 150"/>
+<text class="b" x="378" y="155">Staumauer</text>
+
+<path d="M660 374h222v30H660z" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="b" x="770" y="426" style="text-anchor:middle">unterer Speichersee</text>
+
+<path d="M306 192 L578 306" stroke="#C8D3DE" stroke-width="16" stroke-linecap="round"/>
+<path d="M306 192 L578 306" stroke="#0A2D56" stroke-width="2" fill="none"/>
+<text class="b" x="368" y="246" transform="rotate(23 368 246)">Druckrohr</text>
+
+<rect x="562" y="300" width="98" height="62" rx="6" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+<circle cx="588" cy="331" r="13" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
+<circle cx="632" cy="331" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+<path class="l" d="M562 318 L470 300"/>
+<text class="b" x="464" y="305" style="text-anchor:end">Kraftwerk mit</text>
+<text class="b" x="464" y="322" style="text-anchor:end">Turbine und Pumpe</text>
+
+<path d="M436 246 L486 267" stroke="#3D6A9A" stroke-width="6" fill="none"
+      marker-end="url(#pumpspeicher-ab)"/>
+<path d="M418 214 L368 193" stroke="#D99A3C" stroke-width="6" fill="none"
+      marker-end="url(#pumpspeicher-auf)"/>
+
+<!-- Legende rechts -->
+<rect x="596" y="64" width="348" height="102" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<rect x="614" y="84" width="18" height="10" fill="#3D6A9A"/>
+<text class="b" x="640" y="94">Turbinenbetrieb</text>
+<text class="s" x="614" y="114">Bei hohem Bedarf fliesst Wasser nach unten.</text>
+<text class="s" x="614" y="132">Die Turbine treibt den Generator an.</text>
+<text class="s" x="614" y="148">So entsteht Strom.</text>
+
+<rect x="596" y="180" width="348" height="88" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<rect x="614" y="200" width="18" height="10" fill="#D99A3C"/>
+<text class="b" x="640" y="210">Pumpbetrieb</text>
+<text class="s" x="614" y="230">Bei Überschuss wird Wasser nach oben gepumpt.</text>
+<text class="s" x="614" y="248">Die Energie steckt wieder in der Lage des Wassers.</text>
+
+<text class="s" x="40" y="446">Der Höhenunterschied zwischen den beiden Seen soll möglichst gross sein. Darum stehen solche Werke im Gebirge.</text>
+<text class="s" x="40" y="464">Das Kraftwerk Oberhasli beim Grimselpass ist eines der bekanntesten der Schweiz.</text>
+</svg>

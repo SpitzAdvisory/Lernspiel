@@ -29,6 +29,18 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Der Klartext steht nicht im Repositorium',
   fs.readFileSync(path.join(W,'.gitignore'),'utf8').includes('sprachstarken.json'));
 
+ const KLARTEXT=path.join(W,'sprachstarken.json');
+ const ausgeben=()=>{let schlecht=0;
+  for(const [s,n,x] of aus){if(s==='FAIL')schlecht++;console.log(s+' '+n+(x?'  — '+x:''));}
+  console.log(schlecht?('FAIL '+schlecht+' von '+aus.length):('OK alle '+aus.length));
+  return schlecht;};
+ /* Der Klartext des Lehrmittels liegt nicht im offenen Repository. Ohne
+    ihn laeuft dieser Teil nicht, und der Lauf auf GitHub soll daran
+    nicht scheitern. Geprueft wird dort, was im Baum liegt. */
+ if(!fs.existsSync(KLARTEXT)){
+  const schlecht=ausgeben();
+  console.log('uebersprungen: '+path.basename(KLARTEXT)+' liegt nicht vor');
+  process.exit(schlecht?1:0);}
  const daten=JSON.parse(fs.readFileSync(path.join(W,'sprachstarken.json'),'utf8'));
  pruef('Der Datensatz trägt Merkkästen aus vier Bänden',(daten.merk||[]).length>=43,(daten.merk||[]).length);
  pruef('Die Zuordnung in Band 6 ist als eigene gekennzeichnet',

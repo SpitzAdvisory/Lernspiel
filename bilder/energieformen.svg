@@ -1,0 +1,82 @@
+<svg id="bild-energieformen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="energieformen-t">
+<title id="energieformen-t">Die Energieformen mit je einem Beispiel</title>
+<style>
+ #bild-energieformen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-energieformen .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-energieformen .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-energieformen .t{fill:#F2F6FA;stroke:#C8D3DE;stroke-width:2}
+</style>
+<rect width="880" height="400" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Energieformen</text>
+
+<!-- Bewegungsenergie -->
+<rect class="t" x="40" y="56" width="256" height="140" rx="10"/>
+<g transform="translate(100,126)">
+ <circle cx="0" cy="-24" r="11" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M0 -13v26 M-14 -4h28 M0 13l-11 20 M0 13l11 20" stroke="#0A2D56" stroke-width="4"
+       fill="none" stroke-linecap="round"/>
+ <path d="M26 -30c14 6 22 16 24 28" stroke="#D99A3C" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<text class="m" x="208" y="112">Bewegungsenergie</text>
+<text class="s" x="208" y="132">steckt in allem, was sich bewegt</text>
+<text class="s" x="208" y="150">Beispiel: der Anlauf beim Hochsprung</text>
+
+<!-- Lageenergie -->
+<rect class="t" x="312" y="56" width="256" height="140" rx="10"/>
+<g transform="translate(368,126)">
+ <path d="M-30 36h60" stroke="#8A6A4A" stroke-width="5"/>
+ <path d="M-22 36v-44h44v44" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
+ <circle cx="0" cy="-26" r="13" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M40 -26v50" stroke="#D99A3C" stroke-width="4" fill="none"/>
+</g>
+<text class="m" x="476" y="112">Lageenergie</text>
+<text class="s" x="476" y="132">steckt in der Höhe über dem Boden</text>
+<text class="s" x="476" y="150">Beispiel: Wasser im Speichersee</text>
+
+<!-- elektrische Energie -->
+<rect class="t" x="584" y="56" width="256" height="140" rx="10"/>
+<g transform="translate(640,126)">
+ <rect x="-22" y="-28" width="44" height="56" rx="5" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <rect x="-8" y="-36" width="16" height="8" fill="#0A2D56"/>
+ <path d="M-6 -12l10-14-2 12 8-2-12 18 2-12z" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="m" x="748" y="112">Elektrische Energie</text>
+<text class="s" x="748" y="132">treibt Geräte an</text>
+<text class="s" x="748" y="150">Beispiel: Batterie und Steckdose</text>
+
+<!-- chemische Energie -->
+<rect class="t" x="40" y="212" width="256" height="140" rx="10"/>
+<g transform="translate(100,282)">
+ <path d="M0 34v-52" stroke="#8A8F98" stroke-width="5"/>
+ <path d="M0 -18c-10-10-4-22 0-30 6 10 14 16 10 28-2 6-6 8-10 2z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M-18 -4l-8-8 M18 -4l8-8 M-14 10l-10 4 M14 10l10 4" stroke="#D99A3C" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text class="m" x="208" y="268">Chemische Energie</text>
+<text class="s" x="208" y="288">steckt in Stoffen und wird beim</text>
+<text class="s" x="208" y="306">Reagieren frei, etwa in der Wunderkerze</text>
+
+<!-- thermische Energie -->
+<rect class="t" x="312" y="212" width="256" height="140" rx="10"/>
+<g transform="translate(368,282)">
+ <path d="M-26 -4h52v24a26 26 0 0 1-52 0z" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-26 -4h52" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-12 -16c6-8-6-14 0-22 M6 -16c6-8-6-14 0-22" stroke="#C46060" stroke-width="3"
+       fill="none" stroke-linecap="round"/>
+</g>
+<text class="m" x="476" y="268">Thermische Energie</text>
+<text class="s" x="476" y="288">steckt in der Wärme eines Stoffes</text>
+<text class="s" x="476" y="306">Beispiel: Wasser auf dem Herd</text>
+
+<!-- Lichtenergie -->
+<rect class="t" x="584" y="212" width="256" height="140" rx="10"/>
+<g transform="translate(640,282)">
+ <circle cx="0" cy="0" r="20" fill="#D99A3C" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M0 -30v-10 M0 30v10 M-30 0h-10 M30 0h10 M-22 -22l-7-7 M22 22l7 7 M-22 22l-7 7 M22 -22l7-7"
+       stroke="#D99A3C" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<text class="m" x="748" y="268">Lichtenergie</text>
+<text class="s" x="748" y="288">kommt als Strahlung an</text>
+<text class="s" x="748" y="306">Beispiel: das Licht der Sonne</text>
+
+<text class="s" x="440" y="386">Energie lässt sich von einer Form in eine andere umwandeln. Verschwinden kann sie nicht.</text>
+</svg>
