@@ -18,7 +18,17 @@ def lies(pfad):
 
 def jahr_von(titel):
     m = re.search(r'Die Sprachstarken\s*(\d)', titel)
-    return int(m.group(1)) if m else 7
+    if m:
+        return int(m.group(1))
+    # Open World 1 ist das erste Englischjahr der Oberstufe, also Jahr 7.
+    m = re.search(r'Open World\s*(\d)', titel)
+    if m:
+        return 6 + int(m.group(1))
+    return 7
+
+
+def werk_von(titel):
+    return 'ow' if 'Open World' in titel else 'ds'
 
 
 def kopf(block):
@@ -30,7 +40,8 @@ def kopf(block):
     # Die Sprachstarken 6 › Verben › …». Beide Nennungen fallen weg.
     t = titel
     while True:
-        neu_t = re.sub(r'^Die Sprachstarken\s*\d*\s*›?\s*', '', t)
+        neu_t = re.sub(r'^(?:Die Sprachstarken|Open World)\s*\d*'
+                       r'(?::\s*Coursebook)?\s*›?\s*', '', t)
         if neu_t == t:
             break
         t = neu_t
@@ -39,7 +50,7 @@ def kopf(block):
         bereich, name = [x.strip() for x in t.split('›', 1)]
     else:
         bereich, name = t, t
-    return datei, bereich, name, jahr_von(titel)
+    return datei, bereich, name, jahr_von(titel), titel
 
 # ---------- Merkkaesten ----------
 
@@ -128,7 +139,7 @@ def form_von(loes):
 def parse(pfad):
     merk, ueb = [], []
     for b in lies(pfad):
-        datei, bereich, name, jahr = kopf(b)
+        datei, bereich, name, jahr, titel = kopf(b)
         if 'Merkkästen' in bereich or 'Merkkästen' in name:
             merk = merkkaesten(b)
             continue
@@ -139,7 +150,8 @@ def parse(pfad):
                           'form': form_von(a['loes']), 'loes': a['loes']})
         if liste:
             ueb.append({'datei': datei, 'bereich': bereich, 'titel': name,
-                        'jahr': jahr, 'aufgaben': liste})
+                        'jahr': jahr, 'werk': werk_von(titel),
+                        'aufgaben': liste})
     return {'merk': merk, 'uebungen': ueb}
 
 if __name__ == '__main__':
@@ -340,6 +352,11 @@ def kopf_erweitern(text, kopf):
             break
     return kopf
 
+def ohne_marke(x):
+    """Die Erfassung haengt an die letzte Schreibweise eine interne Marke
+       «::InfoElement3». Sie gehoert nicht zur Antwort."""
+    return re.sub(r'::\s*InfoElement\d*\s*$', '', str(x)).strip()
+
 def bau_items(d):
     """Aus den geparsten Aufgaben die Spielaufgaben bauen.
 
@@ -348,8 +365,8 @@ def bau_items(d):
     items, weg = [], []
 
     def dazu(u, k, p, a, o=None, akz=None, h=None):
-        it = {'j': u.get('jahr', 7), 'b': u['bereich'], 't': u['titel'],
-              'k': k, 'p': p, 'a': a}
+        it = {'w': u.get('werk', 'ds'), 'j': u.get('jahr', 7),
+              'b': u['bereich'], 't': u['titel'], 'k': k, 'p': p, 'a': a}
         if o:
             it['o'] = o
         if akz:
@@ -405,8 +422,8 @@ def bau_items(d):
                         dazu(u, 'w', frage, woert[n], falsch, None, anw)
                     continue
                 for n, w in sorted(teile.items()):
-                    richtig = w[0]
-                    if not richtig:
+                    richtig = ohne_marke(w[0])
+                    if not richtig and not GAP_OPT.search(text):
                         weg.append((u['titel'], n, 'leere Lücke'))
                         continue
                     satz = lesbar(fuelle(zeile_der_luecke(text, n), teile, offen=n))
@@ -416,8 +433,17 @@ def bau_items(d):
                     if not brauchbar(satz):
                         weg.append((u['titel'], n, 'Text aus Tabelle zerfallen'))
                         continue
-                    if mitopt:
-                        opts = optionen_der_luecke(text, n)
+                    # Die Entscheidung faellt je Luecke: in einem Text koennen
+                    # Lueckentypen gemischt sein.
+                    opts = [ohne_marke(x) for x in optionen_der_luecke(text, n)]
+                    if opts:
+                        # Open World schreibt in die Klammer nicht Alternativen,
+                        # sondern die zugelassenen Schreibweisen einer einzigen
+                        # Antwort; die Loesungszeile bleibt dann «?». Daraus
+                        # wird eine Tippaufgabe mit allen Schreibweisen.
+                        if richtig in ('?', '') and len(opts) > 1:
+                            dazu(u, 'e', satz, opts[-1], None, opts, anw)
+                            continue
                         if len(opts) > 1 and richtig in opts:
                             dazu(u, 'w', satz, richtig,
                                  [x for x in opts if x != richtig], None, anw)
@@ -542,25 +568,32 @@ def bau_items(d):
 
 
 def schreibe(rohdateien=('ds6_roh.txt', 'ds7_roh.txt', 'ds8_roh.txt',
-                         'ds9_roh.txt'),
+                         'ds9_roh.txt', 'ow1_roh.txt'),
              ziel='sprachstarken.json'):
     merk, items, weg = [], [], []
     for pfad in rohdateien:
         if not os.path.exists(pfad):
             continue
-        jahr = int(re.search(r'ds(\d)', pfad).group(1))
+        jahr = int(re.search(r'(?:ds|ow)(\d)', pfad).group(1))
+        if 'ow' in os.path.basename(pfad):
+            jahr += 6
         d = parse(pfad)
-        if jahr == 6:
+        werk = 'ow' if 'ow' in os.path.basename(pfad) else 'ds'
+        if werk == 'ds' and jahr == 6:
             # Band 6 liefert seine Kaesten ohne Bereichsueberschrift.
             eigene, _ = ds6_merkkaesten(pfad)
+            for e in eigene:
+                e['w'] = 'ds'
             merk.extend(eigene)
         else:
             for m in d['merk']:
-                merk.append({'j': jahr, 'bereich': m['bereich'],
+                merk.append({'w': werk, 'j': jahr, 'bereich': m['bereich'],
                              'text': m['text']})
         it, w = bau_items(d)
         items.extend(it)
         weg.extend([(jahr,) + x for x in w])
+    for it in items:
+        it['d'] = stufe_von(it)
     aus = {'merk': merk, 'items': items}
     io.open(ziel, 'w', encoding='utf-8').write(
         json.dumps(aus, ensure_ascii=False, separators=(',', ':')))
@@ -739,3 +772,34 @@ def repariere(s, lex=None):
         t = trenne_wort(w, lex)
         out.append(t if t else w)
     return ' '.join(out)
+
+
+# ---------- Schwierigkeit je Aufgabe ----------
+# Das Spiel kennt drei Stufen: Leicht, Mittel, Schwer. Ohne Angabe zieht der
+# Generator blind aus dem ganzen Vorrat, und ein Kind auf «Leicht» bekommt
+# die schwersten Aufgaben des Bandes. Gewichtet wird darum, was eine Aufgabe
+# wirklich schwer macht: die Laenge des Satzes, die Zahl der Moeglichkeiten
+# und die Frage, ob getippt oder gewaehlt wird.
+
+def stufe_von(it):
+    p = it.get('p', '')
+    satz = p.split('\n')[0]
+    lang = len(satz)
+    punkte = 0
+    if lang > 90:
+        punkte += 1
+    if lang > 160:
+        punkte += 1
+    if it.get('k') == 'e':
+        punkte += 1                      # tippen ist schwerer als waehlen
+        if len(str(it.get('a', '')).split()) > 1:
+            punkte += 1
+    else:
+        n = len(it.get('o') or [])
+        if n >= 3:
+            punkte += 1
+        if n <= 1:
+            punkte -= 1
+    if p.count('\n') >= 1:
+        punkte += 1                      # Aufgabe mit Satz und Zusatzfrage
+    return 1 if punkte <= 1 else (3 if punkte >= 4 else 2)

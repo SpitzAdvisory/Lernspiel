@@ -2029,7 +2029,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V142';
+const APPVER='V144';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -13858,8 +13858,13 @@ function pronAnmelden(d){
    c:['Aussprache aus '+nm+'. '+items.length+' Aufgaben: hör zu und entscheide, welcher Laut gilt.',
       'Pronunciation from '+nm+'. '+items.length+' tasks: listen and decide which sound applies.',
       'Prononciation tirée de '+nm+'. '+items.length+' exercices : écoute et décide quel son s’applique.'],
+   /* Auch hier entscheidet die Stufe: zwei Moeglichkeiten und ein kurzes
+      Wort sind leicht, drei Moeglichkeiten und ein ganzer Ausdruck nicht. */
+   stufeVon:(it)=>((it.o||[]).length>2?1:0)+(String(it.t||'').length>14?1:0)+1,
    g:(lv,o)=>{
-    const x=pick(items);
+    const n=Math.min(3,Math.max(1,lv|0||2));
+    const nah=items.filter(it=>Math.abs(tp.stufeVon(it)-n)<=0);
+    const x=pick(nah.length>=3?nah:items);
     const spr=x.spr||'fr';
     /* T3 muss hier selbst gerufen werden: choiceItem nimmt fertige Texte,
        und itItem uebersetzt nur die Aufgaben aus der Datei. */
@@ -13944,29 +13949,43 @@ async function ds7Entschluesseln(schluesselB64){
  const k=await crypto.subtle.importKey('raw',roh,'AES-GCM',false,['decrypt']);
  const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12));
  return JSON.parse(new TextDecoder().decode(klar));}
-function ds7Id(j,b){return 'ds'+j+'-'+b.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe')
+function dsKennung(w,j,b){return (w==='ow'?'ow':'ds')+j+'-'+b.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe')
  .replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function ds7Anmelden(d){
  if(!d||!Array.isArray(d.items)||!d.items.length)return 0;
  if(DS7T.length)return 0;                /* zweimal anmelden doppelt die Themen */
  const merk={};
- for(const m of (d.merk||[]))if(m&&m.bereich)merk[(m.j||7)+'|'+m.bereich]=m.text;
+ for(const m of (d.merk||[]))if(m&&m.bereich)
+  merk[(m.w||'ds')+'|'+(m.j||7)+'|'+m.bereich]=m.text;
  const nach={};
  for(const it of d.items){
   if(!it||!it.b||!it.p||!it.a)continue;
-  const k=(it.j||7)+'|'+it.b;
+  const k=(it.w||'ds')+'|'+(it.j||7)+'|'+it.b;
   (nach[k]=nach[k]||[]).push(it);}
  for(const k of Object.keys(nach)){
   const items=nach[k];
   if(items.length<3)continue;
-  const j=parseInt(k.split('|')[0],10),b=k.slice(k.indexOf('|')+1);
-  const nm='Die Sprachstarken '+j+' · '+b;
-  const theorie=merk[k]||DS7_EIGEN[b]||'';
+  const st=k.split('|'),werk=st[0],j=parseInt(st[1],10),b=st.slice(2).join('|');
+  const buch=werk==='ow'?('Open World '+(j-6)):('Die Sprachstarken '+j);
+  const nm=buch+' · '+b;
+  const theorie=merk[k]||(werk==='ds'?DS7_EIGEN[b]:'')||'';
   const kopf=theorie?theorie+'\n\n':'';
-  const c=kopf+items.length+' Aufgaben aus «Die Sprachstarken '+j+'».';
-  const tp={id:ds7Id(j,b),y:j,a:2,de:true,terms:[],n:[nm,nm,nm],c:[c,c,c],
+  const c=kopf+items.length+' Aufgaben aus «'+buch+'».';
+  /* Nach Stufe sortiert: «Leicht» soll leichte Aufgaben ziehen und nicht
+     die schwersten des Bandes. Fehlt eine Stufe im Thema, wird die
+     naechstgelegene genommen. */
+  const nachStufe={1:[],2:[],3:[]};
+  for(const it of items)nachStufe[it.d||2].push(it);
+  const vorrat=lv=>{
+   const n=Math.min(3,Math.max(1,lv|0||2));
+   for(const k of [n,n-1,n+1,n-2,n+2])
+    if(nachStufe[k]&&nachStufe[k].length)return nachStufe[k];
+   return items;};
+  const tp={id:dsKennung(werk,j,b),y:j,a:2,de:werk==='ds',en:werk==='ow',
+   terms:[],n:[nm,nm,nm],c:[c,c,c],
+   stufen:{1:nachStufe[1].length,2:nachStufe[2].length,3:nachStufe[3].length},
    g:(lv,o)=>{
-    const x=pick(items);
+    const x=pick(vorrat(lv));
     /* Der Aufgabentext des Verlags ist deutsch und bleibt unuebersetzt;
        nur der Rahmen spricht die Sprache der Oberflaeche. */
     let it;
@@ -13979,10 +13998,14 @@ function ds7Anmelden(d){
     it.topic=tp.id;it.difficulty=2;
     const hinweis=x.h||T3('Lies den Satz zuerst ganz.|Read the whole sentence first.|Lis d’abord la phrase en entier.');
     return steps(it,[hinweis,x.a]);}};
-  DS7T.push(tp);}
+  if(werk==='ow'){OWT.push(tp);OW_NEU.push(tp.id);}else DS7T.push(tp);}
  for(const g of DS_SPIELE)
   g.gen.topics=DS7T.filter(tp=>tp.y===g.jahr).map(tp=>tp.id);
- return DS7T.length;}
+ /* Open World hat schon ein Spiel; die Units kommen dazu. */
+ if(OW_NEU.length&&typeof OW_GAME!=='undefined')
+  OW_GAME.gen.topics=OWT.map(tp=>tp.id);
+ return DS7T.length+OW_NEU.length;}
+const OW_NEU=[];
 function dsSpiel(j){
  const g={id:'ds'+j+'-deutsch',builtin:true,subject:'lang',kind:'lang',
           jahr:j,items:[],gen:{topics:[]}};

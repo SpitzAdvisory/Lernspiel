@@ -37,7 +37,10 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Alle vier Bände sind vertreten',
   [6,7,8,9].every(j=>daten.items.some(x=>x.j===j)),
   [6,7,8,9].map(j=>j+':'+daten.items.filter(x=>x.j===j).length).join(' '));
- pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>7000,(daten.items||[]).length);
+ pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>7500,(daten.items||[]).length);
+ pruef('Open World 1 ist mit seinen Units dabei',
+  daten.items.filter(x=>x.w==='ow').length>500,
+  daten.items.filter(x=>x.w==='ow').length);
 
  /* Kein Aufgabentext darf im Klartext in der App stehen. */
  const stichproben=daten.items.slice(0,400).map(x=>String(x.p).split('\n')[0])
@@ -81,16 +84,18 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   return {n,zweimal,anzahl:DS7T.length,ids:DS7T.map(x=>x.id),
    imSpiel:DS_SPIELE.reduce((a,g)=>a+(g.gen.topics||[]).length,0),
    jeSpiel:DS_SPIELE.map(g=>g.jahr+':'+(g.gen.topics||[]).length).join(' '),
+   ow:OW_NEU.length,
    jahre:DS7T.map(tp=>tp.y).filter((v,i,a)=>a.indexOf(v)===i).sort(),
    findet:DS7T.every(tp=>mtopic(tp.id)===tp),
    ohneTheorie,kaputt:kaputt.slice(0,5),kaputtN:kaputt.length,leer,auswahl,eingabe,
    titelDe:(()=>{const alt=S.lang;S.lang='de';const x=DS9_GAME.title;S.lang=alt;return x;})()};},daten);
 
- pruef('Zweiundvierzig Bereiche werden angemeldet',r.n===42,r.n);
+ pruef('Neunundvierzig Bereiche werden angemeldet',r.n===49,r.n);
  pruef('Ein zweiter Aufruf doppelt nichts',r.zweimal===0&&r.anzahl===42,r.zweimal+' / '+r.anzahl);
  pruef('Jedes Spiel führt nur seinen Band',r.jeSpiel==='6:11 7:13 8:11 9:7',r.jeSpiel);
  pruef('Die Jahrgänge sind 6 bis 9',r.jahre.join(',')==='6,7,8,9',r.jahre.join(','));
  pruef('Die Spiele kennen alle Themen',r.imSpiel===42,r.imSpiel);
+ pruef('Open World bekommt seine sieben Units',r.ow===7,r.ow);
  pruef('mtopic findet jedes Thema',r.findet===true);
  pruef('Jedes Thema mit erfasstem Merkkasten trägt seine Theorie',
   r.ohneTheorie.length===0,r.ohneTheorie.join(', '));
