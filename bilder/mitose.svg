@@ -1,0 +1,90 @@
+<svg id="bild-mitose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-labelledby="mitose-t">
+<title id="mitose-t">Mitose: aus einer Koerperzelle werden zwei gleiche Zellen</title>
+<style>
+ #bild-mitose .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-mitose .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mitose .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-mitose .z{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5}
+ #bild-mitose .kern{fill:none;stroke:#0A2D56;stroke-width:2;stroke-dasharray:5 4}
+ #bild-mitose .f{stroke:#C8D3DE;stroke-width:1.6;fill:none}
+ #bild-mitose .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#mitose-sp)}
+</style>
+<defs>
+ <marker id="mitose-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="mitose-dc">
+  <path d="M-7 -20c5 7 5 13 0 20 -5 7-5 13 0 20" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M7 -20c-5 7-5 13 0 20 5 7 5 13 0 20" stroke-width="7" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="mitose-ec">
+  <path d="M0 -18c5 6 5 12 0 18 -5 6-5 12 0 18" stroke-width="7" fill="none" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="860" height="400" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Mitose: aus einer Zelle werden zwei gleiche Zellen</text>
+
+<!-- 1 Interphase -->
+<g transform="translate(96,150)">
+ <circle class="z" cx="0" cy="0" r="58"/>
+ <circle class="kern" cx="0" cy="0" r="38"/>
+ <g stroke="#3D6A9A" transform="translate(-16,-10) scale(0.8)"><use href="#mitose-dc"/></g>
+ <g stroke="#3D6A9A" transform="translate(14,-12) scale(0.8)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(-14,18) scale(0.8)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(16,16) scale(0.8)"><use href="#mitose-dc"/></g>
+</g>
+<text class="m" x="96" y="240">1 Interphase</text>
+<text class="s" x="96" y="258">Die DNA verdoppelt sich.</text>
+<text class="s" x="96" y="274">Jedes Chromosom hat</text>
+<text class="s" x="96" y="290">nun zwei Chromatiden.</text>
+
+<!-- 2 Prophase -->
+<g transform="translate(286,150)">
+ <circle class="z" cx="0" cy="0" r="58"/>
+ <g stroke="#3D6A9A" transform="translate(-20,-16) rotate(20)"><use href="#mitose-dc"/></g>
+ <g stroke="#3D6A9A" transform="translate(18,-14) rotate(-15)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(-16,22) rotate(-10)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(20,20) rotate(25)"><use href="#mitose-dc"/></g>
+</g>
+<text class="m" x="286" y="240">2 Prophase</text>
+<text class="s" x="286" y="258">Die Chromosomen werden</text>
+<text class="s" x="286" y="274">sichtbar, die Kernhülle</text>
+<text class="s" x="286" y="290">löst sich auf.</text>
+
+<!-- 3 Metaphase -->
+<g transform="translate(476,150)">
+ <circle class="z" cx="0" cy="0" r="58"/>
+ <path class="f" d="M-52 0h104 M-46 -26 L46 26 M-46 26 L46 -26"/>
+ <g stroke="#3D6A9A" transform="translate(-26,0)"><use href="#mitose-dc"/></g>
+ <g stroke="#3D6A9A" transform="translate(-9,0)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(9,0)"><use href="#mitose-dc"/></g>
+ <g stroke="#C46060" transform="translate(26,0)"><use href="#mitose-dc"/></g>
+</g>
+<text class="m" x="476" y="240">3 Metaphase</text>
+<text class="s" x="476" y="258">Die Chromosomen ordnen</text>
+<text class="s" x="476" y="274">sich in der Mitte an.</text>
+
+<!-- 4 Anaphase -->
+<g transform="translate(666,150)">
+ <ellipse class="z" cx="0" cy="0" rx="66" ry="52"/>
+ <path class="f" d="M-56 0h112"/>
+ <g stroke="#3D6A9A" transform="translate(-40,-14)"><use href="#mitose-ec"/></g>
+ <g stroke="#3D6A9A" transform="translate(-26,-14)"><use href="#mitose-ec"/></g>
+ <g stroke="#C46060" transform="translate(-40,18)"><use href="#mitose-ec"/></g>
+ <g stroke="#C46060" transform="translate(-26,18)"><use href="#mitose-ec"/></g>
+ <g stroke="#3D6A9A" transform="translate(26,-14)"><use href="#mitose-ec"/></g>
+ <g stroke="#3D6A9A" transform="translate(40,-14)"><use href="#mitose-ec"/></g>
+ <g stroke="#C46060" transform="translate(26,18)"><use href="#mitose-ec"/></g>
+ <g stroke="#C46060" transform="translate(40,18)"><use href="#mitose-ec"/></g>
+</g>
+<text class="m" x="666" y="240">4 Ana- und Telophase</text>
+<text class="s" x="666" y="258">Die Chromatiden werden</text>
+<text class="s" x="666" y="274">getrennt und zu den Polen</text>
+<text class="s" x="666" y="290">gezogen. Die Zelle teilt sich.</text>
+
+<path class="pf" d="M162 150h58"/>
+<path class="pf" d="M352 150h58"/>
+<path class="pf" d="M542 150h52"/>
+
+<text class="s" x="430" y="344" style="text-anchor:middle">Beide Tochterzellen erhalten denselben Chromosomensatz wie die Mutterzelle.</text>
+<text class="s" x="430" y="362" style="text-anchor:middle">So wächst der Körper und ersetzt verbrauchte Zellen.</text>
+</svg>

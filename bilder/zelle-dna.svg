@@ -1,0 +1,59 @@
+<svg id="bild-zelle-dna" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="zelle-dna-t">
+<title id="zelle-dna-t">Von der Zelle ueber den Zellkern und das Chromosom zur DNA</title>
+<style>
+ #bild-zelle-dna .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-zelle-dna .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-zelle-dna .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#zelle-dna-sp)}
+</style>
+<defs><marker id="zelle-dna-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+ <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
+<rect width="780" height="300" fill="#F7F9FC"/>
+
+<!-- Zelle -->
+<g transform="translate(100,120)">
+ <path d="M-66 0c0-38 30-62 66-62s66 24 66 62-30 58-66 58-66-20-66-58z" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="0" cy="-6" r="26" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="-34" cy="24" r="7" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="32" cy="18" r="9" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="k" x="100" y="226">Zelle</text>
+<text class="s" x="100" y="246">mit Zellkern</text>
+
+<!-- Zellkern -->
+<g transform="translate(286,120)">
+ <circle cx="0" cy="0" r="54" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-30 -22c14 10 10 26 24 36 M-6 -34c16 8 12 28 26 34 M-34 10c12 6 16 18 30 20"
+       stroke="#0A2D56" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<text class="k" x="286" y="226">Zellkern</text>
+<text class="s" x="286" y="246">enthält die Chromosomen</text>
+
+<!-- Chromosom -->
+<g transform="translate(470,120)">
+ <path d="M-20 -56c10 16 10 36 0 52 -10 16-10 36 0 52" stroke="#3D6A9A" stroke-width="14"
+       fill="none" stroke-linecap="round"/>
+ <path d="M20 -56c-10 16-10 36 0 52 10 16 10 36 0 52" stroke="#3D6A9A" stroke-width="14"
+       fill="none" stroke-linecap="round"/>
+ <circle cx="0" cy="-4" r="9" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
+</g>
+<text class="k" x="470" y="226">Chromosom</text>
+<text class="s" x="470" y="246">eng aufgewickelte DNA</text>
+
+<!-- DNA -->
+<g transform="translate(660,120) scale(0.46)">
+ <path d="M-40 -129c56 30 56 56 0 86 -56 30-56 56 0 86 56 30 56 56 0 86"
+       stroke="#3D6A9A" stroke-width="12" fill="none"/>
+ <path d="M40 -129c-56 30-56 56 0 86 56 30 56 56 0 86 -56 30-56 56 0 86"
+       stroke="#3D6A9A" stroke-width="12" fill="none"/>
+ <path d="M-28 -107h56 M-36 -77h72 M-28 -47h56 M-36 -17h72 M-28 13h56 M-36 43h72 M-28 73h56"
+       stroke="#C46060" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text class="k" x="660" y="226">DNA</text>
+<text class="s" x="660" y="246">trägt die Gene</text>
+
+<path class="pf" d="M178 120h78"/>
+<path class="pf" d="M350 120h86"/>
+<path class="pf" d="M510 120h108"/>
+
+<text class="s" x="390" y="282">Ein Gen ist ein Abschnitt der DNA. Es bestimmt ein Merkmal, etwa die Blütenfarbe.</text>
+</svg>
