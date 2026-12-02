@@ -1,0 +1,67 @@
+<svg id="bild-atombindung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="atombindung-t">
+<title id="atombindung-t">Atombindung: Atome teilen sich Elektronenpaare</title>
+<style>
+ #bild-atombindung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-atombindung .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-atombindung .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-atombindung .a{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-atombindung .f{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<rect width="800" height="400" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Atombindung: zwei Atome teilen sich ein Elektronenpaar</text>
+
+<!-- H2 -->
+<g transform="translate(140,130)">
+ <circle cx="-26" cy="0" r="26" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="26" cy="0" r="26" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <text class="a" x="-26" y="6">H</text><text class="a" x="26" y="6">H</text>
+ <circle cx="-5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="f" x="140" y="188">H₂</text>
+<text class="m" x="140" y="210">Wasserstoff</text>
+<text class="s" x="140" y="228">ein gemeinsames Paar</text>
+
+<!-- Cl2 -->
+<g transform="translate(340,130)">
+ <circle cx="-30" cy="0" r="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="30" cy="0" r="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2.5"/>
+ <text class="a" x="-30" y="6">Cl</text><text class="a" x="30" y="6">Cl</text>
+ <circle cx="-5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="5" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="f" x="340" y="188">Cl₂</text>
+<text class="m" x="340" y="210">Chlor</text>
+<text class="s" x="340" y="228">ein gemeinsames Paar</text>
+
+<!-- HCl -->
+<g transform="translate(560,130)">
+ <circle cx="-28" cy="0" r="26" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="30" cy="0" r="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2.5"/>
+ <text class="a" x="-28" y="6">H</text><text class="a" x="30" y="6">Cl</text>
+ <circle cx="-4" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="6" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="f" x="560" y="188">HCl</text>
+<text class="m" x="560" y="210">Chlorwasserstoff</text>
+<text class="s" x="560" y="228">zwei verschiedene Atome</text>
+
+<!-- CO2 -->
+<g transform="translate(320,300)">
+ <circle cx="-62" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="0" cy="0" r="30" fill="#3F4A5C" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="62" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
+ <text class="a" x="-62" y="6">O</text><text class="a" x="0" y="6">C</text><text class="a" x="62" y="6">O</text>
+ <circle cx="-34" cy="-8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="-34" cy="8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="34" cy="-8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="34" cy="8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="f" x="320" y="358">CO₂</text>
+<text class="m" x="440" y="294" style="text-anchor:start">Kohlenstoffdioxid</text>
+<text class="s" x="440" y="314" style="text-anchor:start">Zwischen C und je einem O liegen</text>
+<text class="s" x="440" y="332" style="text-anchor:start">zwei Paare, eine Doppelbindung.</text>
+
+<circle cx="52" cy="376" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+<text class="s" x="66" y="381" style="text-anchor:start">gemeinsames Elektronenpaar</text>
+</svg>

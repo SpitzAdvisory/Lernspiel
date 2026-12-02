@@ -1,0 +1,50 @@
+<svg id="bild-destillation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-labelledby="destillation-t">
+<title id="destillation-t">Fraktionierte Destillation des Rohoels im Destillationsturm</title>
+<style>
+ #bild-destillation .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillation .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillation .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-destillation .t{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-destillation .l{stroke:#3F4A5C;stroke-width:1.4;fill:none}
+</style>
+<rect width="780" height="500" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Fraktionierte Destillation des Rohöls</text>
+
+<!-- Turm -->
+<rect x="210" y="70" width="150" height="330" rx="8" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+<path d="M210 130h150 M210 190h150 M210 250h150 M210 310h150"
+      stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<path d="M246 130v-14 M290 130v-14 M334 130v-14 M246 190v-14 M290 190v-14 M334 190v-14
+         M246 250v-14 M290 250v-14 M334 250v-14 M246 310v-14 M290 310v-14 M334 310v-14"
+      stroke="#3D6A9A" stroke-width="3" fill="none"/>
+
+<!-- Zulauf und Ofen -->
+<path d="M110 360h94" stroke="#3F4A5C" stroke-width="7" fill="none"/>
+<circle cx="108" cy="360" r="26" fill="#D99A3C" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="s" x="62" y="404">Ofen, 400 °C</text>
+<text class="s" x="62" y="422">Das Rohöl verdampft.</text>
+
+<!-- Temperaturachse -->
+<path class="l" d="M186 80v250"/>
+<text class="t" x="180" y="96">kühl</text>
+<text class="t" x="180" y="312">heiss</text>
+
+<!-- Fraktionen -->
+<path class="l" d="M360 100h58"/><text class="b" x="424" y="96">Gase</text>
+<text class="s" x="424" y="114">Flüssiggas für Feuerzeug und Campingkocher</text>
+
+<path class="l" d="M360 160h58"/><text class="b" x="424" y="156">Benzine, 35 bis 140 °C</text>
+<text class="s" x="424" y="174">Treibstoff für Automotoren</text>
+
+<path class="l" d="M360 220h58"/><text class="b" x="424" y="216">Petroleum und Kerosin, 150 bis 250 °C</text>
+<text class="s" x="424" y="234">Treibstoff für Flugzeuge</text>
+
+<path class="l" d="M360 280h58"/><text class="b" x="424" y="276">Dieselöl und leichtes Heizöl, 250 bis 360 °C</text>
+<text class="s" x="424" y="294">Lastwagen und Heizungen</text>
+
+<path class="l" d="M360 352h58"/><text class="b" x="424" y="348">Rückstand, über 400 °C</text>
+<text class="s" x="424" y="366">schweres Heizöl und Paraffin für Kerzen</text>
+
+<text class="s" x="24" y="462">Unten im Turm ist es am heissesten, nach oben nimmt die Temperatur ab.</text>
+<text class="s" x="24" y="480">Auf jedem Boden kondensieren die Stoffe mit ähnlicher Siedetemperatur.</text>
+</svg>

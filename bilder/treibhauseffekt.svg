@@ -1,0 +1,52 @@
+<svg id="bild-treibhaus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="treibhaus-t">
+<title id="treibhaus-t">Der natuerliche Treibhauseffekt der Erde</title>
+<style>
+ #bild-treibhaus .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-treibhaus .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-treibhaus .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-treibhaus .ein{stroke:#D99A3C;stroke-width:5;fill:none;marker-end:url(#treibhaus-gelb)}
+ #bild-treibhaus .raus{stroke:#C46060;stroke-width:5;fill:none;marker-end:url(#treibhaus-rot)}
+</style>
+<defs>
+ <marker id="treibhaus-gelb" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+  <path d="M0 0 L13 5.5 L0 11z" fill="#D99A3C"/></marker>
+ <marker id="treibhaus-rot" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+  <path d="M0 0 L13 5.5 L0 11z" fill="#C46060"/></marker>
+</defs>
+<rect width="900" height="450" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der natürliche Treibhauseffekt</text>
+
+<!-- Erde -->
+<path d="M40 342h560v44H40z" fill="#8A6A4A" stroke="#0A2D56" stroke-width="2"/>
+<path d="M40 334h560v10H40z" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
+<text class="m" x="54" y="370" style="fill:#FFFFFF">Erdoberfläche</text>
+
+<!-- Gasschicht -->
+<path d="M40 152h560v48H40z" fill="#DCE6F0" stroke="#3D6A9A" stroke-width="2" stroke-dasharray="7 5"/>
+<text class="m" x="214" y="182">Schicht aus Treibhausgasen: CO₂, Methan, Wasserdampf</text>
+
+<!-- Sonne -->
+<circle cx="96" cy="76" r="26" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+<text class="m" x="62" y="124">Sonne</text>
+
+<!-- Sonnenlicht -->
+<path class="ein" d="M124 92 L212 330"/>
+<path class="ein" d="M146 84 L262 330"/>
+<text class="s" x="300" y="118">Das Sonnenlicht geht durch die Schicht</text>
+<text class="s" x="300" y="136">hindurch und wärmt den Boden.</text>
+
+<!-- Waerme vom Boden -->
+<path class="raus" d="M360 330 L392 208"/>
+<path class="raus" d="M398 200 L368 322"/>
+<path class="raus" d="M470 330 L502 208"/>
+<path class="raus" d="M508 200 L478 322"/>
+<path class="raus" d="M556 330 L590 106"/>
+
+<text class="s" x="624" y="240">Der warme Boden strahlt Wärme ab.</text>
+<text class="s" x="624" y="258">Die Treibhausgase halten den grössten</text>
+<text class="s" x="624" y="276">Teil zurück und schicken ihn zur Erde.</text>
+<text class="s" x="610" y="98">ein Teil entweicht</text>
+
+<text class="s" x="24" y="420">Ohne diesen Effekt läge die mittlere Temperatur der Erde bei etwa minus 18 °C statt bei rund plus 15 °C.</text>
+<text class="s" x="24" y="438">Mehr CO₂ in der Luft hält mehr Wärme zurück. Die Erde erwärmt sich zusätzlich.</text>
+</svg>
