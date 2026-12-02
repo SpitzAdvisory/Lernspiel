@@ -1,0 +1,76 @@
+<svg id="bild-dampfdruck" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" role="img" aria-labelledby="dampfdruck-t">
+<title id="dampfdruck-t">Wasserdampf macht Druck und treibt Maschinen an</title>
+<style>
+ #bild-dampfdruck .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dampfdruck .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-dampfdruck .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dampfdruck .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-dampfdruck .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-dampfdruck .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-dampfdruck .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="dampfdruck-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="dampfdruck-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <g id="dampfdruck-flamme">
+  <path d="M2 -34c-2 12-10 15-16 24c-7 11-3 25 7 30c11 5 23-1 25-13c2-9-3-15-8-21c-1 5-4 8-4 8c3-9 2-19-4-28z" fill="#D99A3C"/>
+  <path d="M1 -8c-3 6-8 8-8 14c0 7 4 11 9 11s9-5 8-11c-1-5-6-7-9-14z" fill="#F3D9A0"/>
+ </g>
+</defs>
+<rect width="1060" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Wasserdampf macht Druck und treibt Maschinen an</text>
+
+<text class="st" x="222" y="80">Im Teilchenmodell</text>
+<rect x="112" y="162" width="220" height="214" rx="8" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="100" y="150" width="244" height="14" rx="5" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M282.2 295.4L283.3 287.5" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="284.0" cy="282.6" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M260.0 249.0L267.1 245.3" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="271.5" cy="243.0" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M205.1 237.4L197.2 236.4" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="192.2" cy="235.7" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M158.8 240.9L152.7 246.1" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="148.9" cy="249.3" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M209.7 264.8L203.3 269.6" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="199.4" cy="272.7" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M158.7 231.9L155.4 224.6" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="153.4" cy="220.0" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M233.1 260.1L240.9 261.5" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="245.8" cy="262.5" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M195.5 310.9L200.3 304.5" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="203.3" cy="300.5" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M294.1 319.1L297.4 311.9" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="299.5" cy="307.3" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M186.7 290.4L180.8 295.8" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="177.1" cy="299.1" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M255.3 309.9L259.1 302.8" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="261.5" cy="298.5" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M217.4 207.5L209.5 208.9" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="204.6" cy="209.7" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M245.4 222.9L252.3 218.8" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="256.6" cy="216.2" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/>
+<circle cx="122" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="134.6" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="147.2" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="159.8" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="172.4" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="185" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="197.6" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="210.2" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="222.8" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="235.39999999999998" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="248" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="260.6" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="273.2" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="285.79999999999995" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="298.4" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="311" cy="346" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="128" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="140.6" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="153.2" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="165.8" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="178.4" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="191" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="203.6" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="216.2" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="228.8" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="241.39999999999998" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="254" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="266.6" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="279.2" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="291.79999999999995" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="304.4" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="317" cy="359" r="5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/>
+<g stroke="#C46060" stroke-width="2.2" fill="none">
+ <path d="M150 200l-24-24" marker-end="url(#dampfdruck-r)"/>
+ <path d="M222 196v-26" marker-end="url(#dampfdruck-r)"/>
+ <path d="M294 200l24-24" marker-end="url(#dampfdruck-r)"/>
+ <path d="M140 262h-24" marker-end="url(#dampfdruck-r)"/>
+ <path d="M304 262h24" marker-end="url(#dampfdruck-r)"/>
+</g>
+<g transform="translate(222,420)"><use href="#dampfdruck-flamme"/></g>
+<text class="dm" x="222" y="470">Beim Erhitzen bewegen sich die Teilchen immer</text>
+<text class="dm" x="222" y="488">stärker, lösen sich voneinander und prallen auf</text>
+<text class="dm" x="222" y="506">die Gefässwände. Dieser Aufprall ist der Druck.</text>
+
+<line x1="396" y1="60" x2="396" y2="520" stroke="#C8D3DE" stroke-width="1.6"/>
+
+<text class="st" x="574" y="80">Das Volumen wächst gewaltig</text>
+<polygon points="460,240 512.5,187.5 662.5,187.5 610,240" fill="#BFD6E6" stroke="#3D6A9A" stroke-width="2.4"/><polygon points="610,240 662.5,187.5 662.5,337.5 610,390" fill="#A8C4D8" stroke="#3D6A9A" stroke-width="2.4"/><rect x="460" y="240" width="150" height="150" fill="#DCF0F5" stroke="#3D6A9A" stroke-width="2.4"/>
+<polygon points="424,377 428.55,372.45 441.55,372.45 437,377" fill="#3F9C94" stroke="#0A2D56" stroke-width="1.6"/><polygon points="437,377 441.55,372.45 441.55,385.45 437,390" fill="#2E7357" stroke="#0A2D56" stroke-width="1.6"/><rect x="424" y="377" width="13" height="13" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/>
+<text class="lm" x="434" y="418">1 Liter</text>
+<text class="dm" x="434" y="434">Wasser</text>
+<text class="lm" x="580" y="418">mehr als 1600 Liter</text>
+<text class="dm" x="580" y="434">Wasserdampf</text>
+<text class="dm" x="574" y="470">Dieselbe Menge Wasser braucht als Dampf</text>
+<text class="dm" x="574" y="488">über 1600-mal so viel Platz. In einem</text>
+<text class="dm" x="574" y="506">geschlossenen Gefäss entsteht Überdruck.</text>
+
+<line x1="752" y1="60" x2="752" y2="520" stroke="#C8D3DE" stroke-width="1.6"/>
+
+<text class="st" x="900" y="80">In der Dampfmaschine</text>
+<path d="M846 150v34" stroke="#3F4A5C" stroke-width="9" stroke-linecap="round"/>
+<rect x="800" y="184" width="92" height="18" rx="4" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M796 204v160h100V204" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="799" y="204" width="94" height="158" fill="#DCF0F5"/>
+<path d="M796 204v160h100V204" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="800" y="184" width="92" height="18" rx="4" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M846 150v34" stroke="#3F4A5C" stroke-width="9" stroke-linecap="round"/>
+<path d="M846 140V104" stroke="#C46060" stroke-width="3" fill="none" marker-end="url(#dampfdruck-r)"/>
+<text class="lb" x="868" y="124">der Kolben steigt</text>
+<g stroke="#9FBBD0" stroke-width="2" fill="none">
+ <path d="M818 350c10-14 0-22 10-36"/><path d="M846 350c10-14 0-22 10-36"/><path d="M874 350c-10-14 0-22-10-36"/>
+</g>
+<g transform="translate(846,416)"><use href="#dampfdruck-flamme"/></g>
+<text class="dm" x="900" y="470">Der Dampf drückt den Kolben im Zylinder</text>
+<text class="dm" x="900" y="488">nach oben. So trieb Dampf früher Lokomotiven</text>
+<text class="dm" x="900" y="506">und Webstühle an, heute Turbinen.</text>
+
+<rect x="56" y="548" width="948" height="62" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="mer" x="530" y="574">Gasförmiges Wasser braucht weit mehr Platz als flüssiges.</text>
+<text class="mer" x="530" y="596">Lässt man ihm diesen Platz nicht, drückt der Dampf gegen die Wände: aus Wärme wird Bewegung.</text>
+</svg>
