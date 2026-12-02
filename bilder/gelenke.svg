@@ -1,0 +1,62 @@
+<svg id="bild-gelenke" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="gelenke-t">
+<title id="gelenke-t">Vier Gelenkarten und ihre Bewegungen</title>
+<style>
+ #bild-gelenke .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
+ #bild-gelenke .kn{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2}
+ #bild-gelenke .p{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#gelenke-pf)}
+ #bild-gelenke .b{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-gelenke .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}</style>
+<defs><marker id="gelenke-pf" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+ <path d="M0 0 L7 3.5 L0 7z" fill="#D99A3C"/></marker></defs>
+<rect width="640" height="400" fill="#F7F9FC"/>
+
+<!-- Kugelgelenk -->
+<g transform="translate(90,120)">
+ <path class="u" d="M-14 -70 L14 -70 L14 -26 L-14 -26z"/>
+ <circle class="kn" cx="0" cy="-10" r="22"/>
+ <path class="u" d="M-26 4c0 18 12 28 26 28s26-10 26-28c-8 8-16 12-26 12s-18-4-26-12z"/>
+ <path class="u" d="M-14 30 L14 30 L14 76 L-14 76z"/>
+ <path class="p" d="M34 -22 A 36 36 0 0 1 34 14"/>
+ <path class="p" d="M-34 -22 A 36 36 0 0 0 -34 14"/>
+</g>
+<text class="b" x="90" y="238">Kugelgelenk</text>
+<text class="s" x="90" y="258">Schulter, Hüfte</text>
+<text class="s" x="90" y="274">dreht in alle Richtungen</text>
+
+<!-- Scharniergelenk -->
+<g transform="translate(250,120)">
+ <path class="u" d="M-14 -70 L14 -70 L14 -20 L-14 -20z"/>
+ <path class="kn" d="M-20 -20 L20 -20 L20 -2 A 20 20 0 0 1 -20 -2z"/>
+ <path class="u" d="M-14 6 L14 6 L14 76 L-14 76z"/>
+ <path class="p" d="M26 6 A 34 34 0 0 1 2 36"/>
+</g>
+<text class="b" x="250" y="238">Scharniergelenk</text>
+<text class="s" x="250" y="258">Ellbogen, Knie</text>
+<text class="s" x="250" y="274">beugt und streckt</text>
+
+<!-- Drehgelenk -->
+<g transform="translate(400,120)">
+ <path class="u" d="M-14 -70 L14 -70 L14 -16 L-14 -16z"/>
+ <ellipse class="kn" cx="0" cy="-4" rx="24" ry="12"/>
+ <path class="u" d="M-14 8 L14 8 L14 76 L-14 76z"/>
+ <path class="p" d="M-30 -16 A 32 16 0 0 0 30 -16"/>
+</g>
+<text class="b" x="400" y="238">Drehgelenk</text>
+<text class="s" x="400" y="258">Hals, Unterarm</text>
+<text class="s" x="400" y="274">dreht um eine Achse</text>
+
+<!-- Sattelgelenk -->
+<g transform="translate(550,120)">
+ <path class="u" d="M-14 -70 L14 -70 L14 -24 L-14 -24z"/>
+ <path class="kn" d="M-24 -24c10 10 38 10 48 0 0 18-6 28-24 28s-24-10-24-28z"/>
+ <path class="u" d="M-14 6 L14 6 L14 76 L-14 76z"/>
+ <path class="p" d="M26 2 A 30 30 0 0 1 8 32"/>
+ <path class="p" d="M-26 2 A 30 30 0 0 0 -8 32"/>
+</g>
+<text class="b" x="550" y="238">Sattelgelenk</text>
+<text class="s" x="550" y="258">Daumen</text>
+<text class="s" x="550" y="274">bewegt in zwei Richtungen</text>
+
+<text class="s" x="320" y="340" style="text-anchor:middle">Türkis: der Knorpel, auf dem die Knochen gleiten.</text>
+<text class="s" x="320" y="358" style="text-anchor:middle">Gelbe Pfeile: die möglichen Bewegungen.</text>
+</svg>

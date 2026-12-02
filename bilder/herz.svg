@@ -1,41 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" role="img" aria-labelledby="t">
-<title id="t">Das Herz im Schnitt mit dem Weg des Blutes</title>
+<svg id="bild-herz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 500" role="img" aria-labelledby="herz-t">
+<title id="herz-t">Das Herz im Schnitt: zwei Vorhoefe, zwei Kammern</title>
 <style>
- .u{fill:#EEF3F8;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
- .w{stroke:#FFFFFF;stroke-width:2;fill:none}
- .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- .wb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- .pf{stroke-width:3;fill:none;marker-end:url(#sp)}
+ #bild-herz .a{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-herz .b{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-herz .i{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-herz .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-herz .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-herz .pfb{stroke:#3D6A9A;stroke-width:5;fill:none;marker-end:url(#herz-sp)}
+ #bild-herz .pfr{stroke:#C46060;stroke-width:5;fill:none;marker-end:url(#herz-sp)}
 </style>
-<defs><marker id="sp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
- <path d="M0 0 L8 4 L0 8z" fill="#3F4A5C"/></marker></defs>
-<rect width="620" height="460" fill="#F7F9FC"/>
+<defs>
+ <marker id="herz-sp" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14"
+         refX="14" refY="7" orient="auto">
+  <path d="M0 0 L16 7 L0 14z" fill="#3F4A5C"/></marker>
+ <path id="herz-umriss" d="M200 120C200 60 120 50 90 95 55 148 85 215 200 330 315 215 345 148 310 95 280 50 200 60 200 120z"/>
+ <clipPath id="herz-innen">
+  <use href="#herz-umriss" transform="translate(200,210) scale(0.86) translate(-200,-210)"/>
+ </clipPath>
+</defs>
+<rect width="770" height="500" fill="#F7F9FC"/>
 
-<g transform="translate(110,30)">
- <path class="u" d="M150 90c-40 0-66 30-66 72 0 70 60 132 116 176 56-44 116-106 116-176 0-42-26-72-66-72-24 0-42 12-50 28-8-16-26-28-50-28z"/>
- <path fill="#3D6A9A" opacity="0.85" d="M150 112c-28 0-46 22-46 52 0 52 42 100 92 136V112c-12-12-28 0-46 0z"/>
- <path fill="#C46060" opacity="0.85" d="M250 112c28 0 46 22 46 52 0 52-42 100-92 136V112c12-12 28 0 46 0z"/>
- <path class="w" d="M200 104 L200 300"/>
- <path class="w" d="M152 190 L186 190"/><path class="w" d="M214 190 L248 190"/>
- <text class="wb" x="152" y="146">rechter</text><text class="wb" x="152" y="161">Vorhof</text>
- <text class="wb" x="152" y="240">rechte</text><text class="wb" x="152" y="255">Kammer</text>
- <text class="wb" x="248" y="146">linker</text><text class="wb" x="248" y="161">Vorhof</text>
- <text class="wb" x="248" y="240">linke</text><text class="wb" x="248" y="255">Kammer</text>
+<g transform="translate(196,60)">
+ <use href="#herz-umriss" fill="#E4EBF3"/>
+ <g clip-path="url(#herz-innen)">
+  <rect x="0" y="0" width="200" height="185" fill="#5A80A8"/>
+  <rect x="200" y="0" width="200" height="185" fill="#C46060"/>
+  <rect x="0" y="193" width="200" height="220" fill="#5A80A8"/>
+  <rect x="200" y="193" width="200" height="220" fill="#C46060"/>
+  <rect x="196" y="0" width="8" height="400" fill="#E4EBF3"/>
+ </g>
+ <use href="#herz-umriss" fill="none" stroke="#0A2D56" stroke-width="3"/>
+ <path d="M200 96v228" stroke="#0A2D56" stroke-width="2" fill="none"/>
+ <path d="M152 189h38 M210 189h38" stroke="#0A2D56" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+ <text class="i" x="148" y="132">rechter</text><text class="i" x="148" y="149">Vorhof</text>
+ <text class="i" x="252" y="132">linker</text><text class="i" x="252" y="149">Vorhof</text>
+ <text class="i" x="156" y="214">rechte</text><text class="i" x="156" y="231">Kammer</text>
+ <text class="i" x="244" y="214">linke</text><text class="i" x="244" y="231">Kammer</text>
+
+ <path class="pfb" d="M-66 132h134"/>
+ <text class="a" x="-70" y="116" style="text-anchor:end">aus dem Körper</text>
+ <path class="pfb" d="M122 66 L86 4"/>
+ <text class="a" x="78" y="-8" style="text-anchor:end">zur Lunge</text>
+ <path class="pfr" d="M314 4 L278 66"/>
+ <text class="a" x="322" y="-8">aus der Lunge</text>
+ <path class="pfr" d="M332 132h134"/>
+ <text class="a" x="336" y="116">in den Körper</text>
+
+ <path class="l" d="M262 189 L404 240"/><text class="b" x="410" y="245">Herzklappe</text>
+ <path class="l" d="M200 300 L150 340"/>
+ <text class="b" x="144" y="345" style="text-anchor:end">Herzscheidewand</text>
 </g>
 
-<path class="pf" stroke="#3D6A9A" d="M96 166 L200 170"/>
-<text class="s" x="14" y="158">aus dem Körper</text>
-<path class="pf" stroke="#3D6A9A" d="M232 118 L210 78"/>
-<text class="s" x="150" y="66">zur Lunge</text>
-<path class="pf" stroke="#C46060" d="M396 78 L378 118"/>
-<text class="s" x="386" y="66">aus der Lunge</text>
-<path class="pf" stroke="#C46060" d="M414 170 L520 166"/>
-<text class="s" x="452" y="158">in den Körper</text>
-
-<path class="l" d="M310 330 L310 362"/><text class="b" x="252" y="378">Herzscheidewand</text>
-<path class="l" d="M362 220 L470 230"/><text class="b" x="474" y="234">Herzklappe</text>
-
-<text class="s" x="20" y="432">Blau: sauerstoffarmes Blut. Rot: sauerstoffreiches Blut.</text>
+<text class="s" x="14" y="474">Blau: sauerstoffarmes Blut. Rot: sauerstoffreiches Blut.</text>
+<text class="s" x="14" y="492">Die Klappen lassen das Blut nur in eine Richtung durch.</text>
 </svg>

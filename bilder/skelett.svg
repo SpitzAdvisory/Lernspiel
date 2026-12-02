@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 600" role="img" aria-labelledby="t">
-<title id="t">Das menschliche Skelett mit den wichtigsten Knochen</title>
+<svg id="bild-skelett" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 600" role="img" aria-labelledby="skelett-t">
+<title id="skelett-t">Das menschliche Skelett mit den wichtigsten Knochen</title>
 <style>
- .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
- .k{fill:none;stroke:#0A2D56;stroke-width:7;stroke-linecap:round}
- .ki{fill:none;stroke:#DCE6F0;stroke-width:3.2;stroke-linecap:round}
- .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
-</style>
+ #bild-skelett .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+ #bild-skelett .k{fill:none;stroke:#0A2D56;stroke-width:7;stroke-linecap:round}
+ #bild-skelett .ki{fill:none;stroke:#DCE6F0;stroke-width:3.2;stroke-linecap:round}
+ #bild-skelett .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-skelett .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <rect width="540" height="600" fill="#F7F9FC"/>
 <g transform="translate(118,0)">
  <!-- Schaedel und Unterkiefer -->
@@ -62,7 +61,7 @@
 <path class="l" d="M276 182 L402 162"/><text class="b" x="406" y="166">Brustbein</text>
 <path class="l" d="M268 270 L402 244"/><text class="b" x="406" y="248">Wirbelsäule</text>
 <path class="l" d="M346 200 L402 196"/><text class="b" x="406" y="200">Oberarmknochen</text>
-<path class="l" d="M294 400 L402 374"/><text class="b" x="406" y="378">Oberschenkel-</text><text class="b" x="406" y="392">knochen</text>
+<path class="l" d="M294 400 L402 374"/><text class="b" x="406" y="378">Oberschenkel-</text><text class="b" x="406" y="395">knochen</text>
 <path class="l" d="M306 452 L402 440"/><text class="b" x="406" y="444">Kniescheibe</text>
 <path class="l" d="M330 562 L402 544"/><text class="b" x="406" y="548">Fusswurzel</text>
 </svg>

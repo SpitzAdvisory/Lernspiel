@@ -1,13 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-labelledby="t">
-<title id="t">Der Gasbrenner mit seinen Teilen und den beiden Flammen</title>
+<svg id="bild-gasbrenner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-labelledby="gasbrenner-t">
+<title id="gasbrenner-t">Der Gasbrenner mit seinen Teilen und den beiden Flammen</title>
 <style>
- .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
- .m{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2.5}
- .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
-</style>
+ #bild-gasbrenner .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
+ #bild-gasbrenner .m{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2.5}
+ #bild-gasbrenner .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-gasbrenner .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gasbrenner .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gasbrenner .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
 <rect width="620" height="400" fill="#F7F9FC"/>
 
 <!-- Brenner -->

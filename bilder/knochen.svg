@@ -1,0 +1,36 @@
+<svg id="bild-knochen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 440" role="img" aria-labelledby="knochen-t">
+<title id="knochen-t">Ein Röhrenknochen im Längsschnitt</title>
+<style>
+ #bild-knochen .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-knochen .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-knochen .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-knochen .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
+<rect width="620" height="440" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Oberschenkelknochen im Längsschnitt</text>
+
+<g transform="translate(130,66)">
+ <!-- Aussenform -->
+ <path d="M60 0c-30 0-52 16-52 40 0 16 10 26 22 32-10 8-14 18-14 30v120c0 12 4 22 14 30-12 6-22 16-22 32 0 24 22 40 52 40s52-16 52-40c0-16-10-26-22-32 10-8 14-18 14-30V102c0-12-4-22-14-30 12-6 22-16 22-32C112 16 90 0 60 0z"
+  fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <!-- Markhoehle -->
+ <rect x="42" y="106" width="36" height="112" rx="10" fill="#F2E7D2" stroke="#0A2D56" stroke-width="2"/>
+ <!-- Spongiosa oben und unten -->
+ <path d="M24 26 L96 26 M20 40 L100 40 M26 54 L94 54 M36 14 L84 14" stroke="#4FB8B0" stroke-width="3" fill="none"/>
+ <path d="M24 262 L96 262 M20 276 L100 276 M26 290 L94 290 M36 248 L84 248" stroke="#4FB8B0" stroke-width="3" fill="none"/>
+ <!-- Knorpel -->
+ <path d="M12 16c14-14 82-14 96 0" stroke="#4FB8B0" stroke-width="6" fill="none"/>
+ <path d="M12 300c14 14 82 14 96 0" stroke="#4FB8B0" stroke-width="6" fill="none"/>
+ <!-- Knochenhaut -->
+ <path d="M34 104 L34 220" stroke="#C46060" stroke-width="3" fill="none"/>
+ <path d="M86 104 L86 220" stroke="#C46060" stroke-width="3" fill="none"/>
+</g>
+
+<path class="l" d="M246 80 L390 62"/><text class="b" x="394" y="66">Gelenkknorpel</text>
+<path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112">Schwammartiger Knochen</text>
+<text class="s" x="394" y="128">innen leicht, aussen fest</text>
+<path class="l" d="M218 240 L390 186"/><text class="b" x="394" y="190">Knochenmark</text>
+<text class="s" x="394" y="206">hier entsteht das Blut</text>
+<path class="l" d="M166 180 L390 264"/><text class="b" x="394" y="268">Knochenhaut</text>
+<text class="s" x="394" y="284">versorgt den Knochen</text>
+<path class="l" d="M246 348 L390 330"/><text class="b" x="394" y="334">Gelenkknorpel unten</text>
+</svg>

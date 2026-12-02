@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 580" role="img" aria-labelledby="t">
-<title id="t">Die Wirbelsäule mit ihren Abschnitten und die Bandscheibe im Schnitt</title>
+<svg id="bild-wirbelsaeule" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 580" role="img" aria-labelledby="wirbelsaeule-t">
+<title id="wirbelsaeule-t">Die Wirbelsäule mit ihren Abschnitten und die Bandscheibe im Schnitt</title>
 <style>
- .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.2;stroke-linejoin:round}
- .d{fill:#4FB8B0;stroke:#0A2D56;stroke-width:1.4}
- .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- .z{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- .warn{stroke:#C46060;stroke-width:2.5;fill:none}
-</style>
+ #bild-wirbelsaeule .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.2;stroke-linejoin:round}
+ #bild-wirbelsaeule .d{fill:#4FB8B0;stroke:#0A2D56;stroke-width:1.4}
+ #bild-wirbelsaeule .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-wirbelsaeule .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirbelsaeule .z{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-wirbelsaeule .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirbelsaeule .warn{stroke:#C46060;stroke-width:2.5;fill:none}</style>
 <rect width="560" height="580" fill="#F7F9FC"/>
 
 <!-- Wirbelsaeule, leichte Doppel-S-Form -->

@@ -1,66 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-labelledby="t">
-<title id="t">Die neun GHS-Gefahrensymbole mit ihren Bedeutungen</title>
+<svg id="bild-ghs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-labelledby="ghs-t">
+<title id="ghs-t">Die neun GHS-Gefahrensymbole mit ihren Bedeutungen</title>
 <style>
- .r{fill:#FFFFFF;stroke:#C46060;stroke-width:7}
- .i{fill:#0A2D56}
- .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- .c{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
-</style>
-<rect width="600" height="440" fill="#F7F9FC"/>
-<text class="c" x="20" y="28">Gefahrensymbole nach GHS</text>
-
-<defs>
- <g id="raute"><rect class="r" x="-40" y="-40" width="80" height="80" transform="rotate(45)"/></g>
-</defs>
+ #bild-ghs .i{fill:#0A2D56}
+ #bild-ghs .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ghs .c{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
+<rect width="640" height="540" fill="#F7F9FC"/>
+<text class="c" x="24" y="32">Gefahrensymbole nach GHS</text>
+<defs><g id="ghs-raute"><rect x="-38" y="-38" width="76" height="76" transform="rotate(45)" fill="#FFFFFF" stroke="#C46060" stroke-width="7"/></g></defs>
 
 <!-- Reihe 1 -->
-<g transform="translate(90,120)"><use href="#raute"/>
- <path class="i" d="M-6 18c-10-6-12-18-6-28 1 7 5 10 7 11-3-10 1-20 9-25-2 9 2 13 6 19 3 5 4 11 1 16-3 6-10 9-17 7z"/>
- <text class="b" y="62">entzündbar</text></g>
-<g transform="translate(230,120)"><use href="#raute"/>
+<g transform="translate(100,124)"><use href="#ghs-raute"/>
+ <path class="i" d="M-6 18c-10-6-12-18-6-28 1 7 5 10 7 11-3-10 1-20 9-25-2 9 2 13 6 19 3 5 4 11 1 16-3 6-10 9-17 7z"/></g>
+<text class="b" x="100" y="192">entzündbar</text>
+<g transform="translate(250,124)"><use href="#ghs-raute"/>
  <path class="i" d="M-20 20 L20 20 L0 -6z"/><circle class="i" cx="0" cy="-16" r="6"/>
- <path class="i" d="M-22 -12 L-10 -2 M22 -12 L10 -2" stroke="#0A2D56" stroke-width="3" fill="none"/>
- <text class="b" y="62">brandfördernd</text></g>
-<g transform="translate(370,120)"><use href="#raute"/>
- <circle class="i" cx="0" cy="4" r="11"/>
- <path class="i" d="M0 -22 L4 -8 L-4 -8z"/><path class="i" d="M-20 -8 L-7 -2 L-11 -8z"/><path class="i" d="M20 -8 L7 -2 L11 -8z"/>
- <text class="b" y="62">explosiv</text></g>
-<g transform="translate(510,120)"><use href="#raute"/>
- <rect class="i" x="-16" y="-14" width="13" height="30" rx="2"/>
- <rect class="i" x="3" y="-14" width="13" height="30" rx="2"/>
- <circle class="i" cx="-9.5" cy="-20" r="4"/><circle class="i" cx="9.5" cy="-20" r="4"/>
- <text class="b" y="62">unter Druck</text></g>
+ <path d="M-22 -12 L-10 -2 M22 -12 L10 -2" stroke="#0A2D56" stroke-width="3" fill="none"/></g>
+<text class="b" x="250" y="192">brandfördernd</text>
+<g transform="translate(400,124)"><use href="#ghs-raute"/>
+ <circle class="i" cx="0" cy="6" r="10"/>
+ <path class="i" d="M0 -22 L4 -8 L-4 -8z"/><path class="i" d="M-20 -8 L-7 -2 L-11 -8z"/><path class="i" d="M20 -8 L7 -2 L11 -8z"/></g>
+<text class="b" x="400" y="192">explosiv</text>
+<g transform="translate(550,124)"><use href="#ghs-raute"/>
+ <rect class="i" x="-15" y="-12" width="12" height="28" rx="2"/>
+ <rect class="i" x="3" y="-12" width="12" height="28" rx="2"/>
+ <circle class="i" cx="-9" cy="-18" r="4"/><circle class="i" cx="9" cy="-18" r="4"/></g>
+<text class="b" x="550" y="192">unter Druck</text>
 
 <!-- Reihe 2 -->
-<g transform="translate(90,290)"><use href="#raute"/>
+<g transform="translate(100,304)"><use href="#ghs-raute"/>
  <path class="i" d="M-16 -26c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z"/>
  <path class="i" d="M14 -26c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z"/>
  <path class="i" d="M-26 -2 L-6 -2 L-12 10 L-26 10z"/>
  <path class="i" d="M2 4c6-4 12-4 18 0l6 6H2z"/>
- <rect class="i" x="-28" y="14" width="56" height="5"/>
- <text class="b" y="62">ätzend</text></g>
-<g transform="translate(230,290)"><use href="#raute"/>
- <circle class="i" cx="0" cy="-10" r="9"/>
- <path class="i" d="M-14 2 L14 2 L10 22 L-10 22z"/>
- <path d="M-14 -24 L14 4" stroke="#FFFFFF" stroke-width="4" fill="none"/>
- <text class="b" y="62">giftig</text></g>
-<g transform="translate(370,290)"><use href="#raute"/>
- <text class="i" x="0" y="14" style="font:700 42px Montserrat,Arial;text-anchor:middle">!</text>
- <text class="b" y="62">Achtung</text></g>
-<g transform="translate(510,290)"><use href="#raute"/>
- <circle class="i" cx="0" cy="-8" r="8"/>
- <path class="i" d="M-13 2 L13 2 L9 22 L-9 22z"/>
- <path class="i" d="M-20 -2 L-13 6 M20 -2 L13 6" stroke="#0A2D56" stroke-width="3" fill="none"/>
- <text class="b" y="62">gesundheits-</text><text class="b" y="76">schädigend</text></g>
+ <rect class="i" x="-28" y="14" width="56" height="5"/></g>
+<text class="b" x="100" y="372">ätzend</text>
+<g transform="translate(250,304)"><use href="#ghs-raute"/>
+ <circle class="i" cx="0" cy="-12" r="9"/>
+ <path class="i" d="M-14 0 L14 0 L10 20 L-10 20z"/>
+ <path d="M-15 -26 L15 2" stroke="#FFFFFF" stroke-width="4" fill="none"/></g>
+<text class="b" x="250" y="372">giftig</text>
+<g transform="translate(400,304)"><use href="#ghs-raute"/>
+ <text x="0" y="15" style="font:700 44px Montserrat,Arial;fill:#0A2D56;text-anchor:middle">!</text></g>
+<text class="b" x="400" y="372">Achtung</text>
+<g transform="translate(550,304)"><use href="#ghs-raute"/>
+ <circle class="i" cx="0" cy="-10" r="8"/>
+ <path class="i" d="M-13 0 L13 0 L9 20 L-9 20z"/>
+ <path d="M-20 -4 L-13 4 M20 -4 L13 4" stroke="#0A2D56" stroke-width="3" fill="none"/></g>
+<text class="b" x="550" y="372">gesundheits-</text>
+<text class="b" x="550" y="388">schädigend</text>
 
-<!-- Reihe 3, einzeln -->
-<g transform="translate(90,400)" opacity="0">
-</g>
-<g transform="translate(300,404)">
- <g transform="scale(0.45)"><use href="#raute"/>
-  <path class="i" d="M-26 10c10-6 18-6 26 0 8-6 16-6 26 0" stroke="#0A2D56" stroke-width="5" fill="none"/>
-  <path class="i" d="M-6 -22c6-6 14-4 16 4 2 8-6 14-12 10z"/>
- </g>
- <text class="b" x="0" y="34">umweltgefährdend</text>
-</g>
+<!-- Reihe 3 -->
+<g transform="translate(325,468)"><use href="#ghs-raute"/>
+ <path d="M-24 12c9-6 16-6 24 0 8-6 15-6 24 0" stroke="#0A2D56" stroke-width="5" fill="none"/>
+ <path class="i" d="M-4 -20c6-6 14-4 16 4 2 8-6 14-12 10z"/>
+ <path class="i" d="M-18 -16 L-10 -4 L-20 -2z"/></g>
+<text class="b" x="325" y="528">umweltgefährdend</text>
 </svg>
