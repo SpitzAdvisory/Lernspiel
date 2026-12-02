@@ -1,0 +1,72 @@
+<svg id="bild-metall" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="metall-t">
+<title id="metall-t">Recycling von Metallen: Stahl, Kupfer, Gold und Aluminium</title>
+<style>
+ #bild-metall .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-metall .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-metall .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-metall .z{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
+</style>
+<defs><marker id="metall-gruen" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+ <path d="M0 0 L11 4.5 L0 9z" fill="#3A8F6C"/></marker></defs>
+<rect width="880" height="440" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Recycling von Metallen</text>
+
+<!-- Stahl -->
+<g transform="translate(130,130)">
+ <path d="M-46 36h92l-12-54h-68z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-16 -18v-34 M16 -18v-34" stroke="#3F4A5C" stroke-width="7"/>
+ <path d="M-14 -16L0 -2L14 -16" stroke="#D99A3C" stroke-width="4" fill="none"/>
+</g>
+<text class="m" x="130" y="194">Stahl</text>
+<text class="s" x="130" y="214">Der Lichtbogen zwischen zwei</text>
+<text class="s" x="130" y="230">Graphit-Stäben schmilzt den Schrott.</text>
+<text class="z" x="130" y="254">weltweit rund 40 % recycelt</text>
+
+<!-- Kupfer -->
+<g transform="translate(348,130)">
+ <rect x="-56" y="-14" width="56" height="28" rx="6" fill="#3F4A5C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M0 -6h54 M0 0h54 M0 6h54" stroke="#B87333" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-20 -30v-14 M-10 -36l10 6 M-30 -36l10 6" stroke="#3D6A9A" stroke-width="3"
+       fill="none" stroke-linecap="round"/>
+ <path d="M12 -30v-14 M22 -36l-10 6 M2 -36l10 6" stroke="#3D6A9A" stroke-width="3"
+       fill="none" stroke-linecap="round"/>
+ <text x="-28" y="34" style="font:600 11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle">Isolation</text>
+ <text x="30" y="34" style="font:600 11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle">Kupfer</text>
+</g>
+<text class="m" x="348" y="194">Kupfer</text>
+<text class="s" x="348" y="214">Flüssiger Stickstoff macht den</text>
+<text class="s" x="348" y="230">Kunststoff spröde und absprengbar.</text>
+<text class="z" x="348" y="254">−196 °C</text>
+
+<!-- Gold -->
+<g transform="translate(566,130)">
+ <rect x="-28" y="-44" width="56" height="86" rx="8" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <rect x="-20" y="-34" width="40" height="58" rx="3" fill="#F7F9FC" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="0" cy="32" r="5" fill="#0A2D56"/>
+ <circle cx="-8" cy="-14" r="7" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="8" cy="2" r="7" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.5"/>
+</g>
+<text class="m" x="566" y="194">Gold und Silber</text>
+<text class="s" x="566" y="214">100 Smartphones enthalten etwa</text>
+<text class="s" x="566" y="230">30 g Silber, 3 g Gold, 1 g Palladium.</text>
+<text class="z" x="566" y="254">1 Tonne Golderz gibt nur 1 g Gold</text>
+
+<!-- Aluminium -->
+<g transform="translate(772,130)">
+ <path d="M-18 34h36V-20l-8-14h-20l-8 14z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-10 -18h20" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M0 -50a50 50 0 0 1 43 25" stroke="#3A8F6C" stroke-width="4" fill="none"
+       marker-end="url(#metall-gruen)"/>
+ <path d="M0 50a50 50 0 0 1-43-25" stroke="#3A8F6C" stroke-width="4" fill="none"
+       marker-end="url(#metall-gruen)"/>
+</g>
+<text class="m" x="772" y="194">Aluminium</text>
+<text class="s" x="772" y="214">Lässt sich beliebig oft</text>
+<text class="s" x="772" y="230">einschmelzen und neu formen.</text>
+<text class="z" x="772" y="254">ohne Qualitätsverlust</text>
+
+<rect x="60" y="298" width="760" height="94" rx="10" fill="#E8F2EE" stroke="#3A8F6C" stroke-width="2"/>
+<text class="m" x="440" y="326" style="fill:#3A8F6C">Nutzen des Recyclings</text>
+<text class="s" x="440" y="350">Metallerze sind begrenzt. Die Gewinnung aus Schrott braucht weit weniger Energie</text>
+<text class="s" x="440" y="368">als die Gewinnung aus dem Erz und schont damit Rohstoffe und Umwelt zugleich.</text>
+</svg>

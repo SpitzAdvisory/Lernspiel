@@ -1,0 +1,64 @@
+<svg id="bild-saurer-regen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="saurer-regen-t">
+<title id="saurer-regen-t">Entstehung und Wirkung des sauren Regens</title>
+<style>
+ #bild-saurer-regen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-saurer-regen .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-saurer-regen .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-saurer-regen .l{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-saurer-regen .pf{stroke:#3F4A5C;stroke-width:3.5;fill:none;marker-end:url(#saurer-regen-sp)}
+</style>
+<defs><marker id="saurer-regen-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+ <path d="M0 0 L12 5 L0 10z" fill="#3F4A5C"/></marker></defs>
+<rect width="880" height="500" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Entstehung des sauren Regens</text>
+
+<!-- Quelle 1: Industrie -->
+<g transform="translate(96,120)">
+ <path d="M-34 40h68v-56h-68z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-18 -16v-34h16v34" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-10 -56c-6-10 6-14 0-24" stroke="#3F4A5C" stroke-width="3" fill="none"/>
+</g>
+<text class="m" x="96" y="186">Industrie und Kraftwerke</text>
+<text class="s" x="96" y="204">Schwefeldioxid SO₂</text>
+
+<!-- Quelle 2: Verkehr -->
+<g transform="translate(96,286)">
+ <path d="M-44 18h88v-20l-18-20h-52z" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="-24" cy="22" r="9" fill="#3F4A5C"/><circle cx="24" cy="22" r="9" fill="#3F4A5C"/>
+ <path d="M44 4c10-8 16 2 24-6" stroke="#3F4A5C" stroke-width="3" fill="none"/>
+</g>
+<text class="m" x="96" y="340">Verkehr</text>
+<text class="s" x="96" y="358">Stickstoffoxide</text>
+
+<path class="pf" d="M176 112C240 100 290 104 326 116"/>
+<path class="pf" d="M180 272C260 258 300 216 330 170"/>
+
+<!-- Wolke -->
+<text class="m" x="470" y="38">Wasser in der Luft</text>
+<text class="s" x="470" y="56">bildet mit den Gasen Säuren</text>
+<g transform="translate(470,136)">
+ <path d="M-78 24c-18 0-30-14-30-28 0-16 14-28 30-26 5-23 28-37 50-30 14-18 44-16 55 5 23-3 39 16 34 37-2 16-16 25-32 25z"
+       fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+</g>
+
+<!-- Regen -->
+<path d="M404 174l-10 42 M442 180l-10 42 M480 180l-10 42 M518 174l-10 42"
+      stroke="#3D6A9A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<text class="m" x="640" y="196">saurer Regen</text>
+<text class="s" x="640" y="214">pH-Wert 4,2 bis 4,8</text>
+
+<!-- Baum -->
+<g transform="translate(450,330)">
+ <path d="M0 56v-74" stroke="#8A6A4A" stroke-width="10" fill="none"/>
+ <path d="M0 -12c-40 0-54-26-44-48 14 6 20 2 26-8 10 14 26 10 34 2 14 16 30 14 38 4 8 22-8 50-54 50z"
+       fill="#9FB86A" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-46 56h92" stroke="#8A6A4A" stroke-width="6" fill="none"/>
+</g>
+
+<text class="l" x="580" y="304">Der saure Regen schädigt Blätter,</text>
+<text class="l" x="580" y="322">Nadeln und Wurzeln der Bäume.</text>
+<text class="l" x="580" y="340">Er greift auch Gestein und Bauten an.</text>
+
+<text class="s" x="440" y="452">Schwefeldioxid und Stickstoffoxide verbinden sich mit dem Wasser in der Luft zu Säuren.</text>
+<text class="s" x="440" y="470">Mit dem Regen gelangen diese Säuren auf Pflanzen und in den Boden.</text>
+</svg>

@@ -48,3 +48,10 @@ in einer Flaeche liegen, solange sie sich abhebt.
 `_sammel.js` vergleicht den errechneten Stil jedes Elements allein und
 neben allen anderen. Eine Abweichung heisst, dass die Datei nicht fuer
 sich steht.
+
+    node _sprache.js   Satzanfang, Umlaute, Anfuehrungszeichen
+
+`_sprache.js` liest jeden `<text>` und meldet einen Satz, der mit einem
+W-Wort beginnt, ohne eine Frage zu sein, dazu das scharfe s, die
+deutschen Anfuehrungszeichen und die Behelfsschreibung ae/oe/ue im
+Fliesstext. Der `<title>` bleibt davon unberuehrt.
