@@ -19,6 +19,12 @@
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
 const D='/tmp/claude-0/wtest';
+/* Diese Datei bediente bisher nur, was in D schon lag. Allein gestartet
+   prueft sie dann eine alte Fassung: am 2.12.2026 mass sie darum jede
+   Stufe mit genau einem Geist, weil die Nummern der Geister in der
+   alten app.html fehlten. Die Datei wird jetzt selbst hingelegt. */
+fs.mkdirSync(D,{recursive:true});
+fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
@@ -42,20 +48,43 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
    const platz=document.createElement('div');
    platz.style.cssText='width:420px';document.body.appendChild(platz);
    const F=sp.bau(platz,{stufe:st,fertig:()=>{}});
+   /* Die Laterne steht ohne Beruehrung auf (0|0), also in der Ecke des
+      Feldes, und leuchtet auf Stufe 1 mit Radius 150 hinein. Ein Geist
+      in dieser Ecke misst dann gegen einen aufgehellten Ring statt
+      gegen den Dunkelgrund: am 2.12.2026 ergab das auf Stufe 1 einmal
+      2.5, waehrend die drei anderen Geister 6.17 bis 7.97 zeigten.
+      Gemessen werden soll die Sichtbarkeit im Dunkeln, darum wird die
+      Laterne vor der Messung aus dem Feld geschoben. */
+   F.zug(-9999,-9999);
    const cv=platz.querySelector('canvas');
    await new Promise(r=>setTimeout(r,1500));
    const c=cv.getContext('2d');
+   /* Der Schein misst 32, die Gestalt rund 22: 40 deckt beide. Hoeher
+      angesetzt bleiben zu wenige freie Ringpunkte uebrig, und die Probe
+      faellt aus. Der Lichtkreis bleibt ebenfalls draussen. */
+   const imLicht=(z,x,y)=>z.licht&&Math.hypot(z.licht.x-x,z.licht.y-y)<=(z.sicht||0)+10;
    const reihen=[];
    for(let durchgang=0;durchgang<PROBEN;durchgang++){
    if(durchgang)await new Promise(r=>setTimeout(r,260));
-   const z=F.zustand();
    const dpr=cv.width/cv.getBoundingClientRect().width;
    /* Ein Punkt gilt als Hintergrund, wenn kein Geist naeher als 40 liegt. */
-   const weg=(x,y)=>z.geister.every(g=>Math.hypot(g.x-x,g.y-y)>40);
    const proben=[];
-   for(let gi=0;gi<z.geister.length;gi++){
-    const g=z.geister[gi];
-    const px=Math.round(g.x*dpr), py=Math.round(g.y*dpr);
+   /* Ein Stand je Zeitpunkt, und nach jeder Messung die Gegenprobe. Das
+      Auslesen der Bildpunkte dauert, und das Spiel laeuft weiter: ein
+      Geist, der sich dabei aufloest oder das Feld verlaesst, lieferte
+      sonst einen Fleck leeren Hintergrund und ein Verhaeltnis unter 1.
+      Am 2.12.2026 ergab das 0.78. Verglichen wird ueber die bestaendige
+      Nummer; der Platz im Feld verschiebt sich, sobald ein Geist geht. */
+   const z=F.zustand();
+   const weg=(x,y)=>z.geister.every(q=>Math.hypot((q.zx==null?q.x:q.zx)-x,q.y-y)>40)&&!imLicht(z,x,y);
+   for(const g of z.geister){
+    const nr=g.nr;
+    /* Gemessen wird an der gezeichneten Lage. Die Gestalt schwankt um
+       bis zu 5 Pixel um g.x; das Pruefkaestchen misst 30 Bildpunkte,
+       also 15 Pixel, und verfehlte die helle Mitte. Am 2.12.2026 ergab
+       das 1.41 neben 4.84 bis 12.76. */
+    const zx=(g.zx==null?g.x:g.zx);
+    const px=Math.round(zx*dpr), py=Math.round(g.y*dpr);
     if(px<20||py<20||px>cv.width-20||py>cv.height-20)continue;
     /* Hellster Punkt der Gestalt */
     const gd=c.getImageData(px-15,py-15,30,30).data;
@@ -68,16 +97,19 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
     const ring=[];
     for(let a=0;a<360;a+=15){
      const rad=a*Math.PI/180;
-     const bx=g.x+Math.cos(rad)*48, by=g.y+Math.sin(rad)*48;
+     const bx=zx+Math.cos(rad)*48, by=g.y+Math.sin(rad)*48;
      if(bx<6||by<6||bx>cv.width/dpr-6||by>cv.height/dpr-6)continue;
      if(!weg(bx,by))continue;
      const bd=c.getImageData(Math.round(bx*dpr),Math.round(by*dpr),2,2).data;
      let sum=0,n=0;for(let i=0;i<bd.length;i+=4){sum+=lum(bd,i);n++;}
      ring.push(sum/(n||1));}
     if(ring.length<6)continue;
+    /* Gegenprobe: steht der Geist noch, und noch am selben Ort? */
+    const jetzt=F.zustand().geister.find(x=>x.nr===nr);
+    if(!jetzt||Math.hypot(jetzt.x-g.x,jetzt.y-g.y)>25)continue;
     ring.sort((x,y)=>x-y);
     const hg=ring[Math.floor(ring.length/2)];   /* Median, gegen Ausreisser */
-    proben.push({gi,hell:+hell.toFixed(3),grund:+hg.toFixed(3),
+    proben.push({gi:nr,hell:+hell.toFixed(3),grund:+hg.toFixed(3),
      v:+((hell+0.05)/(hg+0.05)).toFixed(2)});}
    reihen.push(proben);
    }

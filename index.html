@@ -547,6 +547,51 @@ T.de.spielWahlSchon="Die Stufe ist für diese Runde schon verstellt.";
 T.fr.goldWert="Une victoire rapporte {g} pièces d’or.";
 T.en.goldWert="A win is worth {g} Gold Coins.";
 T.de.goldWert="Ein Sieg bringt {g} Goldmünzen.";
+T.fr.wochenSpiel="Jeu de la semaine";
+T.en.wochenSpiel="Game of the week";
+T.de.wochenSpiel="Spiel der Woche";
+T.fr.wochenDoppelt="Jeu de la semaine : pièces d’or doublées.";
+T.en.wochenDoppelt="Game of the week: double Gold Coins.";
+T.de.wochenDoppelt="Spiel der Woche: doppelte Goldmünzen.";
+T.fr.kraftTitel="Tes pouvoirs";
+T.en.kraftTitel="Your powers";
+T.de.kraftTitel="Deine Kräfte";
+T.fr.kraftKeine="Pas encore de pouvoirs. Le calendrier de l’Avent en donne.";
+T.en.kraftKeine="No powers yet. The Advent calendar hands them out.";
+T.de.kraftKeine="Noch keine Kräfte. Der Adventskalender gibt sie aus.";
+T.fr.kraftAktiv="{k} est actif pour cette partie.";
+T.en.kraftAktiv="{k} is active for this round.";
+T.de.kraftAktiv="{k} gilt für diese Runde.";
+T.fr.kraftSchildHielt="Le bouclier a tenu : le niveau reste.";
+T.en.kraftSchildHielt="The shield held: the level stays.";
+T.de.kraftSchildHielt="Der Schutzschild hat gehalten: die Stufe bleibt.";
+T.fr.kraftNochmalWeg="Seconde chance utilisée. Cet essai ne compte pas.";
+T.en.kraftNochmalWeg="Second chance used. That attempt does not count.";
+T.de.kraftNochmalWeg="Zweite Chance eingelöst. Der Versuch zählt nicht.";
+T.fr.adventTitel="Calendrier de l’Avent";
+T.en.adventTitel="Advent calendar";
+T.de.adventTitel="Adventskalender";
+T.fr.adventUnter="Une porte par jour, du 1er au 24 décembre. Gagne la partie et tu reçois un pouvoir.";
+T.en.adventUnter="One door a day, 1 to 24 December. Win the game and you get a power.";
+T.de.adventUnter="Ein Türchen je Tag, vom 1. bis 24. Dezember. Gewinn das Spiel, und du bekommst eine Kraft.";
+T.fr.adventTuer="Porte {n}";
+T.en.adventTuer="Door {n}";
+T.de.adventTuer="Türchen {n}";
+T.fr.adventZu="Cette porte s’ouvre le {n} décembre.";
+T.en.adventZu="This door opens on {n} December.";
+T.de.adventZu="Dieses Türchen öffnet am {n}. Dezember.";
+T.fr.adventSchon="Déjà gagnée. Le pouvoir est à toi.";
+T.en.adventSchon="Already won. The power is yours.";
+T.de.adventSchon="Schon geschafft. Die Kraft gehört dir.";
+T.fr.adventGewinn="Gagné. {n} × {k} pour toi.";
+T.en.adventGewinn="Won. {n} × {k} for you.";
+T.de.adventGewinn="Geschafft. {n} × {k} für dich.";
+T.fr.adventDaneben="Raté. Tu peux réessayer, la porte reste ouverte.";
+T.en.adventDaneben="Missed. You can try again, the door stays open.";
+T.de.adventDaneben="Daneben. Du kannst es nochmals versuchen, das Türchen bleibt offen.";
+T.fr.adventStand="{a} sur {b} portes gagnées";
+T.en.adventStand="{a} of {b} doors won";
+T.de.adventStand="{a} von {b} Türchen geschafft";
 T.fr.spielZeit="{n} secondes";
 T.en.spielZeit="{n} seconds";
 T.de.spielZeit="{n} Sekunden";
@@ -1969,7 +2014,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V136';
+const APPVER='V137';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2092,6 +2137,12 @@ async function viewGames(p){
     h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+Math.round((s.xp-lo)/(hi-lo)*100)+'%'})),
     h('div',{class:'small muted'},t('xpToNext',{n:hi-s.xp,m:lv+1})))),
   s.badges.length?h('div',{class:'stickers'},s.badges.map(badgeSticker)):null,
+  /* Der Kalender steht nur im Dezember da und nur bis zum 24. */
+  adventZeit()?h('button',{class:'item',onclick:()=>adventSchirm(p,()=>viewGames(p))},
+   h('span',{style:'font-size:1.6rem'},'\u{1F384}'),
+   h('div',{class:'grow'},h('b',{},t('adventTitel')),
+    h('div',{class:'small muted'},t('adventStand',{a:(()=>{let c=0;for(let n=1;n<=ADVENT_TUEREN;n++)if(adventGeschafft(p,n))c++;return c;})(),b:ADVENT_TUEREN}))),
+   h('span',{'aria-hidden':'true'},'\u203A')):null,
   h('h3',{},t('chooseGame')),
   SUBJ_ORDER.map(sj=>{const gs=S.games.filter(g=>subjOf(g)===sj);if(!gs.length)return null;
    return h('section',{},h('h3',{},t('subj_'+sj)),h('div',{class:'list'},gs.map(g=>{const pct=masteryPct(g,m);
@@ -3431,6 +3482,10 @@ spiel('geister',
   const schein=[0.60,0.56,0.52,0.48,0.44][st-1];
   const bossVoll=4+st*2;
   let lx=0,ly=0,geloest=0,herz=3,naechster=0,boss=null,bossHp=0,puls=0,naechsterSchlag=0;
+  /* Bestaendige Nummer je Geist. Der Index im Feld verschiebt sich,
+     sobald ein Geist sich aufloest; eine Messung ueber die Zeit
+     vermischte dann zwei Gestalten. */
+  let geisterNr=0;
   let ersterDa=false;
   droneAn();
   const geister=[],fledermaeuse=[];
@@ -3441,7 +3496,7 @@ spiel('geister',
    const rand=Math.floor(Math.random()*3);
    const x=rand===0?10:rand===1?F.w-10:20+Math.random()*(F.w-40);
    const hetzt=st>=3&&Math.random()<0.28;    /* der Hetzer stuerzt vor */
-   geister.push({x,y:-10+Math.random()*60,licht:0,
+   geister.push({nr:++geisterNr,x,y:-10+Math.random()*60,licht:0,
     v:(0.016+st*0.011)*(hetzt?2.6:1),hetzt,wackel:Math.random()*6});
   };
   F.takt=()=>{
@@ -3480,6 +3535,10 @@ spiel('geister',
     if(g.y>laterne-14){geister.splice(i,1);herz--;puls=jetzt+700;FX.schreck();continue;}
     const schwanken=Math.sin(jetzt/260+g.wackel)*5;
     const gx=g.x+schwanken;
+    /* Die gezeichnete Lage, fuer die Messung in tests/geister.js. Das
+       Schwanken betraegt bis zu 5 Pixel; gegen g.x gemessen traf das
+       Pruefkaestchen die helle Mitte nicht mehr. */
+    g.zx=gx;
     const sg=c.createRadialGradient(gx,g.y,2,gx,g.y,32);
     sg.addColorStop(0,'rgba(198,230,255,'+schein+')');
     sg.addColorStop(0.55,'rgba(198,230,255,'+(schein*0.45).toFixed(3)+')');
@@ -3522,7 +3581,7 @@ spiel('geister',
    if(boss&&bossHp<=0){droneAus();F.ende();o.fertig(true,geloest);return;}
    if(herz<=0||rest<=0){droneAus();F.ende();o.fertig(false,geloest);return;}};
   F.zustand=()=>({geloest,noetig,herz,boss:!!boss,bossHp,bossVoll,
-   geister:geister.map(g=>({x:g.x,y:g.y,licht:g.licht})),sicht,halten,licht:{x:lx,y:ly}});
+   geister:geister.map(g=>({nr:g.nr,x:g.x,zx:(g.zx==null?g.x:g.zx),y:g.y,licht:g.licht})),sicht,halten,licht:{x:lx,y:ly}});
   return F;},
  {von:'10-01',bis:'11-02'});
 /* ---------- 8. Chlaussack ----------
@@ -3829,12 +3888,178 @@ spiel('safari',
 
 
 
+/* ---------- Kraefte, Wochenspiel und Adventskalender ----------
+   Entscheid von Urs am 1.12.2026: die Kraefte wirken nur in den
+   Minispielen und bei den Goldmuenzen. Keine von ihnen fasst den
+   Lernpunktestand an, denn dieser bezahlt die Gaming-Zeit. */
+const KRAEFTE=[
+ {id:'schild',zeichen:'\u{1F6E1}️',
+  n:['Schutzschild','Shield','Bouclier'],
+  was:['Eine Niederlage senkt die Stufe nicht.',
+       'A loss does not lower the level.',
+       'Une défaite ne baisse pas le niveau.']},
+ {id:'muenzregen',zeichen:'\u{1F31F}',
+  n:['Münzregen','Coin rain','Pluie de pièces'],
+  was:['Der nächste Sieg bringt doppelte Goldmünzen.',
+       'The next win pays double Gold Coins.',
+       'La prochaine victoire rapporte le double.']},
+ {id:'zeit',zeichen:'⏳',
+  n:['Zeitbonus','Time bonus','Bonus de temps'],
+  was:['Die Hälfte mehr Zeit, bei Spielen mit Uhr.',
+       'Half as much time again, in games with a clock.',
+       'Moitié de temps en plus, pour les jeux chronométrés.']},
+ {id:'nochmal',zeichen:'\u{1F501}',
+  n:['Zweite Chance','Second chance','Seconde chance'],
+  was:['Ein verlorenes Spiel zählt nicht als Versuch.',
+       'A lost game does not count as an attempt.',
+       'Une partie perdue ne compte pas comme essai.']}];
+function kraftNach(id){return KRAEFTE.find(k=>k.id===id)||null;}
+function kraftZahl(p,id){const v=p&&p.kraefte&&p.kraefte[id];
+ return (typeof v==='number'&&isFinite(v)&&v>0)?Math.floor(v):0;}
+async function kraftAendern(p,id,um){
+ if(!p||p.builtin||!kraftNach(id))return 0;
+ if(!p.kraefte||typeof p.kraefte!=='object')p.kraefte={};
+ const neu=Math.max(0,Math.min(99,kraftZahl(p,id)+um));
+ p.kraefte[id]=neu;
+ try{await saveProfiles();}catch(_){}
+ return neu;}
+
+/* Die Kalenderwoche nach ISO 8601: die Woche mit dem ersten Donnerstag
+   des Jahres ist Woche 1. Daran haengt das Spiel der Woche, damit alle
+   drei Kinder dasselbe Spiel sehen und es am Montag wechselt. */
+function isoWoche(d){
+ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ const tag=t.getUTCDay()||7;
+ t.setUTCDate(t.getUTCDate()+4-tag);
+ const jahresStart=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+ return Math.ceil(((t-jahresStart)/86400000+1)/7);}
+function wochenSpiel(d){
+ d=d||new Date();
+ if(!SPIELE.length)return null;
+ const w=isoWoche(d)+d.getFullYear()*53;
+ return SPIELE[w%SPIELE.length];}
+
+/* Der Adventskalender laeuft vom 1. bis 24. Dezember. Ein verpasstes
+   Tuerchen bleibt nachholbar: Schule, Sport und Wochenende machen eine
+   strenge Tagesregel unfair. */
+const ADVENT_TUEREN=24;
+function adventZeit(d){d=d||new Date();
+ return d.getMonth()===11&&d.getDate()<=ADVENT_TUEREN;}
+function adventHeute(d){d=d||new Date();
+ return d.getMonth()===11?Math.min(ADVENT_TUEREN,d.getDate()):0;}
+function adventOffen(n,d){const heute=adventHeute(d);return heute>0&&n<=heute;}
+function adventKraft(n){return KRAEFTE[(n-1)%KRAEFTE.length];}
+function adventMenge(n){return n%6===0?2:1;}
+function adventSpielNach(n){return SPIELE.length?SPIELE[(n*7)%SPIELE.length]:null;}
+function adventJahr(d){return (d||new Date()).getFullYear();}
+function adventGeschafft(p,n,d){
+ const j=String(adventJahr(d));
+ return !!(p&&p.advent&&p.advent[j]&&p.advent[j][String(n)]);}
+async function adventSetz(p,n,d){
+ if(!p||p.builtin)return;
+ const j=String(adventJahr(d));
+ if(!p.advent||typeof p.advent!=='object')p.advent={};
+ if(!p.advent[j])p.advent[j]={};
+ p.advent[j][String(n)]=true;
+ try{await saveProfiles();}catch(_){}}
+/* Der Kalenderschirm: 24 Tuerchen in einem Gitter. Ein offenes Tuerchen
+   fuehrt in ein kurzes Spiel, der Sieg bringt die Kraft des Tages. */
+function adventSchirm(p,zurueck){
+ const i=Math.max(0,LANGS.indexOf(S.lang));
+ const heute=adventHeute();
+ const geschafft=[];
+ for(let n=1;n<=ADVENT_TUEREN;n++)if(adventGeschafft(p,n))geschafft.push(n);
+ const gitter=h('div',{style:'display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px'});
+ for(let n=1;n<=ADVENT_TUEREN;n++){
+  const offen=adventOffen(n),fertig=adventGeschafft(p,n);
+  const k=adventKraft(n);
+  const b=h('button',{class:'btn'+(offen&&!fertig?'':' ghost'),type:'button',
+   style:'padding:10px 4px;min-height:62px;font-weight:700;line-height:1.15'
+    +(offen?'':';opacity:.45'),
+   title:offen?(fertig?t('adventSchon'):k.n[i]):t('adventZu',{n})},
+   h('div',{style:'font-size:1.05rem'},String(n)),
+   h('div',{style:'font-size:1.1rem'},fertig?k.zeichen:(offen?'\u{1F381}':'\u{1F512}')));
+  b.addEventListener('click',()=>{
+   if(!offen)return toast(t('adventZu',{n}));
+   if(fertig)return toast(t('adventSchon'));
+   adventSpiel(p,n,()=>adventSchirm(p,zurueck));});
+  gitter.append(b);}
+ const vorrat=KRAEFTE.filter(k=>kraftZahl(p,k.id)>0);
+ zeigeSeite(topbar(t('adventTitel'),{back:zurueck,rerender:()=>adventSchirm(p,zurueck)}),
+  h('main',{class:'page stack'},
+   h('div',{class:'card stack'},
+    h('h2',{style:'margin:0'},'\u{1F384} '+t('adventTitel')),
+    h('p',{class:'muted',style:'margin:0'},t('adventUnter')),
+    h('p',{style:'margin:0;font-weight:700'},
+     t('adventStand',{a:geschafft.length,b:ADVENT_TUEREN})
+     +(heute?' · '+t('adventTuer',{n:heute}):'')),
+    gitter),
+   h('div',{class:'card stack'},
+    h('h3',{style:'margin:0'},t('kraftTitel')),
+    vorrat.length
+     ?h('div',{class:'list'},vorrat.map(k=>h('div',{class:'item'},
+       h('span',{style:'font-size:1.4rem'},k.zeichen),
+       h('div',{class:'grow'},h('b',{},k.n[i]+' ×'+kraftZahl(p,k.id)),
+        h('div',{class:'small muted'},k.was[i])))))
+     :h('p',{class:'muted',style:'margin:0'},t('kraftKeine')))));}
+
+/* Das Spiel hinter einem Tuerchen. Es laeuft ausserhalb eines
+   Durchgangs, darum gibt es hier keine Goldmuenzen: der Kalender zahlt
+   in Kraeften. Die Stufe ist die des Kindes fuer dieses Spiel. */
+function adventSpiel(p,n,zurueck){
+ const i=Math.max(0,LANGS.indexOf(S.lang));
+ const sp=adventSpielNach(n);
+ if(!sp)return zurueck();
+ const k=adventKraft(n),menge=adventMenge(n);
+ const stufe=spielStufe(p,sp.id);
+ const z=sp.ziel(stufe);
+ let F=null;
+ const platz=h('div',{class:'spielplatz',style:'margin-top:12px'});
+ const ergebnis=h('p',{class:'hand',style:'font-size:1.25rem;margin:14px 0 0;min-height:1.4em','aria-live':'polite'});
+ const losB=h('button',{class:'btn'},t('spielLos'));
+ const zurueckB=h('button',{class:'btn ghost'},t('back'));
+ zurueckB.addEventListener('click',()=>{droneAus();if(F&&F.ende)F.ende();zurueck();});
+ const fertig=async(geschafft)=>{
+  losB.style.display='none';droneAus();
+  if(geschafft){FX.sieg();
+   await adventSetz(p,n);
+   await kraftAendern(p,k.id,menge);
+   ergebnis.style.color='var(--green)';
+   ergebnis.textContent=t('adventGewinn',{n:menge,k:k.n[i]});
+   return;}
+  FX.verloren();
+  ergebnis.style.color='var(--red)';
+  ergebnis.textContent=t('adventDaneben');
+  knopfText(losB,'nochmal',t('spielWieder'));losB.style.display='';losB.focus();};
+ losB.addEventListener('click',()=>{
+  losB.style.display='none';ergebnis.textContent='';platz.replaceChildren();
+  klangAn();
+  F=sp.bau(platz,{stufe,fertig});});
+ S.onEnter=()=>losB.click();
+ zeigeSeite(topbar(t('adventTuer',{n}),{back:()=>{droneAus();if(F&&F.ende)F.ende();zurueck();},
+   rerender:()=>adventSpiel(p,n,zurueck)}),
+  h('main',{class:'page stack'},
+   h('div',{class:'card stack'},
+    h('h2',{style:'margin:0'},'\u{1F381} '+t('adventTuer',{n})),
+    h('p',{style:'margin:0;font-weight:700'},k.zeichen+' '+menge+' × '+k.n[i]),
+    h('p',{class:'muted',style:'margin:0'},k.was[i]),
+    h('h3',{style:'margin:6px 0 0'},'\u{1F3AE} '+sp.n[i]),
+    h('p',{class:'muted',style:'margin:0'},sp.kurz[i]),
+    h('p',{style:'margin:0;font-weight:700'},
+     t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben':z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n})
+     +(z.zeit?' · '+t('spielZeit',{n:z.zeit}):'')),
+    platz,ergebnis,
+    h('div',{class:'row',style:'gap:10px;margin-top:4px'},losB,h('span',{class:'sp'}),zurueckB))));}
 function spielSchirm(R){
  /* Nur ein Spiel, das heute passt. Bleibt keines uebrig, nimmt der
     Schirm irgendeines statt gar keines. */
  const passend=SPIELE.filter(x=>anlassAktiv(x.anlass));
  const topf=passend.length?passend:SPIELE;
- const sp=topf[Math.floor(Math.random()*topf.length)];
+ /* Das Spiel der Woche kommt in etwa jeder zweiten Pause. Immer waere
+    eine Woche lang dasselbe Spiel, nie sahen es die Kinder kaum. */
+ const woche=wochenSpiel();
+ const sp=(woche&&Math.random()<0.5)?woche:topf[Math.floor(Math.random()*topf.length)];
+ const istWoche=!!(woche&&sp.id===woche.id);
  const i=Math.max(0,LANGS.indexOf(S.lang));
  const wer=R.players&&R.players[0]||null;
  let stufe=spielStufe(wer,sp.id);
@@ -3845,7 +4070,8 @@ function spielSchirm(R){
     Lauflogs die Gaming-Zeit bezahlt. Geschicklichkeit soll keine
     Lernzeit ersetzen; Entscheid von Urs am 1.12.2026. */
  const GOLD_JE_STUFE=10;
- const goldWert=()=>GOLD_JE_STUFE*stufe;
+ const kraftAn={schild:false,muenzregen:false,zeit:false,nochmal:false};
+ const goldWert=()=>GOLD_JE_STUFE*stufe*(istWoche?2:1)*(kraftAn.muenzregen?2:1);
  const platz=h('div',{class:'spielplatz',style:'margin-top:12px'});
  const ergebnis=h('p',{class:'hand',style:'font-size:1.25rem;margin:14px 0 0;min-height:1.4em','aria-live':'polite'});
  const losB=h('button',{class:'btn'},t('spielLos'));
@@ -3875,11 +4101,17 @@ function spielSchirm(R){
     ergebnis.style.color='var(--green)';
     ergebnis.textContent=zufall(t('spielGut').split('|'))+(muenzen>0?' '+t('goldDazu',{n:muenzen}):'');}
    weiterB.style.display='';weiterB.focus();S.onEnter=weiter;return;}
-  const neuNach=spielStufeNachLauf({stufe,altersStufe:altersStufe(wer),gewonnen:false,
+  /* Die Zweite Chance loescht den Versuch, der Schutzschild haelt die
+     Stufe. Beide werden hier eingeloest, vor der Stufenregel. */
+  if(kraftAn.nochmal){kraftAn.nochmal=false;FX.verloren();
+   ergebnis.style.color='var(--ink)';ergebnis.textContent=t('kraftNochmalWeg');
+   knopfText(losB,'nochmal',t('spielWieder'));losB.style.display='';losB.focus();
+   S.onEnter=()=>losB.click();return;}
+  const neuNach=kraftAn.schild?null:spielStufeNachLauf({stufe,altersStufe:altersStufe(wer),gewonnen:false,
    verloren:versuch,schnell:false,schonGepatzt:spielPatzer(wer,sp.id)});
   versuch++;
   FX.verloren();
-  spielPatzerSetz(wer,sp.id);
+  if(!kraftAn.schild)spielPatzerSetz(wer,sp.id);
   if(neuNach==null&&versuch<2){stimme(t('spielRufNochmal'));
    ergebnis.style.color='var(--ink)';ergebnis.textContent=t('spielNochmal');
    knopfText(losB,'nochmal',t('spielWieder'));losB.style.display='';losB.focus();S.onEnter=()=>losB.click();return;}
@@ -3890,11 +4122,33 @@ function spielSchirm(R){
   const gesunken=neuNach!=null&&neuNach<stufe;
   if(gesunken)spielStufeSetz(wer,sp.id,neuNach);
   ergebnis.style.color='var(--red)';
-  ergebnis.textContent=gesunken?t('spielLeichter'):t('spielEgal');
+  ergebnis.textContent=kraftAn.schild?t('kraftSchildHielt'):(gesunken?t('spielLeichter'):t('spielEgal'));
   weiterB.style.display='';weiterB.focus();S.onEnter=weiter;};
  /* Die Stufe sagt das Kind selbst, wenn die Automatik sie verfehlt.
     Ein Schritt je Runde: sonst klettert jemand in zehn Sekunden von
     eins auf fuenf und raeumt die Muenzen ab, ohne zu spielen. */
+ const wochenP=istWoche?h('p',{style:'margin:0;color:var(--green);font-weight:700'},
+   '⭐ '+t('wochenSpiel')+' · '+t('wochenDoppelt')):null;
+ /* Die Kraefte stehen als Reihe da, jede nur solange ein Vorrat da ist.
+    Eingeloest wird vor dem Start und je Runde hoechstens einmal. */
+ const kraftReihe=h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-top:2px'});
+ const kraftZeige=()=>{
+  kraftReihe.replaceChildren();
+  if(gelaufen)return;
+  for(const k of KRAEFTE){
+   const n=kraftZahl(wer,k.id);
+   if(!n||kraftAn[k.id])continue;
+   if(k.id==='zeit'&&!z.zeit)continue;
+   const b=h('button',{class:'btn ghost small',type:'button',title:k.was[i]},
+    k.zeichen+' '+k.n[i]+' ×'+n);
+   b.addEventListener('click',async()=>{
+    if(gelaufen||kraftAn[k.id])return;
+    kraftAn[k.id]=true;
+    await kraftAendern(wer,k.id,-1);
+    zielZeige();kraftZeige();
+    ergebnis.style.color='var(--ink)';
+    ergebnis.textContent=t('kraftAktiv',{k:k.n[i]});});
+   kraftReihe.append(b);}};
  const zielP=h('p',{style:'margin:0;font-weight:700'});
  const wertP=h('p',{class:'muted',style:'margin:0;font-size:.95rem'});
  const leichtB=h('button',{class:'btn ghost small',type:'button'},'↓ '+t('spielZuSchwer'));
@@ -3920,7 +4174,7 @@ function spielSchirm(R){
   ergebnis.textContent=t(richtung>0?'spielStufeAuf':'spielStufeAb',{n:stufe,g:goldWert()});};
  leichtB.addEventListener('click',()=>stufeVerstellen(-1));
  schwerB.addEventListener('click',()=>stufeVerstellen(1));
- zielZeige();stufenZeige();
+ zielZeige();stufenZeige();kraftZeige();
  const tonB=h('button',{class:'btn ghost small',type:'button'});
  const tonZeige=()=>{const an=klangDa();
   knopfText(tonB,an?'ton':'tonAus',t(an?'spielTonAn':'spielTonAus'));};
@@ -3928,19 +4182,20 @@ function spielSchirm(R){
  tonB.addEventListener('click',()=>{klangSchalter();tonZeige();if(klangDa())FX.punkt();});
  losB.addEventListener('click',()=>{
   losB.style.display='none';ergebnis.textContent='';platz.replaceChildren();
-  gelaufen=true;stufenZeige();
+  gelaufen=true;stufenZeige();kraftZeige();
   begonnen=performance.now();
   klangAn();                       /* der Druck oeffnet den Tonkanal */
   stimme(sp.n[i]+'. '+t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben':z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n}));
-  F=sp.bau(platz,{stufe,fertig});});
+  F=sp.bau(platz,{stufe,fertig,dauer:(z.zeit&&kraftAn.zeit)?Math.round(z.zeit*1000*1.5):null});});
  S.onEnter=()=>losB.click();
  zeigeSeite(topbar(t('spielTitel'),{lock:false,back:()=>{droneAus();if(F&&F.ende)F.ende();finishRun(R,true);},rerender:()=>spielSchirm(R)}),
   h('main',{class:'page stack'},hud(R),
    h('div',{class:'card stack'},
     h('h2',{style:'margin:0'},'🎮 '+sp.n[i]),
     h('p',{class:'muted',style:'margin:0'},sp.kurz[i]),
-    zielP,wertP,
+    wochenP,zielP,wertP,
     h('div',{class:'row',style:'gap:10px;margin-top:2px'},leichtB,schwerB),
+    kraftReihe,
     platz,ergebnis,
     h('div',{class:'row',style:'gap:10px;margin-top:4px'},losB,weiterB,h('span',{class:'sp'}),tonB))));
 }
