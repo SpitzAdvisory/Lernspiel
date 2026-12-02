@@ -22,19 +22,22 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Die Freischaltung ruft es',/ds7Anmelden\(await ds7Entschluesseln\(sch\)\)/.test(roh));
  pruef('mtopic kennt die Themen',/DS7T\.find\(x=>x\.id===id\)/.test(roh));
  pruef('Die drei Spiele stehen in der Liste',
-  (roh.match(/DEP_GAME,DE_GAME,DS7_GAME,DS8_GAME,DS9_GAME,/g)||[]).length===2);
+  (roh.match(/DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,/g)||[]).length===2);
  pruef('Der Titel steht in drei Sprachen',
-  [7,8,9].every(j=>['de','en','fr'].every(l=>roh.indexOf('T.'+l+'.ds'+j+'_title=')>=0)));
+  [6,7,8,9].every(j=>['de','en','fr'].every(l=>roh.indexOf('T.'+l+'.ds'+j+'_title=')>=0)));
  pruef('Die verschlüsselte Datei liegt bereit',fs.existsSync(path.join(W,'sprachstarken.enc')));
  pruef('Der Klartext steht nicht im Repositorium',
   fs.readFileSync(path.join(W,'.gitignore'),'utf8').includes('sprachstarken.json'));
 
  const daten=JSON.parse(fs.readFileSync(path.join(W,'sprachstarken.json'),'utf8'));
- pruef('Der Datensatz trägt Merkkästen aus drei Bänden',(daten.merk||[]).length>=30,(daten.merk||[]).length);
- pruef('Alle drei Bände sind vertreten',
-  [7,8,9].every(j=>daten.items.some(x=>x.j===j)),
-  [7,8,9].map(j=>j+':'+daten.items.filter(x=>x.j===j).length).join(' '));
- pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>4000,(daten.items||[]).length);
+ pruef('Der Datensatz trägt Merkkästen aus vier Bänden',(daten.merk||[]).length>=43,(daten.merk||[]).length);
+ pruef('Die Zuordnung in Band 6 ist als eigene gekennzeichnet',
+  (daten.merk||[]).filter(m=>m.j===6).every(m=>m.text.indexOf('Zuordnung des Merkkastens zum Bereich von mir')>=0),
+  (daten.merk||[]).filter(m=>m.j===6).length);
+ pruef('Alle vier Bände sind vertreten',
+  [6,7,8,9].every(j=>daten.items.some(x=>x.j===j)),
+  [6,7,8,9].map(j=>j+':'+daten.items.filter(x=>x.j===j).length).join(' '));
+ pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>7000,(daten.items||[]).length);
 
  /* Kein Aufgabentext darf im Klartext in der App stehen. */
  const stichproben=daten.items.slice(0,400).map(x=>String(x.p).split('\n')[0])
@@ -58,7 +61,9 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   const zweimal=ds7Anmelden(d);        /* darf die Themen nicht doppeln */
   let ohneTheorie=[],kaputt=[],leer=0,auswahl=0,eingabe=0;
   for(const tp of DS7T){
-   if(!tp.c||!tp.c[0]||tp.c[0].length<60)ohneTheorie.push(tp.id);
+   /* Drei Bereiche von Band 6 haben in der Erfassung keinen Merkkasten. */
+   const ohneKasten=['ds6-wortarten','ds6-gross-und-kleinschreibung','ds6-daz'];
+   if(ohneKasten.indexOf(tp.id)<0&&(!tp.c||!tp.c[0]||tp.c[0].length<60))ohneTheorie.push(tp.id);
    for(let i=0;i<60;i++){
     const it=tp.g(2,{});
     if(!it||!it.prompt){leer++;continue;}
@@ -81,18 +86,19 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    ohneTheorie,kaputt:kaputt.slice(0,5),kaputtN:kaputt.length,leer,auswahl,eingabe,
    titelDe:(()=>{const alt=S.lang;S.lang='de';const x=DS9_GAME.title;S.lang=alt;return x;})()};},daten);
 
- pruef('Einunddreissig Bereiche werden angemeldet',r.n===31,r.n);
- pruef('Ein zweiter Aufruf doppelt nichts',r.zweimal===0&&r.anzahl===31,r.zweimal+' / '+r.anzahl);
- pruef('Jedes Spiel führt nur seinen Band',r.jeSpiel==='7:13 8:11 9:7',r.jeSpiel);
- pruef('Die Jahrgänge sind 7, 8 und 9',r.jahre.join(',')==='7,8,9',r.jahre.join(','));
- pruef('Die Spiele kennen alle Themen',r.imSpiel===31,r.imSpiel);
+ pruef('Zweiundvierzig Bereiche werden angemeldet',r.n===42,r.n);
+ pruef('Ein zweiter Aufruf doppelt nichts',r.zweimal===0&&r.anzahl===42,r.zweimal+' / '+r.anzahl);
+ pruef('Jedes Spiel führt nur seinen Band',r.jeSpiel==='6:11 7:13 8:11 9:7',r.jeSpiel);
+ pruef('Die Jahrgänge sind 6 bis 9',r.jahre.join(',')==='6,7,8,9',r.jahre.join(','));
+ pruef('Die Spiele kennen alle Themen',r.imSpiel===42,r.imSpiel);
  pruef('mtopic findet jedes Thema',r.findet===true);
- pruef('Jedes Thema trägt seine Theorie',r.ohneTheorie.length===0,r.ohneTheorie.join(', '));
+ pruef('Jedes Thema mit erfasstem Merkkasten trägt seine Theorie',
+  r.ohneTheorie.length===0,r.ohneTheorie.join(', '));
  pruef('Keine leeren Aufgaben',r.leer===0,r.leer);
  pruef('Keine fehlerhaften Aufgaben',r.kaputtN===0,r.kaputt.join(' | '));
  pruef('Es gibt Auswahl- und Eingabeaufgaben',r.auswahl>0&&r.eingabe>0,r.auswahl+' / '+r.eingabe);
  pruef('Der deutsche Titel stimmt',r.titelDe==='Deutsch: Die Sprachstarken 9',r.titelDe);
- pruef('Die Themen-Ids nennen ihren Band',r.ids.every(x=>/^ds[789]-[a-z0-9-]+$/.test(x)),r.ids.length);
+ pruef('Die Themen-Ids nennen ihren Band',r.ids.every(x=>/^ds[6789]-[a-z0-9-]+$/.test(x)),r.ids.length);
 
  /* Ohne Schlüssel bleibt das Spiel leer und wirft nicht. */
  const ohne=await pg.evaluate(async()=>{

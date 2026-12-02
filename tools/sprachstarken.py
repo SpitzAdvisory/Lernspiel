@@ -26,8 +26,15 @@ def kopf(block):
     z = block.split('\n')
     datei = z[0].replace('>>>', '').strip()
     titel = z[1].strip() if len(z) > 1 else ''
-    t = re.sub(r'^Die Sprachstarken\s*\d*', '', titel).strip()
-    t = t.lstrip('›').strip()
+    # Band 6 nennt das Lehrmittel zweimal: «Die Sprachstarken 6 ›
+    # Die Sprachstarken 6 › Verben › …». Beide Nennungen fallen weg.
+    t = titel
+    while True:
+        neu_t = re.sub(r'^Die Sprachstarken\s*\d*\s*›?\s*', '', t)
+        if neu_t == t:
+            break
+        t = neu_t
+    t = t.strip().lstrip('›').strip()
     if '›' in t:
         bereich, name = [x.strip() for x in t.split('›', 1)]
     else:
@@ -534,7 +541,8 @@ def bau_items(d):
     return items, weg
 
 
-def schreibe(rohdateien=('ds7_roh.txt', 'ds8_roh.txt', 'ds9_roh.txt'),
+def schreibe(rohdateien=('ds6_roh.txt', 'ds7_roh.txt', 'ds8_roh.txt',
+                         'ds9_roh.txt'),
              ziel='sprachstarken.json'):
     merk, items, weg = [], [], []
     for pfad in rohdateien:
@@ -542,8 +550,14 @@ def schreibe(rohdateien=('ds7_roh.txt', 'ds8_roh.txt', 'ds9_roh.txt'),
             continue
         jahr = int(re.search(r'ds(\d)', pfad).group(1))
         d = parse(pfad)
-        for m in d['merk']:
-            merk.append({'j': jahr, 'bereich': m['bereich'], 'text': m['text']})
+        if jahr == 6:
+            # Band 6 liefert seine Kaesten ohne Bereichsueberschrift.
+            eigene, _ = ds6_merkkaesten(pfad)
+            merk.extend(eigene)
+        else:
+            for m in d['merk']:
+                merk.append({'j': jahr, 'bereich': m['bereich'],
+                             'text': m['text']})
         it, w = bau_items(d)
         items.extend(it)
         weg.extend([(jahr,) + x for x in w])
@@ -565,3 +579,163 @@ def sichern(quelle='sprachstarken.json', ziel='sprachstarken.enc',
     open(ziel, 'wb').write(nonce + AESGCM(k).encrypt(nonce, roh, None))
     print('%d Bytes Klartext, %d Bytes Geheimtext'
           % (len(roh), os.path.getsize(ziel)))
+
+
+# ---------- Band 6: Merkkaesten den Bereichen zuordnen ----------
+# Die Erfassung von Band 6 reiht die Kaesten ohne Bereichsueberschrift
+# aneinander. Zugeordnet wird darum ueber Stichwoerter. Das ist meine
+# Zuordnung und nicht die des Verlags; die Karte sagt das auch.
+
+DS6_STICH = {
+ 'Verben': ['plusquamperfekt', 'futur', 'perfekt', 'präteritum', 'präsens',
+            'hilfsverb', 'partizip', 'infinitiv', 'personalform', 'zeitform',
+            'konjugier'],
+ 'Nomen': ['nomen', 'genus', 'plural', 'singular', 'nachmorphem', 'artikel',
+           'maskulin', 'feminin', 'neutrum', 'nominalisier'],
+ 'Adjektive': ['adjektiv', 'steigerung', 'vergleichsform', 'lurk'],
+ 'Wortarten': ['wortart', 'pronomen', 'partikel', 'konjunktion',
+               'präposition', 'wortartprobe'],
+ 'Fälle': ['nominativ', 'akkusativ', 'dativ', 'genitiv', 'ersatzprobe',
+           'mork', 'fall'],
+ 'Satzzeichen': ['komma', 'anführungszeichen', 'direkte rede',
+                 'redebegleitsatz', 'doppelpunkt', 'satzzeichen', 'reihung',
+                 'königspaar', 'verbgruppe', 'teilsatz', 'aufzählung'],
+ 'Gross- und Kleinschreibung': ['grossschreib', 'kleinschreib',
+                                'grossbuchstabe', 'signalwort', 'begleiterprobe'],
+ 'Stammregel': ['wortstamm', 'stamm-morphem', 'wortfamilie', 'verwandte wörter',
+                'stammregel'],
+ 'Doppelkonsonanten-Regel': ['doppelkonsonant', 'dreierbank', 'kurzer vokal',
+                             'langer vokal', 'doppelvokal', 'verdoppel'],
+ 'ie-Regel': ['ie-regel', '‹ie›', 'langer i-laut', 'i-laut'],
+ 'DaZ': ['wechselpräposition', 'wohin', 'rektion'],
+}
+
+
+def ds6_merkkaesten(rohdatei='ds6_roh.txt'):
+    """Die Kaesten aus Band 6 nach Bereichen ordnen.
+
+       Ein Kasten zaehlt fuer den Bereich, dessen Stichwoerter er am
+       haeufigsten trifft, und nur, wenn ein Bereich klar vorn liegt.
+       Bleibt es offen, faellt der Kasten weg: eine falsche Theoriekarte
+       waere schlimmer als keine."""
+    t = io.open(rohdatei, encoding='utf-8').read()
+    blocks = [b for b in t.split(TRENNER)[1:]
+              if 'Merkkästen' in b.split('\n')[1]]
+    if not blocks:
+        return [], []
+    z = blocks[0].split('\n')[3:]
+    while z and (not z[0].strip() or z[0].strip().startswith('Die Sprachstarken')):
+        z.pop(0)
+    roh = '\n'.join(z).strip()
+    teile = [p.strip() for p in roh.split('\n\n') if len(p.strip()) > 40]
+
+    nach, offen, gesehen, zuletzt = {}, [], set(), None
+    for p in teile:
+        text = '\n'.join(trenne_zusammengezogenes(x) for x in p.split('\n'))
+        kennung = re.sub(r'\W+', '', text.lower())[:120]
+        if kennung in gesehen:
+            continue
+        gesehen.add(kennung)
+        klein = text.lower()
+        # Eine Konjugationsreihe traegt kein Stichwort, ist aber eindeutig:
+        # sie zeigt die Personalformen in ihrer Reihenfolge.
+        if (klein.count('ich ') and klein.count('du ')
+                and klein.count('er/sie/es')):
+            nach.setdefault('Verben', []).append(text)
+            zuletzt = 'Verben'
+            continue
+        punkte = {b: sum(1 for w in ws if w in klein)
+                  for b, ws in DS6_STICH.items()}
+        beste = sorted(punkte.items(), key=lambda x: -x[1])
+        if beste[0][1] == 0 or beste[0][1] == beste[1][1]:
+            # Ein Block ohne eigenes Stichwort ist ein Beispiel oder eine
+            # Fortsetzung. Im Lehrmittel steht er unter seinem Kasten, und
+            # die Datei haelt diese Reihenfolge ein: er gehoert zum Bereich
+            # davor. Steht er ganz am Anfang, faellt er weg.
+            if zuletzt:
+                nach.setdefault(zuletzt, []).append(text)
+                continue
+            offen.append(text[:80])
+            continue
+        zuletzt = beste[0][0]
+        nach.setdefault(beste[0][0], []).append(text)
+
+    hinweis = ('\n\n(Zuordnung des Merkkastens zum Bereich von mir, '
+               'nicht vom Verlag. Der Text selbst ist der des Lehrmittels.)')
+    aus = [{'j': 6, 'bereich': b, 'text': '\n\n'.join(v) + hinweis}
+           for b, v in nach.items()]
+    return aus, offen
+
+
+# ---------- Zerfallene Tabellen wieder trennen ----------
+# Die Erfassung verliert in Tabellen die Leerzeichen: «dulachstlachtest».
+# Getrennt wird mit einem Wortschatz, den das Material selbst liefert:
+# jedes Wort, das irgendwo im Lehrmittel sauber mit Leerzeichen steht.
+
+_WORTSCHATZ = None
+
+def wortschatz_bauen(rohdateien):
+    w = {}
+    for pfad in rohdateien:
+        if not os.path.exists(pfad):
+            continue
+        t = io.open(pfad, encoding='utf-8').read()
+        for stueck in re.findall(r"[A-Za-zÄÖÜäöüß'’-]+", t):
+            if len(stueck) >= 2:
+                w[stueck.lower()] = w.get(stueck.lower(), 0) + 1
+    # Sehr seltene Formen sind oft selbst Klebewoerter und taugen nicht
+    # als Bausteine.
+    return {k: v for k, v in w.items() if v >= 1}
+
+def wortschatz(rohdateien=('ds6_roh.txt', 'ds7_roh.txt', 'ds8_roh.txt',
+                           'ds9_roh.txt')):
+    global _WORTSCHATZ
+    if _WORTSCHATZ is None:
+        _WORTSCHATZ = wortschatz_bauen(rohdateien)
+    return _WORTSCHATZ
+
+def trenne_wort(w, lex=None, mindest=3):
+    """Ein zusammengeklebtes Wort in bekannte Woerter zerlegen.
+
+       Bewertet wird nach Haeufigkeit: haeufige Woerter wiegen schwerer als
+       seltene. So gewinnt «du lachst lachtest» gegen das Klebewort
+       «dulachst», das selbst nur einmal vorkommt. Findet sich keine
+       Zerlegung aus bekannten Woertern, kommt None zurueck: lieber keine
+       Aufgabe als eine falsch getrennte."""
+    import math
+    lex = lex if lex is not None else wortschatz()
+    n = len(w)
+    if n < 10:
+        return None
+    klein = w.lower()
+    # Eine Zerlegung lohnt nur, wenn das Ganze selten und die Teile haeufig
+    # sind. Ein gewoehnliches langes Wort bleibt darum stehen.
+    ganz = lex.get(klein, 0)
+    best = [None] * (n + 1)
+    punkte = [-1e18] * (n + 1)
+    best[0], punkte[0] = [], 0.0
+    for i in range(1, n + 1):
+        for j in range(max(0, i - 24), i - mindest + 1):
+            if best[j] is None:
+                continue
+            teil = klein[j:i]
+            f = lex.get(teil, 0)
+            if not f:
+                continue
+            p = punkte[j] + math.log(f) + 2.0   # Zuschlag je erkanntem Wort
+            if p > punkte[i]:
+                punkte[i], best[i] = p, best[j] + [w[j:i]]
+    if best[n] is None or len(best[n]) < 2:
+        return None
+    if ganz and punkte[n] <= math.log(ganz) + 2.0:
+        return None
+    return ' '.join(best[n])
+
+def repariere(s, lex=None):
+    """Alle ueberlangen Klebewoerter einer Zeile trennen."""
+    lex = lex if lex is not None else wortschatz()
+    out = []
+    for w in s.split(' '):
+        t = trenne_wort(w, lex)
+        out.append(t if t else w)
+    return ' '.join(out)

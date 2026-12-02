@@ -1093,6 +1093,9 @@ T.fr.stiftJetztNein="Cet appareil n’affiche pas d’exercices au stylo.";
 T.fr.laut_title="Français : prononciation";
 T.en.laut_title="French: pronunciation";
 T.de.laut_title="Französisch: Aussprache";
+T.fr.ds6_title="Allemand : Die Sprachstarken 6";
+T.en.ds6_title="German: Die Sprachstarken 6";
+T.de.ds6_title="Deutsch: Die Sprachstarken 6";
 T.fr.ds7_title="Allemand : Die Sprachstarken 7";
 T.en.ds7_title="German: Die Sprachstarken 7";
 T.de.ds7_title="Deutsch: Die Sprachstarken 7";
@@ -1981,7 +1984,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2026,7 +2029,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V141';
+const APPVER='V142';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2106,7 +2109,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -13985,8 +13988,8 @@ function dsSpiel(j){
           jahr:j,items:[],gen:{topics:[]}};
  Object.defineProperty(g,'title',{get:()=>t('ds'+j+'_title'),enumerable:true});
  return g;}
-const DS7_GAME=dsSpiel(7),DS8_GAME=dsSpiel(8),DS9_GAME=dsSpiel(9);
-const DS_SPIELE=[DS7_GAME,DS8_GAME,DS9_GAME];
+const DS6_GAME=dsSpiel(6),DS7_GAME=dsSpiel(7),DS8_GAME=dsSpiel(8),DS9_GAME=dsSpiel(9);
+const DS_SPIELE=[DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME];
 
 async function wortschatzEntschluesseln(schluesselB64){
  const r=await fetch('vocabulaire.enc',{cache:'no-store'});
