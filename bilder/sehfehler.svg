@@ -1,0 +1,79 @@
+<svg id="bild-sehfehler" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-labelledby="sehfehler-t">
+<title id="sehfehler-t">Kurzsichtigkeit und Weitsichtigkeit mit ihrer Korrektur</title>
+<style>
+ #bild-sehfehler .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-sehfehler .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-sehfehler .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-sehfehler .b{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-sehfehler .g{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
+ #bild-sehfehler .str{stroke:#D99A3C;stroke-width:2.6;fill:none;stroke-linejoin:round}
+ #bild-sehfehler .ged{stroke:#C8D3DE;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+ #bild-sehfehler .glas{fill:#CDE8F0;stroke:#0A2D56;stroke-width:2}
+ #bild-sehfehler .ach{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs>
+ <g id="sehfehler-lang">
+  <ellipse cx="0" cy="0" rx="76" ry="62" fill="#EDF3F8" stroke="#0A2D56" stroke-width="2.5"/>
+  <path d="M70 0a70 56 0 0 1-140 0a70 56 0 0 1 140 0" fill="none" stroke="#C46060" stroke-width="4"/>
+  <path d="M-62 -24c15 13 15 35 0 48" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2"/>
+ </g>
+ <g id="sehfehler-kurz">
+  <ellipse cx="0" cy="0" rx="56" ry="62" fill="#EDF3F8" stroke="#0A2D56" stroke-width="2.5"/>
+  <path d="M50 0a50 56 0 0 1-100 0a50 56 0 0 1 100 0" fill="none" stroke="#C46060" stroke-width="4"/>
+  <path d="M-44 -24c14 13 14 35 0 48" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2"/>
+ </g>
+</defs>
+<rect width="900" height="490" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Augenfehler und ihre Korrektur</text>
+
+<text class="m" x="232" y="68" style="fill:#C46060">Kurzsichtigkeit: das Auge ist zu lang</text>
+<g transform="translate(206,142)">
+ <path class="ach" d="M-170 0H92"/>
+ <use href="#sehfehler-lang"/>
+ <path class="str" d="M-168 -30 L-56 -22 L10 0 L70 20"/>
+ <path class="str" d="M-168 30 L-56 22 L10 0 L70 -20"/>
+ <circle cx="10" cy="0" r="4.5" fill="#C46060"/>
+ <text class="b" x="10" y="-30">Bild zu früh</text>
+</g>
+<text class="s" x="232" y="232">Das scharfe Bild entsteht vor der Netzhaut.</text>
+<text class="s" x="232" y="250">Entfernte Dinge wirken verschwommen.</text>
+
+<g transform="translate(206,344)">
+ <path class="ach" d="M-170 0H92"/>
+ <path class="glas" d="M-122 -26h12c-7 11-7 41 0 52h-12c7-11 7-41 0-52z"/>
+ <use href="#sehfehler-lang"/>
+ <path class="str" d="M-172 -30 L-122 -30 L-110 -27 L-56 -22 L70 0"/>
+ <path class="str" d="M-172 30 L-122 30 L-110 27 L-56 22 L70 0"/>
+ <circle cx="70" cy="0" r="4.5" fill="#3A8F6C"/>
+ <text class="g" x="-116" y="-38">Brille</text>
+</g>
+<text class="m" x="232" y="434" style="fill:#3A8F6C">Korrektur mit einer Zerstreuungslinse</text>
+<text class="s" x="232" y="454">Sie zerstreut das Licht, bevor es ins Auge fällt.</text>
+
+<path d="M466 56v400" stroke="#C8D3DE" stroke-width="2" fill="none"/>
+
+<text class="m" x="672" y="68" style="fill:#C46060">Weitsichtigkeit: das Auge ist zu kurz</text>
+<g transform="translate(646,142)">
+ <path class="ach" d="M-170 0H130"/>
+ <use href="#sehfehler-kurz"/>
+ <path class="str" d="M-166 -30 L-44 -22 L50 -8"/>
+ <path class="str" d="M-166 30 L-44 22 L50 8"/>
+ <path class="ged" d="M50 -8 L104 0 M50 8 L104 0"/>
+ <circle cx="104" cy="0" r="4.5" fill="#C46060"/>
+ <text class="b" x="104" y="-22">Bild zu spät</text>
+</g>
+<text class="s" x="672" y="232">Das scharfe Bild läge hinter der Netzhaut.</text>
+<text class="s" x="672" y="250">Nahe Dinge wirken verschwommen.</text>
+
+<g transform="translate(646,344)">
+ <path class="ach" d="M-170 0H130"/>
+ <path class="glas" d="M-116 -26c10 13 10 39 0 52c-10-13-10-39 0-52z"/>
+ <use href="#sehfehler-kurz"/>
+ <path class="str" d="M-172 -30 L-116 -30 L-108 -27 L-44 -20 L50 0"/>
+ <path class="str" d="M-172 30 L-116 30 L-108 27 L-44 20 L50 0"/>
+ <circle cx="50" cy="0" r="4.5" fill="#3A8F6C"/>
+ <text class="g" x="-116" y="-38">Brille</text>
+</g>
+<text class="m" x="672" y="434" style="fill:#3A8F6C">Korrektur mit einer Sammellinse</text>
+<text class="s" x="672" y="454">Sie bündelt das Licht, bevor es ins Auge fällt.</text>
+</svg>
