@@ -37,7 +37,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Alle vier Bände sind vertreten',
   [6,7,8,9].every(j=>daten.items.some(x=>x.j===j)),
   [6,7,8,9].map(j=>j+':'+daten.items.filter(x=>x.j===j).length).join(' '));
- pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>9300,(daten.items||[]).length);
+ pruef('Die Konjugationstabellen nennen Verb, Person und Zeit',
+  daten.items.filter(x=>/^Bilde die Personalform von /.test(x.p)).length>300,
+  daten.items.filter(x=>/^Bilde die Personalform von /.test(x.p)).length);
+ pruef('Keine Aufgabe nennt nur ein Pronomen',
+  daten.items.filter(x=>/^(ich|du|wir|ihr|sie|er\/sie\/es) ___$/.test(x.p)).length===0,
+  daten.items.filter(x=>/^(ich|du|wir|ihr|sie|er\/sie\/es) ___$/.test(x.p)).length);
+ pruef('Der Datensatz trägt Aufgaben',(daten.items||[]).length>9800,(daten.items||[]).length);
  pruef('Open World 1 bis 3 sind dabei',
   daten.items.filter(x=>x.w==='ow').length>2000,
   daten.items.filter(x=>x.w==='ow').length);

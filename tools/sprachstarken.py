@@ -256,7 +256,12 @@ def fuelle(text, loes, offen=None):
                 while pos < len(s) and s[pos] == ' ':
                     pos += 1
             else:
-                out.append(vor if vor.endswith(' ') or not vor else vor)
+                # Die Erfassung laesst das Leerzeichen manchmal auch vor der
+                # Luecke weg («ihr[2: ganzes»). Ohne Trennung klebte die
+                # Loesung am Wort davor.
+                if vor and not vor.endswith((' ', '\n', '(', '«', '‹', '"')):
+                    vor = vor + ' '
+                out.append(vor)
                 out.append(w)
                 pos = m.end()
         out.append(s[pos:])
@@ -317,6 +322,16 @@ def fuelle_komma(text, teile):
     s = re.sub(r'\s+([,.!?])', r'\1', s)
     return satz_sauber(s)
 
+def gleicher_satz(a, b):
+    """Zwei Zeilen sind dieselbe Aussage, wenn sie sich die Mehrzahl ihrer
+       Woerter teilen. Die Luecken und Schraegstriche zaehlen nicht mit."""
+    rein = lambda s: {w.lower() for w in re.findall(r'[A-Za-zÄÖÜäöüß]{3,}',
+                                                    re.sub(r'\[[^\]]*\]', ' ', s))}
+    x, y = rein(a), rein(b)
+    if not x or not y:
+        return False
+    return len(x & y) >= 0.6 * min(len(x), len(y))
+
 def zeile_der_luecke(text, n):
     """Nur die Zeile mit der gesuchten Luecke; ein Aufgabentext traegt oft
        mehrere Saetze, und der ganze Block als Frage waere unlesbar. Eine
@@ -335,7 +350,10 @@ def zeile_der_luecke(text, n):
                 # «das/dass» steht dort der Satz, um den es geht.
                 vor = [y for y in z[:i]
                        if y.strip() and not re.search(r'\[\d+[:\]]', y)]
-                if vor:
+                # Manche Uebungen zeigen den Satz zweimal: einmal mit
+                # «Wort/Falschwort» und einmal mit den Luecken. Die erste
+                # Fassung als Kontext wuerde die Loesung verraten.
+                if vor and not gleicher_satz(vor[-1], x):
                     return vor[-1].strip() + '\n' + x.strip()
             return x
     return text
@@ -399,6 +417,41 @@ def ohne_marke(x):
        «::InfoElement3». Sie gehoert nicht zur Antwort."""
     return re.sub(r'::\s*InfoElement\d*\s*$', '', str(x)).strip()
 
+ZEITEN = ('Präsens', 'Präteritum', 'Perfekt', 'Plusquamperfekt', 'Futur')
+PERSONEN = ('ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie')
+
+def verb_aus(anw):
+    m = re.search(r'[«"\u2039]([a-zäöüß]+(?:en|ern|eln))[»"\u203a]', anw)
+    if m:
+        return m.group(1)
+    m = re.search(r'des Verbs\s+([a-zäöüß]+(?:en|ern|eln))', anw)
+    return m.group(1) if m else ''
+
+def konjugationstabelle(text):
+    """Eine Konjugationstabelle erkennen und jede Luecke ihrer Person und
+       ihrer Zeitform zuordnen. Die Kopfzeile nennt die Zeiten, jede
+       weitere Zeile beginnt mit einem Personalpronomen."""
+    z = [x.strip() for x in text.split('\n') if x.strip()]
+    if not z:
+        return None
+    zeiten = [w for w in ZEITEN if w in z[0]]
+    if len(zeiten) < 2 or re.search(r'\[\d+', z[0]):
+        return None
+    # Die Kopfzeile nennt die Zeiten in ihrer Reihenfolge.
+    zeiten = sorted(zeiten, key=lambda w: z[0].index(w))
+    aus = {}
+    for zeile in z[1:]:
+        m = re.match(r'(' + '|'.join(re.escape(p) for p in PERSONEN) + r')\b', zeile)
+        if not m:
+            continue
+        person = m.group(1)
+        nummern = [int(x) for x in re.findall(r'\[(\d+)\]', zeile)]
+        if len(nummern) != len(zeiten):
+            continue
+        for k, nr in enumerate(nummern):
+            aus[nr] = (person, zeiten[k])
+    return aus or None
+
 def bau_items(d):
     """Aus den geparsten Aufgaben die Spielaufgaben bauen.
 
@@ -407,6 +460,11 @@ def bau_items(d):
     items, weg = [], []
 
     def dazu(u, k, p, a, o=None, akz=None, h=None):
+        # «ich ___» allein ist nicht beantwortbar: das Verb steht in der
+        # Anweisung. Eine kurze Tippaufgabe bekommt sie darum vorangestellt.
+        erste = str(p).split('\n')[0]
+        if k == 'e' and h and len(erste) < 28 and h not in str(p):
+            p = h.strip() + '\n' + str(p)
         it = {'w': u.get('werk', 'ds'), 'j': u.get('jahr', 7),
               'b': u['bereich'], 't': u['titel'], 'k': k, 'p': p, 'a': a}
         if o:
@@ -418,14 +476,6 @@ def bau_items(d):
         items.append(it)
 
     for u in d['uebungen']:
-        # Zwei Uebungen stehen als Konjugationstabelle im Buch. Die Erfassung
-        # hat die Spalten ohne Leerzeichen aneinandergereiht («dulachst
-        # lachtesthast gelacht»), damit ist der Aufgabentext verloren. Sie
-        # bleiben draussen, bis die Tabelle sauber erfasst ist.
-        if u['titel'].startswith('Personalformen bilden – Präsens, Präteritum'):
-            for a in u['aufgaben']:
-                weg.append((u['titel'], a['nr'], 'Tabelle ohne Spaltentrennung'))
-            continue
         # Welche Antworten kommen in dieser Uebung vor? Ist die Menge klein
         # und kurz, wird aus der Eingabe eine Auswahl.
         alle = []
@@ -441,6 +491,18 @@ def bau_items(d):
 
             if f == 'luecke':
                 teile = loesungsteile(loes)
+                tab = konjugationstabelle(text)
+                if tab and len(tab) >= len(teile):
+                    verb = verb_aus(anw)
+                    for n, w in sorted(teile.items()):
+                        if n not in tab or not w[0]:
+                            continue
+                        person, zeit = tab[n]
+                        frage = ('Bilde die Personalform'
+                                 + (' von «' + verb + '»' if verb else '')
+                                 + ': ' + person + ', ' + zeit + '.')
+                        dazu(u, 'e', frage, w[0], None, w, anw)
+                    continue
                 mitopt = bool(GAP_OPT.search(text))
                 # Kommaaufgaben: die Loesung kennt nur «#44#» und leer. Eine
                 # Frage je Luecke waere stumpf, weil fast jede leer bleibt.
