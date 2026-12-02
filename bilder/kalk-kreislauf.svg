@@ -1,0 +1,30 @@
+<svg id="bild-kalk-kreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 700" role="img" aria-labelledby="kalk-kreislauf-t">
+<title id="kalk-kreislauf-t">Der technische Kalk-Kreislauf</title>
+<style>
+ #bild-kalk-kreislauf .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kalk-kreislauf .bn{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kalk-kreislauf .bc{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kalk-kreislauf .bf{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
+ #bild-kalk-kreislauf .pn{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-kalk-kreislauf .pd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kalk-kreislauf .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs><marker id="kalk-kreislauf-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker></defs>
+<rect width="1020" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der technische Kalk-Kreislauf: aus Kalkstein wird über zwei Stufen wieder Kalkstein</text>
+<path d="M646 212C724 258 768 318 782 382" fill="none" stroke="#C46060" stroke-width="2.8" marker-end="url(#kalk-kreislauf-s)"/>
+<path d="M644 470H358" fill="none" stroke="#C46060" stroke-width="2.8" marker-end="url(#kalk-kreislauf-s)"/>
+<path d="M218 382C232 318 276 258 354 212" fill="none" stroke="#C46060" stroke-width="2.8" marker-end="url(#kalk-kreislauf-s)"/>
+<rect x="376" y="104" width="248" height="92" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/><text class="bn" x="500" y="134">Kalkstein</text><text class="bc" x="500" y="154">Calciumcarbonat</text><text class="bf" x="500" y="180">CaCO<tspan dy="4" font-size="0.72em">3</tspan></text><rect x="648" y="400" width="248" height="92" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/><text class="bn" x="772" y="430">Branntkalk</text><text class="bc" x="772" y="450">Calciumoxid</text><text class="bf" x="772" y="476">CaO</text><rect x="104" y="400" width="248" height="92" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/><text class="bn" x="228" y="430">Löschkalk</text><text class="bc" x="228" y="450">Calciumhydroxid</text><text class="bf" x="228" y="476">Ca(OH)<tspan dy="4" font-size="0.72em">2</tspan></text>
+<text class="pn" x="844" y="286">Kalk brennen</text>
+<text class="pd" x="844" y="306">im Ofen bei rund 1000 °C</text>
+<text class="pd" x="844" y="322">Kohlenstoffdioxid entweicht</text>
+<text class="pn" x="500" y="520">Kalk löschen</text>
+<text class="pd" x="500" y="540">Wasser kommt dazu</text>
+<text class="pd" x="500" y="556">Wärme wird frei</text>
+<text class="pn" x="224" y="286" style="text-anchor:end">Abbinden</text>
+<text class="pd" x="224" y="306" style="text-anchor:end">der Mörtel nimmt Kohlenstoffdioxid</text>
+<text class="pd" x="224" y="322" style="text-anchor:end">aus der Luft auf, Wärme wird frei</text>
+<text class="mer" x="510" y="620">Kalkmörtel entsteht aus gemahlenem Löschkalk, Sand und Wasser. Beim Abbinden schliesst sich der Kreislauf.</text>
+<text class="mer" x="510" y="644">Kalkstein wird in Steinbrüchen abgebaut; in der Schweiz liegen sechs der rund zehn Brüche im Jura-Gebiet.</text>
+</svg>

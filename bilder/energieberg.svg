@@ -1,0 +1,74 @@
+<svg id="bild-energieberg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="energieberg-t">
+<title id="energieberg-t">Das Energieberg-Modell und der Energieverlauf chemischer Reaktionen</title>
+<style>
+ #bild-energieberg .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-energieberg .st{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-energieberg .lb{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-energieberg .lr{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-energieberg .lm{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-energieberg .ak{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#A8702A;text-anchor:end}
+ #bild-energieberg .ex{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#A84848}
+ #bild-energieberg .en{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#2E7357}
+ #bild-energieberg .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-energieberg .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-energieberg .ach{stroke:#0A2D56;stroke-width:2;fill:none}
+ #bild-energieberg .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs>
+ <marker id="energieberg-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="energieberg-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D99A3C"/></marker>
+ <marker id="energieberg-ro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="energieberg-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="660" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Das Energieberg-Modell: ohne Aktivierungsenergie läuft keine Reaktion an</text>
+
+<text class="st" x="50" y="96">Die Kugel muss zuerst über den Berg</text>
+<path d="M50 300H140C205 300 210 160 288 160C366 160 372 430 440 430H512" fill="none" stroke="#A8834A" stroke-width="4"/>
+<path d="M50 300H140C205 300 210 160 288 160C366 160 372 430 440 430H512V470H50z" fill="#F2EDE0"/>
+<circle cx="104" cy="284" r="15" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
+<circle cx="476" cy="414" r="15" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
+<circle cx="288" cy="144" r="15" fill="#D99A3C" stroke="#0A2D56" stroke-width="2" opacity="0.55"/>
+<path d="M132 268C188 244 206 182 258 158" stroke="#D99A3C" stroke-width="2.6" fill="none" marker-end="url(#energieberg-am)"/>
+<path d="M318 158C362 182 382 376 442 406" stroke="#C46060" stroke-width="2.6" fill="none" marker-end="url(#energieberg-ro)"/>
+<text class="ak" x="226" y="214">Aktivierungsenergie</text>
+<text class="de" x="118" y="232" style="text-anchor:end">hinaufrollen</text>
+<text class="ex" x="398" y="248">Energie wird frei</text>
+<text class="de" x="398" y="266">die Kugel rollt von allein</text>
+<text class="lm" x="104" y="326">Ausgangsstoffe</text>
+<text class="lm" x="476" y="456">Reaktionsprodukte</text>
+<text class="dm" x="280" y="508">Die Kugel liegt am Ende tiefer als am Anfang:</text>
+<text class="dm" x="280" y="526">die Reaktion gibt mehr Energie ab, als sie zum Start braucht.</text>
+
+<text class="st" x="570" y="96">Exotherme Reaktion</text>
+<path class="ach" d="M600 290V118" marker-end="url(#energieberg-s)"/>
+<path class="ach" d="M600 290H1016" marker-end="url(#energieberg-s)"/>
+<text class="lr" x="596" y="126">Energie</text>
+<text class="lr" x="1016" y="310">Verlauf der Reaktion</text>
+<path class="hil" d="M636 206H944"/><path class="hil" d="M884 258H1000"/>
+<path d="M636 206H676C726 206 730 150 784 150C838 150 842 258 892 258H1000" fill="none" stroke="#C46060" stroke-width="2.8"/>
+<path d="M784 206V156" stroke="#D99A3C" stroke-width="2" fill="none" marker-start="url(#energieberg-am)" marker-end="url(#energieberg-am)"/>
+<text class="ak" x="784" y="138" style="text-anchor:middle">Aktivierungsenergie</text>
+<path d="M940 206V252" stroke="#C46060" stroke-width="2" fill="none" marker-start="url(#energieberg-ro)" marker-end="url(#energieberg-ro)"/>
+<text class="ex" x="950" y="222">Energie</text>
+<text class="ex" x="950" y="240">abgegeben</text>
+<text class="de" x="636" y="198">Ausgangsstoffe</text>
+<text class="de" x="1000" y="276" style="text-anchor:end">Reaktionsprodukte</text>
+
+<text class="st" x="570" y="376">Endotherme Reaktion</text>
+<path class="ach" d="M600 570V398" marker-end="url(#energieberg-s)"/>
+<path class="ach" d="M600 570H1016" marker-end="url(#energieberg-s)"/>
+<text class="lr" x="596" y="406">Energie</text>
+<text class="lr" x="1016" y="590">Verlauf der Reaktion</text>
+<path class="hil" d="M636 538H944"/><path class="hil" d="M884 476H1000"/>
+<path d="M636 538H676C726 538 730 430 784 430C838 430 842 476 892 476H1000" fill="none" stroke="#3A8F6C" stroke-width="2.8"/>
+<path d="M784 538V436" stroke="#D99A3C" stroke-width="2" fill="none" marker-start="url(#energieberg-am)" marker-end="url(#energieberg-am)"/>
+<text class="ak" x="784" y="418" style="text-anchor:middle">Aktivierungsenergie</text>
+<path d="M940 538V482" stroke="#3A8F6C" stroke-width="2" fill="none" marker-start="url(#energieberg-gr)" marker-end="url(#energieberg-gr)"/>
+<text class="en" x="950" y="504">Energie</text>
+<text class="en" x="950" y="522">aufgenommen</text>
+<text class="de" x="636" y="558">Ausgangsstoffe</text>
+<text class="de" x="1000" y="462" style="text-anchor:end">Reaktionsprodukte</text>
+
+<text class="dm" x="530" y="624">Exotherm: die Reaktionsprodukte liegen tiefer, die Reaktion gibt Energie ab. Endotherm: sie liegen höher, die Reaktion nimmt Energie auf.</text>
+</svg>

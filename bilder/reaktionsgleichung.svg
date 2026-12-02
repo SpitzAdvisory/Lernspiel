@@ -1,0 +1,38 @@
+<svg id="bild-reaktionsgleichung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 740" role="img" aria-labelledby="reaktionsgleichung-t">
+<title id="reaktionsgleichung-t">Vom Reaktionsschema zur Reaktionsgleichung</title>
+<style>
+ #bild-reaktionsgleichung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reaktionsgleichung .as{font:600 10px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-reaktionsgleichung .nr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-reaktionsgleichung .sc{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reaktionsgleichung .fo{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reaktionsgleichung .zu{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-reaktionsgleichung .gl{font:600 17px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-reaktionsgleichung .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-reaktionsgleichung .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reaktionsgleichung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<rect width="1040" height="740" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Reaktionsgleichung: links und rechts gleich viele Atome</text>
+
+<text class="st" x="24" y="76">Das einfachste Beispiel: Kohlenstoff verbrennt zu Kohlenstoffdioxid</text>
+<circle cx="120" cy="140" r="19" fill="#3F4A5C" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="120" y="144" style="font-size:12px">C</text>
+<text class="gl" x="186" y="146">+</text>
+<circle cx="236" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="236" y="144" style="font-size:12px">O</text><circle cx="270" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="270" y="144" style="font-size:12px">O</text><line x1="252" y1="140" x2="254" y2="140" stroke="#0A2D56" stroke-width="3"/>
+<text class="gl" x="330" y="146">→</text>
+<line x1="394" y1="140" x2="430" y2="140" stroke="#0A2D56" stroke-width="3"/><line x1="430" y1="140" x2="466" y2="140" stroke="#0A2D56" stroke-width="3"/>
+<circle cx="394" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="394" y="144" style="font-size:12px">O</text><circle cx="430" cy="140" r="19" fill="#3F4A5C" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="430" y="144" style="font-size:12px">C</text><circle cx="466" cy="140" r="16" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/><text class="as" x="466" y="144" style="font-size:12px">O</text>
+<text class="gl" x="640" y="146">C + O<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan> → CO<tspan dy="5" font-size="12">2</tspan><tspan dy="-5"></tspan></text>
+<text class="dm" x="640" y="176">links 1 C und 2 O, rechts 1 C und 2 O</text>
+<text class="dm" x="300" y="200">Die Atome werden nur neu angeordnet. Keines verschwindet, keines kommt hinzu.</text>
+
+<line x1="24" y1="236" x2="1016" y2="236" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="st" x="24" y="272">Eine Gleichung aufstellen: Eisen verbrennt zu rotem Eisenoxid</text>
+<text class="dm" x="520" y="302">Die chemischen Formeln selbst dürfen dabei nie verändert werden. Verändert werden nur die Zahlen davor.</text>
+<rect x="56" y="330" width="928" height="312" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="sc" x="100" y="360">Schritt</text><text class="sc" x="520" y="360">Schreibweise</text><text class="zu" x="964" y="360">Ergebnis</text>
+<line x1="76" y1="372" x2="964" y2="372" stroke="#C8D3DE" stroke-width="1.4"/>
+<circle cx="74" cy="393" r="13" fill="#0A2D56"/><text class="nr" x="74" y="398">1</text><text class="sc" x="100" y="398">Das Reaktionsschema aufschreiben</text><text class="fo" x="520" y="398">Eisen + Sauerstoff → Eisenoxid</text><circle cx="74" cy="449" r="13" fill="#0A2D56"/><text class="nr" x="74" y="454">2</text><text class="sc" x="100" y="454">Namen durch Symbole und Formeln ersetzen</text><text class="fo" x="520" y="454">Fe + O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> → Fe</tspan><tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">O</tspan><tspan dy="4" font-size="0.72em">3</tspan></text><circle cx="74" cy="505" r="13" fill="#0A2D56"/><text class="nr" x="74" y="510">3</text><text class="sc" x="100" y="510">Für jede Atomsorte die Atome zählen</text><text class="fo" x="520" y="510">links 1 Fe und 2 O, rechts 2 Fe und 3 O</text><text class="zu" x="964" y="510">stimmt noch nicht</text><circle cx="74" cy="561" r="13" fill="#0A2D56"/><text class="nr" x="74" y="566">4</text><text class="sc" x="100" y="566">Die erste Atomsorte ausgleichen: Sauerstoff</text><text class="fo" x="520" y="566">Fe + 3 O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> → 2 Fe</tspan><tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">O</tspan><tspan dy="4" font-size="0.72em">3</tspan></text><text class="zu" x="964" y="566">6 O links, 6 O rechts</text><circle cx="74" cy="617" r="13" fill="#0A2D56"/><text class="nr" x="74" y="622">5</text><text class="sc" x="100" y="622">Die zweite Atomsorte ausgleichen: Eisen</text><text class="fo" x="520" y="622">4 Fe + 3 O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> → 2 Fe</tspan><tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">O</tspan><tspan dy="4" font-size="0.72em">3</tspan></text><text class="zu" x="964" y="622">4 Fe links, 4 Fe rechts</text>
+<rect x="56" y="664" width="928" height="48" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="mer" x="520" y="694">Die fertige Reaktionsgleichung: 4 Fe + 3 O<tspan dy="5" font-size="11">2</tspan><tspan dy="-5"></tspan> → 2 Fe<tspan dy="5" font-size="11">2</tspan><tspan dy="-5"></tspan>O<tspan dy="5" font-size="11">3</tspan><tspan dy="-5"></tspan></text>
+</svg>

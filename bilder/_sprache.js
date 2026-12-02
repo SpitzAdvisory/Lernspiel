@@ -8,7 +8,10 @@
 const fs=require('fs'),path=require('path');
 const D=__dirname;
 const W=/^(Warum|Wenn|Was|Wer|Wo|Wie|Wann|Welche[rsnm]?|Worum|Weshalb|Wem|Wen|Wobei|Womit|Wodurch|Woraus|Wofür|Why|When|What|Who|Where|How|Which|Whom|Whose)\b/;
-const ERLAUBT=new Set(['true','value','neue','neuen','neuer','neues','blaue','blauen','graue','grauen']);
+const ERLAUBT=new Set(['true','value','neue','neuen','neuer','neues','blaue','blauen','graue','grauen',
+ 'zuerst','zuerkannt','duell','duett','poet','poesie','aerosol','israel','michael','raphael','samuel','manuel']);
+/* Woerter auf -uell (aktuell, individuell, visuell) sind keine Behelfsschreibung. */
+const ERLAUBT_ENDE=['uell','uelle','uellen','uelles','ueller','uerst'];
 const dateien=process.argv.slice(2).length?process.argv.slice(2)
   :fs.readdirSync(D).filter(f=>f.endsWith('.svg')).sort();
 let schlecht=0;
@@ -27,7 +30,7 @@ for(const f of dateien){
   if(/[„“]/.test(t))fehler.push('deutsche Anführungszeichen: '+t.slice(0,40));
   for(const w of t.match(/[A-Za-zÄÖÜäöü]+/g)||[]){
    const lw=w.toLowerCase();
-   if(ERLAUBT.has(lw))continue;
+   if(ERLAUBT.has(lw)||ERLAUBT_ENDE.some(e=>lw.endsWith(e)))continue;
    if(/(?<![aeiq])(ae|oe|ue)/.test(lw)&&!/[äöü]/.test(w))
     fehler.push('Behelfsschreibung statt Umlaut: '+w);
   }
