@@ -1,0 +1,51 @@
+<svg id="bild-messgeraete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" role="img" aria-labelledby="messgeraete-t">
+<title id="messgeraete-t">Amperemeter und Voltmeter richtig in den Stromkreis schalten</title>
+<style>
+ #bild-messgeraete .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-messgeraete .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-messgeraete .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-messgeraete .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-messgeraete .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
+</style>
+<rect width="860" height="430" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Messen im Stromkreis</text>
+
+<!-- Amperemeter in Reihe -->
+<rect x="30" y="56" width="380" height="248" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="m" x="220" y="82" style="fill:#3D6A9A">Stromstärke: in Reihe</text>
+<g transform="translate(0,20)">
+ <path class="z" d="M110 120h50 M198 120h132 M330 120v120 M330 240H110 M110 240v-50 M110 150v-30"/>
+ <circle class="z" cx="179" cy="120" r="19"/>
+ <text class="b" x="179" y="125">A</text>
+ <path class="z" d="M104 150v40" stroke-width="3"/>
+ <path class="z" d="M116 160v20" stroke-width="7"/>
+ <circle class="z" cx="250" cy="240" r="18"/>
+ <path class="z" d="M237 227l26 26 M263 227l-26 26"/>
+ <text class="b" x="250" y="282">Lampe</text>
+</g>
+<text class="s" x="220" y="330">Das Amperemeter liegt im Weg des Stroms.</text>
+<text class="s" x="220" y="348">Der ganze Strom fliesst hindurch.</text>
+
+<!-- Voltmeter parallel -->
+<rect x="450" y="56" width="380" height="248" rx="12" fill="#FBEDED" stroke="#C46060" stroke-width="2"/>
+<text class="m" x="640" y="82" style="fill:#C46060">Spannung: parallel</text>
+<g transform="translate(420,20)">
+ <path class="z" d="M110 120h220 M330 120v120 M330 240H110 M110 240v-50 M110 150v-30"/>
+ <path class="z" d="M104 150v40" stroke-width="3"/>
+ <path class="z" d="M116 160v20" stroke-width="7"/>
+ <circle class="z" cx="250" cy="240" r="18"/>
+ <path class="z" d="M237 227l26 26 M263 227l-26 26"/>
+ <text class="b" x="250" y="282">Lampe</text>
+ <path class="z" d="M232 240v-74 M268 240v-74 M232 166h18 M268 166h-18"/>
+ <circle class="z" cx="250" cy="166" r="19" fill="#FBEDED"/>
+ <text class="b" x="250" y="171">V</text>
+ <circle cx="232" cy="240" r="4" fill="#0A2D56"/>
+ <circle cx="268" cy="240" r="4" fill="#0A2D56"/>
+</g>
+<text class="s" x="640" y="330">Das Voltmeter liegt neben dem Bauteil.</text>
+<text class="s" x="640" y="348">Es misst den Unterschied zwischen beiden Seiten.</text>
+
+<rect x="30" y="368" width="800" height="52" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<text class="s" x="430" y="392">Ein Amperemeter parallel geschaltet führt zum Kurzschluss, ein Voltmeter in Reihe lässt den Strom fast versiegen.</text>
+<text class="s" x="430" y="410">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
+</svg>

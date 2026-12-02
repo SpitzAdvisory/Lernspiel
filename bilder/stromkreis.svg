@@ -1,0 +1,70 @@
+<svg id="bild-stromkreis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" role="img" aria-labelledby="stromkreis-t">
+<title id="stromkreis-t">Der einfache Stromkreis als Bild und als Schaltplan</title>
+<style>
+ #bild-stromkreis .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stromkreis .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stromkreis .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stromkreis .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stromkreis .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
+ #bild-stromkreis .draht{stroke:#3F4A5C;stroke-width:4;fill:none}
+</style>
+<defs><marker id="stromkreis-e" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+ <path d="M0 0 L11 4.5 L0 9z" fill="#D99A3C"/></marker></defs>
+<rect width="860" height="430" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der elektrische Stromkreis</text>
+
+<!-- Bild -->
+<text class="m" x="212" y="68">So sieht er aus</text>
+<g>
+ <rect x="150" y="100" width="124" height="48" rx="6" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <rect x="266" y="112" width="10" height="12" fill="#0A2D56"/>
+ <text class="b" x="160" y="96">−</text>
+ <text class="b" x="258" y="96">+</text>
+ <text class="b" x="186" y="130">Batterie</text>
+ <path class="draht" d="M160 148v96h40"/>
+ <path class="draht" d="M264 148v52"/>
+ <circle cx="212" cy="244" r="22" fill="#FBF0DC" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M204 252h16 M206 258h12" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M206 236l6-10 6 10" fill="none" stroke="#D99A3C" stroke-width="2.5"/>
+ <path class="draht" d="M234 244h30v-16"/>
+ <path class="draht" d="M264 200l-14 14" stroke-linecap="round"/>
+ <circle cx="264" cy="200" r="4" fill="#3F4A5C"/>
+ <circle cx="264" cy="228" r="4" fill="#3F4A5C"/>
+ <text class="b" x="282" y="218">Schalter</text>
+ <text class="b" x="212" y="294" style="text-anchor:middle">Lampe</text>
+</g>
+
+<path d="M430 60v300" stroke="#C8D3DE" stroke-width="2" fill="none"/>
+
+<!-- Schaltplan -->
+<text class="m" x="640" y="68">So wird er gezeichnet</text>
+<g>
+ <path class="z" d="M560 110h62 M658 110h62 M720 110v140 M720 250h-28 M644 250H560 M560 250v-52 M560 162v-52"/>
+
+ <path class="z" d="M630 92v36" stroke-width="3"/>
+ <path class="z" d="M648 102v16" stroke-width="7"/>
+ <text class="b" x="612" y="88">+</text>
+ <text class="b" x="660" y="88">−</text>
+ <text class="b" x="640" y="150" style="text-anchor:middle">Spannungsquelle</text>
+
+ <circle class="z" cx="560" cy="180" r="18"/>
+ <path class="z" d="M547 167l26 26 M573 167l-26 26"/>
+ <text class="b" x="520" y="184" style="text-anchor:end">Lampe</text>
+ <path d="M526 180h12" stroke="#3F4A5C" stroke-width="1.2" fill="none"/>
+
+ <path class="z" d="M644 250l24-14"/>
+ <circle cx="644" cy="250" r="3.5" fill="#0A2D56"/>
+ <circle cx="692" cy="250" r="3.5" fill="#0A2D56"/>
+ <text class="b" x="668" y="280" style="text-anchor:middle">Schalter</text>
+
+ <path d="M584 110h14" stroke="#D99A3C" stroke-width="4" marker-end="url(#stromkreis-e)"/>
+ <path d="M720 186v14" stroke="#D99A3C" stroke-width="4" marker-end="url(#stromkreis-e)"/>
+ <path d="M604 250h-14" stroke="#D99A3C" stroke-width="4" marker-end="url(#stromkreis-e)"/>
+ <path d="M560 226v-14" stroke="#D99A3C" stroke-width="4" marker-end="url(#stromkreis-e)"/>
+</g>
+
+<rect x="60" y="334" width="740" height="76" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="s" x="430" y="360">Die Elektronen fliessen vom Minuspol der Spannungsquelle durch den Leiter zum Pluspol.</text>
+<text class="s" x="430" y="380">Nur im geschlossenen Kreis fliesst Strom. Der Schalter unterbricht ihn.</text>
+<text class="s" x="430" y="400">Gelbe Pfeile: die Richtung des Elektronenflusses.</text>
+</svg>

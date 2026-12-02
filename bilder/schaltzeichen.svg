@@ -1,0 +1,63 @@
+<svg id="bild-schaltzeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="schaltzeichen-t">
+<title id="schaltzeichen-t">Die wichtigsten Schaltzeichen im Stromkreis</title>
+<style>
+ #bild-schaltzeichen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-schaltzeichen .m{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-schaltzeichen .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-schaltzeichen .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
+ #bild-schaltzeichen .t{fill:#F2F6FA;stroke:#C8D3DE;stroke-width:2}
+</style>
+<rect width="880" height="400" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Schaltzeichen</text>
+<text class="s" x="440" y="54">Diese Zeichen gelten weltweit. Ein Schaltplan lässt sich darum in jeder Sprache lesen.</text>
+
+<g>
+ <rect class="t" x="40" y="74" width="190" height="112" rx="10"/>
+ <path class="z" d="M70 124h26 M96 108v32 M114 100v48 M114 124h46"/>
+ <text class="m" x="135" y="166">Spannungsquelle</text>
+ <text class="s" x="135" y="182">Batterie</text>
+
+ <rect class="t" x="250" y="74" width="190" height="112" rx="10"/>
+ <circle class="z" cx="345" cy="124" r="20"/>
+ <path class="z" d="M331 110l28 28 M359 110l-28 28 M305 124h20 M365 124h20"/>
+ <text class="m" x="345" y="166">Lampe</text>
+
+ <rect class="t" x="460" y="74" width="190" height="112" rx="10"/>
+ <path class="z" d="M515 124h22 M583 124h22 M537 124l40-18"/>
+ <circle cx="537" cy="124" r="3.5" fill="#0A2D56"/>
+ <circle cx="583" cy="124" r="3.5" fill="#0A2D56"/>
+ <text class="m" x="555" y="166">Schalter</text>
+
+ <rect class="t" x="670" y="74" width="170" height="112" rx="10"/>
+ <rect class="z" x="730" y="110" width="50" height="28"/>
+ <path class="z" d="M700 124h30 M780 124h30"/>
+ <text class="m" x="755" y="166">Widerstand</text>
+
+ <rect class="t" x="40" y="206" width="190" height="112" rx="10"/>
+ <circle class="z" cx="135" cy="256" r="20"/>
+ <text class="m" x="135" y="261">A</text>
+ <path class="z" d="M95 256h20 M155 256h20"/>
+ <text class="m" x="135" y="298">Amperemeter</text>
+
+ <rect class="t" x="250" y="206" width="190" height="112" rx="10"/>
+ <circle class="z" cx="345" cy="256" r="20"/>
+ <text class="m" x="345" y="261">V</text>
+ <path class="z" d="M305 256h20 M365 256h20"/>
+ <text class="m" x="345" y="298">Voltmeter</text>
+
+ <rect class="t" x="460" y="206" width="190" height="112" rx="10"/>
+ <circle class="z" cx="555" cy="256" r="20"/>
+ <text class="m" x="555" y="261">M</text>
+ <path class="z" d="M515 256h20 M575 256h20"/>
+ <text class="m" x="555" y="298">Elektromotor</text>
+
+ <rect class="t" x="670" y="206" width="170" height="112" rx="10"/>
+ <path class="z" d="M700 256h110"/>
+ <path class="z" d="M740 240v32"/>
+ <text class="m" x="755" y="298">Leitung und Knoten</text>
+ <circle cx="740" cy="256" r="4" fill="#0A2D56"/>
+</g>
+
+<text class="s" x="440" y="356">Ein Punkt auf der Kreuzung heisst: die Leitungen sind verbunden.</text>
+<text class="s" x="440" y="376">Ohne Punkt kreuzen sie sich nur.</text>
+</svg>
