@@ -1,0 +1,81 @@
+<svg id="bild-impfung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="impfung-t">
+<title id="impfung-t">Impfung: Gedaechtniszellen schuetzen vor der Krankheit</title>
+<style>
+ #bild-impfung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-impfung .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-impfung .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-impfung .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#impfung-sp)}
+</style>
+<defs>
+ <marker id="impfung-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="impfung-ak">
+  <path d="M0 16V0 M0 0l-11-13 M0 0l11-13" stroke="#3A8F6C" stroke-width="5"
+        fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="impfung-err">
+  <circle cx="0" cy="0" r="11" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
+  <path d="M0 -11v-5 M0 11v5 M-11 0h-5 M11 0h5" stroke="#0A2D56" stroke-width="2"/>
+ </g>
+</defs>
+<rect width="900" height="460" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Impfungen schützen vor Krankheiten</text>
+
+<!-- 1 Impfung -->
+<g transform="translate(118,142)">
+ <path d="M-34 34l14-14 M-20 20l40-40 10 10-40 40z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M24 -24l18-18" stroke="#0A2D56" stroke-width="4"/>
+ <g transform="translate(-6,-42) scale(0.8)"><use href="#impfung-err"/></g>
+ <g transform="translate(26,-56) scale(0.8)"><use href="#impfung-err"/></g>
+</g>
+<text class="m" x="118" y="212">1 Impfung</text>
+<text class="s" x="118" y="230">Abgeschwächte Erreger</text>
+<text class="s" x="118" y="246">werden gespritzt. Sie machen</text>
+<text class="s" x="118" y="262">nicht krank.</text>
+
+<!-- 2 Abwehr wird geweckt -->
+<g transform="translate(336,142)">
+ <circle cx="0" cy="0" r="34" fill="#DCD2EC" stroke="#0A2D56" stroke-width="2.5"/>
+ <g transform="translate(-40,-28) rotate(-30)"><use href="#impfung-ak"/></g>
+ <g transform="translate(42,-26) rotate(28)"><use href="#impfung-ak"/></g>
+ <g transform="translate(0,-52)"><use href="#impfung-ak"/></g>
+</g>
+<text class="m" x="336" y="212">2 Abwehr wird geweckt</text>
+<text class="s" x="336" y="230">Der Körper bildet Antikörper</text>
+<text class="s" x="336" y="246">und Gedächtniszellen.</text>
+
+<!-- 3 Gedaechtniszellen -->
+<g transform="translate(560,142)">
+ <circle cx="-22" cy="4" r="26" fill="#C8E3DF" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="24" cy="-10" r="22" fill="#C8E3DF" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="-22" cy="4" r="10" fill="#3A8F6C"/>
+ <circle cx="24" cy="-10" r="9" fill="#3A8F6C"/>
+</g>
+<text class="m" x="560" y="212">3 Gedächtniszellen</text>
+<text class="s" x="560" y="230">Sie bleiben Jahre oder ein</text>
+<text class="s" x="560" y="246">Leben lang im Körper.</text>
+
+<!-- 4 echte Ansteckung -->
+<g transform="translate(790,142)">
+ <g transform="translate(-30,-34)"><use href="#impfung-err"/></g>
+ <g transform="translate(6,-44)"><use href="#impfung-err"/></g>
+ <g transform="translate(-36,8) rotate(-20)"><use href="#impfung-ak"/></g>
+ <g transform="translate(0,2)"><use href="#impfung-ak"/></g>
+ <g transform="translate(36,10) rotate(22)"><use href="#impfung-ak"/></g>
+ <path d="M-50 40h100" stroke="#3A8F6C" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text class="m" x="790" y="212">4 Echte Ansteckung</text>
+<text class="s" x="790" y="230">Sofort entstehen grosse Mengen</text>
+<text class="s" x="790" y="246">passender Antikörper.</text>
+<text class="s" x="790" y="262">Wir bleiben gesund.</text>
+
+<path class="pf" d="M180 142h112"/>
+<path class="pf" d="M390 142h120"/>
+<path class="pf" d="M620 142h100"/>
+
+<rect x="60" y="310" width="780" height="104" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="m" x="450" y="338">Grenzen der Impfung</text>
+<text class="s" x="450" y="362">Eine Impfung bietet keinen hundertprozentigen Schutz. In seltenen Fällen erkranken</text>
+<text class="s" x="450" y="380">Menschen trotz Impfung, meist aber deutlich leichter.</text>
+<text class="s" x="450" y="402">Edward Jenner zeigte den Schutz erstmals mit den harmlosen Kuhpocken.</text>
+</svg>
