@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" role="img" aria-labelledby="t">
+<title id="t">Das Herz im Schnitt mit dem Weg des Blutes</title>
+<style>
+ .u{fill:#EEF3F8;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
+ .w{stroke:#FFFFFF;stroke-width:2;fill:none}
+ .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ .wb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ .pf{stroke-width:3;fill:none;marker-end:url(#sp)}
+</style>
+<defs><marker id="sp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+ <path d="M0 0 L8 4 L0 8z" fill="#3F4A5C"/></marker></defs>
+<rect width="620" height="460" fill="#F7F9FC"/>
+
+<g transform="translate(110,30)">
+ <path class="u" d="M150 90c-40 0-66 30-66 72 0 70 60 132 116 176 56-44 116-106 116-176 0-42-26-72-66-72-24 0-42 12-50 28-8-16-26-28-50-28z"/>
+ <path fill="#3D6A9A" opacity="0.85" d="M150 112c-28 0-46 22-46 52 0 52 42 100 92 136V112c-12-12-28 0-46 0z"/>
+ <path fill="#C46060" opacity="0.85" d="M250 112c28 0 46 22 46 52 0 52-42 100-92 136V112c12-12 28 0 46 0z"/>
+ <path class="w" d="M200 104 L200 300"/>
+ <path class="w" d="M152 190 L186 190"/><path class="w" d="M214 190 L248 190"/>
+ <text class="wb" x="152" y="146">rechter</text><text class="wb" x="152" y="161">Vorhof</text>
+ <text class="wb" x="152" y="240">rechte</text><text class="wb" x="152" y="255">Kammer</text>
+ <text class="wb" x="248" y="146">linker</text><text class="wb" x="248" y="161">Vorhof</text>
+ <text class="wb" x="248" y="240">linke</text><text class="wb" x="248" y="255">Kammer</text>
+</g>
+
+<path class="pf" stroke="#3D6A9A" d="M96 166 L200 170"/>
+<text class="s" x="14" y="158">aus dem Körper</text>
+<path class="pf" stroke="#3D6A9A" d="M232 118 L210 78"/>
+<text class="s" x="150" y="66">zur Lunge</text>
+<path class="pf" stroke="#C46060" d="M396 78 L378 118"/>
+<text class="s" x="386" y="66">aus der Lunge</text>
+<path class="pf" stroke="#C46060" d="M414 170 L520 166"/>
+<text class="s" x="452" y="158">in den Körper</text>
+
+<path class="l" d="M310 330 L310 362"/><text class="b" x="252" y="378">Herzscheidewand</text>
+<path class="l" d="M362 220 L470 230"/><text class="b" x="474" y="234">Herzklappe</text>
+
+<text class="s" x="20" y="432">Blau: sauerstoffarmes Blut. Rot: sauerstoffreiches Blut.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 580" role="img" aria-labelledby="t">
+<title id="t">Die Wirbelsäule mit ihren Abschnitten und die Bandscheibe im Schnitt</title>
+<style>
+ .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.2;stroke-linejoin:round}
+ .d{fill:#4FB8B0;stroke:#0A2D56;stroke-width:1.4}
+ .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ .z{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ .warn{stroke:#C46060;stroke-width:2.5;fill:none}
+</style>
+<rect width="560" height="580" fill="#F7F9FC"/>
+
+<!-- Wirbelsaeule, leichte Doppel-S-Form -->
+<g transform="translate(190,0)">
+ <rect class="u" x="4"  y="44"  width="34" height="15" rx="4"/><rect class="d" x="4"  y="59"  width="34" height="6"/>
+ <rect class="u" x="2"  y="65"  width="34" height="15" rx="4"/><rect class="d" x="2"  y="80"  width="34" height="6"/>
+ <rect class="u" x="1"  y="86"  width="34" height="15" rx="4"/><rect class="d" x="1"  y="101" width="34" height="6"/>
+ <rect class="u" x="1"  y="107" width="35" height="15" rx="4"/><rect class="d" x="1"  y="122" width="35" height="6"/>
+ <rect class="u" x="2"  y="128" width="36" height="15" rx="4"/><rect class="d" x="2"  y="143" width="36" height="6"/>
+ <rect class="u" x="4"  y="149" width="37" height="15" rx="4"/><rect class="d" x="4"  y="164" width="37" height="6"/>
+ <rect class="u" x="7"  y="170" width="38" height="15" rx="4"/><rect class="d" x="7"  y="185" width="38" height="6"/>
+
+ <rect class="u" x="11" y="191" width="39" height="16" rx="4"/><rect class="d" x="11" y="207" width="39" height="6"/>
+ <rect class="u" x="15" y="213" width="40" height="16" rx="4"/><rect class="d" x="15" y="229" width="40" height="6"/>
+ <rect class="u" x="18" y="235" width="41" height="16" rx="4"/><rect class="d" x="18" y="251" width="41" height="6"/>
+ <rect class="u" x="21" y="257" width="42" height="16" rx="4"/><rect class="d" x="21" y="273" width="42" height="6"/>
+ <rect class="u" x="23" y="279" width="43" height="16" rx="4"/><rect class="d" x="23" y="295" width="43" height="6"/>
+ <rect class="u" x="24" y="301" width="44" height="16" rx="4"/><rect class="d" x="24" y="317" width="44" height="6"/>
+ <rect class="u" x="24" y="323" width="45" height="16" rx="4"/><rect class="d" x="24" y="339" width="45" height="6"/>
+ <rect class="u" x="23" y="345" width="46" height="16" rx="4"/><rect class="d" x="23" y="361" width="46" height="6"/>
+ <rect class="u" x="21" y="367" width="47" height="16" rx="4"/><rect class="d" x="21" y="383" width="47" height="6"/>
+
+ <rect class="u" x="17" y="389" width="50" height="18" rx="5"/><rect class="d" x="17" y="407" width="50" height="7"/>
+ <rect class="u" x="13" y="414" width="52" height="18" rx="5"/><rect class="d" x="13" y="432" width="52" height="7"/>
+ <rect class="u" x="10" y="439" width="53" height="18" rx="5"/><rect class="d" x="10" y="457" width="53" height="7"/>
+ <rect class="u" x="9"  y="464" width="54" height="18" rx="5"/><rect class="d" x="9"  y="482" width="54" height="7"/>
+ <rect class="u" x="9"  y="489" width="54" height="18" rx="5"/>
+
+ <path class="u" d="M9 507 L63 507 L53 550 L21 550z"/>
+ <path class="u" d="M28 550 L46 550 L39 566 L35 566z"/>
+</g>
+
+<text class="z" x="160" y="116">7 Halswirbel</text><path class="l" d="M166 112 L188 112"/>
+<text class="z" x="160" y="292">12 Brustwirbel</text><path class="l" d="M166 288 L208 288"/>
+<text class="z" x="160" y="454">5 Lendenwirbel</text><path class="l" d="M166 450 L198 450"/>
+<text class="z" x="160" y="532">Kreuzbein</text><path class="l" d="M166 528 L196 528"/>
+
+<!-- Bandscheibe gesund -->
+<g transform="translate(330,70)">
+ <text class="k" x="0" y="0">Bandscheibe im Schnitt</text>
+ <ellipse class="u" cx="96" cy="58" rx="62" ry="28"/>
+ <ellipse class="d" cx="96" cy="58" rx="26" ry="14"/>
+ <path class="l" d="M44 44 L12 108"/><text class="b" x="0" y="124">Faserring</text>
+ <path class="l" d="M110 50 L158 108"/><text class="b" x="122" y="124">Gallertkern</text>
+</g>
+
+<!-- Bandscheibenvorfall -->
+<g transform="translate(330,300)">
+ <text class="k" x="0" y="0">Vorfall: der Kern tritt aus</text>
+ <ellipse class="u" cx="96" cy="58" rx="62" ry="28"/>
+ <ellipse class="d" cx="86" cy="58" rx="24" ry="13"/>
+ <path class="d" d="M152 58c14 0 22 9 22 9s-12 7-24 3z"/>
+ <path class="warn" d="M180 50 L206 42"/>
+ <text class="b" x="0" y="124">Der Kern drückt auf den Nerv.</text>
+ <text class="b" x="0" y="142">Das tut weh und kann lähmen.</text>
+</g>
+</svg>
