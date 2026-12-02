@@ -1,0 +1,68 @@
+<svg id="bild-karyogramm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="karyogramm-t">
+<title id="karyogramm-t">Karyogramm und Vererbung des Geschlechts</title>
+<style>
+ #bild-karyogramm .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-karyogramm .g{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-karyogramm .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-karyogramm .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-karyogramm .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#karyogramm-sp)}
+</style>
+<defs>
+ <marker id="karyogramm-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="karyogramm-x">
+  <path d="M-5 -16c3 5 3 10 0 15 -3 5-3 11 0 16" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M5 -16c-3 5-3 10 0 15 3 5 3 11 0 16" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="karyogramm-y">
+  <path d="M-4 -10c2 4 2 8 0 11 -2 4-2 7 0 10" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M4 -10c-2 4-2 8 0 11 2 4 2 7 0 10" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="800" height="470" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Vererbung des Geschlechts</text>
+
+<!-- Eltern -->
+<g transform="translate(180,96)">
+ <rect x="-72" y="-26" width="144" height="58" rx="10" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <g stroke="#C46060" transform="translate(-22,2)"><use href="#karyogramm-x"/></g>
+ <g stroke="#C46060" transform="translate(4,2)"><use href="#karyogramm-x"/></g>
+ <text class="g" x="40" y="8">XX</text>
+</g>
+<text class="m" x="180" y="146">Mutter</text>
+<text class="s" x="180" y="164">bildet nur Eizellen mit X</text>
+
+<text class="g" x="400" y="102">×</text>
+
+<g transform="translate(620,96)">
+ <rect x="-72" y="-26" width="144" height="58" rx="10" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
+ <g stroke="#3D6A9A" transform="translate(-22,2)"><use href="#karyogramm-x"/></g>
+ <g stroke="#3D6A9A" transform="translate(4,6)"><use href="#karyogramm-y"/></g>
+ <text class="g" x="40" y="8">XY</text>
+</g>
+<text class="m" x="620" y="146">Vater</text>
+<text class="s" x="620" y="164">bildet Samenzellen mit X oder Y</text>
+
+<path class="pf" d="M400 180v26"/>
+
+<!-- Kreuzungsschema -->
+<g transform="translate(316,222)">
+ <text class="m" x="42" y="-8">X</text><text class="m" x="126" y="-8">Y</text>
+ <text class="m" x="-10" y="-8" style="text-anchor:end">Samenzelle</text>
+ <rect x="0" y="0" width="84" height="56" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="0" width="84" height="56" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="0" y="56" width="84" height="56" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="56" width="84" height="56" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
+ <text class="g" x="42" y="34">XX</text><text class="g" x="126" y="34">XY</text>
+ <text class="g" x="42" y="90">XX</text><text class="g" x="126" y="90">XY</text>
+ <text class="m" x="-10" y="34" style="text-anchor:end">X</text>
+ <text class="m" x="-10" y="90" style="text-anchor:end">X</text>
+ <text class="m" x="-54" y="56" style="text-anchor:end">Eizelle</text>
+</g>
+
+<text class="m" x="358" y="364">Mädchen</text>
+<text class="m" x="442" y="364">Bub</text>
+<text class="s" x="400" y="398">Die Eizelle trägt immer ein X. Die Samenzelle trägt ein X oder ein Y.</text>
+<text class="s" x="400" y="418">Die Samenzelle entscheidet darum über das Geschlecht des Kindes.</text>
+<text class="s" x="400" y="444">Mädchen und Bub sind gleich wahrscheinlich.</text>
+</svg>

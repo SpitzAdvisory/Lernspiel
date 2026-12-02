@@ -1,0 +1,66 @@
+<svg id="bild-mendel1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-labelledby="mendel1-t">
+<title id="mendel1-t">Erste Mendelsche Regel am Kreuzungsschema der Bluetenfarbe</title>
+<style>
+ #bild-mendel1 .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-mendel1 .g{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mendel1 .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mendel1 .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-mendel1 .z{fill:none;stroke:#0A2D56;stroke-width:2}
+ #bild-mendel1 .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#mendel1-sp)}
+</style>
+<defs>
+ <marker id="mendel1-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="mendel1-bluete">
+  <circle cx="0" cy="-13" r="9"/><circle cx="12" cy="-4" r="9"/>
+  <circle cx="8" cy="11" r="9"/><circle cx="-8" cy="11" r="9"/><circle cx="-12" cy="-4" r="9"/>
+  <circle cx="0" cy="0" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ </g>
+</defs>
+<rect width="860" height="470" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">1. Mendel’sche Regel</text>
+
+<!-- Elterngeneration -->
+<g transform="translate(200,94)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<text class="g" x="200" y="140">BB</text>
+<text class="s" x="200" y="158">reinerbig rot</text>
+<text class="g" x="296" y="100">×</text>
+<g transform="translate(392,94)" fill="#F2F5F9" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<text class="g" x="392" y="140">bb</text>
+<text class="s" x="392" y="158">reinerbig weiss</text>
+<text class="m" x="110" y="100" style="text-anchor:end">P-Generation</text>
+
+<path class="pf" d="M296 170v28"/>
+
+<!-- Kreuzungsschema -->
+<g transform="translate(212,214)">
+ <text class="m" x="42" y="-8">B</text>
+ <text class="m" x="126" y="-8">B</text>
+ <text class="m" x="-10" y="-8" style="text-anchor:end">Keimzellen</text>
+ <rect x="0" y="0" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="0" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="0" y="55" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="55" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <text class="g" x="42" y="34">Bb</text><text class="g" x="126" y="34">Bb</text>
+ <text class="g" x="42" y="89">Bb</text><text class="g" x="126" y="89">Bb</text>
+ <text class="m" x="-10" y="34" style="text-anchor:end">b</text>
+ <text class="m" x="-10" y="89" style="text-anchor:end">b</text>
+</g>
+
+<path class="pf" d="M296 342v30"/>
+
+<!-- F1 -->
+<g transform="translate(212,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<g transform="translate(268,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<g transform="translate(324,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<g transform="translate(380,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel1-bluete"/></g>
+<text class="m" x="110" y="400" style="text-anchor:end">F1-Generation</text>
+<text class="s" x="110" y="418" style="text-anchor:end">alle gleich</text>
+
+<text class="s" x="560" y="246" style="text-anchor:start">B steht für das Allel «rot blühend».</text>
+<text class="s" x="560" y="266" style="text-anchor:start">Es ist dominant und setzt sich durch.</text>
+<text class="s" x="560" y="292" style="text-anchor:start">b steht für das Allel «weiss blühend».</text>
+<text class="s" x="560" y="312" style="text-anchor:start">Es ist rezessiv und bleibt verdeckt.</text>
+<text class="s" x="560" y="400" style="text-anchor:start">Alle Nachkommen tragen Bb.</text>
+<text class="s" x="560" y="420" style="text-anchor:start">Sie sind mischerbig und blühen rot.</text>
+</svg>

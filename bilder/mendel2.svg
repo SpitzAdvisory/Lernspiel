@@ -1,0 +1,64 @@
+<svg id="bild-mendel2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" role="img" aria-labelledby="mendel2-t">
+<title id="mendel2-t">Zweite Mendelsche Regel: die Merkmale treten im Verhaeltnis drei zu eins wieder auf</title>
+<style>
+ #bild-mendel2 .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-mendel2 .g{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mendel2 .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mendel2 .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-mendel2 .z{fill:none;stroke:#0A2D56;stroke-width:2}
+ #bild-mendel2 .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#mendel2-sp)}
+</style>
+<defs>
+ <marker id="mendel2-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="mendel2-bluete">
+  <circle cx="0" cy="-13" r="9"/><circle cx="12" cy="-4" r="9"/>
+  <circle cx="8" cy="11" r="9"/><circle cx="-8" cy="11" r="9"/><circle cx="-12" cy="-4" r="9"/>
+  <circle cx="0" cy="0" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ </g>
+</defs>
+<rect width="860" height="490" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">2. Mendel’sche Regel</text>
+
+<g transform="translate(224,94)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<text class="g" x="224" y="140">Bb</text>
+<text class="s" x="224" y="158">mischerbig rot</text>
+<text class="g" x="310" y="100">×</text>
+<g transform="translate(396,94)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<text class="g" x="396" y="140">Bb</text>
+<text class="s" x="396" y="158">mischerbig rot</text>
+<text class="m" x="130" y="100" style="text-anchor:end">F1-Generation</text>
+
+<path class="pf" d="M310 170v28"/>
+
+<g transform="translate(226,214)">
+ <text class="m" x="42" y="-8">B</text>
+ <text class="m" x="126" y="-8">b</text>
+ <text class="m" x="-10" y="-8" style="text-anchor:end">Keimzellen</text>
+ <rect x="0" y="0" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="0" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="0" y="55" width="84" height="55" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+ <rect x="84" y="55" width="84" height="55" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/>
+ <text class="g" x="42" y="34">BB</text><text class="g" x="126" y="34">Bb</text>
+ <text class="g" x="42" y="89">bB</text><text class="g" x="126" y="89">bb</text>
+ <text class="m" x="-10" y="34" style="text-anchor:end">B</text>
+ <text class="m" x="-10" y="89" style="text-anchor:end">b</text>
+</g>
+
+<path class="pf" d="M310 342v30"/>
+
+<g transform="translate(226,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<g transform="translate(282,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<g transform="translate(338,404)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<g transform="translate(394,404)" fill="#F2F5F9" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>
+<text class="m" x="130" y="400" style="text-anchor:end">F2-Generation</text>
+<text class="s" x="130" y="418" style="text-anchor:end">rot zu weiss wie 3 zu 1</text>
+
+<text class="s" x="580" y="236" style="text-anchor:start">Beide Eltern sind mischerbig.</text>
+<text class="s" x="580" y="256" style="text-anchor:start">Sie bilden Keimzellen mit B und mit b.</text>
+<text class="s" x="580" y="290" style="text-anchor:start">Drei der vier Felder enthalten ein B.</text>
+<text class="s" x="580" y="310" style="text-anchor:start">Diese Pflanzen blühen rot.</text>
+<text class="s" x="580" y="344" style="text-anchor:start">Nur bb bringt die weisse Blüte zurück.</text>
+<text class="s" x="580" y="410" style="text-anchor:start">Das Merkmal war nicht verschwunden,</text>
+<text class="s" x="580" y="430" style="text-anchor:start">nur vom dominanten Allel verdeckt.</text>
+</svg>

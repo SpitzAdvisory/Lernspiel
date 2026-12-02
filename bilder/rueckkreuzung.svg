@@ -1,0 +1,75 @@
+<svg id="bild-rueckkreuzung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" role="img" aria-labelledby="rueckkreuzung-t">
+<title id="rueckkreuzung-t">Rueckkreuzung als Testkreuzung: mischerbig oder reinerbig</title>
+<style>
+ #bild-rueckkreuzung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-rueckkreuzung .g{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-rueckkreuzung .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-rueckkreuzung .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-rueckkreuzung .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#rueckkreuzung-sp)}
+</style>
+<defs>
+ <marker id="rueckkreuzung-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="rueckkreuzung-bluete">
+  <circle cx="0" cy="-11" r="8"/><circle cx="10" cy="-3" r="8"/>
+  <circle cx="7" cy="10" r="8"/><circle cx="-7" cy="10" r="8"/><circle cx="-10" cy="-3" r="8"/>
+  <circle cx="0" cy="0" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ </g>
+</defs>
+<rect width="820" height="440" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Rückkreuzung als Test</text>
+<text class="s" x="410" y="56">Die rot blühende Testpflanze wird mit einer reinerbig weissen Pflanze gekreuzt.</text>
+<text class="s" x="410" y="74">Das Ergebnis zeigt, ob die Testpflanze mischerbig oder reinerbig war.</text>
+
+<!-- Fall 1 -->
+<g transform="translate(0,0)">
+ <text class="m" x="206" y="112">Fall 1: Testpflanze mischerbig</text>
+ <g transform="translate(150,152)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#rueckkreuzung-bluete"/></g>
+ <text class="g" x="150" y="190">Bb</text>
+ <text class="g" x="206" y="158">×</text>
+ <g transform="translate(262,152)" fill="#F2F5F9" stroke="#0A2D56" stroke-width="2"><use href="#rueckkreuzung-bluete"/></g>
+ <text class="g" x="262" y="190">bb</text>
+ <path class="pf" d="M206 202v24"/>
+ <g transform="translate(122,238)">
+  <text class="m" x="42" y="-8">B</text><text class="m" x="126" y="-8">b</text>
+  <rect x="0" y="0" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="84" y="0" width="84" height="46" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="0" y="46" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="84" y="46" width="84" height="46" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/>
+  <text class="g" x="42" y="29">Bb</text><text class="g" x="126" y="29">bb</text>
+  <text class="g" x="42" y="75">Bb</text><text class="g" x="126" y="75">bb</text>
+  <text class="m" x="-10" y="29" style="text-anchor:end">b</text>
+  <text class="m" x="-10" y="75" style="text-anchor:end">b</text>
+ </g>
+ <text class="m" x="206" y="366">rot zu weiss wie 1 zu 1</text>
+ <text class="s" x="206" y="386">Die Hälfte blüht weiss.</text>
+</g>
+
+<path d="M410 100v300" stroke="#C8D3DE" stroke-width="2" fill="none"/>
+
+<!-- Fall 2 -->
+<g transform="translate(410,0)">
+ <text class="m" x="206" y="112">Fall 2: Testpflanze reinerbig</text>
+ <g transform="translate(150,152)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#rueckkreuzung-bluete"/></g>
+ <text class="g" x="150" y="190">BB</text>
+ <text class="g" x="206" y="158">×</text>
+ <g transform="translate(262,152)" fill="#F2F5F9" stroke="#0A2D56" stroke-width="2"><use href="#rueckkreuzung-bluete"/></g>
+ <text class="g" x="262" y="190">bb</text>
+ <path class="pf" d="M206 202v24"/>
+ <g transform="translate(122,238)">
+  <text class="m" x="42" y="-8">B</text><text class="m" x="126" y="-8">B</text>
+  <rect x="0" y="0" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="84" y="0" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="0" y="46" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <rect x="84" y="46" width="84" height="46" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
+  <text class="g" x="42" y="29">Bb</text><text class="g" x="126" y="29">Bb</text>
+  <text class="g" x="42" y="75">Bb</text><text class="g" x="126" y="75">Bb</text>
+  <text class="m" x="-10" y="29" style="text-anchor:end">b</text>
+  <text class="m" x="-10" y="75" style="text-anchor:end">b</text>
+ </g>
+ <text class="m" x="206" y="366">alle blühen rot</text>
+ <text class="s" x="206" y="386">Keine weisse Blüte tritt auf.</text>
+</g>
+
+<text class="s" x="410" y="424">Rot gefärbte Felder blühen rot, weisse Felder blühen weiss.</text>
+</svg>

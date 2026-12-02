@@ -1,0 +1,65 @@
+<svg id="bild-verteilungsfehler" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 452" role="img" aria-labelledby="verteilungsfehler-t">
+<title id="verteilungsfehler-t">Verteilungsfehler bei der Meiose und die Folge Trisomie</title>
+<style>
+ #bild-verteilungsfehler .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verteilungsfehler .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-verteilungsfehler .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-verteilungsfehler .z{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5}
+ #bild-verteilungsfehler .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#verteilungsfehler-sp)}
+</style>
+<defs>
+ <marker id="verteilungsfehler-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="verteilungsfehler-c">
+  <path d="M0 -15c4 5 4 10 0 15 -4 5-4 10 0 15" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="verteilungsfehler-d">
+  <path d="M-6 -17c4 6 4 11 0 17 -4 6-4 11 0 17" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M6 -17c-4 6-4 11 0 17 4 6 4 11 0 17" stroke-width="6" fill="none" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="820" height="452" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Verteilungsfehler bei der Meiose</text>
+
+<!-- normal -->
+<text class="m" x="206" y="72">So sollte es laufen</text>
+<g transform="translate(206,150)">
+ <circle class="z" cx="0" cy="0" r="52"/>
+ <g stroke="#1F4E79" transform="translate(-14,0)"><use href="#verteilungsfehler-d"/></g>
+ <g stroke="#6FA3D2" transform="translate(14,0)"><use href="#verteilungsfehler-d"/></g>
+</g>
+<path class="pf" d="M206 212v26"/>
+<g transform="translate(206,290)">
+ <circle class="z" cx="-44" cy="0" r="34"/>
+ <circle class="z" cx="44" cy="0" r="34"/>
+ <g stroke="#1F4E79" transform="translate(-44,0)"><use href="#verteilungsfehler-c"/></g>
+ <g stroke="#6FA3D2" transform="translate(44,0)"><use href="#verteilungsfehler-c"/></g>
+</g>
+<text class="s" x="206" y="352">Jede Keimzelle erhält</text>
+<text class="s" x="206" y="370">ein Chromosom des Paares.</text>
+
+<path d="M410 60v330" stroke="#C8D3DE" stroke-width="2" fill="none"/>
+
+<!-- Fehler -->
+<text class="m" x="614" y="72">So entsteht der Fehler</text>
+<g transform="translate(614,150)">
+ <circle class="z" cx="0" cy="0" r="52"/>
+ <g stroke="#1F4E79" transform="translate(-14,0)"><use href="#verteilungsfehler-d"/></g>
+ <g stroke="#6FA3D2" transform="translate(14,0)"><use href="#verteilungsfehler-d"/></g>
+ <ellipse cx="0" cy="0" rx="30" ry="26" fill="none" stroke="#C46060" stroke-width="2.5" stroke-dasharray="5 4"/>
+</g>
+<path class="pf" d="M614 212v26"/>
+<g transform="translate(614,290)">
+ <circle class="z" cx="-44" cy="0" r="34"/>
+ <circle class="z" cx="44" cy="0" r="34"/>
+ <g stroke="#1F4E79" transform="translate(-54,0)"><use href="#verteilungsfehler-c"/></g>
+ <g stroke="#6FA3D2" transform="translate(-34,0)"><use href="#verteilungsfehler-c"/></g>
+ <text class="m" x="44" y="6" style="fill:#C46060">leer</text>
+</g>
+<text class="s" x="614" y="352">Das Paar trennt sich nicht.</text>
+<text class="s" x="614" y="370">Eine Keimzelle hat beide,</text>
+<text class="s" x="614" y="388">die andere keines.</text>
+
+<text class="s" x="410" y="416">Verschmilzt die Keimzelle mit beiden Chromosomen mit einer normalen Keimzelle,</text>
+<text class="s" x="410" y="434">liegt dieses Chromosom im Kind dreifach vor. Beim Chromosom 21 heisst das Trisomie 21.</text>
+</svg>
