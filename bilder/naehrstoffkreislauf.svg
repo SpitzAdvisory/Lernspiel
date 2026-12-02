@@ -1,0 +1,73 @@
+<svg id="bild-naehrstoffkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" role="img" aria-labelledby="naehrstoffkreislauf-t">
+<title id="naehrstoffkreislauf-t">Der Nährstoffkreislauf im Wald</title>
+<style>
+ #bild-naehrstoffkreislauf .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-naehrstoffkreislauf .bt{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-naehrstoffkreislauf .bs{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-naehrstoffkreislauf .pf{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
+ #bild-naehrstoffkreislauf .pl{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:end}
+ #bild-naehrstoffkreislauf .pr{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C}
+ #bild-naehrstoffkreislauf .mi{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-naehrstoffkreislauf .so{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#D99A3C}
+ #bild-naehrstoffkreislauf .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-naehrstoffkreislauf .kas{fill:#EDF3F8;stroke:#3D6A9A;stroke-width:1.8}
+ #bild-naehrstoffkreislauf .pfeil{stroke:#3A8F6C;stroke-width:2.6;fill:none}
+</style>
+<defs><marker id="naehrstoffkreislauf-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+ <path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+ <marker id="naehrstoffkreislauf-sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+ <path d="M0 0 L10 5 L0 10 z" fill="#D99A3C"/></marker></defs>
+<rect width="940" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der Nährstoffkreislauf im Wald</text>
+
+<circle cx="72" cy="96" r="22" fill="#D99A3C"/>
+<g stroke="#D99A3C" stroke-width="2.4" stroke-linecap="round">
+ <path d="M72 62V50"/><path d="M72 142v-12"/><path d="M38 96H26"/><path d="M118 96h-12"/>
+ <path d="M48 72l-9-9"/><path d="M96 120l9 9"/><path d="M96 72l9-9"/><path d="M48 120l-9 9"/>
+</g>
+<path d="M100 124 L152 172" stroke="#D99A3C" stroke-width="2.4" fill="none" marker-end="url(#naehrstoffkreislauf-sg)"/>
+<text class="so" x="26" y="168">Licht</text>
+
+<rect class="kas" x="110" y="180" width="240" height="80" rx="12"/>
+<text class="bt" x="230" y="212">Erzeuger: die Pflanzen</text>
+<text class="bs" x="230" y="232">Fotosynthese aus Kohlenstoffdioxid,</text>
+<text class="bs" x="230" y="248">Wasser und Mineralstoffen</text>
+
+<rect class="kas" x="590" y="180" width="240" height="80" rx="12"/>
+<text class="bt" x="710" y="212">Verbraucher: die Tiere</text>
+<text class="bs" x="710" y="232">Erstverbraucher, Zweitverbraucher,</text>
+<text class="bs" x="710" y="248">Endverbraucher</text>
+
+<rect class="kas" x="590" y="430" width="240" height="80" rx="12"/>
+<text class="bt" x="710" y="462">Zersetzer</text>
+<text class="bs" x="710" y="482">Würmer, Schnecken, Asseln,</text>
+<text class="bs" x="710" y="498">Pilze und Bakterien</text>
+
+<rect class="kas" x="110" y="430" width="240" height="80" rx="12"/>
+<text class="bt" x="230" y="462">Boden</text>
+<text class="bs" x="230" y="482">Humus, Mineralstoffe,</text>
+<text class="bs" x="230" y="498">Wasser</text>
+
+<path class="pfeil" d="M356 220H582" marker-end="url(#naehrstoffkreislauf-s)"/>
+<text class="pf" x="470" y="190">organische Stoffe</text>
+<text class="pf" x="470" y="206">als Nahrung</text>
+
+<path class="pfeil" d="M710 266V424" marker-end="url(#naehrstoffkreislauf-s)"/>
+<text class="pr" x="728" y="336">Kot und Reste</text>
+<text class="pr" x="728" y="352">toter Lebewesen</text>
+
+<path class="pfeil" d="M584 470H356" marker-end="url(#naehrstoffkreislauf-s)"/>
+<text class="pf" x="470" y="500">anorganische Stoffe</text>
+<text class="pf" x="470" y="516">aus dem Abbau</text>
+
+<path class="pfeil" d="M230 424V266" marker-end="url(#naehrstoffkreislauf-s)"/>
+<text class="pl" x="212" y="336">Mineralstoffe und</text>
+<text class="pl" x="212" y="352">Wasser über die Wurzeln</text>
+
+<rect x="320" y="300" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="mi" x="470" y="328">Erzeuger bauen organische Stoffe auf.</text>
+<text class="mi" x="470" y="348">Zersetzer bauen sie wieder ab.</text>
+
+<text class="mer" x="24" y="574">Verbraucher und Zersetzer verbrauchen Sauerstoff und geben Kohlenstoffdioxid ab. Die Pflanzen nehmen es wieder auf.</text>
+<text class="mer" x="24" y="598">Ohne das Licht der Sonne stünde der Kreislauf still: sie treibt die Fotosynthese an.</text>
+</svg>
