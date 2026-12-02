@@ -1,0 +1,57 @@
+<svg id="bild-zellen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 800" role="img" aria-labelledby="zellen-t">
+<title id="zellen-t">Pflanzenzelle und Tierzelle im Vergleich</title>
+<style>
+ #bild-zellen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .stm{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-zellen .nr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-zellen .lg{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .lt{font:12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-zellen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+</style>
+<rect width="1060" height="800" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Pflanzenzelle und Tierzelle im Vergleich</text>
+
+<text class="stm" x="280" y="92">Pflanzenzelle</text>
+<rect x="90" y="118" width="380" height="300" rx="16" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="8"/>
+<rect x="99" y="127" width="362" height="282" rx="10" fill="none" stroke="#0A2D56" stroke-width="2"/>
+<rect x="214" y="196" width="196" height="138" rx="26" fill="#DCF0F5" stroke="#4FB8B0" stroke-width="2.2"/>
+<circle cx="164" cy="214" r="38" fill="#3D6A9A"/><circle cx="164" cy="214" r="26" fill="#5B8BBE"/>
+<g transform="translate(120,290)" fill="none" stroke="#D99A3C" stroke-width="2.4" stroke-linecap="round">
+ <path d="M0 0c16-6 30 2 44-4"/><path d="M2 12c16-6 30 2 44-4"/><path d="M4 24c16-6 30 2 44-4"/></g>
+<g transform="translate(170,368) rotate(-16)"><ellipse rx="21" ry="11" fill="#E9C8C8" stroke="#C46060" stroke-width="1.8"/><path d="M-14 -5c5 7 5 3 10 10M-4 -8c5 7 5 3 10 10M6 -10c4 6 4 3 8 8" stroke="#C46060" stroke-width="1.4" fill="none"/></g><g transform="translate(300,372) rotate(10)"><ellipse rx="21" ry="11" fill="#E9C8C8" stroke="#C46060" stroke-width="1.8"/><path d="M-14 -5c5 7 5 3 10 10M-4 -8c5 7 5 3 10 10M6 -10c4 6 4 3 8 8" stroke="#C46060" stroke-width="1.4" fill="none"/></g>
+<g transform="translate(160,160) rotate(-20)"><ellipse rx="15" ry="8" fill="#3A8F6C" stroke="#2E7357" stroke-width="1.4"/><path d="M-9 0h18" stroke="#8FD6B6" stroke-width="1.6"/></g><g transform="translate(250,158) rotate(6)"><ellipse rx="15" ry="8" fill="#3A8F6C" stroke="#2E7357" stroke-width="1.4"/><path d="M-9 0h18" stroke="#8FD6B6" stroke-width="1.6"/></g><g transform="translate(340,160) rotate(-8)"><ellipse rx="15" ry="8" fill="#3A8F6C" stroke="#2E7357" stroke-width="1.4"/><path d="M-9 0h18" stroke="#8FD6B6" stroke-width="1.6"/></g><g transform="translate(240,376) rotate(14)"><ellipse rx="15" ry="8" fill="#3A8F6C" stroke="#2E7357" stroke-width="1.4"/><path d="M-9 0h18" stroke="#8FD6B6" stroke-width="1.6"/></g><g transform="translate(400,374) rotate(-12)"><ellipse rx="15" ry="8" fill="#3A8F6C" stroke="#2E7357" stroke-width="1.4"/><path d="M-9 0h18" stroke="#8FD6B6" stroke-width="1.6"/></g>
+<circle cx="164" cy="214" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="164" y="218.3">4</text>
+<circle cx="186" cy="302" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="186" y="306.3">5</text>
+<circle cx="170" cy="368" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="170" y="372.3">6</text>
+<circle cx="312" cy="265" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="312" y="269.3">7</text>
+<circle cx="372" cy="168" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="372" y="172.3">8</text>
+<circle cx="430" cy="210" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="430" y="214.3">3</text>
+<path class="fuehr" d="M90 140H58"/><circle cx="44" cy="140" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="44" y="144.3">1</text>
+<path class="fuehr" d="M99 388H58"/><circle cx="44" cy="388" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="44" y="392.3">2</text>
+
+<text class="stm" x="790" y="92">Tierzelle</text>
+<ellipse cx="790" cy="270" rx="152" ry="145" fill="#EFF4F9" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="745" cy="225" r="38" fill="#3D6A9A"/><circle cx="745" cy="225" r="26" fill="#5B8BBE"/>
+<g transform="translate(700,318)" fill="none" stroke="#D99A3C" stroke-width="2.4" stroke-linecap="round">
+ <path d="M0 0c16-6 30 2 44-4"/><path d="M2 12c16-6 30 2 44-4"/><path d="M4 24c16-6 30 2 44-4"/></g>
+<g transform="translate(840,330) rotate(18)"><ellipse rx="21" ry="11" fill="#E9C8C8" stroke="#C46060" stroke-width="1.8"/><path d="M-14 -5c5 7 5 3 10 10M-4 -8c5 7 5 3 10 10M6 -10c4 6 4 3 8 8" stroke="#C46060" stroke-width="1.4" fill="none"/></g><g transform="translate(812,196) rotate(-14)"><ellipse rx="21" ry="11" fill="#E9C8C8" stroke="#C46060" stroke-width="1.8"/><path d="M-14 -5c5 7 5 3 10 10M-4 -8c5 7 5 3 10 10M6 -10c4 6 4 3 8 8" stroke="#C46060" stroke-width="1.4" fill="none"/></g>
+<circle cx="745" cy="225" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="745" y="229.3">4</text>
+<circle cx="766" cy="330" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="766" y="334.3">5</text>
+<circle cx="840" cy="330" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="840" y="334.3">6</text>
+<circle cx="690" cy="250" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="690" y="254.3">3</text>
+<path class="fuehr" d="M944 270H976"/><circle cx="992" cy="270" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="992" y="274.3">2</text>
+
+<line x1="24" y1="462" x2="1036" y2="462" stroke="#C8D3DE" stroke-width="1.6"/>
+<circle cx="90" cy="504" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="508.3">1</text><text class="lg" x="112" y="508">Zellwand</text><text class="lt" x="112" y="525">macht die Zelle stabil und gibt ihr die Form</text>
+<circle cx="90" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="546.3">2</text><text class="lg" x="112" y="546">Zellmembran</text><text class="lt" x="112" y="563">schliesst die Zelle ab, halbdurchlässig</text>
+<circle cx="90" cy="580" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="584.3">3</text><text class="lg" x="112" y="584">Zellplasma</text><text class="lt" x="112" y="601">gelartige Masse, in der die Organellen liegen</text>
+<circle cx="90" cy="618" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="622.3">4</text><text class="lg" x="112" y="622">Zellkern</text><text class="lt" x="112" y="639">steuert alle Vorgänge, enthält das Erbmaterial</text>
+<circle cx="590" cy="504" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="508.3">5</text><text class="lg" x="612" y="508">Endoplasmatisches Retikulum</text><text class="lt" x="612" y="525">stellt Stoffe her und verteilt sie</text>
+<circle cx="590" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="546.3">6</text><text class="lg" x="612" y="546">Mitochondrium</text><text class="lt" x="612" y="563">gewinnt Energie für Leben und Wachstum</text>
+<circle cx="590" cy="580" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="584.3">7</text><text class="lg" x="612" y="584">Vakuole</text><text class="lt" x="612" y="601">Speicher für Wasser, Nährstoffe und Abfallstoffe</text>
+<circle cx="590" cy="618" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="622.3">8</text><text class="lg" x="612" y="622">Chloroplast</text><text class="lt" x="612" y="639">stellt Traubenzucker her (Fotosynthese)</text>
+<text class="mer" x="24" y="706">Grün: nur die Pflanzenzelle hat eine Zellwand, eine Vakuole und Chloroplasten.</text>
+<text class="mer" x="24" y="730">Alle übrigen Bestandteile kommen in beiden Zellen vor. Der Grundbauplan ist derselbe.</text>
+<text class="mer" x="24" y="766">Die Zeichnung ist ein Schema: die Grössenverhältnisse der Organellen sind nicht massstäblich.</text>
+</svg>

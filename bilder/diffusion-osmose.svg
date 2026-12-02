@@ -1,0 +1,68 @@
+<svg id="bild-diffusion-osmose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 760" role="img" aria-labelledby="diffusion-osmose-t">
+<title id="diffusion-osmose-t">Diffusion und Osmose</title>
+<style>
+ #bild-diffusion-osmose .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-diffusion-osmose .stm{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-diffusion-osmose .fl{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
+ #bild-diffusion-osmose .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-diffusion-osmose .leg{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+</style>
+<defs><marker id="osmose-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+ <path d="M0 0 L10 5 L0 10 z" fill="#3F4A5C"/></marker>
+ <marker id="osmose-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+ <path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker></defs>
+<rect width="1060" height="760" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Diffusion: gelöste Teilchen verteilen sich von selbst</text>
+<circle cx="32" cy="58" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><text class="leg" x="44" y="62">Zucker-Teilchen</text>
+<circle cx="190" cy="58" r="4.5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1"/><text class="leg" x="200" y="62">Wasser-Teilchen</text>
+<path d="M122 180V276a10 10 0 0 0 10 10h96a10 10 0 0 0 10-10V180z" fill="#DCF0F5"/><circle cx="158.3" cy="269.3" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="183.3" cy="258.3" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="192.3" cy="273.5" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="206.4" cy="261.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="176.4" cy="275.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="140.9" cy="252.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="220.3" cy="270.6" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="136.3" cy="272.1" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="167.1" cy="253.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="222.9" cy="254.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><path d="M118 150V276a14 14 0 0 0 14 14h96a14 14 0 0 0 14-14V150" fill="none" stroke="#3D6A9A" stroke-width="2.6"/><path d="M442 180V276a10 10 0 0 0 10 10h96a10 10 0 0 0 10-10V180z" fill="#DCF0F5"/><circle cx="516.5" cy="258.2" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="479.8" cy="269.2" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="504.4" cy="239.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="468.7" cy="248.3" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="459.0" cy="271.5" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="528.5" cy="230.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="460.0" cy="231.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="545.0" cy="236.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="545.3" cy="263.3" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="494.9" cy="259.9" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="486.1" cy="235.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="528.1" cy="269.5" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="498.3" cy="276.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="533.0" cy="253.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><path d="M438 150V276a14 14 0 0 0 14 14h96a14 14 0 0 0 14-14V150" fill="none" stroke="#3D6A9A" stroke-width="2.6"/><path d="M762 180V276a10 10 0 0 0 10 10h96a10 10 0 0 0 10-10V180z" fill="#DCF0F5"/><circle cx="785.0" cy="207.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="812.5" cy="205.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="837.2" cy="197.6" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="862.6" cy="198.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="787.9" cy="224.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="812.5" cy="221.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="830.9" cy="222.8" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="857.2" cy="221.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="785.7" cy="242.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="808.8" cy="242.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="830.8" cy="244.1" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="854.1" cy="243.4" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="786.5" cy="272.3" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="806.9" cy="266.2" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="828.7" cy="270.7" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="859.9" cy="267.6" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><path d="M758 150V276a14 14 0 0 0 14 14h96a14 14 0 0 0 14-14V150" fill="none" stroke="#3D6A9A" stroke-width="2.6"/>
+<path d="M252 220H428" stroke="#3F4A5C" stroke-width="2.2" fill="none" marker-end="url(#osmose-s)"/>
+<path d="M572 220H748" stroke="#3F4A5C" stroke-width="2.2" fill="none" marker-end="url(#osmose-s)"/>
+<text class="dm" x="340" y="204">mit der Zeit</text>
+<text class="dm" x="660" y="204">mit der Zeit</text>
+<text class="dm" x="180" y="330">kurz nach der Zugabe</text>
+<text class="dm" x="500" y="330">nach einiger Zeit</text>
+<text class="dm" x="820" y="330">die Konzentration ist überall gleich</text>
+
+<line x1="24" y1="376" x2="1036" y2="376" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="k" x="24" y="408">Osmose: Wasser strömt durch die halbdurchlässige Membran</text>
+
+<text class="stm" x="180" y="444">Die halbdurchlässige Membran</text>
+<text class="fl" x="180" y="464">Wasser kommt durch, Zucker nicht</text>
+<rect x="76" y="486" width="208" height="150" rx="10" fill="#DCF0F5" stroke="#C8D3DE" stroke-width="1.6"/>
+<path d="M180 486v150" stroke="#0A2D56" stroke-width="5" stroke-dasharray="16 9"/>
+<circle cx="126.0" cy="516.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="112.0" cy="572.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="146.0" cy="608.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/>
+<circle cx="110" cy="540" r="4.5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1"/><circle cx="152" cy="556" r="4.5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1"/><circle cx="214" cy="528" r="4.5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1"/><circle cx="248" cy="596" r="4.5" fill="#4FB8B0" stroke="#2E7357" stroke-width="1"/>
+<path d="M158 548h36" stroke="#3D6A9A" stroke-width="2" fill="none" marker-end="url(#osmose-w)"/>
+<path d="M232 582h-36" stroke="#3D6A9A" stroke-width="2" fill="none" marker-end="url(#osmose-w)"/>
+<path d="M134 516h28" stroke="#C46060" stroke-width="2" fill="none"/>
+<path d="M174 508l12 16M186 508l-12 16" stroke="#C46060" stroke-width="2.6" fill="none"/>
+<text class="dm" x="180" y="664">Wasser-Teilchen kommen durch,</text>
+<text class="dm" x="180" y="680">gelöste Teilchen nicht.</text>
+
+<text class="stm" x="520" y="444">Zelle im Wasser</text>
+<text class="fl" x="520" y="464">Wasser strömt ein</text>
+<circle cx="520" cy="572" r="76" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="6"/>
+<circle cx="520" cy="572" r="69" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2.2"/>
+<g stroke="#3D6A9A" stroke-width="2.4" fill="none">
+ <path d="M396 572h52" marker-end="url(#osmose-w)"/>
+ <path d="M644 572h-52" marker-end="url(#osmose-w)"/>
+ <path d="M520 486v-28" marker-start="url(#osmose-w)"/>
+ <path d="M520 658v28" marker-start="url(#osmose-w)"/>
+</g>
+<text class="dm" x="520" y="716">Innen ist mehr Zucker gelöst als aussen.</text>
+<text class="dm" x="520" y="732">Die Zelle schwillt an: die Kirsche platzt.</text>
+
+<text class="stm" x="860" y="444">Zelle in Salzlösung</text>
+<text class="fl" x="860" y="464">Wasser strömt aus</text>
+<circle cx="860" cy="572" r="76" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="6"/>
+<circle cx="860" cy="572" r="48" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2.2"/>
+<g stroke="#3D6A9A" stroke-width="2.4" fill="none">
+ <path d="M820 572H768" marker-end="url(#osmose-w)"/>
+ <path d="M900 572h52" marker-end="url(#osmose-w)"/>
+ <path d="M860 532v-52" marker-end="url(#osmose-w)"/>
+ <path d="M860 612v52" marker-end="url(#osmose-w)"/>
+</g>
+<text class="dm" x="860" y="716">Aussen ist mehr Salz gelöst als innen.</text>
+<text class="dm" x="860" y="732">Das Plasma schrumpft: der Salat wird schlapp.</text>
+</svg>

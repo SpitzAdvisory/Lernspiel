@@ -1,0 +1,76 @@
+<svg id="bild-fotosynthese" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="fotosynthese-t">
+<title id="fotosynthese-t">Die Vorgänge bei der Fotosynthese</title>
+<style>
+ #bild-fotosynthese .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-fotosynthese .lb{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-fotosynthese .lr{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-fotosynthese .lm{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-fotosynthese .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-fotosynthese .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-fotosynthese .gl{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-fotosynthese .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+</style>
+<defs>
+ <marker id="fotosynthese-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+ <marker id="fotosynthese-bl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="fotosynthese-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D99A3C"/></marker>
+</defs>
+<rect width="1000" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Fotosynthese: aus Licht, Luft und Wasser entsteht Traubenzucker</text>
+
+<rect x="56" y="432" width="520" height="56" fill="#A8834A"/>
+<rect x="56" y="432" width="520" height="12" fill="#6B4F2A"/>
+
+<circle cx="108" cy="112" r="24" fill="#D99A3C"/>
+<g stroke="#D99A3C" stroke-width="2.4" stroke-linecap="round">
+ <path d="M108 80V68"/><path d="M108 156v-12"/><path d="M76 112H64"/><path d="M152 112h-12"/>
+ <path d="M85 89l-9-9"/><path d="M131 135l9 9"/><path d="M131 89l9-9"/><path d="M85 135l-9 9"/>
+</g>
+<path d="M134 142 L212 262" stroke="#D99A3C" stroke-width="2.6" fill="none" marker-end="url(#fotosynthese-am)"/>
+<text class="lb" x="62" y="188">Lichtenergie</text>
+<text class="de" x="62" y="206">aus dem Sonnenlicht</text>
+
+<path d="M296 432V236" stroke="#3A8F6C" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M296 300c-44-6-66-30-70-58c34 2 62 22 70 58z" fill="#3A8F6C"/>
+<path d="M296 282c44-6 66-30 70-58c-34 2-62 22-70 58z" fill="#3A8F6C"/>
+<path d="M296 236c-16-4-24-14-26-26c14 2 24 10 26 26z" fill="#3A8F6C"/>
+<g stroke="#E3D6BC" stroke-width="2.8" fill="none" stroke-linecap="round">
+ <path d="M296 432v44"/><path d="M296 448c-26 6-40 18-48 32"/><path d="M296 456c26 6 40 16 46 28"/>
+</g>
+
+<path d="M296 420V320" stroke="#3D6A9A" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#fotosynthese-bl)"/>
+<text class="lr" x="282" y="392">Wasser</text>
+<text class="de" x="282" y="410" style="text-anchor:end">über die Wurzeln aus dem Boden</text>
+
+<path d="M470 268H382" stroke="#3F4A5C" stroke-width="2.4" fill="none" marker-end="url(#fotosynthese-gr)"/>
+<text class="lb" x="478" y="256">Kohlenstoffdioxid</text>
+<text class="de" x="478" y="274">aus der Luft, über die</text>
+<text class="de" x="478" y="290">Spaltöffnungen der Blätter</text>
+
+<path d="M330 214V150" stroke="#3A8F6C" stroke-width="2.4" fill="none" marker-end="url(#fotosynthese-gr)"/>
+<text class="lb" x="344" y="152">Sauerstoff</text>
+<text class="de" x="344" y="170">wird an die Luft abgegeben</text>
+
+<path d="M352 272 L664 196M352 290 L664 384" stroke="#C8D3DE" stroke-width="1.6" fill="none"/>
+<circle cx="790" cy="290" r="126" fill="#FFFFFF" stroke="#3D6A9A" stroke-width="2.6"/>
+<g>
+ <rect x="700" y="212" width="80" height="70" rx="8" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="3"/>
+ <rect x="790" y="212" width="80" height="70" rx="8" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="3"/>
+ <rect x="700" y="294" width="80" height="70" rx="8" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="3"/>
+ <rect x="790" y="294" width="80" height="70" rx="8" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="3"/>
+ <g fill="#3A8F6C" stroke="#2E7357" stroke-width="1.2">
+  <ellipse cx="724" cy="236" rx="13" ry="7"/><ellipse cx="760" cy="262" rx="13" ry="7"/>
+  <ellipse cx="816" cy="234" rx="13" ry="7"/><ellipse cx="848" cy="264" rx="13" ry="7"/>
+  <ellipse cx="722" cy="320" rx="13" ry="7"/><ellipse cx="758" cy="344" rx="13" ry="7"/>
+  <ellipse cx="818" cy="318" rx="13" ry="7"/><ellipse cx="846" cy="346" rx="13" ry="7"/>
+ </g>
+</g>
+<text class="lm" x="790" y="446">Blattzellen mit Chloroplasten</text>
+<text class="dm" x="790" y="464">Das Chlorophyll darin nutzt die Lichtenergie.</text>
+<text class="dm" x="790" y="480">Hier entsteht der Traubenzucker.</text>
+
+<rect x="56" y="512" width="888" height="56" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="gl" x="500" y="536">Kohlenstoffdioxid + Wasser  →  Traubenzucker + Sauerstoff</text>
+<text class="dm" x="500" y="556">Die Reaktion läuft nur mit Lichtenergie und nur in den Chloroplasten.</text>
+<text class="mer" x="56" y="604">Die Pflanze verknüpft viele tausend Traubenzucker-Teilchen zu Stärke und legt sie als Vorrat an: in Samen, Früchten und Speicherorganen.</text>
+</svg>
