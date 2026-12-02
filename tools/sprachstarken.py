@@ -213,15 +213,57 @@ def satz_sauber(s):
     return re.sub(r'[ \t]{2,}', ' ', s).strip()
 
 def fuelle(text, loes, offen=None):
-    """Alle Luecken durch ihre Loesung ersetzen, ausser der einen offenen."""
-    def ers(m):
+    """Alle Luecken durch ihre Loesung ersetzen, ausser der einen offenen.
+
+       Die Erfassung setzt um jede Luecke Leerzeichen, auch mitten im Wort:
+       «weissen W [1] nterpelz» und «the [1] (big)» sehen gleich aus. Ohne
+       Leerzeichen eingesetzt entsteht einmal «Winterpelz» und einmal
+       «thebigger(big)». Entschieden wird darum am Ergebnis: ergibt das
+       Zusammenschreiben ein Wort, das im Lehrmittel vorkommt, wird
+       zusammengeschrieben, sonst bleibt das Leerzeichen stehen."""
+    lex = wortschatz()
+
+    def wert(n):
+        return '___' if n == offen else loes.get(n, [''])[0]
+
+    def ersetze(m, voll):
         n = int(m.group(1))
-        if n == offen:
-            return '___'
-        w = loes.get(n, [''])[0]
-        return w
-    s = GAP_OPT.sub(lambda m: ers(m), text)
-    s = re.sub(r'\s*\[(\d+)\]\s*', lambda m: ers(m), s)
+        w = wert(n)
+        links, rechts = voll[:m.start()], voll[m.end():]
+        lw = re.search(r'([A-Za-zÄÖÜäöüß]+)\s*$', links)
+        rw = re.match(r'\s*([A-Za-zÄÖÜäöüß]+)', rechts)
+        kleb = ''
+        if w and ' ' not in w and lw and rw:
+            ganz = (lw.group(1) + w + rw.group(1)).lower()
+            if w == '___':
+                ganz = (lw.group(1) + rw.group(1)).lower()
+            if ganz in lex:
+                kleb = w
+        if kleb:
+            return ('\x00', kleb)
+        return (' ', w)
+
+    def lauf(muster, s):
+        out, pos = [], 0
+        for m in muster.finditer(s):
+            art, w = ersetze(m, s)
+            vor = s[pos:m.start()]
+            if art == '\x00':
+                out.append(vor.rstrip())
+                out.append(w)
+                pos = m.end()
+                # auch rechts das Leerzeichen schlucken
+                while pos < len(s) and s[pos] == ' ':
+                    pos += 1
+            else:
+                out.append(vor if vor.endswith(' ') or not vor else vor)
+                out.append(w)
+                pos = m.end()
+        out.append(s[pos:])
+        return ''.join(out)
+
+    s = lauf(GAP_OPT, text)
+    s = lauf(re.compile(r'\[(\d+)\]'), s)
     return satz_sauber(s)
 
 def optionen_der_luecke(text, n):
