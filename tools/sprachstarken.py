@@ -568,7 +568,8 @@ def bau_items(d):
 
 
 def schreibe(rohdateien=('ds6_roh.txt', 'ds7_roh.txt', 'ds8_roh.txt',
-                         'ds9_roh.txt', 'ow1_roh.txt'),
+                         'ds9_roh.txt', 'ow1_roh.txt', 'ow2_roh.txt',
+                         'ow3_roh.txt'),
              ziel='sprachstarken.json'):
     merk, items, weg = [], [], []
     for pfad in rohdateien:
