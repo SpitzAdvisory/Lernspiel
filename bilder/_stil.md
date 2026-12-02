@@ -55,3 +55,9 @@ sich steht.
 W-Wort beginnt, ohne eine Frage zu sein, dazu das scharfe s, die
 deutschen Anfuehrungszeichen und die Behelfsschreibung ae/oe/ue im
 Fliesstext. Der `<title>` bleibt davon unberuehrt.
+
+Die Probe auf die Klassen in `<defs>` laeuft seit dem 2.12. mit
+`_sammel.js` mit: eine Zeichnung, die ein ueber `<use>` geholtes Element
+aus einer Klasse einfaerbt, faellt durch. Der Fehler trat zweimal auf,
+bei `ghs.svg` und bei `selektion.svg`, und ist am Bild nur daran zu
+erkennen, dass die Form schwarz bleibt.

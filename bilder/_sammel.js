@@ -28,6 +28,24 @@ async function stile(b,html,n){
  return r;
 }
 
+/* Statische Probe: ein Element in <defs>, das ueber <use> geholt wird,
+   darf seine Farben nicht aus einer Klasse beziehen. Die Klassenregel ist
+   an die Wurzel gebunden und greift ueber die Grenze des Schattenbaums
+   nicht mehr - das Element erscheint dann schwarz. */
+function defsKlassen(roh){
+ const fehler=[];
+ const genutzt=[...roh.matchAll(/<use[^>]*href="#([^"]+)"/g)].map(m=>m[1]);
+ for(const id of new Set(genutzt)){
+  const m=roh.match(new RegExp('<(g|path|rect|circle|ellipse|polygon)\\b[^>]*id="'+
+    id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"[\\s\\S]*?</(?:g|svg)>'));
+  if(!m)continue;
+  const stueck=m[0].slice(0,m[0].indexOf('</g>')+4);
+  if(/class="/.test(stueck))
+   fehler.push('#'+id+' in <defs> bezieht Farben aus einer Klasse');
+ }
+ return fehler;
+}
+
 (async()=>{
  const dateien=fs.readdirSync(D).filter(f=>f.endsWith('.svg')).sort();
  const svgs=dateien.map(f=>fs.readFileSync(path.join(D,f),'utf8').replace(/<\?xml[^>]*\?>/,''));
@@ -35,6 +53,9 @@ async function stile(b,html,n){
  const b=await chromium.launch();
  let schlecht=0;
  for(let i=0;i<dateien.length;i++){
+  const statisch=defsKlassen(svgs[i]);
+  if(statisch.length){console.log('FAIL',dateien[i]);
+   statisch.forEach(x=>console.log('      '+x));schlecht++;continue;}
   const a=await stile(b,svgs[i],0);
   const z=await stile(b,zusammen,i);
   const ab=[];

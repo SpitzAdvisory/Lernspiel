@@ -1,0 +1,49 @@
+<svg id="bild-stammbaum" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="stammbaum-t">
+<title id="stammbaum-t">Stammbaum der Wirbeltiere mit den neuen Merkmalen</title>
+<style>
+ #bild-stammbaum .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stammbaum .g{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stammbaum .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stammbaum .n{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#2E7D5B}
+ #bild-stammbaum .ast{stroke:#8A6A4A;stroke-width:5;fill:none;stroke-linecap:square}
+</style>
+<rect width="900" height="480" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Stammbaum der Wirbeltiere</text>
+<path class="ast" d="M110 398H381.25"/>
+<path class="ast" d="M110 398V150"/>
+<path class="ast" d="M381.25 398V350"/>
+<path class="ast" d="M250 350H512.5"/>
+<path class="ast" d="M250 350V150"/>
+<path class="ast" d="M512.5 350V302"/>
+<path class="ast" d="M390 302H635.0"/>
+<path class="ast" d="M390 302V150"/>
+<path class="ast" d="M635.0 302V254"/>
+<path class="ast" d="M530 254H740.0"/>
+<path class="ast" d="M530 254V150"/>
+<path class="ast" d="M740.0 254V206"/>
+<path class="ast" d="M670 206H810"/>
+<path class="ast" d="M670 206V150"/>
+<path class="ast" d="M810 206V150"/>
+<path class="ast" d="M245.625 398V440"/>
+<circle cx="381.25" cy="350" r="7" fill="#3A8F6C"/>
+<text class="n" x="506" y="338" style="text-anchor:end">Wirbelsäule als Innenskelett</text>
+<circle cx="512.5" cy="302" r="7" fill="#3A8F6C"/>
+<text class="n" x="629" y="290" style="text-anchor:end">vier Beine und Lunge</text>
+<circle cx="635.0" cy="254" r="7" fill="#3A8F6C"/>
+<text class="n" x="734" y="242" style="text-anchor:end">Ei mit fester Schale</text>
+<circle cx="740.0" cy="206" r="7" fill="#3A8F6C"/>
+<text class="n" x="804" y="194" style="text-anchor:end">Federn</text>
+<circle cx="110" cy="116" r="22" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="110" y="80">Krebse</text>
+<circle cx="250" cy="116" r="22" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="250" y="80">Fische</text>
+<circle cx="390" cy="116" r="22" fill="#9FB86A" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="390" y="80">Amphibien</text>
+<circle cx="530" cy="116" r="22" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="530" y="80">Säugetiere</text>
+<circle cx="670" cy="116" r="22" fill="#D99A3C" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="670" y="80">Reptilien</text>
+<circle cx="810" cy="116" r="22" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
+<text class="g" x="810" y="80">Vögel</text>
+<text class="s" x="450" y="466">Jeder grüne Punkt steht für ein neues Merkmal. Alle Arten oberhalb davon tragen es.</text>
+</svg>

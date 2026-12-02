@@ -1,0 +1,69 @@
+<svg id="bild-selektion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="selektion-t">
+<title id="selektion-t">Veraenderung einer Art am Beispiel des Giraffenhalses</title>
+<style>
+ #bild-selektion .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-selektion .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-selektion .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-selektion .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#selektion-sp)}
+ #bild-selektion .tier{fill:#D9A441;stroke:#0A2D56;stroke-width:2}
+</style>
+<defs>
+ <marker id="selektion-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
+ <g id="selektion-giraffe" fill="#D9A441" stroke="#0A2D56" stroke-width="2">
+  <path d="M-26 40h52v-26h-52z"/>
+  <path d="M-22 40h7v22h-7z M15 40h7v22h-7z"/>
+ </g>
+</defs>
+<rect width="900" height="430" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Veränderung einer Art</text>
+
+<!-- 1 Vielfalt -->
+<g transform="translate(130,130)">
+ <g transform="translate(-34,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-28h-7z"/><circle class="tier" cx="18" cy="-34" r="9"/></g>
+ <g transform="translate(34,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/></g>
+</g>
+<text class="m" x="130" y="246">1 Vielfalt</text>
+<text class="s" x="130" y="264">Die Nachkommen unterscheiden</text>
+<text class="s" x="130" y="280">sich: kürzere und längere Hälse.</text>
+<text class="s" x="130" y="300">Ursache: Mutation und Rekombination.</text>
+
+<!-- 2 Auslese -->
+<g transform="translate(400,130)">
+ <path d="M-96 -78h192v16H-96z" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M0 -62v22" stroke="#8A6A4A" stroke-width="6"/>
+ <g transform="translate(-54,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-28h-7z"/><circle class="tier" cx="18" cy="-34" r="9"/>
+  <path d="M34 -40l20-14" stroke="#C46060" stroke-width="3"/>
+  <path d="M40 -56l14 14 M54 -56l-14 14" stroke="#C46060" stroke-width="3"/></g>
+ <g transform="translate(54,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/>
+</g>
+</g>
+<text class="m" x="400" y="246">2 Auslese</text>
+<text class="s" x="400" y="264">Nur die längeren Hälse erreichen</text>
+<text class="s" x="400" y="280">die oberen Blätter der Akazie.</text>
+<text class="s" x="400" y="300">Sie überleben Trockenzeiten eher.</text>
+
+<!-- 3 Vererbung -->
+<g transform="translate(720,130)">
+ <g transform="translate(-40,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/></g>
+ <g transform="translate(40,0)"><use href="#selektion-giraffe"/>
+  <path class="tier" d="M14 14h7V-58h-7z"/><circle class="tier" cx="18" cy="-64" r="9"/></g>
+</g>
+<text class="m" x="720" y="246">3 Vererbung</text>
+<text class="s" x="720" y="264">Sie geben das Merkmal weiter.</text>
+<text class="s" x="720" y="280">Über viele Generationen wird</text>
+<text class="s" x="720" y="300">der Hals der Art länger.</text>
+
+<path class="pf" d="M216 130h70"/>
+<path class="pf" d="M516 130h78"/>
+
+<rect x="60" y="334" width="780" height="76" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="s" x="450" y="360">Der lange Hals entstand nicht, weil die Giraffen ihn brauchten oder sich streckten.</text>
+<text class="s" x="450" y="380">Die Unterschiede waren zufällig da; der Lebensraum entschied, welche davon weitergegeben wurden.</text>
+<text class="s" x="450" y="400">Mutationen sind vererbbar und gehen mit dem Erbmaterial an die nächste Generation.</text>
+</svg>
