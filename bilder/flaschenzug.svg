@@ -1,0 +1,91 @@
+<svg id="bild-flaschenzug" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" role="img" aria-labelledby="flaschenzug-t">
+<title id="flaschenzug-t">Feste Rolle, lose Rolle und Flaschenzug</title>
+<style>
+ #bild-flaschenzug .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-flaschenzug .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-flaschenzug .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-flaschenzug .f{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-flaschenzug .seil{stroke:#3F4A5C;stroke-width:3;fill:none}
+ #bild-flaschenzug .trag{stroke:#3A8F6C;stroke-width:4;fill:none}
+ #bild-flaschenzug .decke{fill:#C8D3DE;stroke:#0A2D56;stroke-width:2}
+ #bild-flaschenzug .rolle{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5}
+ #bild-flaschenzug .last{fill:#3D6A9A;stroke:#0A2D56;stroke-width:2.5}
+ #bild-flaschenzug .zug{stroke:#C46060;stroke-width:4;fill:none;marker-end:url(#flaschenzug-rot)}
+</style>
+<defs><marker id="flaschenzug-rot" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+ <path d="M0 0 L12 5 L0 10z" fill="#C46060"/></marker></defs>
+<rect width="860" height="480" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Rollen und Flaschenzüge sparen Kraft</text>
+
+<!-- a feste Rolle -->
+<g transform="translate(140,0)">
+ <rect class="decke" x="-70" y="60" width="140" height="12"/>
+ <path class="seil" d="M0 72v10"/>
+ <circle class="rolle" cx="0" cy="104" r="22"/>
+ <circle cx="0" cy="104" r="4" fill="#0A2D56"/>
+ <path class="trag" d="M-22 104v110"/>
+ <path class="seil" d="M22 104v70"/>
+ <rect class="last" x="-26" y="214" width="52" height="40" rx="5"/>
+ <text class="s" x="0" y="240" style="fill:#FFFFFF">Last</text>
+ <path class="zug" d="M22 180v34"/>
+ <text class="f" x="54" y="200">F</text>
+</g>
+<text class="m" x="140" y="300">a Feste Rolle</text>
+<text class="s" x="140" y="318">Sie ändert nur die Richtung.</text>
+<text class="s" x="140" y="334">Die Zugkraft bleibt gleich gross</text>
+<text class="s" x="140" y="350">wie die Gewichtskraft.</text>
+<text class="f" x="140" y="374">F = F<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+
+<!-- b lose Rolle -->
+<g transform="translate(410,0)">
+ <rect class="decke" x="-70" y="60" width="140" height="12"/>
+ <path class="trag" d="M-24 72v60"/>
+ <path class="trag" d="M24 72v60"/>
+ <circle class="rolle" cx="0" cy="140" r="24"/>
+ <circle cx="0" cy="140" r="4" fill="#0A2D56"/>
+ <path class="seil" d="M0 164v44"/>
+ <rect class="last" x="-26" y="208" width="52" height="40" rx="5"/>
+ <text class="s" x="0" y="234" style="fill:#FFFFFF">Last</text>
+ <path class="zug" d="M24 112V74"/>
+ <text class="f" x="56" y="100">F</text>
+</g>
+<text class="m" x="410" y="300">b Lose Rolle</text>
+<text class="s" x="410" y="318">Zwei Seilstücke tragen die Last.</text>
+<text class="s" x="410" y="334">Die Zugkraft halbiert sich,</text>
+<text class="s" x="410" y="350">der Kraftweg verdoppelt sich.</text>
+<text class="f" x="410" y="374">F = F<tspan baseline-shift="sub" font-size="10">G</tspan> : 2</text>
+
+<!-- c Flaschenzug -->
+<g transform="translate(700,0)">
+ <rect class="decke" x="-80" y="60" width="160" height="12"/>
+ <path class="seil" d="M-48 72v24"/>
+ <circle class="rolle" cx="-30" cy="96" r="18"/>
+ <circle class="rolle" cx="26" cy="96" r="18"/>
+ <circle class="rolle" cx="-30" cy="192" r="18"/>
+ <circle class="rolle" cx="26" cy="192" r="18"/>
+ <circle cx="-30" cy="96" r="3" fill="#0A2D56"/><circle cx="26" cy="96" r="3" fill="#0A2D56"/>
+ <circle cx="-30" cy="192" r="3" fill="#0A2D56"/><circle cx="26" cy="192" r="3" fill="#0A2D56"/>
+ <path class="trag" d="M-48 96v96 M-12 96v96 M8 96v96 M44 96v96"/>
+ <path class="trag" d="M-48 192a18 18 0 0 0 36 0"/>
+ <path class="trag" d="M8 192a18 18 0 0 0 36 0"/>
+ <path class="trag" d="M-12 96a18 18 0 0 1 20 0"/>
+ <path class="seil" d="M-48 96a18 18 0 0 1 0 0"/>
+ <path class="seil" d="M44 96a18 18 0 0 0-36 0"/>
+ <path class="seil" d="M44 96 L66 124v44"/>
+ <rect x="-44" y="206" width="88" height="10" rx="3" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2"/>
+ <path class="seil" d="M-30 210v-18 M26 210v-18"/>
+ <rect class="last" x="-26" y="216" width="52" height="40" rx="5"/>
+ <text class="s" x="0" y="242" style="fill:#FFFFFF">Last</text>
+ <path class="zug" d="M66 174v36"/>
+ <text class="f" x="96" y="196">F</text>
+</g>
+<text class="m" x="700" y="300">c Flaschenzug</text>
+<text class="s" x="700" y="318">Vier Seilstücke tragen die Last,</text>
+<text class="s" x="700" y="334">hier grün gezeichnet.</text>
+<text class="s" x="700" y="350">Der Kraftweg ist viermal so lang.</text>
+<text class="f" x="700" y="374">F = F<tspan baseline-shift="sub" font-size="10">G</tspan> : 4</text>
+
+<rect x="60" y="402" width="740" height="60" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<text class="m" x="430" y="426">Goldene Regel der Mechanik</text>
+<text class="s" x="430" y="448">Je mehr Kraft eine Maschine spart, desto länger ist der Weg, auf dem die Kraft wirken muss.</text>
+</svg>

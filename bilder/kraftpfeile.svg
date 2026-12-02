@@ -1,0 +1,59 @@
+<svg id="bild-kraftpfeile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="kraftpfeile-t">
+<title id="kraftpfeile-t">Kraefte mit Pfeilen darstellen, addieren und subtrahieren</title>
+<style>
+ #bild-kraftpfeile .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kraftpfeile .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kraftpfeile .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kraftpfeile .f{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-kraftpfeile .kraft{stroke:#C46060;stroke-width:6;fill:none;marker-end:url(#kraftpfeile-rot)}
+ #bild-kraftpfeile .summe{stroke:#3A8F6C;stroke-width:6;fill:none;marker-end:url(#kraftpfeile-gruen)}
+ #bild-kraftpfeile .hilf{stroke:#C8D3DE;stroke-width:2;fill:none;stroke-dasharray:5 4}
+</style>
+<defs>
+ <marker id="kraftpfeile-rot" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto">
+  <path d="M0 0 L14 6 L0 12z" fill="#C46060"/></marker>
+ <marker id="kraftpfeile-gruen" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="12" refX="13" refY="6" orient="auto">
+  <path d="M0 0 L14 6 L0 12z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="900" height="470" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Kräfte als Pfeile</text>
+<text class="s" x="450" y="56">Ein Kraftpfeil zeigt dreierlei: die Richtung, den Angriffspunkt und mit seiner Länge den Betrag der Kraft.</text>
+
+<!-- Addition -->
+<g transform="translate(60,0)">
+ <rect x="0" y="92" width="52" height="40" rx="5" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <path class="kraft" d="M52 104h69"/><text class="f" x="90" y="96">30 N</text>
+ <path class="kraft" d="M52 124h46"/><text class="f" x="78" y="146">20 N</text>
+ <path class="summe" d="M52 180h115"/><text class="m" x="112" y="202" style="fill:#3A8F6C">50 N</text>
+</g>
+<text class="m" x="170" y="244">Kräfte in gleicher Richtung</text>
+<text class="s" x="170" y="262">Die Beträge werden addiert.</text>
+
+<!-- Subtraktion -->
+<g transform="translate(380,0)">
+ <rect x="24" y="92" width="52" height="40" rx="5" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <path class="kraft" d="M76 112h92"/><text class="f" x="122" y="102">40 N</text>
+ <path class="kraft" d="M24 112h-58"/><text class="f" x="-5" y="102">25 N</text>
+ <path class="summe" d="M76 180h34"/><text class="m" x="96" y="202" style="fill:#3A8F6C">15 N</text>
+</g>
+<text class="m" x="456" y="244">Kräfte in Gegenrichtung</text>
+<text class="s" x="456" y="262">Die Beträge werden subtrahiert.</text>
+
+<!-- Parallelogramm -->
+<g transform="translate(700,0)">
+ <circle cx="0" cy="170" r="7" fill="#0A2D56"/>
+ <path class="kraft" d="M0 170 L84 142"/><text class="f" x="52" y="126">F₁</text>
+ <path class="kraft" d="M0 170 L54 232"/><text class="f" x="20" y="232">F₂</text>
+ <path class="hilf" d="M84 142 L138 204 M54 232 L138 204"/>
+ <path class="summe" d="M0 170 L132 200"/><text class="m" x="112" y="178" style="fill:#3A8F6C">F</text>
+</g>
+<text class="m" x="740" y="276">Kräfteparallelogramm</text>
+<text class="s" x="740" y="294">Zwei Kräfte mit verschiedener Richtung</text>
+<text class="s" x="740" y="310">ergeben zusammen eine Gesamtkraft.</text>
+
+<rect x="60" y="346" width="780" height="100" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="m" x="450" y="372">Gleichgewicht</text>
+<text class="s" x="450" y="396">Ziehen Liam und Hanna beide mit 50 N in entgegengesetzte Richtung, heben sich die Kräfte auf.</text>
+<text class="s" x="450" y="414">Das Seil bewegt sich nicht. Die Gesamtkraft beträgt 0 N.</text>
+<text class="s" x="450" y="436">Grün gezeichnet ist jeweils die Gesamtkraft, rot die einzelnen Kräfte. Alle Pfeile sind im selben Massstab gezeichnet.</text>
+</svg>

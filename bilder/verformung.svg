@@ -1,0 +1,53 @@
+<svg id="bild-verformung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" role="img" aria-labelledby="verformung-t">
+<title id="verformung-t">Wirkungen einer Kraft und der Federkraftmesser</title>
+<style>
+ #bild-verformung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verformung .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-verformung .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-verformung .kraft{stroke:#C46060;stroke-width:5;fill:none;marker-end:url(#verformung-rot)}
+</style>
+<defs><marker id="verformung-rot" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
+ <path d="M0 0 L13 5.5 L0 11z" fill="#C46060"/></marker></defs>
+<rect width="860" height="420" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Wirkungen einer Kraft</text>
+
+<!-- Bewegung aendern -->
+<g transform="translate(140,130)">
+ <circle cx="-30" cy="20" r="22" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="54" cy="20" r="22" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2" stroke-dasharray="5 4"/>
+ <path class="kraft" d="M-2 20h40"/>
+</g>
+<text class="m" x="140" y="208">Bewegung ändern</text>
+<text class="s" x="140" y="226">Eine Kraft setzt einen Körper</text>
+<text class="s" x="140" y="242">in Bewegung, bremst ihn</text>
+<text class="s" x="140" y="258">oder lenkt ihn ab.</text>
+
+<!-- elastisch -->
+<g transform="translate(400,130)">
+ <path d="M-60 44h120" stroke="#8A6A4A" stroke-width="5"/>
+ <path d="M-40 44c0-40 80-40 80 0" fill="none" stroke="#3A8F6C" stroke-width="7"/>
+ <path class="kraft" d="M0 -14v34"/>
+ <path d="M-40 44c0-16 80-16 80 0" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/>
+</g>
+<text class="m" x="400" y="208">Elastische Verformung</text>
+<text class="s" x="400" y="226">Der Körper nimmt seine alte</text>
+<text class="s" x="400" y="242">Form wieder an, sobald die</text>
+<text class="s" x="400" y="258">Kraft aufhört.</text>
+
+<!-- plastisch -->
+<g transform="translate(660,130)">
+ <path d="M-54 44h108v-34h-108z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M-20 10c8 14 24 14 32 0" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
+ <path class="kraft" d="M-4 -32v30"/>
+</g>
+<text class="m" x="660" y="208">Plastische Verformung</text>
+<text class="s" x="660" y="226">Der Körper behält die neue</text>
+<text class="s" x="660" y="242">Form, auch wenn die Kraft</text>
+<text class="s" x="660" y="258">nicht mehr wirkt.</text>
+
+<rect x="60" y="292" width="740" height="104" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="m" x="430" y="318">Der Federkraftmesser</text>
+<text class="s" x="430" y="342">Er nutzt die elastische Verformung: je grösser die Kraft, desto weiter dehnt sich die Feder.</text>
+<text class="s" x="430" y="360">An der Skala lässt sich die Kraft in Newton ablesen.</text>
+<text class="s" x="430" y="384">Kräfte sind nicht sichtbar. Erkennbar sind nur ihre Wirkungen.</text>
+</svg>
