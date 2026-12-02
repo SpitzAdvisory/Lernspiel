@@ -1,0 +1,78 @@
+<svg id="bild-transistor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="transistor-t">
+<title id="transistor-t">Der Transistor: drei Anschlüsse, zwei Stromkreise</title>
+<style>
+ #bild-transistor .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-transistor .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-transistor .an{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-transistor .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-transistor .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-transistor .lg{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif}
+ #bild-transistor .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-transistor .tz{stroke:#0A2D56;stroke-width:3;fill:none}
+</style>
+<defs>
+ <marker id="transistor-e" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="transistor-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+ <marker id="transistor-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+</defs>
+<rect width="1040" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der Transistor: drei Anschlüsse, zwei Stromkreise</text>
+
+<text class="st" x="220" y="78">Das Schaltzeichen</text>
+<circle cx="220" cy="230" r="76" fill="#FFFFFF" stroke="#6E7F8C" stroke-width="2"/>
+<path class="tz" d="M212 190v80"/>
+<path class="tz" d="M140 230h72"/>
+<path class="tz" d="M212 214l48-32V126"/>
+<path class="tz" d="M212 246l48 32v52" marker-mid="url(#transistor-e)"/>
+<path d="M232 259l22 15" stroke="#0A2D56" stroke-width="3" fill="none" marker-end="url(#transistor-e)"/>
+<text class="an" x="118" y="226">B</text>
+<text class="de" x="92" y="246">Basis</text>
+<text class="an" x="270" y="126">C</text>
+<text class="de" x="286" y="126">Kollektor</text>
+<text class="an" x="270" y="334">E</text>
+<text class="de" x="286" y="334">Emitter</text>
+<text class="dm" x="220" y="384">Der Pfeil am Emitter zeigt die Richtung,</text>
+<text class="dm" x="220" y="402">in der der Strom den Transistor verlässt.</text>
+
+<line x1="420" y1="60" x2="420" y2="430" stroke="#C8D3DE" stroke-width="1.6"/>
+
+<text class="st" x="740" y="78">Beide Stromkreise treffen sich im Transistor</text>
+
+<path d="M560 180H682" stroke="#3D6A9A" stroke-width="4" fill="none"/>
+<circle cx="700" cy="180" r="18" fill="none" stroke="#3D6A9A" stroke-width="4"/>
+<path d="M687 167l26 26 M713 167l-26 26" stroke="#3D6A9A" stroke-width="3" fill="none"/>
+<path d="M718 180h128" stroke="#3D6A9A" stroke-width="4" fill="none"/>
+<path d="M560 180v70 M547 250h26 M553 262h14 M560 262v168" stroke="#3D6A9A" stroke-width="4" fill="none"/>
+<text class="lg" x="560" y="152" style="fill:#3D6A9A">Arbeitsstromkreis über den Kollektor</text>
+<text class="dm" x="700" y="216" style="fill:#3D6A9A">Lampe</text>
+<text class="de" x="582" y="254" style="fill:#3D6A9A">Batterie</text>
+
+<path d="M740 300h-62" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
+<circle cx="668" cy="300" r="3.8" fill="#3A8F6C"/><circle cx="632" cy="300" r="3.8" fill="#3A8F6C"/>
+<path d="M632 300l30-16" stroke="#3A8F6C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M632 300h-22" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
+<path d="M610 300v70 M598 370h24 M603 382h14 M610 382v48" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
+<text class="lg" x="598" y="348" style="fill:#3A8F6C">Steuerstromkreis über die Basis</text>
+<text class="dm" x="650" y="282" style="fill:#3A8F6C">Sensor oder Schalter</text>
+<text class="de" x="630" y="378" style="fill:#3A8F6C">Batterie</text>
+
+<g>
+ <path class="tz" d="M782 268v64"/>
+ <path class="tz" d="M740 300h42"/>
+ <path class="tz" d="M782 286l40-26v-80"/>
+ <path class="tz" d="M782 314l40 26v90"/>
+ <path d="M798 323l18 12" stroke="#0A2D56" stroke-width="3" fill="none" marker-end="url(#transistor-e)"/>
+</g>
+<path d="M822 180h24" stroke="#3D6A9A" stroke-width="4" fill="none"/>
+<text class="an" x="836" y="206">C</text>
+<text class="an" x="724" y="294" style="text-anchor:end">B</text>
+<text class="an" x="836" y="404">E</text>
+<path d="M822 430H560" stroke="#3F4A5C" stroke-width="4" fill="none"/>
+<text class="dm" x="700" y="458">gemeinsamer Rückweg über den Emitter</text>
+
+<rect x="56" y="482" width="928" height="110" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="mer" x="520" y="510">Der Steuerstrom fliesst über die Basis hinein und über den Emitter hinaus.</text>
+<text class="mer" x="520" y="534">Der Arbeitsstrom fliesst über den Kollektor hinein und ebenfalls über den Emitter hinaus.</text>
+<text class="mer" x="520" y="558">Erreicht die Spannung zwischen Basis und Emitter 0,6 V, schaltet der Transistor ein und beide Ströme fliessen.</text>
+<text class="mer" x="520" y="582">Unterhalb von 0,6 V bleibt er gesperrt: ein winziger Steuerstrom beherrscht so einen weit grösseren Arbeitsstrom.</text>
+</svg>

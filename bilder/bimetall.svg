@@ -1,0 +1,69 @@
+<svg id="bild-bimetall" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="bimetall-t">
+<title id="bimetall-t">Das Bimetall: messen, steuern und regeln mit zwei Metallschichten</title>
+<style>
+ #bild-bimetall .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bimetall .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .zu{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bimetall .lb{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bimetall .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
+ #bild-bimetall .ein{fill:#3A8F6C}
+ #bild-bimetall .aus{fill:#C46060}
+</style>
+<rect width="1040" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Das Bimetall: zwei Metalle, die sich unterschiedlich stark ausdehnen</text>
+
+<text class="st" x="190" y="76">Kalt: der Streifen ist gerade</text>
+<rect x="76" y="124" width="228" height="11" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/>
+<rect x="76" y="135" width="228" height="11" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.6"/>
+<rect x="60" y="114" width="18" height="42" rx="3" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.6"/>
+<text class="lb" x="312" y="130">Kupfer</text>
+<text class="lb" x="312" y="150">Eisen</text>
+<text class="dm" x="190" y="192">Beide Schichten sind gleich lang.</text>
+
+<text class="st" x="190" y="250">Warm: der Streifen biegt sich</text>
+<path d="M76 298c84 0 150 28 186 86l-9 6c-34-54-97-81-177-81z" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/>
+<path d="M76 309c80 0 143 27 177 81l-9 6c-32-50-92-76-168-76z" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.6"/>
+<rect x="60" y="288" width="18" height="42" rx="3" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.6"/>
+<text class="dm" x="214" y="416">Kupfer dehnt sich stärker aus als Eisen.</text>
+<text class="dm" x="214" y="434">Die längere Schicht liegt aussen, der Streifen krümmt sich.</text>
+
+<line x1="396" y1="60" x2="396" y2="470" stroke="#C8D3DE" stroke-width="1.6"/>
+
+<text class="st" x="716" y="76">Steuern: das Bimetall schaltet den Stromkreis</text>
+
+<text class="zu" x="580" y="124">kalt: Kontakt geschlossen</text>
+<path class="z" d="M470 160v96h220v-96"/>
+<path class="z" d="M470 160h34"/>
+<rect x="504" y="150" width="14" height="20" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/>
+<path d="M518 154h102v12h-102z" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
+<path d="M518 166h102v12h-102z" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.4"/>
+<circle cx="622" cy="166" r="5.5" fill="#0A2D56"/>
+<path class="z" d="M622 160h68"/>
+<circle class="z" cx="580" cy="256" r="18"/>
+<path class="z" d="M568 244l24 24 M592 244l-24 24"/>
+<circle cx="580" cy="256" r="26" fill="none" stroke="#3A8F6C" stroke-width="2.5"/>
+<text class="zu" x="580" y="310" style="fill:#3A8F6C">Strom fliesst, die Lampe leuchtet</text>
+
+<text class="zu" x="860" y="124">warm: Kontakt offen</text>
+<path class="z" d="M750 160v96h220v-96"/>
+<path class="z" d="M750 160h34"/>
+<rect x="784" y="150" width="14" height="20" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/>
+<path d="M798 150c42 2 72 12 90 26l-7 10c-18-13-46-22-83-24z" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
+<path d="M798 162c37 2 65 11 83 24l-7 10c-16-12-43-20-76-22z" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.4"/>
+<circle cx="900" cy="160" r="5.5" fill="#0A2D56"/>
+<path class="z" d="M900 160h70"/>
+<circle class="z" cx="860" cy="256" r="18"/>
+<path class="z" d="M848 244l24 24 M872 244l-24 24"/>
+<text class="zu" x="860" y="310" style="fill:#C46060">Kein Strom, die Lampe bleibt dunkel</text>
+
+<text class="st" x="716" y="368">Messen: das Bimetall-Thermometer</text>
+<circle cx="716" cy="438" r="58" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.5"/>
+<path d="M672.7 463.0 L667.5 466.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M666.0 438.0 L660.0 438.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M672.7 413.0 L667.5 410.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M691.0 394.7 L688.0 389.5" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M716.0 388.0 L716.0 382.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M741.0 394.7 L744.0 389.5" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M759.3 413.0 L764.5 410.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M766.0 438.0 L772.0 438.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M759.3 463.0 L764.5 466.0" stroke="#6E7F8C" stroke-width="2" fill="none"/><path d="M716.0 429.0 L716.6 428.9 L717.1 428.8 L717.7 428.8 L718.3 428.7 L718.9 428.8 L719.5 428.8 L720.1 428.9 L720.7 429.1 L721.3 429.3 L721.9 429.5 L722.5 429.7 L723.0 430.1 L723.6 430.4 L724.1 430.8 L724.7 431.2 L725.2 431.7 L725.7 432.2 L726.1 432.7 L726.5 433.3 L726.9 433.9 L727.3 434.5 L727.6 435.1 L727.9 435.8 L728.1 436.5 L728.3 437.3 L728.5 438.0 L728.6 438.8 L728.7 439.5 L728.7 440.3 L728.7 441.1 L728.6 441.9 L728.4 442.7 L728.3 443.5 L728.0 444.3 L727.7 445.1 L727.4 445.9 L727.0 446.6 L726.6 447.4 L726.1 448.1 L725.5 448.8 L725.0 449.4 L724.3 450.1 L723.7 450.7 L722.9 451.2 L722.2 451.7 L721.4 452.2 L720.6 452.6 L719.7 453.0 L718.8 453.3 L717.9 453.6 L717.0 453.8 L716.0 454.0 L715.0 454.1 L714.0 454.2 L713.0 454.1 L712.0 454.1 L711.0 453.9 L710.0 453.7 L709.0 453.4 L708.1 453.1 L707.1 452.7 L706.1 452.3 L705.2 451.8 L704.3 451.2 L703.4 450.6 L702.6 449.9 L701.8 449.1 L701.1 448.3 L700.3 447.5 L699.7 446.6 L699.1 445.6 L698.5 444.6 L698.0 443.6 L697.6 442.5 L697.2 441.4 L696.9 440.3 L696.7 439.2 L696.5 438.0 L696.4 436.8 L696.4 435.6 L696.4 434.4 L696.5 433.2 L696.7 432.0 L697.0 430.8 L697.4 429.6 L697.8 428.4 L698.3 427.3 L698.8 426.2 L699.5 425.1 L700.2 424.0 L701.0 423.0 L701.8 422.0 L702.7 421.1 L703.7 420.2 L704.7 419.4 L705.8 418.6 L706.9 417.9 L708.1 417.2 L709.4 416.7 L710.6 416.2 L711.9 415.8 L713.3 415.4 L714.6 415.2 L716.0 415.0 L717.4 414.9 L718.8 414.9 L720.2 415.0 L721.6 415.1 L723.0 415.4 L724.4 415.7 L725.8 416.2 L727.2 416.7 L728.5 417.3 L729.8 418.0 L731.1 418.7 L732.3 419.6 L733.5 420.5 L734.6 421.5 L735.7 422.6 L736.7 423.7 L737.6 424.9 L738.5 426.2 L739.3 427.5 L740.0 428.9 L740.7 430.3 L741.2 431.8 L741.7 433.3 L742.0 434.8 L742.3 436.4 L742.5 438.0 L742.6 439.6 L742.6 441.2 L742.5 442.8 L742.3 444.5 L741.9 446.1 L741.5 447.7 L741.0 449.3 L740.4 450.8 L739.7 452.3 L738.9 453.8 L738.0 455.3 L737.0 456.6 L736.0 458.0 L734.8 459.2 L733.6 460.4 L732.3 461.6 L730.9 462.6 L729.4 463.6 L727.9 464.5 L726.4 465.3 L724.7 466.0 L723.1 466.6 L721.3 467.1 L719.6 467.5 L717.8 467.8 L716.0 468.0 L714.2 468.1 L712.4 468.0 L710.5 467.9 L708.7 467.7 L706.9 467.3 L705.1 466.8 L703.3 466.2 L701.6 465.5 L699.9 464.7 L698.2 463.8 L696.6 462.8 L695.0 461.7 L693.5 460.5 L692.1 459.1 L690.8 457.7 L689.5 456.3 L688.4 454.7 L687.3 453.1 L686.3 451.4 L685.4 449.6 L684.7 447.8 L684.0 445.9 L683.4 444.0 L683.0 442.0 L682.7 440.0 L682.5 438.0 L682.4 436.0 L682.5 433.9 L682.7 431.9 L683.0 429.9 L683.4 427.8 L683.9 425.8 L684.6 423.9 L685.4 421.9 L686.3 420.0 L687.3 418.2 L688.5 416.4 L689.7 414.7 L691.1 413.1 L692.5 411.5 L694.1 410.0 L695.7 408.7 L697.5 407.4 L699.3 406.2 L701.2 405.1 L703.2 404.2 L705.2 403.3 L707.3 402.6 L709.4 402.0 L711.6 401.5 L713.8 401.2 L716.0 401.0 L718.2 400.9 L720.5 401.0 L722.7 401.2 L725.0 401.6 L727.2 402.0 L729.4 402.6 L731.6 403.4 L733.7 404.3 L735.8 405.3 L737.8 406.4 L739.7 407.7 L741.6 409.1 L743.4 410.6 L745.1 412.2 L746.7 413.9 L748.2 415.8 L749.6 417.7 L750.9 419.7 L752.1 421.8 L753.1 423.9 L754.0 426.2 L754.8 428.4 L755.4 430.8 L755.9 433.2 L756.3 435.6 L756.5 438.0 L756.6 440.5 L756.5 442.9 L756.2 445.4 L755.8 447.8 L755.3 450.2 L754.6 452.6 L753.8 455.0 L752.8 457.3 L751.7 459.6 L750.4 461.8 L749.0 463.9 L747.5 465.9 L745.9 467.9 L744.1 469.7 L742.2 471.5 L740.2 473.1 L738.1 474.6 L735.9 476.0 L733.7 477.3 L731.3 478.4 L728.9 479.4 L726.4 480.2 L723.9 480.9 L721.3 481.4 L718.6 481.8 L716.0 482.0" fill="none" stroke="#3D6A9A" stroke-width="2.6"/><path d="M716 438L748 404" stroke="#C46060" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="716" cy="438" r="5.5" fill="#0A2D56"/>
+<text class="dm" x="716" y="520">Das aufgerollte Bimetall dreht den Zeiger, wenn die Temperatur steigt.</text>
+
+<rect x="56" y="548" width="928" height="68" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="mer" x="520" y="574">Messen heisst: die Temperatur bestimmen. Steuern heisst: einen Schaltvorgang auslösen.</text>
+<text class="mer" x="520" y="598">Regeln heisst: beides laufend verbinden, so hält der Wasserkocher oder das Bügeleisen seine Temperatur.</text>
+</svg>
