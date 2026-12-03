@@ -1,0 +1,41 @@
+<svg id="bild-magen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="magen-t">
+<title id="magen-t">Aufbau des Magens</title>
+<style>
+ #bild-magen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-magen .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-magen .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-magen .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-magen .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-magen .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-magen .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-magen .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-magen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="magen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="magen-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="magen-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="magen-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="660" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Aufbau des Magens</text>
+<path d="M300 130v124" stroke="#3F4A5C" stroke-width="30" stroke-linecap="butt" opacity="0.35"/><path d="M285 130v120M315 130v116" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M300 250C262 196 206 206 186 282C166 358 180 430 236 470C292 510 372 494 412 444C436 414 448 392 452 372C420 362 400 340 388 312C374 280 356 258 340 246C326 240 312 240 300 250Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3.4"/>
+<path d="M224 288q 28 9 56 0q 28 -9 56 0q 24 8 37 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/><path d="M214 318q 28 9 56 0q 28 -9 56 0q 24 8 60 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/><path d="M204 348q 28 9 56 0q 28 -9 56 0q 24 8 83 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/><path d="M206 378q 28 9 56 0q 28 -9 56 0q 24 8 78 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/><path d="M216 408q 28 9 56 0q 28 -9 56 0q 24 8 55 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/><path d="M226 438q 28 9 56 0q 28 -9 56 0q 24 8 32 0" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.45"/>
+<path d="M452 372q 44 2 58 -38" fill="none" stroke="#0A2D56" stroke-width="26" stroke-linecap="round" opacity="0.28"/><path d="M448 358q 48 2 58 -36M456 386q 50 0 62 -40" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M464 362l8 22" stroke="#C46060" stroke-width="5"/>
+<path d="M300 170L246 146" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="300" cy="170" r="3.2" fill="#3F4A5C"/><text class="le" x="238" y="151">Speiseröhre</text>
+<path d="M306 250L232 238" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="306" cy="250" r="3.2" fill="#3F4A5C"/><text class="le" x="224" y="243">Mageneingang</text>
+<path d="M196 268L148 262" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="196" cy="268" r="3.2" fill="#3F4A5C"/><text class="le" x="140" y="267">Magenkuppel</text>
+<path d="M244 470L230 520" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="244" cy="470" r="3.2" fill="#3F4A5C"/><text class="le" x="222" y="525">Magenschleimhaut mit Falten</text>
+<path d="M460 374L536 352" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="460" cy="374" r="3.2" fill="#3F4A5C"/><text class="lb" x="544" y="357">Magenpförtner</text>
+<path d="M502 318L546 262" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="502" cy="318" r="3.2" fill="#3F4A5C"/><text class="lb" x="554" y="267">Zwölffingerdarm</text>
+<rect x="620" y="430" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M620 464h330" stroke="#4FB8B0" stroke-width="9" opacity="0.6"/><path d="M620 500h330" stroke="#C46060" stroke-width="12" opacity="0.4"/><path d="M620 538h330" stroke="#3F4A5C" stroke-width="14" opacity="0.4"/>
+<path d="M648 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="648" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M692 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="692" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M736 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="736" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M780 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="780" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M824 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="824" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M868 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="868" cy="504" r="6" fill="#C46060" opacity="0.8"/><path d="M912 474v26" stroke="#0A2D56" stroke-width="3"/><circle cx="912" cy="504" r="6" fill="#C46060" opacity="0.8"/>
+<text class="lb" x="620" y="376">Die Magenwand im Ausschnitt</text>
+<text class="de" x="620" y="400">Drüsen geben Salzsäure und Enzyme ab,</text>
+<text class="de" x="620" y="420">eine Schleimschicht schützt die Wand.</text>
+<text class="de" x="958" y="468">Schleim</text><text class="de" x="958" y="506">Drüsen</text><text class="de" x="958" y="544">Muskeln</text>
+<text class="dm" x="530" y="630">Die Muskeln kneten den Brei, die Säure tötet Keime und die Enzyme zerlegen die Proteine.</text>
+</svg>

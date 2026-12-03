@@ -1,0 +1,31 @@
+<svg id="bild-oekosystem-begriffe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="oekosystem-begriffe-t">
+<title id="oekosystem-begriffe-t">Lebensgemeinschaft und Lebensraum bilden ein Ökosystem</title>
+<style>
+ #bild-oekosystem-begriffe .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-oekosystem-begriffe .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-oekosystem-begriffe .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-oekosystem-begriffe .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-oekosystem-begriffe .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-oekosystem-begriffe .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-oekosystem-begriffe .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-oekosystem-begriffe .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-oekosystem-begriffe .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="oekosystem-begriffe-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="oekosystem-begriffe-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="oekosystem-begriffe-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="oekosystem-begriffe-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Lebensgemeinschaft und Lebensraum bilden ein Ökosystem</text>
+<rect x="90" y="150" width="340" height="250" rx="12" fill="#D99A3C" opacity="0.16" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="260" y="186">Lebensraum</text>
+<circle cx="130" cy="216" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="152" y="221">Boden und Gestein</text><circle cx="130" cy="256" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="152" y="261">Wasser</text><circle cx="130" cy="296" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="152" y="301">Licht und Wärme</text><circle cx="130" cy="336" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="152" y="341">Luft</text>
+<rect x="630" y="150" width="340" height="250" rx="12" fill="#3A8F6C" opacity="0.16" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="800" y="186">Lebensgemeinschaft</text>
+<circle cx="670" cy="216" r="6" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="692" y="221">Pflanzen</text><circle cx="670" cy="256" r="6" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="692" y="261">Tiere</text><circle cx="670" cy="296" r="6" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="692" y="301">Pilze</text><circle cx="670" cy="336" r="6" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="692" y="341">Bakterien</text>
+<text class="lm" x="530" y="282">+</text>
+<path d="M260 446v32h540v-32" fill="none" stroke="#0A2D56" stroke-width="2.4"/><path d="M530 478v16" stroke="#0A2D56" stroke-width="2.4" marker-end="url(#oekosystem-begriffe-pi)"/>
+<rect x="330" y="498" width="400" height="64" rx="12" fill="#3D6A9A" opacity="0.18" stroke="#0A2D56" stroke-width="2.8"/><text class="st" x="530" y="538">Ökosystem</text>
+<text class="dm" x="260" y="430">die unbelebte Umgebung</text><text class="dm" x="800" y="430">alle Lebewesen darin</text>
+<text class="dm" x="530" y="596">Beide Teile hängen voneinander ab: der Lebensraum prägt die Lebewesen, und die Lebewesen verändern den Lebensraum.</text>
+</svg>

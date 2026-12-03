@@ -1,0 +1,40 @@
+<svg id="bild-niere" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" role="img" aria-labelledby="niere-t">
+<title id="niere-t">Die Nieren und das Nierenkörperchen</title>
+<style>
+ #bild-niere .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-niere .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-niere .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-niere .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-niere .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-niere .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-niere .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-niere .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-niere .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="niere-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="niere-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="niere-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="niere-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Nieren und das Nierenkörperchen</text>
+<text class="st" x="250" y="118">Lage im Körper</text>
+<path d="M140 150h220v300h-220Z" fill="none" stroke="none"/><path d="M160 160q90 -22 180 0l-14 290q-76 18 -152 0Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M250 170v270" stroke="#3F4A5C" stroke-width="12" opacity="0.4"/>
+<path d="M222 214c-26 -16 -52 6 -52 44c0 38 26 60 52 44c16 -10 16 -78 0 -88Z" fill="#C46060" opacity="0.45" stroke="#0A2D56" stroke-width="2.4"/><path d="M278 214c26 -16 52 6 52 44c0 38 -26 60 -52 44c-16 -10 -16 -78 0 -88Z" fill="#C46060" opacity="0.45" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M214 302q -12 70 22 118M286 302q 12 70 -22 118" fill="none" stroke="#3D6A9A" stroke-width="4"/>
+<path d="M250 420c-30 0 -40 20 -40 34c0 18 18 28 40 28c22 0 40 -10 40 -28c0 -14 -10 -34 -40 -34Z" fill="#4FB8B0" opacity="0.4" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="le" x="188" y="262">Niere</text><path d="M196 258h22" stroke="#C8D3DE" stroke-width="1.4"/><text class="lb" x="314" y="358">Harnleiter</text><text class="lm" x="250" y="508">Harnblase</text>
+<text class="st" x="700" y="108">Nierenkörperchen und Kanälchen</text>
+<path d="M700 144a70 70 0 1 1 -1 0" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.8"/>
+<path d="M660 208c 8 -28 44 -28 50 -2c 6 26 -36 32 -44 10c -8 -22 30 -36 44 -16c 14 20 -10 44 -30 36c -20 -8 -22 -22 -20 -28" fill="none" stroke="#C46060" stroke-width="5" stroke-linecap="round"/>
+<path d="M548 170h74" stroke="#C46060" stroke-width="6" marker-end="url(#niere-pr)"/><text class="le" x="542" y="174">Blut kommt an</text>
+<path d="M766 170h56" stroke="#C46060" stroke-width="6" marker-end="url(#niere-pr)"/><text class="lb" x="830" y="174">gereinigtes Blut</text>
+<path d="M700 284v26q -70 40 0 80q 70 40 0 80q -70 40 0 80" fill="none" stroke="#3D6A9A" stroke-width="7"/>
+<path d="M654 338h-44" stroke="#3A8F6C" stroke-width="2.6" marker-end="url(#niere-pg)"/><path d="M746 418h44" stroke="#3A8F6C" stroke-width="2.6" marker-end="url(#niere-pg)"/><path d="M654 498h-44" stroke="#3A8F6C" stroke-width="2.6" marker-end="url(#niere-pg)"/>
+<text class="lb" x="796" y="414">Wasser, Zucker und Salze</text><text class="lb" x="796" y="438">gehen zurück ins Blut</text>
+<path d="M700 550v34" stroke="#D99A3C" stroke-width="7" marker-end="url(#niere-pb)"/><text class="lm" x="700" y="610">Rest: der Harn</text>
+<text class="dm" x="700" y="132">Filtration: aus dem Blut tritt Flüssigkeit in die Kapsel.</text>
+<text class="dm" x="530" y="676">Die Nieren filtern jeden Tag sehr grosse Mengen Flüssigkeit. Fast alles davon holt der Körper im Kanälchen zurück.</text>
+</svg>

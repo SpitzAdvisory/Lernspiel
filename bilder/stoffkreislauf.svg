@@ -1,0 +1,37 @@
+<svg id="bild-stoffkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" role="img" aria-labelledby="stoffkreislauf-t">
+<title id="stoffkreislauf-t">Fotosynthese und Zellatmung als Kreislauf</title>
+<style>
+ #bild-stoffkreislauf .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stoffkreislauf .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stoffkreislauf .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stoffkreislauf .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stoffkreislauf .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-stoffkreislauf .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-stoffkreislauf .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stoffkreislauf .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-stoffkreislauf .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="stoffkreislauf-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="stoffkreislauf-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="stoffkreislauf-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="stoffkreislauf-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="680" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Fotosynthese und Zellatmung als Kreislauf</text>
+<rect x="80" y="220" width="300" height="220" rx="12" fill="#3A8F6C" opacity="0.16" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="230" y="256">Fotosynthese</text>
+<rect x="680" y="220" width="300" height="220" rx="12" fill="#C46060" opacity="0.16" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="830" y="256">Zellatmung</text>
+<path d="M230 400v-60" stroke="#3A8F6C" stroke-width="5"/><path d="M230 340q -44 -30 -58 10q 42 24 58 -10Z" fill="#3A8F6C" opacity="0.5" stroke="#0A2D56" stroke-width="2"/><path d="M230 316q 44 -30 58 10q -42 24 -58 -10Z" fill="#3A8F6C" opacity="0.5" stroke="#0A2D56" stroke-width="2"/>
+<text class="dm" x="230" y="424">in den grünen Pflanzenteilen</text>
+<circle cx="132" cy="280" r="22" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2"/><path d="M160.0 280.0l10.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M151.8 299.8l7.1 7.1" stroke="#D99A3C" stroke-width="2.6"/><path d="M132.0 308.0l0.0 10.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M112.2 299.8l-7.1 7.1" stroke="#D99A3C" stroke-width="2.6"/><path d="M104.0 280.0l-10.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M112.2 260.2l-7.1 -7.1" stroke="#D99A3C" stroke-width="2.6"/><path d="M132.0 252.0l-0.0 -10.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M151.8 260.2l7.1 -7.1" stroke="#D99A3C" stroke-width="2.6"/><text class="dm" x="132" y="344">Licht</text>
+<ellipse cx="830" cy="346" rx="54" ry="40" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="830" cy="346" r="15" fill="#3D6A9A" opacity="0.5" stroke="#0A2D56" stroke-width="2"/><ellipse cx="804" cy="326" rx="12" ry="7" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.6"/><ellipse cx="854" cy="364" rx="12" ry="7" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.6"/>
+<text class="dm" x="830" y="424">in jeder Zelle, Tag und Nacht</text>
+<path d="M388 274H672" stroke="#3A8F6C" stroke-width="4" marker-end="url(#stoffkreislauf-pg)"/>
+<text class="lm" x="530" y="258">Traubenzucker und Sauerstoff</text>
+<path d="M672 406H388" stroke="#C46060" stroke-width="4" marker-end="url(#stoffkreislauf-pr)"/>
+<text class="lm" x="530" y="434">Kohlenstoffdioxid und Wasser</text>
+<path d="M830 448v44" stroke="#D99A3C" stroke-width="4" marker-end="url(#stoffkreislauf-pb)"/><text class="lm" x="830" y="514">Energie für Bewegung, Wärme und Wachstum</text>
+<rect x="120" y="556" width="820" height="88" rx="10" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="lm" x="530" y="588" style="fill:#3A8F6C">Fotosynthese: Kohlenstoffdioxid + Wasser &#8594; Traubenzucker + Sauerstoff</text>
+<text class="lm" x="530" y="620" style="fill:#C46060">Zellatmung: Traubenzucker + Sauerstoff &#8594; Kohlenstoffdioxid + Wasser</text>
+</svg>
