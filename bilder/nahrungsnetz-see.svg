@@ -48,10 +48,10 @@
 <path d="M786 502C726 544 466 548 294 514" stroke="#3A8F6C" stroke-width="2.2" fill="none" stroke-dasharray="8 6" marker-end="url(#nahrungsnetz-see-pg)"/>
 <text class="de" x="696" y="300">abgestorbene Reste</text>
 <text class="de" x="516" y="578" style="fill:#3A8F6C">Nährstoffe für die Pflanzen</text>
-<text class="le" x="182" y="141"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">3. Ordnung</tspan></text>
-<text class="le" x="182" y="251"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">2. Ordnung</tspan></text>
-<text class="le" x="182" y="361"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">1. Ordnung</tspan></text>
-<text class="le" x="182" y="471">Erzeuger</text>
-<text class="le" x="770" y="478">Zersetzer</text>
+<text class="le" x="182" y="135"><tspan x="182">Verbraucher</tspan><tspan x="182" dy="1.35em">3. Ordnung</tspan><tspan x="182" dy="1.35em">(Konsumenten)</tspan></text>
+<text class="le" x="182" y="245"><tspan x="182">Verbraucher</tspan><tspan x="182" dy="1.35em">2. Ordnung</tspan><tspan x="182" dy="1.35em">(Konsumenten)</tspan></text>
+<text class="le" x="182" y="355"><tspan x="182">Verbraucher</tspan><tspan x="182" dy="1.35em">1. Ordnung</tspan><tspan x="182" dy="1.35em">(Konsumenten)</tspan></text>
+<text class="le" x="182" y="465"><tspan x="182">Erzeuger</tspan><tspan x="182" dy="1.35em">(Produzenten)</tspan></text>
+<text class="le" x="770" y="472"><tspan x="770">Zersetzer</tspan><tspan x="770" dy="1.35em">(Destruenten)</tspan></text>
 <text class="dm" x="510" y="606">Ein Pfeil bedeutet «wird gefressen von». Viele Ketten zusammen ergeben ein Netz.</text>
 </svg>

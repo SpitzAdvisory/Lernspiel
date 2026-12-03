@@ -48,7 +48,7 @@
 <!-- Kreuzungsschema -->
 <g transform="translate(316,222)">
  <text class="m" x="42" y="-8">X</text><text class="m" x="126" y="-8">Y</text>
- <text class="m" x="-10" y="-8" style="text-anchor:end">Spermium</text>
+ <text class="m" x="-10" y="-8" style="text-anchor:end">Spermium (Samenzelle)</text>
  <rect x="0" y="0" width="84" height="56" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>
  <rect x="84" y="0" width="84" height="56" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/>
  <rect x="0" y="56" width="84" height="56" fill="#F2DCDC" stroke="#0A2D56" stroke-width="2"/>

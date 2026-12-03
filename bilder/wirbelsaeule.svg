@@ -54,8 +54,8 @@
  <text class="k" x="0" y="0">Bandscheibe im Schnitt</text>
  <ellipse class="u" cx="96" cy="58" rx="62" ry="28"/>
  <ellipse class="d" cx="96" cy="58" rx="26" ry="14"/>
- <path class="l" d="M44 44 L12 108"/><text class="b" x="0" y="124">Bandscheibe</text>
- <path class="l" d="M110 50 L158 108"/><text class="b" x="122" y="124">Gelkissen</text>
+ <path class="l" d="M44 44 L12 108"/><text class="b" x="0" y="124"><tspan x="0">Bandscheibe</tspan><tspan x="0" dy="1.3em">(Faserring)</tspan></text>
+ <path class="l" d="M110 50 L158 108"/><text class="b" x="122" y="124"><tspan x="122">Gelkissen</tspan><tspan x="122" dy="1.3em">(Gallertkern)</tspan></text>
 </g>
 
 <!-- Bandscheibenvorfall -->

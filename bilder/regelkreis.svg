@@ -23,11 +23,11 @@
 <rect class="kas" x="610" y="112" width="300" height="84" rx="12"/>
 <text class="bt" x="760" y="146">2  Das Steuergerät vergleicht</text>
 <text class="bs" x="760" y="166">Der Messwert wird mit dem</text>
-<text class="bs" x="760" y="188.9">gewünschten Wert verglichen.</text>
+<text class="bs" x="760" y="188.9">gewünschten Wert (Sollwert) verglichen.</text>
 
 <rect class="kas" x="610" y="300" width="300" height="84" rx="12"/>
 <text class="bt" x="760" y="334">3  Steuergerät schaltet</text>
-<text class="bs" x="760" y="354">Bei einer Änderung löst es einen</text>
+<text class="bs" x="760" y="354">Bei einer Abweichung löst es einen</text>
 <text class="bs" x="760" y="376.9">Schaltvorgang aus.</text>
 
 <rect class="kas" x="130" y="300" width="300" height="84" rx="12"/>
@@ -40,7 +40,7 @@
 
 <path class="pfeil" d="M760 202V294" marker-end="url(#regelkreis-s)"/>
 <text class="pf" x="860" y="244">Unterschied</text>
-<text class="bs" x="860" y="266.9">zum Wunsch</text>
+<text class="bs" x="860" y="266.9">zum Sollwert</text>
 
 <path class="pfeil" d="M604 342H436" marker-end="url(#regelkreis-s)"/>
 <text class="pf" x="520" y="330">Schaltvorgang</text>
@@ -62,7 +62,7 @@
 <text class="bx" x="76" y="548">Heissleiter (NTC): höhere Temperatur → kleinerer Widerstand → weniger Spannung an der Basis → Transistor aus</text>
 
 <text class="mer" x="520" y="600">Steuern allein löst einen Schaltvorgang aus. Regeln heisst: messen und steuern laufen im Kreis</text>
-<text class="mer" x="520" y="623">und halten den Wert. Ohne die Meldung des Sensors an den Anfang des Kreises</text><text class="mer" x="520" y="646">gäbe es keine Regelung, sondern nur eine Steuerung.</text>
+<text class="mer" x="520" y="623">und halten den Wert. Ohne die Rückmeldung des Sensors an den Anfang des Kreises</text><text class="mer" x="520" y="646">gäbe es keine Regelung, sondern nur eine Steuerung.</text>
 <g transform="translate(280,104)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><rect x="-3.4" y="-15" width="7" height="20" rx="3.4" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="0" cy="8" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="1.8"/><rect x="-1.6" y="-6" width="3.2" height="13" fill="#C46060"/></g>
 <g transform="translate(760,104)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.8"/><circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.6"/><path d="M0 0l4-4" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/></g>
 <g transform="translate(760,292)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path d="M-13 6h7" stroke="#0A2D56" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 6h-6" stroke="#0A2D56" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-6 6L7 -5" stroke="#0A2D56" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="-6" cy="6" r="2.6" fill="#0A2D56"/><circle cx="7" cy="6" r="2.6" fill="#0A2D56"/></g>

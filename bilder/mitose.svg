@@ -1,4 +1,4 @@
-<svg id="bild-mitose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 415" role="img" aria-labelledby="mitose-t">
+<svg id="bild-mitose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 445" role="img" aria-labelledby="mitose-t">
 <title id="mitose-t">Mitose: aus einer Koerperzelle werden zwei gleiche Zellen</title>
 <style>
  #bild-mitose .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -20,7 +20,7 @@
   <path d="M0 -18c5 6 5 12 0 18 -5 6-5 12 0 18" stroke-width="7" fill="none" stroke-linecap="round"/>
  </g>
 </defs>
-<rect width="860" height="415" fill="#F7F9FC"/>
+<rect width="860" height="445" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Mitose: aus einer Zelle werden zwei gleiche Zellen</text>
 
 <!-- 1 Interphase -->
@@ -77,7 +77,7 @@
  <g stroke="#C46060" transform="translate(40,18)"><use href="#mitose-ec"/></g>
 </g>
 <text class="m" x="666" y="240">4 Ana- und Telophase</text>
-<text class="s" x="666" y="266">Die Chromosomen</text><text class="s" x="666" y="289">werden getrennt und</text>
+<text class="s" x="666" y="266">Die Chromatiden</text><text class="s" x="666" y="289">werden getrennt und</text>
 <text class="s" x="666" y="312">zu den Polen gezogen.</text><text class="s" x="666" y="335">Die Zelle teilt sich.</text>
 
 
@@ -85,6 +85,7 @@
 <path class="pf" d="M352 150h58"/>
 <path class="pf" d="M542 150h52"/>
 
-<text class="s" x="430" y="399.8" style="text-anchor:middle">Beide Tochterzellen erhalten denselben Chromosomensatz wie die Zelle vor der Teilung.</text>
+<text class="s" x="430" y="399.8" style="text-anchor:middle">Beide Tochterzellen erhalten denselben Chromosomensatz wie die Zelle vor der Teilung (Mutterzelle).</text>
+<text class="s" x="430" y="421.3" style="text-anchor:middle">Ein Doppelchromosom besteht aus zwei Chromatiden.</text>
 <text class="s" x="430" y="378.3" style="text-anchor:middle">So wächst der Körper und ersetzt verbrauchte Zellen.</text>
 </svg>

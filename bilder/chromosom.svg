@@ -15,8 +15,8 @@
  <path d="M0 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20" fill="none" stroke-linecap="round"/>
  <circle cx="0" cy="-26" r="9" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
-<text class="m" x="133" y="304">Einzelchromosom</text>
-<text class="s" x="133" y="329.2">vor der Verdopplung</text>
+<text class="m" x="133" y="304"><tspan x="133">Einzelchromosom</tspan><tspan x="133" dy="1.3em">(Einchromatid)</tspan></text>
+<text class="s" x="133" y="352">vor der Verdopplung</text>
 
 <!-- Doppelchromosom -->
 <g transform="translate(400,180)">
@@ -25,7 +25,7 @@
  <circle cx="0" cy="-26" r="11" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
 <text class="m" x="400" y="304">Doppelchromosom</text>
-<text class="s" x="400" y="329.2">nach der Verdopplung</text>
+<text class="s" x="400" y="352">nach der Verdopplung</text>
 
 <path class="l" d="M424 110 L540 72"/><text class="b" x="546" y="77">Chromatide</text>
 <path class="l" d="M412 154 L540 140"/><text class="b" x="546" y="145">Centromer</text>
