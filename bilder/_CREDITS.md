@@ -40,6 +40,20 @@ Eingesetzt in:
 | --- | --- | --- |
 | skelett.svg | Human skeleton front en.svg | englische Beschriftung und Hintergrund entfernt, deutsche Beschriftung ergänzt |
 
+## GHS-Gefahrenpiktogramme
+
+Urheber: Vereinte Nationen, Globally Harmonized System of Classification
+and Labelling of Chemicals (GHS). Die Piktogramme sind als amtliches
+Zeichensystem frei verwendbar.
+Bezogen über: npm-Paket `@ghs-hazard-pictograms/assets`, Version 2.1.0,
+Lizenz MIT.
+
+Eingesetzt in:
+
+| Zeichnung | Verwendete Dateien | Änderung |
+| --- | --- | --- |
+| ghs.svg | GHS-pictogram-flamme, -rondflam, -explos, -bottle, -acid, -skull, -exclam, -silhouette, -pollu | unverändert eingesetzt, deutsche Beschriftung ergänzt |
+
 ## DBCLS (Database Center for Life Science)
 
 Lizenz: Creative Commons Attribution 4.0 (CC BY 4.0)
