@@ -1,5 +1,5 @@
 <svg id="bild-chromosom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 437" role="img" aria-labelledby="chromosom-t">
-<title id="chromosom-t">Bau eines Chromosoms: Einchromatid und Doppelchromosom</title>
+<title id="chromosom-t">Bau eines Chromosoms: Einzelchromosom und Doppelchromosom</title>
 <style>
  #bild-chromosom .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-chromosom .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -15,7 +15,7 @@
  <path d="M0 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20" fill="none" stroke-linecap="round"/>
  <circle cx="0" cy="-26" r="9" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
-<text class="m" x="133" y="304">Einchromatid-Chromosom</text>
+<text class="m" x="133" y="304">Einzelchromosom</text>
 <text class="s" x="133" y="329.2">vor der Verdopplung</text>
 
 <!-- Doppelchromosom -->
@@ -28,10 +28,10 @@
 <text class="s" x="400" y="329.2">nach der Verdopplung</text>
 
 <path class="l" d="M424 110 L540 72"/><text class="b" x="546" y="77">Chromatide</text>
-<path class="l" d="M412 154 L540 140"/><text class="b" x="546" y="145">Zentromer</text>
+<path class="l" d="M412 154 L540 140"/><text class="b" x="546" y="145">Centromer</text>
 <path class="l" d="M378 110 L300 150"/><text class="b" x="296" y="155" style="text-anchor:end">Schwester-</text>
 <text class="b" x="296" y="181.3" style="text-anchor:end">chromatide</text>
 
 <text class="s" x="350" y="373.2" style="text-anchor:middle"><tspan x="350">Vor jeder Zellteilung verdoppelt sich die</tspan><tspan x="350" dy="1.35em">DNA. Aus einem Chromatid werden zwei.</tspan></text>
-<text class="s" x="350" y="421.4" style="text-anchor:middle">Das Zentromer hält die beiden zusammen, bis sie getrennt werden.</text>
+<text class="s" x="350" y="421.4" style="text-anchor:middle">Das Centromer hält die beiden zusammen, bis sie getrennt werden.</text>
 </svg>
