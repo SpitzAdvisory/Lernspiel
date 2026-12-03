@@ -18,7 +18,7 @@
  </g>
 </defs>
 <rect width="900" height="460" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Impfungen schützen vor Krankheiten</text>
+
 
 <!-- 1 Impfung -->
 <g transform="translate(118,142)">
@@ -27,10 +27,10 @@
  <g transform="translate(-6,-42) scale(0.8)"><use href="#impfung-err"/></g>
  <g transform="translate(26,-56) scale(0.8)"><use href="#impfung-err"/></g>
 </g>
-<text class="m" x="118" y="212">1 Impfung</text>
-<text class="s" x="118" y="235.3"><tspan x="118">Abgeschwächte</tspan><tspan x="118" dy="1.35em">Erreger</tspan></text>
-<text class="s" x="118" y="280.8"><tspan x="118">werden gespritzt.</tspan><tspan x="118" dy="1.35em">Sie machen</tspan></text>
-<text class="s" x="118" y="326.4">nicht krank.</text>
+
+
+
+
 
 <!-- 2 Abwehr wird geweckt -->
 <g transform="translate(336,142)">
@@ -39,9 +39,9 @@
  <g transform="translate(42,-26) rotate(28)"><use href="#impfung-ak"/></g>
  <g transform="translate(0,-52)"><use href="#impfung-ak"/></g>
 </g>
-<text class="m" x="336" y="212">2 Abwehr wird geweckt</text>
-<text class="s" x="336" y="235.3"><tspan x="336">Der Körper</tspan><tspan x="336" dy="1.35em">bildet Antikörper</tspan></text>
-<text class="s" x="336" y="280.8">und Gedächtniszellen.</text>
+
+
+
 
 <!-- 3 Gedaechtniszellen -->
 <g transform="translate(560,142)">
@@ -50,9 +50,9 @@
  <circle cx="-22" cy="4" r="10" fill="#3A8F6C"/>
  <circle cx="24" cy="-10" r="9" fill="#3A8F6C"/>
 </g>
-<text class="m" x="560" y="212">3 Gedächtniszellen</text>
-<text class="s" x="560" y="235.3"><tspan x="560">Sie bleiben</tspan><tspan x="560" dy="1.35em">Jahre oder ein</tspan></text>
-<text class="s" x="560" y="280.8">Leben lang im Körper.</text>
+
+
+
 
 <!-- 4 echte Ansteckung -->
 <g transform="translate(790,142)">
@@ -63,18 +63,18 @@
  <g transform="translate(36,10) rotate(22)"><use href="#impfung-ak"/></g>
  <path d="M-50 40h100" stroke="#3A8F6C" stroke-width="4" stroke-linecap="round"/>
 </g>
-<text class="m" x="790" y="212">4 Echte Ansteckung</text>
-<text class="s" x="790" y="235.3"><tspan x="790">Sofort entstehen</tspan><tspan x="790" dy="1.35em">grosse Mengen</tspan></text>
-<text class="s" x="790" y="280.8">passender Antikörper.</text>
-<text class="s" x="790" y="304">Wir bleiben gesund.</text>
+
+
+
+
 
 <path class="pf" d="M180 142h112"/>
 <path class="pf" d="M390 142h120"/>
 <path class="pf" d="M620 142h100"/>
 
 <rect x="60" y="346" width="780" height="118" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 39)"/>
-<text class="m" x="450" y="368" transform=" translate(0 39)">Grenzen der Impfung</text>
-<text class="s" x="450" y="394" transform=" translate(0 39)">Eine Impfung bietet keinen hundertprozentigen Schutz. In seltenen Fällen erkranken</text>
-<text class="s" x="450" y="418" transform=" translate(0 39)">Menschen trotz Impfung, meist aber deutlich leichter.</text>
-<text class="s" x="450" y="442" transform=" translate(0 39)">Edward Jenner zeigte den Schutz erstmals mit den harmlosen Kuhpocken.</text>
-</svg>
+
+
+
+
+<text class="k" x="24" y="32">Impfungen schützen vor Krankheiten</text><text class="m" x="118" y="212">1 Impfung</text><text class="s" x="118" y="235.3"><tspan x="118">Abgeschwächte</tspan><tspan x="118" dy="1.35em">Erreger</tspan></text><text class="s" x="118" y="280.8"><tspan x="118">werden gespritzt.</tspan><tspan x="118" dy="1.35em">Sie machen</tspan></text><text class="s" x="118" y="326.4">nicht krank.</text><text class="m" x="336" y="212">2 Abwehr wird geweckt</text><text class="s" x="336" y="235.3"><tspan x="336">Der Körper</tspan><tspan x="336" dy="1.35em">bildet Antikörper</tspan></text><text class="s" x="336" y="280.8">und Gedächtniszellen.</text><text class="m" x="560" y="212">3 Gedächtniszellen</text><text class="s" x="560" y="235.3"><tspan x="560">Sie bleiben</tspan><tspan x="560" dy="1.35em">Jahre oder ein</tspan></text><text class="s" x="560" y="280.8">Leben lang im Körper.</text><text class="m" x="790" y="212">4 Echte Ansteckung</text><text class="s" x="790" y="235.3"><tspan x="790">Sofort entstehen</tspan><tspan x="790" dy="1.35em">grosse Mengen</tspan></text><text class="s" x="790" y="280.8">passender Antikörper.</text><text class="s" x="790" y="304">Wir bleiben gesund.</text><g transform="matrix(1 0 0 1 0 39)"><text class="m" x="450" y="368">Grenzen der Impfung</text></g><g transform="matrix(1 0 0 1 0 39)"><text class="s" x="450" y="394">Eine Impfung bietet keinen hundertprozentigen Schutz. In seltenen Fällen erkranken</text></g><g transform="matrix(1 0 0 1 0 39)"><text class="s" x="450" y="418">Menschen trotz Impfung, meist aber deutlich leichter.</text></g><g transform="matrix(1 0 0 1 0 39)"><text class="s" x="450" y="442">Edward Jenner zeigte den Schutz erstmals mit den harmlosen Kuhpocken.</text></g></svg>

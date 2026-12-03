@@ -9,7 +9,7 @@
 <defs><marker id="turbine-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
 <rect width="880" height="400" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Turbine und Generator</text>
+
 
 <!-- Antrieb -->
 <g transform="translate(120,150)">
@@ -17,9 +17,9 @@
  <path d="M-54 -14c16 8 26 20 30 34" stroke="#4FB8B0" stroke-width="7" fill="none" stroke-linecap="round"/>
  <path d="M-54 6c12 6 18 14 22 24" stroke="#4FB8B0" stroke-width="7" fill="none" stroke-linecap="round"/>
 </g>
-<text class="m" x="120" y="226">1 Antrieb</text>
-<text class="s" x="120" y="250.3">Wasser, Wind oder Dampf</text>
-<text class="s" x="120" y="273.8">trifft auf die Schaufeln.</text>
+
+
+
 
 <!-- Turbine -->
 <g transform="translate(330,150)">
@@ -34,13 +34,13 @@
  </g>
  <circle cx="0" cy="0" r="10" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
 </g>
-<text class="m" x="330" y="226">2 Turbine</text>
-<text class="s" x="330" y="250.3">Das Schaufelrad dreht sich</text>
-<text class="s" x="330" y="273.8">und treibt die Welle an.</text>
+
+
+
 
 <!-- Welle -->
 <path d="M376 146h108v10H376z" fill="#8A8F98" stroke="#0A2D56" stroke-width="2"/>
-<text class="s" x="430" y="134">Welle</text>
+
 
 <!-- Generator -->
 <g transform="translate(560,150)">
@@ -49,9 +49,9 @@
  <path d="M-14 0a14 14 0 0 1 28 0 14 14 0 0 0 28 0" stroke="#C46060" stroke-width="3" fill="none" transform="translate(-14,0)"/>
  <path d="M-40 -30h18 M-40 30h18" stroke="#3D6A9A" stroke-width="4"/>
 </g>
-<text class="m" x="560" y="226">3 Generator</text>
-<text class="s" x="560" y="250.3">Die Drehung erzeugt im</text>
-<text class="s" x="560" y="273.8"><tspan x="560">Generator</tspan><tspan x="560" dy="1.35em">elektrischen Strom.</tspan></text>
+
+
+
 
 <!-- Verbraucher -->
 <g transform="translate(770,150)">
@@ -59,15 +59,15 @@
  <path d="M-12 22h24 M-10 32h20" stroke="#0A2D56" stroke-width="3"/>
  <path d="M-8 -6l8-12 8 12-8 12z" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
-<text class="m" x="770" y="226">4 Verbraucher</text>
-<text class="s" x="770" y="250.3">Der Strom geht ins Netz</text>
-<text class="s" x="770" y="273.8"><tspan x="770">und zu den</tspan><tspan x="770" dy="1.35em">Geräten.</tspan></text>
+
+
+
 
 <path class="pf" d="M176 150h100"/>
 <path class="pf" d="M620 150h96"/>
 
 <rect x="60" y="300" width="760" height="76" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 13)"/>
-<text class="m" x="440" y="326" transform=" translate(0 13)">Die Umwandlungskette</text>
-<text class="s" x="440" y="350" transform=" translate(0 13)">Bewegungsenergie des Wassers oder der Luft wird zu Bewegungsenergie der Turbine</text>
-<text class="s" x="440" y="373.5" transform=" translate(0 13)">und im Generator zu elektrischer Energie.</text>
-</svg>
+
+
+
+<text class="k" x="24" y="32">Turbine und Generator</text><text class="m" x="120" y="226">1 Antrieb</text><text class="s" x="120" y="250.3">Wasser, Wind oder Dampf</text><text class="s" x="120" y="273.8">trifft auf die Schaufeln.</text><text class="m" x="330" y="226">2 Turbine</text><text class="s" x="330" y="250.3">Das Schaufelrad dreht sich</text><text class="s" x="330" y="273.8">und treibt die Welle an.</text><text class="s" x="430" y="134">Welle</text><text class="m" x="560" y="226">3 Generator</text><text class="s" x="560" y="250.3">Die Drehung erzeugt im</text><text class="s" x="560" y="273.8"><tspan x="560">Generator</tspan><tspan x="560" dy="1.35em">elektrischen Strom.</tspan></text><text class="m" x="770" y="226">4 Verbraucher</text><text class="s" x="770" y="250.3">Der Strom geht ins Netz</text><text class="s" x="770" y="273.8"><tspan x="770">und zu den</tspan><tspan x="770" dy="1.35em">Geräten.</tspan></text><g transform="matrix(1 0 0 1 0 13)"><text class="m" x="440" y="326">Die Umwandlungskette</text></g><g transform="matrix(1 0 0 1 0 13)"><text class="s" x="440" y="350">Bewegungsenergie des Wassers oder der Luft wird zu Bewegungsenergie der Turbine</text></g><g transform="matrix(1 0 0 1 0 13)"><text class="s" x="440" y="373.5">und im Generator zu elektrischer Energie.</text></g></svg>
