@@ -34,7 +34,7 @@
 </g>
 <text class="m" x="96" y="240">1 Interphase</text>
 <text class="s" x="96" y="266">Die DNA verdoppelt</text><text class="s" x="96" y="289">sich. Jedes</text>
-<text class="s" x="96" y="312">Chromosom hat nun</text><text class="s" x="96" y="335">zwei Chromatiden.</text>
+<text class="s" x="96" y="312">Chromosom wird zum</text><text class="s" x="96" y="335">Doppelchromosom.</text>
 
 
 <!-- 2 Prophase -->
@@ -47,7 +47,7 @@
 </g>
 <text class="m" x="286" y="240">2 Prophase</text>
 <text class="s" x="286" y="266">Die Chromosomen</text><text class="s" x="286" y="289">werden sichtbar,</text>
-<text class="s" x="286" y="312">die Kernhülle löst</text><text class="s" x="286" y="335">sich auf.</text>
+<text class="s" x="286" y="312">die Kernmembran</text><text class="s" x="286" y="335">löst sich auf.</text>
 
 
 <!-- 3 Metaphase -->
@@ -77,7 +77,7 @@
  <g stroke="#C46060" transform="translate(40,18)"><use href="#mitose-ec"/></g>
 </g>
 <text class="m" x="666" y="240">4 Ana- und Telophase</text>
-<text class="s" x="666" y="266">Die Chromatiden</text><text class="s" x="666" y="289">werden getrennt und</text>
+<text class="s" x="666" y="266">Die Chromosomen</text><text class="s" x="666" y="289">werden getrennt und</text>
 <text class="s" x="666" y="312">zu den Polen gezogen.</text><text class="s" x="666" y="335">Die Zelle teilt sich.</text>
 
 
@@ -85,6 +85,6 @@
 <path class="pf" d="M352 150h58"/>
 <path class="pf" d="M542 150h52"/>
 
-<text class="s" x="430" y="399.8" style="text-anchor:middle">Beide Tochterzellen erhalten denselben Chromosomensatz wie die Mutterzelle.</text>
+<text class="s" x="430" y="399.8" style="text-anchor:middle">Beide Tochterzellen erhalten denselben Chromosomensatz wie die Zelle vor der Teilung.</text>
 <text class="s" x="430" y="378.3" style="text-anchor:middle">So wächst der Körper und ersetzt verbrauchte Zellen.</text>
 </svg>

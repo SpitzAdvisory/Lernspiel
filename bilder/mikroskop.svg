@@ -36,8 +36,6 @@
 <circle cx="432" cy="380" r="13" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
 <path d="M292 100L196 100" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="le" x="188" y="104">Okular</text>
-<path d="M286 180L196 180" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
-<text class="le" x="188" y="184">Tubus</text>
 <path d="M264 286L196 286" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="le" x="188" y="290">Objektivrevolver</text>
 <path d="M286 326L196 340" stroke="#0A2D56" stroke-width="1.6" fill="none"/>

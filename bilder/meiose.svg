@@ -32,7 +32,7 @@
 </g>
 <text class="m" x="100" y="238">1 Vor der Teilung</text>
 <text class="s" x="100" y="262">Die DNA verdoppelt</text><text class="s" x="100" y="285">sich. Vier</text>
-<text class="s" x="100" y="308">Chromosomen, je</text><text class="s" x="100" y="331">zwei Chromatiden.</text>
+<text class="s" x="100" y="308">Chromosomen, je</text><text class="s" x="100" y="331">ein Doppelchromosom.</text>
 
 
 <!-- 2 Paarung -->
@@ -80,7 +80,7 @@
  <g stroke="#E09A9A" transform="translate(62,40) scale(0.85)"><use href="#meiose-ec"/></g>
 </g>
 <text class="m" x="740" y="238">4 Zweite Reifeteilung</text>
-<text class="s" x="740" y="262">Die Chromatiden</text><text class="s" x="740" y="285">werden getrennt.</text>
+<text class="s" x="740" y="262">Die Doppelchromosomen</text><text class="s" x="740" y="285">werden getrennt.</text>
 <text class="s" x="740" y="308">Vier Keimzellen</text><text class="s" x="740" y="331">entstehen.</text>
 
 

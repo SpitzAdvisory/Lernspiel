@@ -30,12 +30,11 @@
 <path d="M420 250c14-10 34-10 46 0c-12 10-32 10-46 0z" fill="#3D6A9A"/><path d="M420 250l-14-9v18z" fill="#3D6A9A"/>
 <path d="M560 340c10-7 24-7 33 0c-9 7-23 7-33 0z" fill="#3F4A5C"/><path d="M560 340l-10-6v12z" fill="#3F4A5C"/>
 <circle cx="300" cy="204" r="3.4" fill="#3A8F6C"/><circle cx="371" cy="257" r="3.4" fill="#3A8F6C"/><circle cx="442" cy="230" r="3.4" fill="#3A8F6C"/><circle cx="513" cy="283" r="3.4" fill="#3A8F6C"/><circle cx="584" cy="256" r="3.4" fill="#3A8F6C"/><circle cx="655" cy="229" r="3.4" fill="#3A8F6C"/><circle cx="726" cy="282" r="3.4" fill="#3A8F6C"/><circle cx="337" cy="255" r="3.4" fill="#3A8F6C"/><circle cx="408" cy="228" r="3.4" fill="#3A8F6C"/><circle cx="479" cy="281" r="3.4" fill="#3A8F6C"/><circle cx="550" cy="254" r="3.4" fill="#3A8F6C"/><circle cx="621" cy="227" r="3.4" fill="#3A8F6C"/><circle cx="692" cy="280" r="3.4" fill="#3A8F6C"/><circle cx="303" cy="253" r="3.4" fill="#3A8F6C"/><circle cx="374" cy="226" r="3.4" fill="#3A8F6C"/><circle cx="445" cy="279" r="3.4" fill="#3A8F6C"/>
-<path d="M700 194v110M693 194h14M693 304h14" stroke="#0A2D56" stroke-width="2" fill="none"/><text class="lb" x="714" y="245">Freiwasserzone</text><text class="de" x="714" y="265">Licht reicht hierher</text>
-<path d="M700 314v30.97505668934241M693 314h14M693 344.9750566893424h14" stroke="#0A2D56" stroke-width="2" fill="none"/><text class="lb" x="714" y="325.4875283446712">Tiefenzone</text><text class="de" x="714" y="345.4875283446712">wenig Licht, kühl</text>
+<path d="M700 194v110M693 194h14M693 304h14" stroke="#0A2D56" stroke-width="2" fill="none"/><text class="lb" x="714" y="245">offenes Wasser</text><text class="de" x="714" y="265">Licht reicht hierher</text>
+<path d="M700 314v30.97505668934241M693 314h14M693 344.9750566893424h14" stroke="#0A2D56" stroke-width="2" fill="none"/><text class="lb" x="714" y="325.4875283446712">Tiefe</text><text class="de" x="714" y="345.4875283446712">wenig Licht, kühl</text>
 <path d="M120 86H300" stroke="#0A2D56" stroke-width="2"/><path d="M120 79v14M300 79v14" stroke="#0A2D56" stroke-width="2"/>
-<text class="lm" x="210" y="72">Uferzone</text>
-<text class="dm" x="210" y="112">Pflanzen wurzeln</text>
-<text class="dm" x="210" y="135.4">im Grund.</text>
-<text class="lm" x="430" y="514">Bodenzone: Bakterien und Würmer zersetzen abgestorbene Reste.</text>
+<text class="lm" x="210" y="72">Uferbereich</text>
+<text class="dm" x="210" y="112">Pflanzen wurzeln im Grund.</text>
+<text class="lm" x="430" y="514">Am Seegrund zersetzen Bakterien und Würmer abgestorbene Reste.</text>
 <text class="dm" x="510" y="568"><tspan x="510">Jede Zone bietet andere Bedingungen. Licht, Temperatur und</tspan><tspan x="510" dy="1.35em">Sauerstoff entscheiden, welche Lebewesen dort vorkommen.</tspan></text>
 </svg>
