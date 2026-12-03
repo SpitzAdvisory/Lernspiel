@@ -21,7 +21,7 @@
  <path class="z" d="M116 160v20" stroke-width="7"/>
  <circle class="z" cx="250" cy="240" r="18"/>
  <path class="z" d="M237 227l26 26 M263 227l-26 26"/>
- <text class="b" x="250" y="282">Lampe</text>
+ <text class="b" x="250" y="274">Lampe</text>
 </g>
 <text class="s" x="220" y="330">Das Amperemeter liegt im Weg des Stroms.</text>
 <text class="s" x="220" y="348">Der ganze Strom fliesst hindurch.</text>
@@ -35,12 +35,12 @@
  <path class="z" d="M116 160v20" stroke-width="7"/>
  <circle class="z" cx="250" cy="240" r="18"/>
  <path class="z" d="M237 227l26 26 M263 227l-26 26"/>
- <text class="b" x="250" y="282">Lampe</text>
- <path class="z" d="M232 240v-74 M268 240v-74 M232 166h18 M268 166h-18"/>
- <circle class="z" cx="250" cy="166" r="19" fill="#FBEDED"/>
- <text class="b" x="250" y="171">V</text>
- <circle cx="232" cy="240" r="4" fill="#0A2D56"/>
- <circle cx="268" cy="240" r="4" fill="#0A2D56"/>
+ <text class="b" x="250" y="274">Lampe</text>
+ <path class="z" d="M212 240v-72 M288 240v-72 M212 168h21 M288 168h-21"/>
+ <circle class="z" cx="250" cy="168" r="17" fill="#FBEDED"/>
+ <text class="b" x="250" y="173">V</text>
+ <circle cx="212" cy="240" r="4.2" fill="#0A2D56"/>
+ <circle cx="288" cy="240" r="4.2" fill="#0A2D56"/>
 </g>
 <text class="s" x="640" y="330">Das Voltmeter liegt neben dem Bauteil.</text>
 <text class="s" x="640" y="348">Es misst den Unterschied zwischen beiden Seiten.</text>

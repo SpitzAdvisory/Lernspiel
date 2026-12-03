@@ -34,11 +34,11 @@
  <path d="M-66 -46c40-8 70 10 70 34 0 26-30 44-70 34 10-22 10-46 0-68z"
        fill="#C8E3DF" stroke="#0A2D56" stroke-width="2.5"/>
  <path d="M4 -16a16 16 0 0 0 0 32" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/>
- <g transform="translate(14,0)"><use href="#enzym-zucker"/></g>
- <g transform="translate(40,0)"><use href="#enzym-zucker"/></g>
- <g transform="translate(66,0)"><use href="#enzym-zucker"/></g>
- <path d="M26 0h2 M52 0h2" stroke="#0A2D56" stroke-width="3"/>
- <text x="-38" y="4" style="font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#2E8B84;text-anchor:middle">Amylase</text>
+ <g transform="translate(-2,0)"><use href="#enzym-zucker"/></g>
+ <g transform="translate(24,0)"><use href="#enzym-zucker"/></g>
+ <g transform="translate(50,0)"><use href="#enzym-zucker"/></g>
+ <path d="M10 0h2 M36 0h2" stroke="#0A2D56" stroke-width="3"/>
+ <text x="-42" y="4" style="font:600 11px Montserrat,Helvetica,Arial,sans-serif;fill:#2E8B84;text-anchor:middle">Amylase</text>
 </g>
 <text class="m" x="400" y="202">2 Das Enzym passt</text>
 <text class="s" x="400" y="220">Nur die Stärke passt in diese</text>

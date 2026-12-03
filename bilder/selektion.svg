@@ -1,69 +1,46 @@
-<svg id="bild-selektion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="selektion-t">
+<svg id="bild-selektion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" role="img" aria-labelledby="selektion-t">
 <title id="selektion-t">Veraenderung einer Art am Beispiel des Giraffenhalses</title>
 <style>
  #bild-selektion .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-selektion .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-selektion .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-selektion .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#selektion-sp)}
- #bild-selektion .tier{fill:#D9A441;stroke:#0A2D56;stroke-width:2}
 </style>
-<defs>
- <marker id="selektion-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
-  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
- <g id="selektion-giraffe" fill="#D9A441" stroke="#0A2D56" stroke-width="2">
-  <path d="M-26 40h52v-26h-52z"/>
-  <path d="M-22 40h7v22h-7z M15 40h7v22h-7z"/>
- </g>
-</defs>
-<rect width="900" height="430" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Veränderung einer Art</text>
+<defs><marker id="selektion-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+ <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
+<rect width="940" height="470" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Veränderung einer Art: der Hals der Giraffe</text>
 
-<!-- 1 Vielfalt -->
-<g transform="translate(130,130)">
- <g transform="translate(-34,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-28h-7z"/><circle class="tier" cx="18" cy="-34" r="9"/></g>
- <g transform="translate(34,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/></g>
-</g>
-<text class="m" x="130" y="246">1 Vielfalt</text>
-<text class="s" x="130" y="264">Die Nachkommen unterscheiden</text>
-<text class="s" x="130" y="280">sich: kürzere und längere Hälse.</text>
-<text class="s" x="130" y="300">Ursache: Mutation und Rekombination.</text>
+<path d="M40 268h860" stroke="#C8D3DE" stroke-width="2" fill="none"/>
 
-<!-- 2 Auslese -->
-<g transform="translate(400,130)">
- <path d="M-96 -78h192v16H-96z" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
- <path d="M0 -62v22" stroke="#8A6A4A" stroke-width="6"/>
- <g transform="translate(-54,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-28h-7z"/><circle class="tier" cx="18" cy="-34" r="9"/>
-  <path d="M34 -40l20-14" stroke="#C46060" stroke-width="3"/>
-  <path d="M40 -56l14 14 M54 -56l-14 14" stroke="#C46060" stroke-width="3"/></g>
- <g transform="translate(54,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/>
-</g>
-</g>
-<text class="m" x="400" y="246">2 Auslese</text>
-<text class="s" x="400" y="264">Nur die längeren Hälse erreichen</text>
-<text class="s" x="400" y="280">die oberen Blätter der Akazie.</text>
-<text class="s" x="400" y="300">Sie überleben Trockenzeiten eher.</text>
+<g transform="translate(112,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L28 -106.9 L18.2 -109.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(23.1,-108) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.4" cy="-77.3" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="19.7" cy="-92.7" rx="3.6" ry="3" fill="#B9812C"/></g>
+<g transform="translate(208,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L35.5 -140.9 L25.7 -143.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(30.6,-142) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.5" cy="-78" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="20" cy="-94" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="23.6" cy="-110" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="27.1" cy="-126" rx="3.6" ry="3" fill="#B9812C"/></g>
+<text class="m" x="160" y="306">1 Vielfalt</text>
+<text class="s" x="160" y="326">Die Nachkommen unterscheiden sich:</text>
+<text class="s" x="160" y="342">kürzere und längere Hälse.</text>
+<text class="s" x="160" y="362">Ursache: Mutation und Rekombination.</text>
 
-<!-- 3 Vererbung -->
-<g transform="translate(720,130)">
- <g transform="translate(-40,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-54h-7z"/><circle class="tier" cx="18" cy="-60" r="9"/></g>
- <g transform="translate(40,0)"><use href="#selektion-giraffe"/>
-  <path class="tier" d="M14 14h7V-58h-7z"/><circle class="tier" cx="18" cy="-64" r="9"/></g>
-</g>
-<text class="m" x="720" y="246">3 Vererbung</text>
-<text class="s" x="720" y="264">Sie geben das Merkmal weiter.</text>
-<text class="s" x="720" y="280">Über viele Generationen wird</text>
-<text class="s" x="720" y="300">der Hals der Art länger.</text>
+<path class="pf" d="M300 220h42"/>
 
-<path class="pf" d="M216 130h70"/>
-<path class="pf" d="M516 130h78"/>
+<g transform="translate(480,268)"><path d="M-5 0C-5 -40 -7 -80 -4 -142h8C7 -80 5 -40 5 0z" fill="#8A6A4A" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-3 -136L-55.00000000000001 -146" stroke="#8A6A4A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M3 -136L55.00000000000001 -146" stroke="#8A6A4A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-100 -144C-80 -166 -35 -174 0 -174C35 -174 80 -166 100 -144C50 -154 -50 -154 -100 -144z" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(396,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L28 -106.9 L18.2 -109.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(23.1,-108) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.4" cy="-77.3" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="19.7" cy="-92.7" rx="3.6" ry="3" fill="#B9812C"/></g>
+<g transform="translate(548,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L35.5 -140.9 L25.7 -143.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(30.6,-142) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.5" cy="-78" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="20" cy="-94" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="23.6" cy="-110" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="27.1" cy="-126" rx="3.6" ry="3" fill="#B9812C"/></g>
+<path d="M424 150l16 16 M440 150l-16 16" stroke="#C46060" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<text class="m" x="480" y="306">2 Auslese</text>
+<text class="s" x="480" y="326">Nur die längeren Hälse erreichen</text>
+<text class="s" x="480" y="342">die oberen Blätter der Akazie.</text>
+<text class="s" x="480" y="362">Sie überleben Trockenzeiten eher.</text>
 
-<rect x="60" y="334" width="780" height="76" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="s" x="450" y="360">Der lange Hals entstand nicht, weil die Giraffen ihn brauchten oder sich streckten.</text>
-<text class="s" x="450" y="380">Die Unterschiede waren zufällig da; der Lebensraum entschied, welche davon weitergegeben wurden.</text>
-<text class="s" x="450" y="400">Mutationen sind vererbbar und gehen mit dem Erbmaterial an die nächste Generation.</text>
+<path class="pf" d="M640 220h42"/>
+
+<g transform="translate(752,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L35.5 -140.9 L25.7 -143.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(30.6,-142) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.5" cy="-78" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="20" cy="-94" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="23.6" cy="-110" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="27.1" cy="-126" rx="3.6" ry="3" fill="#B9812C"/></g>
+<g transform="translate(848,268) scale(1,1)"><path d="M-21.4 0h6.8l-0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-14.4 0h6.8l0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 0h6.8l-0.4 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 0h6.8l0.8 -34h-7z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M-28 -52c-8 6-10 18-7 28" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-linecap="round"/><circle cx="-35" cy="-24" r="3.4" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-28 -44C-31 -56 -23 -65 -7 -67C5 -69 15 -68 21 -62C25 -56 25 -45 21 -39C15 -33 -14 -33 -22 -36C-27 -38 -28 -41 -28 -44z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><path d="M20.3 -60.4 L36.8 -146.9 L27 -149.1 L5.7 -63.6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><g transform="translate(31.9,-148) rotate(-22)"><path d="M-6 -6C-6 -11 0 -13 6 -12L18 -9C22 -8 23 -3 20 -0.5C17 2 8 3 2 2C-3 1 -6 -2 -6 -6z" fill="#D9A441" stroke="#0A2D56" stroke-width="2" stroke-linejoin="round"/><circle cx="4" cy="-7" r="1.7" fill="#0A2D56"/><path d="M-4 -11c-3-5-1-9 2-8 2 1 3 4 2 8z" fill="#D9A441" stroke="#0A2D56" stroke-width="1.6"/><path d="M-1 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/><path d="M4 -12v-6" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="-19" r="2.3" fill="#B9812C" stroke="#0A2D56" stroke-width="1.4"/></g><ellipse cx="-18" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-6" cy="-58" rx="6.5" ry="5" fill="#B9812C"/><ellipse cx="6" cy="-52" rx="6" ry="4.5" fill="#B9812C"/><ellipse cx="-12" cy="-42" rx="5" ry="3.6" fill="#B9812C"/><ellipse cx="14" cy="-56" rx="4.6" ry="3.6" fill="#B9812C"/><ellipse cx="16.8" cy="-79.2" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="20.6" cy="-96.4" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="24.4" cy="-113.6" rx="3.6" ry="3" fill="#B9812C"/><ellipse cx="28.1" cy="-130.8" rx="3.6" ry="3" fill="#B9812C"/></g>
+<text class="m" x="800" y="306">3 Vererbung</text>
+<text class="s" x="800" y="326">Sie geben das Merkmal weiter.</text>
+<text class="s" x="800" y="342">Über viele Generationen wird</text>
+<text class="s" x="800" y="362">der Hals der Art länger.</text>
+
+<rect x="60" y="396" width="820" height="56" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="s" x="470" y="418">Der lange Hals entstand nicht, weil die Giraffen ihn brauchten oder sich streckten.</text>
+<text class="s" x="470" y="438">Die Unterschiede waren zufällig da; der Lebensraum entschied, welche davon weitergegeben wurden.</text>
 </svg>

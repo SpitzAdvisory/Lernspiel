@@ -45,13 +45,13 @@
 <text class="m" x="710" y="80" style="fill:#8A6FA8">spezifische Abwehr, gezielt gegen diesen Erreger</text>
 
 <!-- Helferzelle -->
-<g transform="translate(580,152)">
+<g transform="translate(602,152)">
  <circle cx="0" cy="0" r="34" fill="#DCD2EC" stroke="#0A2D56" stroke-width="2.5"/>
  <circle cx="0" cy="0" r="14" fill="#8A6FA8" stroke="#0A2D56" stroke-width="2"/>
 </g>
-<text class="m" x="580" y="206">3 Helferzelle</text>
-<text class="s" x="580" y="224">Sie erkennt die Bruchstücke und</text>
-<text class="s" x="580" y="240">weckt Killerzellen und B-Zellen.</text>
+<text class="m" x="602" y="206">3 Helferzelle</text>
+<text class="s" x="602" y="224">Sie erkennt die Bruchstücke und</text>
+<text class="s" x="602" y="240">weckt Killerzellen und B-Zellen.</text>
 
 <!-- Plasmazelle -->
 <g transform="translate(830,152)">
@@ -64,8 +64,8 @@
 <text class="s" x="830" y="240">Antikörper her.</text>
 
 <path class="pf" d="M196 152h110"/>
-<path class="pf" d="M410 152h130"/>
-<path class="pf" d="M620 152h170"/>
+<path class="pf" d="M410 152h152"/>
+<path class="pf" d="M642 152h148"/>
 
 <!-- Schluessel und Schloss -->
 <rect x="40" y="296" width="880" height="184" rx="12" fill="#E8F2EE" stroke="#3A8F6C" stroke-width="2"/>

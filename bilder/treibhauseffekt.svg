@@ -23,7 +23,7 @@
 
 <!-- Gasschicht -->
 <path d="M40 152h560v48H40z" fill="#DCE6F0" stroke="#3D6A9A" stroke-width="2" stroke-dasharray="7 5"/>
-<text class="m" x="214" y="182">Schicht aus Treibhausgasen: CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">, Methan, Wasserdampf</tspan></text>
+<text class="m" x="200" y="182">Schicht aus Treibhausgasen: CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">, Methan, Wasserdampf</tspan></text>
 
 <!-- Sonne -->
 <circle cx="96" cy="76" r="26" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>

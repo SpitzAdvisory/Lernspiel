@@ -48,20 +48,25 @@
 
 <!-- CO2 -->
 <g transform="translate(320,300)">
- <circle cx="-62" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
+ <circle cx="-78" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
  <circle cx="0" cy="0" r="30" fill="#3F4A5C" stroke="#0A2D56" stroke-width="2.5"/>
- <circle cx="62" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
- <text class="a" x="-62" y="6">O</text><text class="a" x="0" y="6">C</text><text class="a" x="62" y="6">O</text>
- <circle cx="-34" cy="-8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
- <circle cx="-34" cy="8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
- <circle cx="34" cy="-8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
- <circle cx="34" cy="8" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="78" cy="0" r="28" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
+ <text class="a" x="-78" y="6">O</text><text class="a" x="0" y="6">C</text><text class="a" x="78" y="6">O</text>
+ <circle cx="-36" cy="-9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="-44" cy="-9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="-36" cy="9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="-44" cy="9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="36" cy="-9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="44" cy="-9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="36" cy="9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+ <circle cx="44" cy="9" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
 <text class="f" x="320" y="358">CO<tspan dy="4" font-size="0.72em">2</tspan></text>
 <text class="m" x="440" y="294" style="text-anchor:start">Kohlenstoffdioxid</text>
 <text class="s" x="440" y="314" style="text-anchor:start">Zwischen C und je einem O liegen</text>
 <text class="s" x="440" y="332" style="text-anchor:start">zwei Paare, eine Doppelbindung.</text>
 
-<circle cx="52" cy="376" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
-<text class="s" x="66" y="381" style="text-anchor:start">gemeinsames Elektronenpaar</text>
+<circle cx="48" cy="376" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+<circle cx="60" cy="376" r="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
+<text class="s" x="74" y="381" style="text-anchor:start">zwei Punkte sind ein gemeinsames Elektronenpaar</text>
 </svg>

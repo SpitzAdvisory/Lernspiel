@@ -47,8 +47,8 @@
 <path class="fuehr" d="M382 262V312"/>
 <text class="lm" x="382" y="330">Ein langer Zellfortsatz</text>
 <text class="dm" x="382" y="346">leitet die Information weiter</text>
-<path class="fuehr" d="M556 282V352"/>
-<text class="lm" x="556" y="370">Übergang zur nächsten Zelle</text>
+<path class="fuehr" d="M556 282V342H528V352"/>
+<text class="lm" x="528" y="370">Übergang zur nächsten Zelle</text>
 <text class="dm" x="320" y="430">Der Impuls ist elektrisch und läuft schnell: bis zu 100 Meter in der Sekunde.</text>
 
 <line x1="640" y1="60" x2="640" y2="470" stroke="#C8D3DE" stroke-width="1.6"/>

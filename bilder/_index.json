@@ -1,0 +1,20 @@
+{
+ "1 Arbeiten und Forschen in Natur und Technik": ["gasbrenner","ghs"],
+ "2 Unser Körper": ["skelett","wirbelsaeule","knochen","gelenke","muskel","herz","blutkreislauf","atemweg","haut"],
+ "4 Stoffgemische und Trennverfahren": ["destillation"],
+ "5 Elektrische Phänomene": ["stromkreis","schaltzeichen","wassermodell","messgeraete","ohm"],
+ "6 Wasser": ["wasserkreislauf","klaeranlage","wasservorrat","dampfdruck"],
+ "8 Wachstum von Pflanzen": ["zellen","diffusion-osmose","fotosynthese","blattquerschnitt"],
+ "9 Atombau und Periodensystem": ["atombindung"],
+ "10 Chemische Reaktionen": ["energieberg","massenerhaltung","reaktionsgleichung","kalk-kreislauf"],
+ "12 Gesundheit und Krankheit": ["virus","abwehrsystem","impfung","antibiotika"],
+ "13 Kräfte und Bewegung": ["verformung","weg-zeit","masse-gewichtskraft","kraftpfeile","flaschenzug"],
+ "14 Ernährung und Verdauung": ["verdauungsorgane","naehrstoffe","enzym"],
+ "15 Nervensystem, Akustik und Optik": ["nervenzelle","reiz-reaktion","ohr","schallausbreitung","linsen","auge","sehfehler"],
+ "16 Vernetzte Lebensräume": ["schalenmodell","ionenbildung","ionengitter","naehrstoffkreislauf","bodenprofil"],
+ "17 Energieformen und Energieumwandlungen": ["energieformen","halfpipe","wirkungsgrad","turbine-generator","pumpspeicher"],
+ "18 Natürliche Ressourcen": ["alkane","co2-kreislauf","treibhauseffekt","saurer-regen","erdoel-kunststoff","metall-recycling"],
+ "19 Evolution": ["fossil","stammbaum","homologie","selektion","artbildung"],
+ "20 Elektrisch steuern und regeln": ["bimetall","relais","transistor","regelkreis"],
+ "21 Genetik und Gentechnik": ["zelle-dna","dna-aufbau","chromosom","mitose","meiose","mendel1","mendel2","rueckkreuzung","karyogramm","verteilungsfehler","genmutation","insulin-gentechnik"]
+}

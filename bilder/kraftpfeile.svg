@@ -45,7 +45,7 @@
  <path class="kraft" d="M0 170 L84 142"/><text class="f" x="52" y="126">F<tspan dy="4" font-size="0.72em">1</tspan></text>
  <path class="kraft" d="M0 170 L54 232"/><text class="f" x="20" y="232">F<tspan dy="4" font-size="0.72em">2</tspan></text>
  <path class="hilf" d="M84 142 L138 204 M54 232 L138 204"/>
- <path class="summe" d="M0 170 L132 200"/><text class="m" x="112" y="178" style="fill:#3A8F6C">F</text>
+ <path class="summe" d="M0 170 L138 204"/><text class="m" x="114" y="176" style="fill:#3A8F6C">F</text>
 </g>
 <text class="m" x="740" y="276">Kräfteparallelogramm</text>
 <text class="s" x="740" y="294">Zwei Kräfte mit verschiedener Richtung</text>

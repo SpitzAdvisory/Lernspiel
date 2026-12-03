@@ -52,7 +52,8 @@
 <path d="M632 300l30-16" stroke="#3A8F6C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 <path d="M632 300h-22" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
 <path d="M610 300v70 M598 370h24 M603 382h14 M610 382v48" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
-<text class="lg" x="598" y="348" style="fill:#3A8F6C">Steuerstromkreis über die Basis</text>
+<text class="lg" x="676" y="342" style="fill:#3A8F6C">Steuerstromkreis</text>
+<text class="lg" x="676" y="358" style="fill:#3A8F6C">über die Basis</text>
 <text class="dm" x="650" y="282" style="fill:#3A8F6C">Sensor oder Schalter</text>
 <text class="de" x="630" y="378" style="fill:#3A8F6C">Batterie</text>
 

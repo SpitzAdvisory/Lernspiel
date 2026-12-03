@@ -14,9 +14,11 @@
   fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
  <!-- Markhoehle -->
  <rect x="42" y="106" width="36" height="112" rx="10" fill="#F2E7D2" stroke="#0A2D56" stroke-width="2"/>
- <!-- Spongiosa oben und unten -->
- <path d="M24 26 L96 26 M20 40 L100 40 M26 54 L94 54 M36 14 L84 14" stroke="#4FB8B0" stroke-width="3" fill="none"/>
- <path d="M24 262 L96 262 M20 276 L100 276 M26 290 L94 290 M36 248 L84 248" stroke="#4FB8B0" stroke-width="3" fill="none"/>
+ <!-- Spongiosa: Gebaelk, auf den Gelenkkopf beschnitten -->
+ <clipPath id="knochen-kopf1"><ellipse cx="60" cy="38" rx="44" ry="28"/></clipPath>
+ <g clip-path="url(#knochen-kopf1)"><path d="M10 4 L26 72 M26 4 L10 72 M21 4 L37 72 M37 4 L21 72 M32 4 L48 72 M48 4 L32 72 M43 4 L59 72 M59 4 L43 72 M54 4 L70 72 M70 4 L54 72 M65 4 L81 72 M81 4 L65 72 M76 4 L92 72 M92 4 L76 72 M87 4 L103 72 M103 4 L87 72 M98 4 L114 72 M114 4 L98 72 M109 4 L125 72 M125 4 L109 72 M8 18 L112 18 M8 31 L112 31 M8 44 L112 44 M8 57 L112 57" stroke="#4FB8B0" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+ <clipPath id="knochen-kopf2"><ellipse cx="60" cy="262" rx="44" ry="28"/></clipPath>
+ <g clip-path="url(#knochen-kopf2)"><path d="M10 228 L26 296 M26 228 L10 296 M21 228 L37 296 M37 228 L21 296 M32 228 L48 296 M48 228 L32 296 M43 228 L59 296 M59 228 L43 296 M54 228 L70 296 M70 228 L54 296 M65 228 L81 296 M81 228 L65 296 M76 228 L92 296 M92 228 L76 296 M87 228 L103 296 M103 228 L87 296 M98 228 L114 296 M114 228 L98 296 M109 228 L125 296 M125 228 L109 296 M8 242 L112 242 M8 255 L112 255 M8 268 L112 268 M8 281 L112 281" stroke="#4FB8B0" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
  <!-- Knorpel -->
  <path d="M12 16c14-14 82-14 96 0" stroke="#4FB8B0" stroke-width="6" fill="none"/>
  <path d="M12 300c14 14 82 14 96 0" stroke="#4FB8B0" stroke-width="6" fill="none"/>
@@ -28,9 +30,9 @@
 <path class="l" d="M246 80 L390 62"/><text class="b" x="394" y="66">Gelenkknorpel</text>
 <path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112">Schwammartiger Knochen</text>
 <text class="s" x="394" y="128">innen leicht, aussen fest</text>
-<path class="l" d="M218 240 L390 186"/><text class="b" x="394" y="190">Knochenmark</text>
-<text class="s" x="394" y="206">hier entsteht das Blut</text>
-<path class="l" d="M166 180 L390 264"/><text class="b" x="394" y="268">Knochenhaut</text>
-<text class="s" x="394" y="284">versorgt den Knochen</text>
+<path class="l" d="M216 190 L390 186"/><text class="b" x="394" y="190">Knochenhaut</text>
+<text class="s" x="394" y="206">versorgt den Knochen</text>
+<path class="l" d="M200 252 L390 264"/><text class="b" x="394" y="268">Knochenmark</text>
+<text class="s" x="394" y="284">hier entsteht das Blut</text>
 <path class="l" d="M246 348 L390 330"/><text class="b" x="394" y="334">Gelenkknorpel unten</text>
 </svg>

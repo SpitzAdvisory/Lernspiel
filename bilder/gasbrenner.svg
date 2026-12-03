@@ -18,7 +18,8 @@
  <circle class="u" cx="130" cy="249" r="5"/>
  <rect class="u" x="122" y="196" width="16" height="20" rx="3"/>
  <!-- Gasschlauchstutzen -->
- <path class="u" d="M174 320 L206 320 L206 332 L174 332z"/>
+ <path class="u" d="M138 326 L200 326 L200 338 L138 338z"/>
+ <rect class="u" x="197" y="321" width="11" height="22" rx="3"/>
  <!-- Gasregulierung -->
  <circle class="m" cx="130" cy="312" r="11"/>
 </g>
@@ -48,6 +49,6 @@
 <path class="l" d="M138 206 L236 150"/><text class="b" x="240" y="146">Brennerrohr</text>
 <path class="l" d="M148 249 L236 198"/><text class="b" x="240" y="194">Luftregulierung</text>
 <path class="l" d="M141 312 L236 246"/><text class="b" x="240" y="242">Gasregulierung</text>
-<path class="l" d="M206 326 L252 290"/><text class="b" x="256" y="286">Gasanschluss</text>
+<path class="l" d="M210 328 L252 290"/><text class="b" x="256" y="286">Gasanschluss</text>
 <path class="l" d="M130 364 L236 334"/><text class="b" x="240" y="330">Standfuss</text>
 </svg>
