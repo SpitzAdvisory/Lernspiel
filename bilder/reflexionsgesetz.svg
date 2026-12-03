@@ -1,0 +1,37 @@
+<svg id="bild-reflexionsgesetz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="reflexionsgesetz-t">
+<title id="reflexionsgesetz-t">Reflexion am Spiegel</title>
+<style>
+ #bild-reflexionsgesetz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reflexionsgesetz .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-reflexionsgesetz .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reflexionsgesetz .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-reflexionsgesetz .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-reflexionsgesetz .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-reflexionsgesetz .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-reflexionsgesetz .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-reflexionsgesetz .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="reflexionsgesetz-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="reflexionsgesetz-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="reflexionsgesetz-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="reflexionsgesetz-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Reflexion am Spiegel</text>
+<path d="M160 420H900" stroke="#0A2D56" stroke-width="5"/>
+<path d="M166 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M197 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M228 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M259 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M290 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M321 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M352 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M383 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M414 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M445 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M476 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M507 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M538 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M569 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M600 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M631 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M662 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M693 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M724 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M755 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M786 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M817 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M848 420l-12 16" stroke="#3F4A5C" stroke-width="2"/><path d="M879 420l-12 16" stroke="#3F4A5C" stroke-width="2"/>
+<text class="lb" x="168" y="464">Spiegel</text>
+<path d="M530 420V90" stroke="#3F4A5C" stroke-width="2" stroke-dasharray="8 6"/>
+<text class="lb" x="540" y="104">Lot</text>
+<path d="M345.3 183.6L530 420" stroke="#D99A3C" stroke-width="3.4"/><path d="M452.4 320.7L437.7 313.2L448.7 304.6Z" fill="#D99A3C"/>
+<path d="M530 420L714.7 183.6" stroke="#D99A3C" stroke-width="3.4"/><path d="M714.7 183.6L711.0 199.7L699.9 191.1Z" fill="#D99A3C"/>
+<text class="le" x="335.3" y="187.6">einfallender Lichtstrahl</text>
+<text class="lb" x="724.7" y="187.6">reflektierter Lichtstrahl</text>
+<path d="M530 324A96 96 0 0 0 470.9 344.4" fill="none" stroke="#3D6A9A" stroke-width="2.4"/><path d="M530 324A96 96 0 0 1 589.1 344.4" fill="none" stroke="#C46060" stroke-width="2.4"/>
+<path d="M496.1 321.7L304 208" stroke="#3D6A9A" stroke-width="1.4"/><text class="le" x="296" y="212" style="fill:#3D6A9A">Einfallswinkel</text>
+<path d="M563.9 321.7L756 208" stroke="#C46060" stroke-width="1.4"/><text class="lb" x="764" y="212" style="fill:#C46060">Reflexionswinkel</text>
+<circle cx="530" cy="420" r="5" fill="#0A2D56"/>
+<rect x="380" y="494" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/><text class="lm" x="530" y="522">Einfallswinkel = Reflexionswinkel</text>
+<text class="dm" x="530" y="580">Beide Winkel werden immer zum Lot gemessen, nie zur Spiegelfläche.</text>
+</svg>

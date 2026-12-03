@@ -93,7 +93,9 @@
   "weg-zeit",
   "masse-gewichtskraft",
   "kraftpfeile",
-  "flaschenzug"
+  "flaschenzug",
+  "federgesetz",
+  "hebelgesetz"
  ],
  "14 Ernährung und Verdauung": [
   "verdauungsorgane",
@@ -107,7 +109,13 @@
   "schallausbreitung",
   "linsen",
   "auge",
-  "sehfehler"
+  "sehfehler",
+  "nervensystem",
+  "schwingungsbild",
+  "reflexionsgesetz",
+  "bildkonstruktion",
+  "lochkamera",
+  "akkommodation"
  ],
  "16 Vernetzte Lebensräume": [
   "schalenmodell",

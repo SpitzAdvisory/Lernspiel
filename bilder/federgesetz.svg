@@ -1,0 +1,45 @@
+<svg id="bild-federgesetz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="federgesetz-t">
+<title id="federgesetz-t">Die Feder und das Kraft-Ausdehnungs-Diagramm</title>
+<style>
+ #bild-federgesetz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-federgesetz .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-federgesetz .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-federgesetz .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-federgesetz .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-federgesetz .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-federgesetz .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-federgesetz .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-federgesetz .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="federgesetz-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="federgesetz-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="federgesetz-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="federgesetz-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Feder und das Kraft-Ausdehnungs-Diagramm</text>
+<path d="M100 150H510" stroke="#0A2D56" stroke-width="5"/>
+<path d="M104 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M136 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M168 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M200 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M232 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M264 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M296 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M328 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M360 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M392 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M424 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M456 150l-12 14" stroke="#3F4A5C" stroke-width="2"/><path d="M488 150l-12 14" stroke="#3F4A5C" stroke-width="2"/>
+<path d="M150 150v18l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0l22 6.0l-44 6.0l22 0v18" fill="none" stroke="#3D6A9A" stroke-width="3" stroke-linejoin="round"/>
+<text class="lm" x="150" y="300">ohne Last</text>
+<path d="M250 150v18l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0l22 7.9l-44 7.9l22 0v18" fill="none" stroke="#3D6A9A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M250 296v14" stroke="#0A2D56" stroke-width="2.4"/><rect x="226" y="310" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="250" y="360">1 N</text>
+<path d="M282 270v26" stroke="#C46060" stroke-width="2" marker-end="url(#federgesetz-pr)"/><text class="lb" x="288" y="294">2 cm</text>
+<path d="M350 150v18l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0l22 9.7l-44 9.7l22 0v18" fill="none" stroke="#3D6A9A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M350 322v14" stroke="#0A2D56" stroke-width="2.4"/><rect x="326" y="336" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><rect x="326" y="362" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="350" y="412">2 N</text>
+<path d="M382 270v52" stroke="#C46060" stroke-width="2" marker-end="url(#federgesetz-pr)"/><text class="lb" x="388" y="306">4 cm</text>
+<path d="M450 150v18l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0l22 11.6l-44 11.6l22 0v18" fill="none" stroke="#3D6A9A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M450 348v14" stroke="#0A2D56" stroke-width="2.4"/><rect x="426" y="362" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><rect x="426" y="388" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><rect x="426" y="414" width="48" height="24" rx="4" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="450" y="464">3 N</text>
+<path d="M482 270v78" stroke="#C46060" stroke-width="2" marker-end="url(#federgesetz-pr)"/><text class="lb" x="488" y="318">6 cm</text>
+<path d="M100 270H510" stroke="#C8D3DE" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text class="dd" x="96" y="274">Ruhelage</text>
+<path d="M600 190V460H930" fill="none" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="le" x="588" y="196">Kraft in N</text>
+<text class="lb" x="814" y="514">Ausdehnung in cm</text>
+<path d="M594 384H930" stroke="#C8D3DE" stroke-width="1.2"/><text class="dd" x="588" y="389">1</text><path d="M594 308H930" stroke="#C8D3DE" stroke-width="1.2"/><text class="dd" x="588" y="313">2</text><path d="M594 232H930" stroke="#C8D3DE" stroke-width="1.2"/><text class="dd" x="588" y="237">3</text><path d="M648 466V190" stroke="#C8D3DE" stroke-width="1.2"/><path d="M696 466V190" stroke="#C8D3DE" stroke-width="1.2"/><text class="dm" x="696" y="484">2</text><path d="M744 466V190" stroke="#C8D3DE" stroke-width="1.2"/><path d="M792 466V190" stroke="#C8D3DE" stroke-width="1.2"/><text class="dm" x="792" y="484">4</text><path d="M840 466V190" stroke="#C8D3DE" stroke-width="1.2"/><path d="M888 466V190" stroke="#C8D3DE" stroke-width="1.2"/><text class="dm" x="888" y="484">6</text>
+<path d="M600 460L888 232" stroke="#3D6A9A" stroke-width="3.4"/>
+<circle cx="696" cy="384" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><circle cx="792" cy="308" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><circle cx="888" cy="232" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
+<text class="lm" x="765" y="168">Doppelte Kraft, doppelte Ausdehnung</text>
+<text class="dm" x="530" y="568">Die Feder dehnt sich gleichmässig aus, solange sie nicht überlastet wird. Die Messpunkte liegen auf einer Geraden durch den Nullpunkt.</text>
+</svg>

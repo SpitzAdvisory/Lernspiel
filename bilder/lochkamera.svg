@@ -1,0 +1,34 @@
+<svg id="bild-lochkamera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" role="img" aria-labelledby="lochkamera-t">
+<title id="lochkamera-t">Bildentstehung bei der Lochkamera</title>
+<style>
+ #bild-lochkamera .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-lochkamera .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-lochkamera .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-lochkamera .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-lochkamera .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-lochkamera .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-lochkamera .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-lochkamera .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-lochkamera .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="lochkamera-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="lochkamera-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="lochkamera-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="lochkamera-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Bildentstehung bei der Lochkamera</text>
+<path d="M200 440V180" stroke="#3A8F6C" stroke-width="5" marker-end="url(#lochkamera-pg)"/>
+<text class="lm" x="200" y="160">Gegenstand</text>
+<rect x="480" y="130" width="350" height="370" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3"/>
+<path d="M480 130V301M480 319V500" stroke="#0A2D56" stroke-width="5"/>
+<path d="M830 130V500" stroke="#3F4A5C" stroke-width="7"/>
+<path d="M200 180L480 310L830 472.5" fill="none" stroke="#D99A3C" stroke-width="2.4"/><path d="M200 440L480 310L830 147.5" fill="none" stroke="#D99A3C" stroke-width="2.4"/>
+<path d="M830 147.5V472.5" stroke="#3A8F6C" stroke-width="5" marker-end="url(#lochkamera-pg)"/>
+<text class="lb" x="846" y="472.5">Bild, auf dem Kopf</text>
+<path d="M480 310m-6 0h-54" stroke="#C8D3DE" stroke-width="1.4"/><text class="le" x="414" y="315">Loch</text>
+<path d="M830 150v-28h-40" stroke="#C8D3DE" stroke-width="1.4" fill="none"/><text class="le" x="782" y="126">Schirm</text>
+<text class="dm" x="655" y="534">dunkler Kasten</text>
+<text class="dm" x="530" y="594">Durch das kleine Loch gelangt von jedem Punkt nur ein schmales Lichtbündel auf den Schirm. Oben und unten vertauschen sich dabei.</text>
+</svg>

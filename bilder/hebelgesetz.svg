@@ -1,0 +1,52 @@
+<svg id="bild-hebelgesetz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" role="img" aria-labelledby="hebelgesetz-t">
+<title id="hebelgesetz-t">Hebel und Hebelgesetz</title>
+<style>
+ #bild-hebelgesetz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hebelgesetz .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hebelgesetz .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hebelgesetz .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hebelgesetz .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-hebelgesetz .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-hebelgesetz .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-hebelgesetz .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-hebelgesetz .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="hebelgesetz-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="hebelgesetz-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="hebelgesetz-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="hebelgesetz-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="680" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Hebel und Hebelgesetz</text>
+<text class="st" x="290" y="118">Zweiseitiger Hebel: die Wippe</text>
+<path d="M90 226H490" stroke="#0A2D56" stroke-width="7" stroke-linecap="round"/>
+<path d="M272 236L290 220L308 236Z" fill="#3F4A5C" stroke="#0A2D56" stroke-width="2"/>
+<path d="M254 236H326" stroke="#0A2D56" stroke-width="3"/>
+<rect x="110" y="172" width="46" height="46" rx="5" fill="#3D6A9A" opacity="0.5" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="133" y="201">2 N</text>
+<rect x="348" y="148" width="46" height="70" rx="5" fill="#C46060" opacity="0.5" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="371" y="189">4 N</text>
+<path d="M133 260H290" stroke="#3D6A9A" stroke-width="2" marker-start="url(#hebelgesetz-pb)" marker-end="url(#hebelgesetz-pb)"/><text class="dm" x="212" y="280">40 cm</text>
+<path d="M290 260H371" stroke="#C46060" stroke-width="2" marker-start="url(#hebelgesetz-pr)" marker-end="url(#hebelgesetz-pr)"/><text class="dm" x="332" y="280">20 cm</text>
+<text class="lm" x="290" y="322">2 N × 40 cm = 4 N × 20 cm</text>
+<text class="dm" x="290" y="346">Die Wippe ist im Gleichgewicht.</text>
+<text class="st" x="790" y="118">Einseitiger Hebel: die Schubkarre</text>
+<path d="M640 226H940" stroke="#0A2D56" stroke-width="7" stroke-linecap="round"/>
+<circle cx="640" cy="252" r="26" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3"/><circle cx="640" cy="252" r="7" fill="#0A2D56"/>
+<path d="M640 226v26" stroke="#0A2D56" stroke-width="3"/>
+<path d="M674 222l16 -64h120l-22 64Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.4"/><rect x="706" y="170" width="56" height="48" rx="5" fill="#C46060" opacity="0.5" stroke="#0A2D56" stroke-width="2"/><text class="lm" x="734" y="200">Last</text>
+<path d="M930 210v12" stroke="#3A8F6C" stroke-width="2.6" marker-end="url(#hebelgesetz-pg)"/><text class="lm" x="930" y="200">Kraft</text>
+<path d="M640 318H734" stroke="#C46060" stroke-width="2" marker-start="url(#hebelgesetz-pr)" marker-end="url(#hebelgesetz-pr)"/><text class="dm" x="687" y="338">kurzer Lastarm</text>
+<path d="M640 366H930" stroke="#3A8F6C" stroke-width="2" marker-start="url(#hebelgesetz-pg)" marker-end="url(#hebelgesetz-pg)"/><text class="dm" x="785" y="386">langer Kraftarm</text>
+<text class="dm" x="640" y="296">Drehpunkt</text>
+<path d="M70 400H990" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="530" y="438">Der Ellenbogen arbeitet als Hebel</text>
+<path d="M300 560H630" stroke="#3F4A5C" stroke-width="16" stroke-linecap="round" opacity="0.4"/>
+<path d="M300 560H630" stroke="#0A2D56" stroke-width="3"/>
+<path d="M300 560L170 440" stroke="#3F4A5C" stroke-width="16" stroke-linecap="round" opacity="0.4"/><path d="M300 560L170 440" stroke="#0A2D56" stroke-width="3"/>
+<path d="M204 462Q266 464 344 546" fill="none" stroke="#C46060" stroke-width="13" stroke-linecap="round" opacity="0.65"/>
+<circle cx="300" cy="560" r="14" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3"/>
+<text class="lm" x="284" y="604">Drehpunkt im Ellenbogen</text>
+<path d="M344 542v-46" stroke="#3A8F6C" stroke-width="3" marker-end="url(#hebelgesetz-pg)"/><text class="lb" x="358" y="504">Muskelkraft, sehr kurzer Kraftarm</text>
+<path d="M610 576v56" stroke="#C46060" stroke-width="3" marker-end="url(#hebelgesetz-pr)"/><text class="le" x="598" y="622">Last in der Hand, langer Lastarm</text>
+<text class="dm" x="530" y="652">Der Muskel muss viel Kraft aufbringen, weil sein Kraftarm sehr kurz ist. Dafür bewegt sich die Hand weit und schnell.</text>
+</svg>

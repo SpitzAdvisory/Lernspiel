@@ -1,0 +1,39 @@
+<svg id="bild-nervensystem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" role="img" aria-labelledby="nervensystem-t">
+<title id="nervensystem-t">Zentrales und peripheres Nervensystem</title>
+<style>
+ #bild-nervensystem .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nervensystem .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nervensystem .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nervensystem .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nervensystem .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-nervensystem .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-nervensystem .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-nervensystem .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-nervensystem .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="nervensystem-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="nervensystem-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="nervensystem-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="nervensystem-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Zentrales und peripheres Nervensystem</text>
+<path d="M245 222Q320 204 395 222L382 424H258Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M308 196h24v26h-24Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="320" cy="152" r="48" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M252 232L198 330L182 416" fill="none" stroke="#0A2D56" stroke-width="12" stroke-linecap="round" opacity="0.18"/><path d="M252 232L198 330L182 416" fill="none" stroke="#0A2D56" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M388 232L442 330L458 416" fill="none" stroke="#0A2D56" stroke-width="12" stroke-linecap="round" opacity="0.18"/><path d="M388 232L442 330L458 416" fill="none" stroke="#0A2D56" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M282 424L270 536L264 628" fill="none" stroke="#0A2D56" stroke-width="14" stroke-linecap="round" opacity="0.18"/><path d="M282 424L270 536L264 628" fill="none" stroke="#0A2D56" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M358 424L370 536L376 628" fill="none" stroke="#0A2D56" stroke-width="14" stroke-linecap="round" opacity="0.18"/><path d="M358 424L370 536L376 628" fill="none" stroke="#0A2D56" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M308 256Q228 285 206 324" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M206 324l-8 13M206 324l3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M332 256Q412 285 434 324" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M434 324l8 13M434 324l-3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M308 292Q218 337 192 400" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M192 400l-8 13M192 400l3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M332 292Q422 337 448 400" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M448 400l8 13M448 400l-3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M310 360Q282 427 274 520" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M274 520l-8 13M274 520l3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M330 360Q358 427 366 520" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M366 520l8 13M366 520l-3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M310 392Q277 481 268 604" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M268 604l-8 13M268 604l3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/><path d="M330 392Q363 481 372 604" fill="none" stroke="#4FB8B0" stroke-width="2.6"/><path d="M372 604l8 13M372 604l-3 16" fill="none" stroke="#4FB8B0" stroke-width="2"/>
+<ellipse cx="320" cy="144" rx="36" ry="30" fill="#D99A3C" opacity="0.72" stroke="#0A2D56" stroke-width="2.4"/><path d="M320 114v60M300 124q20 14 40 0M300 164q20 -14 40 0" fill="none" stroke="#0A2D56" stroke-width="1.6" opacity="0.5"/>
+<path d="M320 174V404" stroke="#D99A3C" stroke-width="12" stroke-linecap="round" opacity="0.85"/><path d="M320 174V404" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="st" x="800" y="188">Zwei Teile, eine Aufgabe</text>
+<path d="M660 252h40" stroke="#D99A3C" stroke-width="13" stroke-linecap="round"/><text class="lb" x="716" y="257">Zentralnervensystem (ZNS)</text><text class="de" x="716" y="280">Gehirn und Rückenmark verarbeiten und entscheiden.</text>
+<path d="M660 340h40" stroke="#4FB8B0" stroke-width="3.4" stroke-linecap="round"/><text class="lb" x="716" y="345">Peripheres Nervensystem (PNS)</text><text class="de" x="716" y="368">Nerven melden Reize und leiten Befehle an die Muskeln.</text>
+<path d="M356 136H620" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="356" cy="136" r="3.2" fill="#3F4A5C"/><text class="le" x="612" y="140">Gehirn</text>
+<path d="M326 372H620" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="326" cy="372" r="3.2" fill="#3F4A5C"/><text class="le" x="612" y="376">Rückenmark</text>
+<path d="M424 318H620" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="424" cy="318" r="3.2" fill="#3F4A5C"/><text class="le" x="612" y="322">Nerv</text>
+<text class="dm" x="530" y="664">Das Rückenmark gehört zum ZNS. Die Nerven, die davon abzweigen, bilden das PNS.</text>
+</svg>

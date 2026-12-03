@@ -1,0 +1,33 @@
+<svg id="bild-bildkonstruktion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" role="img" aria-labelledby="bildkonstruktion-t">
+<title id="bildkonstruktion-t">Bildkonstruktion mit drei Hauptstrahlen</title>
+<style>
+ #bild-bildkonstruktion .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bildkonstruktion .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bildkonstruktion .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bildkonstruktion .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bildkonstruktion .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-bildkonstruktion .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bildkonstruktion .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bildkonstruktion .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-bildkonstruktion .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="bildkonstruktion-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="bildkonstruktion-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="bildkonstruktion-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="bildkonstruktion-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Bildkonstruktion mit drei Hauptstrahlen</text>
+<path d="M90 330H990" stroke="#3F4A5C" stroke-width="1.8"/>
+<path d="M530 170Q576 330 530 490Q484 330 530 170Z" fill="#4FB8B0" opacity="0.28" stroke="#3D6A9A" stroke-width="2.6"/>
+<text class="lm" x="530" y="156">Sammellinse</text>
+<path d="M400 322v16" stroke="#0A2D56" stroke-width="2.4"/><text class="dm" x="400" y="358">F</text><path d="M660 322v16" stroke="#0A2D56" stroke-width="2.4"/><text class="dm" x="660" y="358">F</text><path d="M270 322v16" stroke="#0A2D56" stroke-width="2.4"/><text class="dm" x="270" y="358">2F</text><path d="M790 322v16" stroke="#0A2D56" stroke-width="2.4"/><text class="dm" x="790" y="358">2F</text>
+<path d="M206 330V234" stroke="#3A8F6C" stroke-width="4" marker-end="url(#bildkonstruktion-pg)"/><text class="lm" x="206" y="218">Gegenstand</text>
+<path d="M206 234H530L747.1 394.3" fill="none" stroke="#D99A3C" stroke-width="2.4"/><path d="M206 234L747.1 394.3" fill="none" stroke="#3D6A9A" stroke-width="2.4"/><path d="M206 234L530 394.3H837.1" fill="none" stroke="#C46060" stroke-width="2.4"/>
+<path d="M747.1 330V394.3" stroke="#3A8F6C" stroke-width="4" marker-end="url(#bildkonstruktion-pg)"/><text class="lm" x="747.1" y="428.3">Bild</text>
+<path d="M200 520h40" stroke="#D99A3C" stroke-width="3"/><text class="lb" x="256" y="525">Parallelstrahl wird zum Brennpunktstrahl</text>
+<path d="M200 554h40" stroke="#3D6A9A" stroke-width="3"/><text class="lb" x="256" y="559">Mittelpunktstrahl geht geradeaus weiter</text>
+<path d="M200 588h40" stroke="#C46060" stroke-width="3"/><text class="lb" x="256" y="593">Brennpunktstrahl wird zum Parallelstrahl</text>
+<text class="dm" x="530" y="618">Das Bild steht auf dem Kopf. Es ist kleiner als der Gegenstand, weil dieser weiter als die doppelte Brennweite entfernt ist.</text>
+</svg>

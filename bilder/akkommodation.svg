@@ -1,0 +1,45 @@
+<svg id="bild-akkommodation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="akkommodation-t">
+<title id="akkommodation-t">Akkommodation: die Linse stellt scharf</title>
+<style>
+ #bild-akkommodation .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-akkommodation .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-akkommodation .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-akkommodation .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-akkommodation .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-akkommodation .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-akkommodation .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-akkommodation .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-akkommodation .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="akkommodation-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="akkommodation-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="akkommodation-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="akkommodation-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="660" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Akkommodation: die Linse stellt scharf</text>
+<text class="st" x="360" y="182">Blick in die Ferne</text>
+<circle cx="360" cy="340" r="100" fill="#FFFFFF" stroke="#0A2D56" stroke-width="3"/>
+<path d="M410.0 253.4A100 100 0 0 1 410.0 426.6" fill="none" stroke="#C46060" stroke-width="5" opacity="0.7"/>
+<path d="M274 290Q236 340 274 390" fill="none" stroke="#3D6A9A" stroke-width="3"/>
+<path d="M290 262h34" stroke="#C46060" stroke-width="10" stroke-linecap="round" opacity="0.6"/><path d="M296 294 L298 268" stroke="#3F4A5C" stroke-width="1.6" /><path d="M308 294 L310 268" stroke="#3F4A5C" stroke-width="1.6" /><path d="M320 294 L322 268" stroke="#3F4A5C" stroke-width="1.6" /><path d="M290 418h34" stroke="#C46060" stroke-width="10" stroke-linecap="round" opacity="0.6"/><path d="M296 386 L298 412" stroke="#3F4A5C" stroke-width="1.6" /><path d="M308 386 L310 412" stroke="#3F4A5C" stroke-width="1.6" /><path d="M320 386 L322 412" stroke="#3F4A5C" stroke-width="1.6" />
+<path d="M306 294Q322 340 306 386Q290 340 306 294Z" fill="#4FB8B0" opacity="0.4" stroke="#3D6A9A" stroke-width="2.6"/>
+<path d="M60 310.0L298 310.0L457 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/><path d="M60 340.0L298 340.0L457 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/><path d="M60 370.0L298 370.0L457 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/>
+<circle cx="457" cy="340" r="5" fill="#C46060"/>
+<text class="lm" x="360" y="492">Linse flach, Ringmuskel entspannt</text>
+<text class="st" x="820" y="182">Blick in die Nähe</text>
+<circle cx="820" cy="340" r="100" fill="#FFFFFF" stroke="#0A2D56" stroke-width="3"/>
+<path d="M870.0 253.4A100 100 0 0 1 870.0 426.6" fill="none" stroke="#C46060" stroke-width="5" opacity="0.7"/>
+<path d="M734 290Q696 340 734 390" fill="none" stroke="#3D6A9A" stroke-width="3"/>
+<path d="M750 282h34" stroke="#C46060" stroke-width="17" stroke-linecap="round" opacity="0.6"/><path d="M756 294 L762 288" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M768 294 L774 288" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M780 294 L786 288" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M750 398h34" stroke="#C46060" stroke-width="17" stroke-linecap="round" opacity="0.6"/><path d="M756 386 L762 392" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M768 386 L774 392" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M780 386 L786 392" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="3 3"/>
+<path d="M766 294Q800 340 766 386Q732 340 766 294Z" fill="#4FB8B0" opacity="0.4" stroke="#3D6A9A" stroke-width="2.6"/>
+<path d="M520 277.0L749 313.0L917 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/><path d="M520 340.0L749 340.0L917 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/><path d="M520 403.0L749 367.0L917 340" fill="none" stroke="#D99A3C" stroke-width="2.2"/>
+<circle cx="917" cy="340" r="5" fill="#C46060"/>
+<text class="lm" x="820" y="492">Linse rund, Ringmuskel angespannt</text>
+<text class="de" x="60" y="236">Licht von weit her</text>
+<text class="de" x="520" y="236">Licht von nah</text>
+<path d="M70 548h40" stroke="#C46060" stroke-width="5" opacity="0.65"/><text class="lb" x="126" y="553">Netzhaut und Ringmuskel</text>
+<path d="M470 548h40" stroke="#4FB8B0" stroke-width="7" opacity="0.5"/><text class="lb" x="526" y="553">Linse</text>
+<text class="dm" x="530" y="614">Die Linse ändert ihre Form, bis das Bild genau auf der Netzhaut scharf ist. Dieses Scharfstellen heisst Akkommodation.</text>
+</svg>
