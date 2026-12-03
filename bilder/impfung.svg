@@ -1,4 +1,4 @@
-<svg id="bild-impfung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" role="img" aria-labelledby="impfung-t">
+<svg id="bild-impfung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 516" role="img" aria-labelledby="impfung-t">
 <title id="impfung-t">Impfung: Gedaechtniszellen schuetzen vor der Krankheit</title>
 <style>
  #bild-impfung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -72,9 +72,9 @@
 <path class="pf" d="M390 142h120"/>
 <path class="pf" d="M620 142h100"/>
 
-<rect x="60" y="346" width="780" height="118" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="m" x="450" y="368">Grenzen der Impfung</text>
-<text class="s" x="450" y="394">Eine Impfung bietet keinen hundertprozentigen Schutz. In seltenen Fällen erkranken</text>
-<text class="s" x="450" y="418">Menschen trotz Impfung, meist aber deutlich leichter.</text>
-<text class="s" x="450" y="442">Edward Jenner zeigte den Schutz erstmals mit den harmlosen Kuhpocken.</text>
+<rect x="60" y="346" width="780" height="118" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 39)"/>
+<text class="m" x="450" y="368" transform=" translate(0 39)">Grenzen der Impfung</text>
+<text class="s" x="450" y="394" transform=" translate(0 39)">Eine Impfung bietet keinen hundertprozentigen Schutz. In seltenen Fällen erkranken</text>
+<text class="s" x="450" y="418" transform=" translate(0 39)">Menschen trotz Impfung, meist aber deutlich leichter.</text>
+<text class="s" x="450" y="442" transform=" translate(0 39)">Edward Jenner zeigte den Schutz erstmals mit den harmlosen Kuhpocken.</text>
 </svg>

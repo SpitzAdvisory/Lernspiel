@@ -23,10 +23,10 @@
 <path d="M190 256V170h0" stroke="#0A2D56" stroke-width="2.8" fill="none"/>
 <path d="M168 256V176a22 22 0 0 1 44 0v80" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
 <path d="M124 350a66 66 0 0 0 132 0z" fill="#3D6A9A" opacity="0.35"/>
-<text class="lm" x="190" y="430">Kochsalzlösung</text>
+<text class="lm" x="186" y="378">Kochsalzlösung</text>
 <rect x="183" y="120" width="14" height="70" rx="7" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
 <rect x="186.5" y="150" width="7" height="40" fill="#C46060"/>
-<text class="lb" x="206" y="134">Thermometer</text>
+<text class="le" x="150" y="118">Thermometer</text>
 <path d="M176 470h28v-40h-28z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
 <rect x="150" y="470" width="80" height="12" rx="4" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
 <path d="M176 428c-2-20 14-26 14-38c8 12 6 20 2 28c6-8 10-14 10-24c12 18 8 28 2 34z" fill="#D99A3C"/>
@@ -37,11 +37,11 @@
 </g>
 <text class="lb" x="404" y="212">Kühler</text>
 <path d="M196 160c60-14 110 10 150 54" stroke="#C46060" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pr)" stroke-dasharray="9 6"/>
-<text class="lb" x="230" y="196" style="fill:#C46060">Weg des Dampfs</text>
+<text class="lb" x="44" y="268" style="fill:#C46060">Weg des Dampfs</text>
 <path d="M604 330h-34" stroke="#4FB8B0" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pb)"/>
 <text class="lb" x="612" y="334">Kühlwasser ein</text>
 <path d="M330 128h-36" stroke="#4FB8B0" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pb)"/>
-<text class="lb" x="338" y="132">Kühlwasser aus</text>
+<text class="lb" x="352" y="126">Kühlwasser aus</text>
 <path d="M560 300l40 44" stroke="#0A2D56" stroke-width="2.6" fill="none"/>
 <path d="M598 352h96v86a14 14 0 0 1-14 14h-68a14 14 0 0 1-14-14z" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
 <path d="M601 404h90v34a14 14 0 0 1-14 14h-62a14 14 0 0 1-14-14z" fill="#3D6A9A" opacity="0.25"/>

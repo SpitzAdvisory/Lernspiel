@@ -1,50 +1,33 @@
-<svg id="bild-wirkungsgrad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 457" role="img" aria-labelledby="wirkungsgrad-t">
-<title id="wirkungsgrad-t">Wirkungsgrad: Nutzenergie und Verlustenergie am Beispiel des Autos</title>
+<svg id="bild-wirkungsgrad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="wirkungsgrad-t">
+<title id="wirkungsgrad-t">Der Wirkungsgrad</title>
 <style>
- #bild-wirkungsgrad .k{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-wirkungsgrad .m{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-wirkungsgrad .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-wirkungsgrad .w{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-wirkungsgrad .d{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wirkungsgrad .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirkungsgrad .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wirkungsgrad .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirkungsgrad .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wirkungsgrad .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-wirkungsgrad .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-wirkungsgrad .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-wirkungsgrad .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-wirkungsgrad .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
-<rect width="940" height="430" fill="#F7F9FC"/>
-
-
-<rect x="60" y="72" width="130" height="200" rx="8" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2.5"/>
-
-
-
-
-<path d="M190 72h110v32H190z" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
-<path d="M190 104h110v150H190z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
-<path d="M190 254h110v18H190z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2"/>
-
-<rect x="300" y="68" width="160" height="42" rx="8" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2.5"/>
-
-
-
-<rect x="300" y="138" width="160" height="82" rx="8" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
-
-
-
-
-<rect x="300" y="246" width="160" height="34" rx="8" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.5"/>
-
-
-
-
-<path d="M520 64v230" stroke="#C8D3DE" stroke-width="2" fill="none"/>
-
-
-
-
-
-
-
-
-
-<rect x="60" y="322" width="820" height="92" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
-
-
-
-<text class="k" x="24" y="32">Der Wirkungsgrad</text><text class="w" x="125" y="158">eingesetzte</text><text class="w" x="125" y="183.7">Energie</text><text class="w" x="125" y="209.4">100 %</text><text class="w" x="380" y="86">Nutzenergie</text><text class="w" x="380" y="104">16 %</text><text class="w" x="380" y="166">Verlustenergie</text><text class="w" x="380" y="191.7">rund 75 %</text><text class="w" x="380" y="217.4">als Wärme</text><text class="s" x="380" y="268">Licht, Lenkung, Übriges</text><text class="s" x="260" y="306">Beispiel: Auto mit Verbrennungsmotor</text><text class="m" x="724" y="96">So wird der Wirkungsgrad bestimmt</text><text class="d" x="724" y="140"><tspan x="724">Wirkungsgrad = Nutzenergie</tspan><tspan x="724" dy="1.35em">: eingesetzte Energie</tspan></text><text class="s" x="724" y="191.8"><tspan x="724">Ein Gerät mit einem Wirkungsgrad</tspan><tspan x="724" dy="1.35em">von 60 Prozent nutzt</tspan></text><text class="s" x="724" y="236.7"><tspan x="724">60 Prozent der eingesetzten</tspan><tspan x="724" dy="1.35em">Energie für seinen Zweck.</tspan></text><text class="s" x="724" y="281.5"><tspan x="724">Die übrigen 40 Prozent bleiben</tspan><tspan x="724" dy="1.35em">als Verlustenergie ungenutzt.</tspan></text><text class="s" x="724" y="326.4"><tspan x="724">Energiewandler sind Geräte,</tspan><tspan x="724" dy="1.35em">Maschinen und Lebewesen,</tspan></text><text class="s" x="724" y="371.3">die Energie von einer Form in eine andere bringen.</text><text class="m" x="470" y="396.2">Energieentwertung</text><text class="s" x="470" y="419.6">Der ungenutzte Teil wird zu thermischer Energie und geht an die Umgebung.</text><text class="s" x="470" y="442.1">Verloren ist die Energie nicht, für diesen Zweck aber nicht mehr brauchbar.</text></svg>
+<defs>
+ <marker id="wirkungsgrad-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="wirkungsgrad-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="wirkungsgrad-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="wirkungsgrad-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1120" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der Wirkungsgrad</text>
+<rect x="70" y="150" width="120" height="240" rx="6" fill="#3D6A9A" opacity="0.75" stroke="#0A2D56" stroke-width="2.4"/><text class="lm" x="130" y="256" style="fill:#FFFFFF">eingesetzte</text><text class="lm" x="130" y="280" style="fill:#FFFFFF">Energie</text><text class="lm" x="130" y="306" style="fill:#FFFFFF">100 %</text>
+<rect x="240" y="150.0" width="150" height="38.4" rx="5" fill="#3A8F6C" opacity="0.7" stroke="#0A2D56" stroke-width="2"/><path d="M190 169.2h46" stroke="#0A2D56" stroke-width="2" marker-end="url(#wirkungsgrad-pi)"/><text class="lb" x="400" y="165.2">Nutzenergie</text><text class="de" x="400" y="189.2">16 %</text>
+<rect x="240" y="188.4" width="150" height="180.0" rx="5" fill="#C46060" opacity="0.7" stroke="#0A2D56" stroke-width="2"/><path d="M190 278.4h46" stroke="#0A2D56" stroke-width="2" marker-end="url(#wirkungsgrad-pi)"/><text class="lb" x="400" y="274.4">Verlustenergie als Wärme</text><text class="de" x="400" y="298.4">rund 75 %</text>
+<rect x="240" y="368.4" width="150" height="21.6" rx="5" fill="#3F4A5C" opacity="0.7" stroke="#0A2D56" stroke-width="2"/><path d="M190 379.2h46" stroke="#0A2D56" stroke-width="2" marker-end="url(#wirkungsgrad-pi)"/><text class="lb" x="400" y="375.2">Licht, Lenkung, Übriges</text><text class="de" x="400" y="399.2">9 %</text>
+<text class="dm" x="200" y="430">Beispiel: Auto mit Verbrennungsmotor</text>
+<path d="M700 130V430" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="lb" x="740" y="162">So wird der Wirkungsgrad bestimmt</text>
+<rect x="740" y="182" width="330" height="54" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/><text class="lm" x="905" y="215">Nutzenergie : eingesetzte Energie</text>
+<text class="de" x="740" y="276">Ein Gerät mit einem Wirkungsgrad von</text><text class="de" x="740" y="302">60 Prozent nutzt 60 Prozent der</text><text class="de" x="740" y="328">eingesetzten Energie für seinen Zweck.</text><text class="de" x="740" y="354">Die übrigen 40 Prozent bleiben als</text><text class="de" x="740" y="380">Verlustenergie ungenutzt.</text>
+<rect x="70" y="470" width="980" height="110" rx="12" fill="#D99A3C" opacity="0.12" stroke="#D99A3C" stroke-width="2"/><text class="lm" x="560" y="504">Energieentwertung</text>
+<text class="dm" x="560" y="534">Der ungenutzte Teil wird zu thermischer Energie und geht an die Umgebung.</text><text class="dm" x="560" y="560">Verloren ist die Energie nicht, für diesen Zweck aber nicht mehr brauchbar.</text>
+</svg>

@@ -1,4 +1,4 @@
-<svg id="bild-linsen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="linsen-t">
+<svg id="bild-linsen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 433" role="img" aria-labelledby="linsen-t">
 <title id="linsen-t">Sammellinse und Zerstreuungslinse im Strahlengang</title>
 <style>
  #bild-linsen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -57,7 +57,7 @@
 <text class="s" x="660" y="309.8">Sie zerstreut das Licht. Die Strahlen</text>
 <text class="s" x="660" y="333.3">scheinen aus einem Punkt davor zu kommen.</text>
 
-<rect x="60" y="346" width="760" height="56" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="s" x="440" y="370">Gelb: der Weg des Lichts. Gestrichelt: die gedachte Verlängerung der Strahlen.</text>
-<text class="s" x="440" y="390">Je stärker eine Linse gewölbt ist, desto näher liegt ihr Brennpunkt.</text>
+<rect x="60" y="346" width="760" height="56" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 4)"/>
+<text class="s" x="440" y="370" transform=" translate(0 4)">Gelb: der Weg des Lichts. Gestrichelt: die gedachte Verlängerung der Strahlen.</text>
+<text class="s" x="440" y="390" transform=" translate(0 4)">Je stärker eine Linse gewölbt ist, desto näher liegt ihr Brennpunkt.</text>
 </svg>

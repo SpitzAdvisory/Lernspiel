@@ -1,84 +1,36 @@
-<svg id="bild-antibiotika" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 485" role="img" aria-labelledby="antibiotika-t">
-<title id="antibiotika-t">Antibiotika gegen Bakterien und die Entstehung von Resistenzen</title>
+<svg id="bild-antibiotika" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="antibiotika-t">
+<title id="antibiotika-t">Antibiotika und der Hemmhof</title>
 <style>
  #bild-antibiotika .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-antibiotika .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-antibiotika .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-antibiotika .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#antibiotika-sp)}
+ #bild-antibiotika .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-antibiotika .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-antibiotika .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-antibiotika .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-antibiotika .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-antibiotika .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-antibiotika .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-antibiotika .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
- <marker id="antibiotika-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
-  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
- <g id="antibiotika-bak">
-  <rect x="-9" y="-4" width="18" height="8" rx="4" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.5"/>
- </g>
- <g id="antibiotika-res">
-  <rect x="-9" y="-4" width="18" height="8" rx="4" fill="#C46060" stroke="#0A2D56" stroke-width="1.5"/>
- </g>
+ <marker id="antibiotika-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="antibiotika-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="antibiotika-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="antibiotika-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
 </defs>
-<rect width="880" height="460" fill="#F7F9FC"/>
+<rect width="1120" height="640" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Antibiotika und der Hemmhof</text>
-
-<!-- Petrischale -->
-<g transform="translate(160,164)">
- <circle cx="0" cy="0" r="92" fill="#DED0AA" stroke="#0A2D56" stroke-width="3"/>
- <circle cx="-4" cy="-6" r="40" fill="#FAF6EA" stroke="#3F4A5C" stroke-width="1.5" stroke-dasharray="5 4"/>
- <circle cx="-4" cy="-6" r="13" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/>
- <g transform="translate(58,34) rotate(20)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(40,62) rotate(-40)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(-54,46) rotate(60)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(-68,-10) rotate(10)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(-30,-66) rotate(-25)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(36,-58) rotate(45)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(70,-2) rotate(-10)"><use href="#antibiotika-bak"/></g>
-</g>
-<text class="m" x="160" y="286"><tspan x="160">Hemmhof um</tspan><tspan x="160" dy="1.35em">das Antibiotikum</tspan></text>
-<text class="s" x="160" y="335.9"><tspan x="160">Im hellen Ring wachsen</tspan><tspan x="160" dy="1.35em">keine Bakterien.</tspan></text>
-<text class="s" x="160" y="447.5"><tspan x="160">Je grösser der Ring,</tspan><tspan x="160" dy="1.35em">desto besser wirkt</tspan></text>
-<text class="s" x="160" y="379.6">das Mittel gegen diesen Stamm.</text>
-
-<path d="M350 70v300" stroke="#C8D3DE" stroke-width="2" fill="none"/>
-<text class="k" x="396" y="32">So entsteht eine Resistenz</text>
-
-<!-- 1 -->
-<g transform="translate(470,140)">
- <circle cx="0" cy="0" r="46" fill="#DED0AA" stroke="#0A2D56" stroke-width="2.5"/>
- <g transform="translate(-20,-14)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(14,-20)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(-10,16)"><use href="#antibiotika-bak"/></g>
- <g transform="translate(22,12)"><use href="#antibiotika-res"/></g>
-</g>
-<text class="m" x="470" y="208">1 Vorher</text>
-<text class="s" x="470" y="265.5">Ein Bakterium ist durch</text>
-<text class="s" x="470" y="289">Zufall unempfindlich.</text>
-
-<!-- 2 -->
-<g transform="translate(630,140)">
- <circle cx="0" cy="0" r="46" fill="#DED0AA" stroke="#0A2D56" stroke-width="2.5"/>
- <g transform="translate(22,12)"><use href="#antibiotika-res"/></g>
- <path d="M-30 -30l22 22 M-8 -30l-22 22" stroke="#3F4A5C" stroke-width="3"/>
- <path d="M4 -34l18 18 M22 -34L4 -16" stroke="#3F4A5C" stroke-width="3"/>
-</g>
-<text class="m" x="630" y="208">2 Behandlung</text>
-<text class="s" x="630" y="312.6">Das Antibiotikum tötet die</text>
-<text class="s" x="630" y="336.1">empfindlichen Bakterien.</text>
-
-<!-- 3 -->
-<g transform="translate(790,140)">
- <circle cx="0" cy="0" r="46" fill="#DED0AA" stroke="#0A2D56" stroke-width="2.5"/>
- <g transform="translate(-20,-12)"><use href="#antibiotika-res"/></g>
- <g transform="translate(16,-18)"><use href="#antibiotika-res"/></g>
- <g transform="translate(-12,16)"><use href="#antibiotika-res"/></g>
- <g transform="translate(22,14)"><use href="#antibiotika-res"/></g>
-</g>
-<text class="m" x="790" y="208">3 Nachher</text>
-<text class="s" x="790" y="232.3"><tspan x="790">Nur das</tspan><tspan x="790" dy="1.35em">unempfindliche</tspan></text>
-<text class="s" x="790" y="278.1"><tspan x="790">vermehrt</tspan><tspan x="790" dy="1.35em">sich weiter.</tspan></text>
-
-<path class="pf" d="M524 140h58"/>
-<path class="pf" d="M684 140h58"/>
-
-<rect x="60" y="376" width="760" height="66" rx="10" fill="#F2DCDC" stroke="#C46060" stroke-width="2"/>
-<text class="s" x="440" y="402">Antibiotika wirken gegen Bakterien, nicht gegen Viren.</text>
-<text class="s" x="440" y="424">Jede unnötige Anwendung fördert Stämme, gegen die das Mittel nichts mehr ausrichtet.</text>
+<circle cx="250" cy="270" r="120" fill="#D99A3C" opacity="0.35" stroke="#0A2D56" stroke-width="2.6"/><circle cx="250" cy="270" r="62" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2" stroke-dasharray="7 5"/><circle cx="250" cy="270" r="20" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><rect x="319.2" y="289.8" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(17 330.2 294.8)"/><rect x="296.5" y="341.9" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(53 307.5 346.9)"/><rect x="240.5" y="373.0" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(89 251.5 378.0)"/><rect x="190.6" y="333.6" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(125 201.6 338.6)"/><rect x="148.1" y="296.0" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(161 159.1 301.0)"/><rect x="135.8" y="233.1" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(197 146.8 238.1)"/><rect x="188.7" y="197.7" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(233 199.7 202.7)"/><rect x="237.6" y="169.0" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(269 248.6 174.0)"/><rect x="301.2" y="176.7" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(305 312.2 181.7)"/><rect x="318.5" y="237.9" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8" transform="rotate(341 329.5 242.9)"/>
+<text class="lm" x="250" y="428">Hemmhof um das Antibiotikum</text>
+<text class="dm" x="250" y="458">Im hellen Ring wachsen keine Bakterien.</text><text class="dm" x="250" y="484">Je grösser der Ring, desto besser</text><text class="dm" x="250" y="510">wirkt das Mittel gegen diesen Stamm.</text>
+<path d="M520 130V500" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="810" y="150">So entsteht eine Resistenz</text>
+<circle cx="640" cy="250" r="58" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.4"/><rect x="607" y="229" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8"/><rect x="645" y="225" width="22" height="10" rx="5" fill="#C46060" opacity="0.8"/><rect x="615" y="263" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8"/><rect x="649" y="259" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8"/><text class="lm" x="640" y="338">1 Vorher</text>
+<text class="dm" x="640" y="366">Ein Bakterium ist</text><text class="dm" x="640" y="390">durch Zufall</text><text class="dm" x="640" y="414">unempfindlich.</text>
+<path d="M704 250h42" stroke="#D99A3C" stroke-width="3.4" marker-end="url(#antibiotika-pb)"/>
+<circle cx="810" cy="250" r="58" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.4"/><path d="M779 227l18 14M797 227l-18 14" stroke="#0A2D56" stroke-width="2.4"/><path d="M817 223l18 14M835 223l-18 14" stroke="#0A2D56" stroke-width="2.4"/><rect x="785" y="263" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8"/><rect x="819" y="259" width="22" height="10" rx="5" fill="#3D6A9A" opacity="0.8"/><text class="lm" x="810" y="338">2 Behandlung</text>
+<text class="dm" x="810" y="366">Das Antibiotikum</text><text class="dm" x="810" y="390">tötet die</text><text class="dm" x="810" y="414">empfindlichen.</text>
+<path d="M874 250h42" stroke="#D99A3C" stroke-width="3.4" marker-end="url(#antibiotika-pb)"/>
+<circle cx="980" cy="250" r="58" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.4"/><rect x="947" y="229" width="22" height="10" rx="5" fill="#C46060" opacity="0.8"/><rect x="985" y="225" width="22" height="10" rx="5" fill="#C46060" opacity="0.8"/><rect x="955" y="263" width="22" height="10" rx="5" fill="#C46060" opacity="0.8"/><text class="lm" x="980" y="338">3 Nachher</text>
+<text class="dm" x="980" y="366">Nur das</text><text class="dm" x="980" y="390">unempfindliche</text><text class="dm" x="980" y="414">vermehrt sich.</text>
+<rect x="70" y="540" width="980" height="92" rx="12" fill="#C46060" opacity="0.14" stroke="#C46060" stroke-width="2"/><text class="lm" x="560" y="570">Merke</text><text class="dm" x="560" y="598">Antibiotika wirken gegen Bakterien, nicht gegen Viren. Jede unnötige Anwendung</text><text class="dm" x="560" y="624">fördert Stämme, gegen die das Mittel nichts mehr ausrichtet.</text>
 </svg>

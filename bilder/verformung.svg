@@ -1,4 +1,4 @@
-<svg id="bild-verformung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" role="img" aria-labelledby="verformung-t">
+<svg id="bild-verformung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 432" role="img" aria-labelledby="verformung-t">
 <title id="verformung-t">Wirkungen einer Kraft und der Federkraftmesser</title>
 <style>
  #bild-verformung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -46,9 +46,9 @@
 <text class="s" x="660" y="254.9">Form, auch wenn die Kraft</text>
 <text class="s" x="660" y="277.9">nicht mehr wirkt.</text>
 
-<rect x="60" y="292" width="740" height="104" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="m" x="430" y="318">Der Federkraftmesser</text>
-<text class="s" x="430" y="342">Er nutzt die elastische Verformung: je grösser die Kraft, desto weiter dehnt sich die Feder.</text>
-<text class="s" x="430" y="365.1">An der Skala lässt sich die Kraft in Newton ablesen.</text>
-<text class="s" x="430" y="388.1">Kräfte sind nicht sichtbar. Erkennbar sind nur ihre Wirkungen.</text>
+<rect x="60" y="292" width="740" height="104" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 3)"/>
+<text class="m" x="430" y="318" transform=" translate(0 3)">Der Federkraftmesser</text>
+<text class="s" x="430" y="342" transform=" translate(0 3)">Er nutzt die elastische Verformung: je grösser die Kraft, desto weiter dehnt sich die Feder.</text>
+<text class="s" x="430" y="365.1" transform=" translate(0 3)">An der Skala lässt sich die Kraft in Newton ablesen.</text>
+<text class="s" x="430" y="388.1" transform=" translate(0 3)">Kräfte sind nicht sichtbar. Erkennbar sind nur ihre Wirkungen.</text>
 </svg>

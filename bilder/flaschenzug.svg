@@ -1,4 +1,4 @@
-<svg id="bild-flaschenzug" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" role="img" aria-labelledby="flaschenzug-t">
+<svg id="bild-flaschenzug" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 492" role="img" aria-labelledby="flaschenzug-t">
 <title id="flaschenzug-t">Feste Rolle, lose Rolle und Flaschenzug</title>
 <style>
  #bild-flaschenzug .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -85,7 +85,7 @@
 <text class="s" x="700" y="369.9">Der Kraftweg ist viermal so lang.</text>
 <text class="f" x="700" y="395.9">F = F<tspan baseline-shift="sub" font-size="10">G</tspan> : 4</text>
 
-<rect x="60" y="402" width="740" height="60" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
-<text class="m" x="430" y="426">Goldene Regel der Mechanik</text>
-<text class="s" x="430" y="448">Je mehr Kraft eine Maschine spart, desto länger ist der Weg, auf dem die Kraft wirken muss.</text>
+<rect x="60" y="402" width="740" height="60" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2" transform=" translate(0 16)"/>
+<text class="m" x="430" y="426" transform=" translate(0 16)">Goldene Regel der Mechanik</text>
+<text class="s" x="430" y="465.8">Je mehr Kraft eine Maschine spart, desto länger ist der Weg, auf dem die Kraft wirken muss.</text>
 </svg>

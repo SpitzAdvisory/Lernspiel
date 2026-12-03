@@ -1,4 +1,4 @@
-<svg id="bild-kraftpfeile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="kraftpfeile-t">
+<svg id="bild-kraftpfeile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" role="img" aria-labelledby="kraftpfeile-t">
 <title id="kraftpfeile-t">Kraefte mit Pfeilen darstellen, addieren und subtrahieren</title>
 <style>
  #bild-kraftpfeile .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -51,9 +51,9 @@
 <text class="s" x="740" y="299.3"><tspan x="740">Zwei Kräfte mit</tspan><tspan x="740" dy="1.35em">verschiedener Richtung</tspan></text>
 <text class="s" x="740" y="344.8"><tspan x="740">ergeben zusammen</tspan><tspan x="740" dy="1.35em">eine Gesamtkraft.</tspan></text>
 
-<rect x="60" y="346" width="780" height="100" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="m" x="450" y="372">Gleichgewicht</text>
-<text class="s" x="450" y="396">Ziehen Liam und Hanna beide mit 50 N in entgegengesetzte Richtung, heben sich die Kräfte auf.</text>
-<text class="s" x="450" y="419.3">Das Seil bewegt sich nicht. Die Gesamtkraft beträgt 0 N.</text>
-<text class="s" x="450" y="442.5"><tspan x="450">Grün gezeichnet ist jeweils die Gesamtkraft, rot die einzelnen Kräfte. Alle Pfeile sind im selben Massstab</tspan><tspan x="450" dy="1.35em">gezeichnet.</tspan></text>
+<rect x="60" y="340" width="780" height="118" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2" transform=" translate(0 38)"/>
+<text class="m" x="450" y="390" transform=" translate(0 38)">Gleichgewicht</text>
+<text class="s" x="450" y="418">Ziehen Liam und Hanna beide mit 50 N in entgegengesetzte Richtung, heben sich die Kräfte auf.</text>
+<text class="s" x="450" y="470" transform=" translate(0 38)">Das Seil bewegt sich nicht. Die Gesamtkraft beträgt 0 N.</text>
+<text class="s" x="450" y="444"><tspan x="450">Grün gezeichnet ist jeweils die Gesamtkraft, rot die einzelnen Kräfte. Alle Pfeile sind im selben Massstab</tspan><tspan x="450" dy="1.35em">gezeichnet.</tspan></text>
 </svg>

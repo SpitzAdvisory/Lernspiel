@@ -45,7 +45,7 @@
 <text class="s" x="640" y="330">Das Voltmeter liegt neben dem Bauteil.</text>
 <text class="s" x="640" y="353.1">Es misst den Unterschied zwischen beiden Seiten.</text>
 
-<rect x="30" y="368" width="800" height="52" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<rect x="30" y="368" width="800" height="52" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2" transform=" translate(0 2)"/>
 <text class="s" x="430" y="392"><tspan x="430">Ein Amperemeter parallel geschaltet führt zum Kurzschluss, ein Voltmeter in Reihe lässt den Strom</tspan><tspan x="430" dy="1.35em">fast versiegen.</tspan></text>
 <text class="s" x="430" y="437.3">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
 </svg>
