@@ -1,0 +1,7 @@
+{
+ "fach": "Natur und Technik",
+ "lehrmittel": "Prisma 1",
+ "kapitel": [
+  {"nummer": 2, "titel": "Unser Körper", "datei": "nt/kapitel-02.enc", "aufgaben": 147}
+ ]
+}

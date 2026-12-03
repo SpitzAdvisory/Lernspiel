@@ -14,3 +14,6 @@ ds6_roh.txt
 ow1_roh.txt
 ow2_roh.txt
 ow3_roh.txt
+
+# Der Klartext der NT-Kapitel gehoert nicht ins offene Repository.
+nt/kapitel-*.json

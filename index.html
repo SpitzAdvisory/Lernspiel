@@ -1507,6 +1507,12 @@ T.fr.subj_geo="Géographie";
 T.de.subj_hist="Geschichte";
 T.en.subj_hist="History";
 T.fr.subj_hist="Histoire";
+T.de.subj_nt="Natur und Technik";
+T.en.subj_nt="Science and technology";
+T.fr.subj_nt="Sciences et technique";
+T.de.nt_title="Natur und Technik (Prisma)";
+T.en.nt_title="Science and technology (Prisma)";
+T.fr.nt_title="Sciences et technique (Prisma)";
 T.de.subj_it="Informatik";
 T.en.subj_it="IT skills";
 T.fr.subj_it="Informatique";
@@ -1990,7 +1996,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2035,7 +2041,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V147';
+const APPVER='V148';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2115,7 +2121,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -2171,7 +2177,7 @@ async function viewGames(p){
     h('div',{class:'small muted'},(g.gen?t('topicsN',{n:gameUnits(g).length}):t('questions',{n:g.items.length}))+' · '+t('mastered',{p:pct})),h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+pct+'%'}))),h('span',{'aria-hidden':'true'},'›'));})));})));
 }
 function masteryPct(g,m){const gm=m[g.id]||{};const u=gameUnits(g);if(!u.length)return 0;return Math.round(u.filter(i=>gm[i]&&gm[i].box>=3).length/u.length*100);}
-const SUBJ_ORDER=['math','lang','geo','hist','it','other'];
+const SUBJ_ORDER=['math','lang','nt','geo','hist','it','other'];
 function subjOf(g){return g.subject||{vocab:'lang',geo:'geo',hist:'hist',math:'math',it:'it'}[g.kind]||'other';}
 function isUnlocked(p,g,d){const u=st(p.id).unlocks[g.id];return d==='easy'||!!p.unlockAll||!!(u&&u[d]);}
 
@@ -2646,7 +2652,11 @@ function prepare(item,diff){
 function answerText(it){switch(it.type){case'single':return it.options[it.correct[0]];case'multi':return it.correct.map(i=>it.options[i]).join(', ');
  case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
 const IMG_URLS={};
-async function imgURL(path){if(IMG_URLS[path])return IMG_URLS[path];const b=await S.store.readBlob(path);if(!b)throw new Error(t('imgErr'));return(IMG_URLS[path]=URL.createObjectURL(b));}
+async function imgURL(path){if(IMG_URLS[path])return IMG_URLS[path];
+ /* Die Zeichnungen zu Natur und Technik liegen neben der App im Netz und
+    nicht in der Ablage; sie brauchen keinen Umweg ueber den Speicher. */
+ if(/^bilder\//.test(path))return(IMG_URLS[path]=path);
+ const b=await S.store.readBlob(path);if(!b)throw new Error(t('imgErr'));return(IMG_URLS[path]=URL.createObjectURL(b));}
 function lazyImg(path,attrs){const im=h('img',Object.assign({alt:''},attrs||{}));imgURL(path).then(u=>{im.src=u;}).catch(()=>{im.alt=t('imgErr');});return im;}
 function loadImgEl(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(t('imgErr')));i.src=url;});}
 function clamp01(v){return Math.max(0,Math.min(1,v));}
@@ -13922,6 +13932,8 @@ async function ddvUndLaute(sch){
  catch(e){console.warn('prononciation.enc nicht gelesen',e);}
  try{ds7Anmelden(await ds7Entschluesseln(sch));}
  catch(e){console.warn('sprachstarken.enc nicht gelesen',e);}
+ try{ntAnmelden(await ntEntschluesseln(sch));}
+ catch(e){console.warn('Natur und Technik nicht gelesen',e);}
  return n;}
 /* ---------- Deutsch: Die Sprachstarken 7 ----------
    Der Wortlaut des Verlags reist verschluesselt, wie der Wortschatz und die
@@ -14014,6 +14026,59 @@ function ds7Anmelden(d){
  for(const g of OW_SPIELE)
   g.gen.topics=OWT.filter(tp=>tp.y===g.jahr).map(tp=>tp.id);
  return DS7T.length+OW_NEU.length;}
+
+/* ---------- Natur und Technik: Prisma 1 ----------
+   Die Kapitel reisen verschluesselt wie der Wortschatz und werden mit
+   demselben Familienkennwort geoeffnet. Jedes Blatt wird ein Thema:
+   auf die Zeichnung zeigen, den Begriff tippen, die Verstaendnisfrage
+   beantworten. Die Zeichnungen selbst liegen offen neben der App. */
+const NTT=[];
+const NT_GAME={id:'nt-prisma',builtin:true,subject:'nt',kind:'nt',items:[],gen:{topics:[]}};
+Object.defineProperty(NT_GAME,'title',{get:()=>t('nt_title'),enumerable:true});
+async function ntEntschluesseln(schluesselB64){
+ const r=await fetch('nt/kapitel.json',{cache:'no-store'});
+ if(!r.ok)throw new Error('nt/kapitel.json: HTTP '+r.status);
+ const verz=await r.json();
+ const roh=Uint8Array.from(atob(schluesselB64),c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',roh,'AES-GCM',false,['decrypt']);
+ const aus=[];
+ for(const kap of (verz.kapitel||[])){
+  const d=await fetch(kap.datei,{cache:'no-store'});
+  if(!d.ok){console.warn(kap.datei+': HTTP '+d.status);continue;}
+  const buf=new Uint8Array(await d.arrayBuffer());
+  if(buf.length<28){console.warn(kap.datei+' ist zu kurz');continue;}
+  const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12));
+  aus.push(JSON.parse(new TextDecoder().decode(klar)));}
+ return aus;}
+function ntAnmelden(kapitel){
+ if(NTT.length)return 0;
+ for(const kap of (kapitel||[])){
+  for(const bl of (kap.blaetter||[])){
+   const items=(bl.items||[]).filter(x=>x&&x.prompt);
+   if(!items.length)continue;
+   const nm=kap.titel+' · '+bl.titel;
+   const c=items.length+' Aufgaben zur Zeichnung «'+bl.titel+'».';
+   const tp={id:'nt'+kap.kapitel+'-'+bl.bild,y:7,a:2,de:true,
+    terms:(bl.begriffe||[]).slice(),
+    n:[nm,nm,nm],c:[c,c,c],
+    g:(lv,o)=>{
+     const x=pick(items);
+     let it,loesung='';
+     if(x.type==='single'){
+      const falsch=(x.options||[]).filter(v=>v!==x.correct);
+      it=choiceItem(x.prompt,x.correct,falsch);loesung=x.correct;
+     }else if(x.type==='spot'){
+      it={type:'spot',prompt:x.prompt,spot:Object.assign({},x.spot),answer:x.begriff||''};
+      loesung=x.begriff||'';
+     }else{
+      it={type:'input',prompt:x.prompt,answer:x.answer,accept:[x.answer]};loesung=x.answer;}
+     if(x.image)it.image=Object.assign({},x.image);
+     it.topic=tp.id;it.difficulty=2;
+     const hinweis=(x.hints&&x.hints[0])||'Schau die Zeichnung genau an.';
+     return steps(it,[hinweis,loesung]);}};
+   NTT.push(tp);}}
+ NT_GAME.gen.topics=NTT.map(tp=>tp.id);
+ return NTT.length;}
 const OW_NEU=[];
 function dsSpiel(j){
  const g={id:'ds'+j+'-deutsch',builtin:true,subject:'lang',kind:'lang',
@@ -17484,7 +17549,7 @@ const PRU_GAME={id:'fr-pruefung',builtin:true,subject:'lang',kind:'lang',items:[
 Object.defineProperty(PRU_GAME,'title',{get:()=>t('pru_title'),enumerable:true});
 
 const MATH_ARITH={id:'arith',y:0,a:1,n:['Freies Rechnen','Free arithmetic','Calcul libre'],c:['Rechnen mit den Zahlen und Rechenarten, die für dieses Spiel eingestellt sind.','Calculating with the numbers and operations set for this game.','Calculer avec les nombres et les opérations choisis pour ce jeu.'],terms:['sum','difference','product','quotient'],g:genArith};
-function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null));}
+function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
 function genItem(tp,lv,o){let it;for(let k=0;k<6;k++){try{it=tp.g(lv,o||{});break;}catch(e){console.warn(tp.id,e);}}if(!it)return null;
  it.id=tp.id;it.topic=tp.id;it.difficulty=lv;it.gen=true;return it;}
 /* ---------- glossary ---------- */
