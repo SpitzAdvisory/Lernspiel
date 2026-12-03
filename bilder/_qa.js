@@ -67,9 +67,12 @@ function rohbild(buf){
     const img=new Image();
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
     await img.decode();
-    const c=document.createElement('canvas');c.width=W;c.height=H;
-    const g=c.getContext('2d');g.drawImage(img,0,0,W,H);
-    return g.getImageData(0,0,W,H).data;};
+    /* Doppelte Aufloesung: bei einfacher Aufloesung ist fast jeder Pixel
+       eines kleinen Buchstabens nur teilweise gedeckt, und die Messung
+       beurteilt dann die Kantenglaettung statt den Kontrast. */
+    const c=document.createElement('canvas');c.width=W*2;c.height=H*2;
+    const g=c.getContext('2d');g.drawImage(img,0,0,W*2,H*2);
+    return g.getImageData(0,0,W*2,H*2).data;};
    const ohne=await male(false), nur=await male(true);
    /* Hintergrund ist das, was in der Ecke steht. */
    const bg=[ohne[0],ohne[1],ohne[2]];
@@ -89,8 +92,12 @@ function rohbild(buf){
      const dZ=Math.abs(ohne[i]-bg[0])+Math.abs(ohne[i+1]-bg[1])+Math.abs(ohne[i+2]-bg[2]);
      if(dZ>60)treffer++;
     }
-    /* Lesbarkeit: der Kern des Buchstabens gegen das, was darunter liegt. */
-    if(nur[i+3]>200){
+    /* Lesbarkeit: der Kern des Buchstabens gegen das, was darunter liegt.
+       Nur voll deckende Pixel zaehlen. Ein teilweise deckender Randpixel
+       mischt Schrift- und Untergrundfarbe und liegt in der Helligkeit
+       zwangslaeufig dazwischen; er misst die Kantenglaettung, nicht den
+       Kontrast. */
+    if(nur[i+3]>252){
      voll++;
      if(Math.abs(hT-hell(ohne[i],ohne[i+1],ohne[i+2]))<0.35)schwach++;
     }

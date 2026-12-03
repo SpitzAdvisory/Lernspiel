@@ -1,13 +1,16 @@
-<svg id="bild-atemweg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" role="img" aria-labelledby="atemweg-t">
+<svg id="bild-atemweg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 576" role="img" aria-labelledby="atemweg-t">
 <title id="atemweg-t">Der Weg der Atemluft von der Nase bis in die Lungenbläschen</title>
 <style>
+ #bild-atemweg .kk{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-atemweg .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
  #bild-atemweg .m{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2}
  #bild-atemweg .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-atemweg .b{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-atemweg .k{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-atemweg .s{font:15.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
-<rect width="640" height="520" fill="#F7F9FC"/>
+<rect width="700" height="576" fill="#F7F9FC"/>
+<text class="kk" x="24" y="34">Der Weg der Atemluft</text>
+<g transform="translate(0 56)">
 
 <g transform="translate(30,20)">
  <!-- Kopf im Profil, stark vereinfacht -->
@@ -45,5 +48,6 @@
  <text class="s" x="0" y="230.3">Kohlenstoffdioxid kommt heraus.</text>
  <rect x="0" y="246" width="16" height="8" fill="#3D6A9A"/><text class="s" x="24" y="254">sauerstoffarm, kommt an</text>
  <rect x="0" y="266" width="16" height="8" fill="#C46060"/><text class="s" x="24" y="278.3">sauerstoffreich, fliesst weiter</text>
+</g>
 </g>
 </svg>

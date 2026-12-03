@@ -1,14 +1,14 @@
 <svg id="bild-alkane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 533" role="img" aria-labelledby="alkane-t">
 <title id="alkane-t">Die ersten vier Alkane als Strukturformel</title>
 <style>
- #bild-alkane .k{font:600 18.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-alkane .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-alkane .m{font:600 17px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-alkane .f{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
  #bild-alkane .s{font:14.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-alkane .at{font:600 18.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-alkane .bd{stroke:#0A2D56;stroke-width:2.2;fill:none}
 </style>
-<rect width="860" height="492" fill="#F7F9FC"/>
+<rect width="860" height="533" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Die ersten vier Alkane</text>
 
 <!-- Methan -->

@@ -12,7 +12,7 @@
  #bild-regelkreis .pfeil{stroke:#3A8F6C;stroke-width:2.8;fill:none}
 </style>
 <defs><marker id="regelkreis-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker></defs>
-<rect width="1040" height="660" fill="#F7F9FC"/>
+<rect width="1040" height="688" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Der Regelkreis: messen und steuern greifen ineinander</text>
 
 <rect class="kas" x="130" y="112" width="300" height="84" rx="12"/>
@@ -55,14 +55,14 @@
 
 <rect x="56" y="424" width="928" height="62" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
 <text class="bl" x="76" y="450">Beispiel Displayhelligkeit</text>
-<text class="bx" x="76" y="472"><tspan x="76">Fotowiderstand (LDR): viel Licht → kleiner Widerstand → mehr Strom → der Transistor verstärkt → das Display wird</tspan><tspan x="76" dy="1.35em">heller</tspan></text>
+<text class="bx" x="76" y="472">Fotowiderstand (LDR): viel Licht → kleiner Widerstand → mehr Strom → das Display wird heller</text>
 
 <rect x="56" y="500" width="928" height="62" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
 <text class="bl" x="76" y="526">Beispiel Überhitzungsschutz im Bügeleisen</text>
-<text class="bx" x="76" y="548"><tspan x="76">Heissleiter (NTC): höhere Temperatur → kleinerer Widerstand → weniger Spannung an der Basis → unter 0,6 V</tspan><tspan x="76" dy="1.35em">schaltet der Transistor aus</tspan></text>
+<text class="bx" x="76" y="548">Heissleiter (NTC): höhere Temperatur → kleinerer Widerstand → weniger Spannung an der Basis → Transistor aus</text>
 
-<text class="mer" x="520" y="600"><tspan x="520">Steuern allein löst einen Schaltvorgang aus. Regeln heisst: messen und steuern laufen im Kreis und halten</tspan><tspan x="520" dy="1.35em">den Wert.</tspan></text>
-<text class="mer" x="520" y="649"><tspan x="520">Ohne die Rückmeldung des Sensors an den Anfang des Kreises gäbe es keine Regelung, sondern nur eine</tspan><tspan x="520" dy="1.35em">Steuerung.</tspan></text>
+<text class="mer" x="520" y="600">Steuern allein löst einen Schaltvorgang aus. Regeln heisst: messen und steuern laufen im Kreis</text>
+<text class="mer" x="520" y="623">und halten den Wert. Ohne die Rückmeldung des Sensors an den Anfang des Kreises</text><text class="mer" x="520" y="646">gäbe es keine Regelung, sondern nur eine Steuerung.</text>
 <g transform="translate(280,104)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><rect x="-3.4" y="-15" width="7" height="20" rx="3.4" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="0" cy="8" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="1.8"/><rect x="-1.6" y="-6" width="3.2" height="13" fill="#C46060"/></g>
 <g transform="translate(760,104)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.8"/><circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.6"/><path d="M0 0l4-4" stroke="#0A2D56" stroke-width="2" stroke-linecap="round"/></g>
 <g transform="translate(760,292)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path d="M-13 6h7" stroke="#0A2D56" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 6h-6" stroke="#0A2D56" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-6 6L7 -5" stroke="#0A2D56" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="-6" cy="6" r="2.6" fill="#0A2D56"/><circle cx="7" cy="6" r="2.6" fill="#0A2D56"/></g>

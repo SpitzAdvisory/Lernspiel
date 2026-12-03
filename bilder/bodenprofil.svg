@@ -9,7 +9,7 @@
  #bild-bodenprofil .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-bodenprofil .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
-<rect width="960" height="830" fill="#F7F9FC"/>
+<rect width="960" height="864" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Das Bodenprofil: die Horizonte A, B und C</text>
 
 <rect x="120" y="150" width="250" height="100" fill="#6B4F2A"/>

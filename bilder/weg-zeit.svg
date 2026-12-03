@@ -11,7 +11,7 @@
  #bild-wegzeit .ku{stroke:#3D6A9A;stroke-width:4;fill:none}
  #bild-wegzeit .kb{stroke:#C46060;stroke-width:4;fill:none}
 </style>
-<rect width="900" height="440" fill="#F7F9FC"/>
+<rect width="900" height="451" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Weg-Zeit-Diagramm</text>
 
 <!-- Diagramm 1 -->

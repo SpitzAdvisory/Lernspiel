@@ -23,8 +23,8 @@
 <text class="s" x="620" y="345.1">Der Beuger ist angespannt,</text>
 <text class="s" x="620" y="369.6">der Strecker gibt nach.</text>
 
-<rect x="180" y="392" width="18" height="10" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
-<text class="s" x="288" y="401">angespannt, kurz und dick</text>
-<rect x="430" y="392" width="18" height="10" rx="2" fill="#E9C5C5" stroke="#0A2D56" stroke-width="1.4"/>
-<text class="s" x="536" y="401">entspannt, lang und dünn</text>
+<rect x="150" y="392" width="18" height="10" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
+<text class="s" x="300" y="401">angespannt, kurz und dick</text>
+<rect x="432" y="392" width="18" height="10" rx="2" fill="#E9C5C5" stroke="#0A2D56" stroke-width="1.4"/>
+<text class="s" x="578" y="401">entspannt, lang und dünn</text>
 </svg>

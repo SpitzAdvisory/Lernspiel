@@ -9,7 +9,7 @@
  #bild-zellen .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-zellen .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
-<rect width="1060" height="800" fill="#F7F9FC"/>
+<rect width="1060" height="816" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Pflanzenzelle und Tierzelle im Vergleich</text>
 
 <text class="stm" x="280" y="92">Pflanzenzelle</text>

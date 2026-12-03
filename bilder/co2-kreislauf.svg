@@ -1,7 +1,7 @@
 <svg id="bild-co2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" role="img" aria-labelledby="co2-t">
 <title id="co2-t">Kreislauf von Sauerstoff und Kohlenstoffdioxid in der Natur</title>
 <style>
- #bild-co2 .k{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-co2 .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-co2 .m{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-co2 .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-co2 .o2{stroke:#3A8F6C;stroke-width:4;fill:none;marker-end:url(#co2-gruen)}
@@ -13,7 +13,7 @@
  <marker id="co2-grau" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
   <path d="M0 0 L12 5 L0 10z" fill="#3F4A5C"/></marker>
 </defs>
-<rect width="760" height="450" fill="#F7F9FC"/>
+<rect width="760" height="466" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Sauerstoff und Kohlenstoffdioxid im Kreislauf</text>
 
 <!-- Pflanze -->

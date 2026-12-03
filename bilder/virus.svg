@@ -43,9 +43,9 @@
  <g transform="translate(0,-56)"><use href="#virus-klein"/></g>
 </g>
 <text class="m" x="530" y="192">1 Andocken</text>
-<text class="s" x="530" y="215.8">Die Fortsätze passen auf die</text>
-<text class="s" x="530" y="238.8">Wirtszelle wie ein Schlüssel</text>
-<text class="s" x="530" y="261.8">ins Schloss.</text>
+<text class="s" x="520" y="215.8">Die Fortsätze passen auf</text>
+<text class="s" x="520" y="238.8">die Wirtszelle wie ein</text>
+<text class="s" x="520" y="261.8">Schlüssel ins Schloss.</text>
 
 <!-- 2 umprogrammieren -->
 <g transform="translate(760,120)">
@@ -55,9 +55,9 @@
  <g transform="translate(-2,-14) scale(0.7)"><use href="#virus-klein"/></g>
 </g>
 <text class="m" x="760" y="192">2 Umprogrammieren</text>
-<text class="s" x="760" y="215.8">Die Zelle baut nach dem</text>
-<text class="s" x="760" y="238.8">fremden Bauplan neue Viren</text>
-<text class="s" x="760" y="261.8">statt eigener Bausteine.</text>
+<text class="s" x="772" y="215.8">Die Zelle baut nach dem</text>
+<text class="s" x="772" y="238.8">fremden Bauplan neue</text>
+<text class="s" x="772" y="261.8">Viren statt eigener Bausteine.</text>
 
 <path class="pf" d="M592 120h108"/>
 

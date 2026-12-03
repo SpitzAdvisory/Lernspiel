@@ -8,30 +8,30 @@
 </style>
 <rect width="880" height="450" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Die Energieformen</text>
-<rect class="t" x="40" y="56" width="256" height="160" rx="10"/>
+<rect class="t" x="40" y="56" width="256" height="172" rx="10"/>
 <g transform="translate(168,104)"><circle cx="0" cy="-22" r="11" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/><path d="M0 -11v26 M-14 -2h28 M0 15l-11 20 M0 15l11 20" stroke="#0A2D56" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 -28c14 6 22 16 24 28" stroke="#D99A3C" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<text class="m" x="168" y="164">Bewegungsenergie</text>
-<text class="s" x="168" y="186">steckt in allem, was sich bewegt</text>
-<text class="s" x="168" y="209.5"><tspan x="168">Beispiel: der Anlauf</tspan><tspan x="168" dy="1.35em">beim Sprung</tspan></text>
-<rect class="t" x="312" y="56" width="256" height="160" rx="10"/>
+<text class="m" x="168" y="152">Bewegungsenergie</text>
+<text class="s" x="168" y="174">steckt in jeder Bewegung</text>
+<text class="s" x="168" y="196"><tspan x="168">Beispiel: der Anlauf</tspan><tspan x="168" dy="1.35em">beim Sprung</tspan></text>
+<rect class="t" x="312" y="56" width="256" height="172" rx="10"/>
 <g transform="translate(440,104)"><path d="M-30 34h60" stroke="#8A6A4A" stroke-width="5"/><path d="M-22 34v-42h44v42" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/><circle cx="0" cy="-26" r="13" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/><path d="M40 -26v48" stroke="#D99A3C" stroke-width="4" fill="none"/></g>
-<text class="m" x="440" y="164">Lageenergie</text>
-<text class="s" x="440" y="186">steckt in der Höhe über dem Boden</text>
-<text class="s" x="440" y="209.5"><tspan x="440">Beispiel: Wasser</tspan><tspan x="440" dy="1.35em">im Speichersee</tspan></text>
-<rect class="t" x="584" y="56" width="256" height="160" rx="10"/>
+<text class="m" x="440" y="152">Lageenergie</text>
+<text class="s" x="440" y="174">steckt in der Höhe über Boden</text>
+<text class="s" x="440" y="196"><tspan x="440">Beispiel: Wasser</tspan><tspan x="440" dy="1.35em">im Speichersee</tspan></text>
+<rect class="t" x="584" y="56" width="256" height="172" rx="10"/>
 <g transform="translate(712,104)"><rect x="-22" y="-26" width="44" height="56" rx="5" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/><rect x="-8" y="-34" width="16" height="8" fill="#0A2D56"/><path d="M-6 -10l10-14-2 12 8-2-12 18 2-12z" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/></g>
-<text class="m" x="712" y="164">Elektrische Energie</text>
-<text class="s" x="712" y="186">treibt Geräte an</text>
-<text class="s" x="712" y="209.5"><tspan x="712">Beispiel: Batterie</tspan><tspan x="712" dy="1.35em">und Steckdose</tspan></text>
+<text class="m" x="712" y="152">Elektrische Energie</text>
+<text class="s" x="712" y="174">treibt Geräte an</text>
+<text class="s" x="712" y="196"><tspan x="712">Beispiel: Batterie</tspan><tspan x="712" dy="1.35em">und Steckdose</tspan></text>
 <rect class="t" x="40" y="232" width="256" height="160" rx="10"/>
 <g transform="translate(168,280)"><path d="M0 34v-50" stroke="#8A8F98" stroke-width="5"/><path d="M0 -16c-10-10-4-22 0-30 6 10 14 16 10 28-2 6-6 8-10 2z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/><path d="M-18 -2l-8-8 M18 -2l8-8 M-14 12l-10 4 M14 12l10 4" stroke="#D99A3C" stroke-width="3" stroke-linecap="round"/></g>
 <text class="m" x="168" y="340">Chemische Energie</text>
-<text class="s" x="168" y="362">steckt in Stoffen, wird beim</text>
-<text class="s" x="168" y="385.5">Reagieren frei: die Wunderkerze</text>
+<text class="s" x="168" y="362">steckt in Stoffen</text>
+<text class="s" x="168" y="385.5">Beispiel: die Wunderkerze</text>
 <rect class="t" x="312" y="232" width="256" height="160" rx="10"/>
 <g transform="translate(440,280)"><path d="M-26 0h52v24a26 26 0 0 1-52 0z" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.5"/><path d="M-26 0h52" stroke="#0A2D56" stroke-width="2.5"/><path d="M-12 -12c6-8-6-14 0-22 M6 -12c6-8-6-14 0-22" stroke="#C46060" stroke-width="3" fill="none" stroke-linecap="round"/></g>
 <text class="m" x="440" y="340">Thermische Energie</text>
-<text class="s" x="440" y="362">steckt in der Wärme eines Stoffes</text>
+<text class="s" x="440" y="362">steckt in der Wärme</text>
 <text class="s" x="440" y="385.5">Beispiel: Wasser auf dem Herd</text>
 <rect class="t" x="584" y="232" width="256" height="160" rx="10"/>
 <g transform="translate(712,280)"><circle cx="0" cy="0" r="19" fill="#D99A3C" stroke="#0A2D56" stroke-width="2.5"/><path d="M0 -28v-9 M0 28v9 M-28 0h-9 M28 0h9 M-20 -20l-6-6 M20 20l6 6 M-20 20l-6 6 M20 -20l6-6" stroke="#D99A3C" stroke-width="3.5" stroke-linecap="round"/></g>

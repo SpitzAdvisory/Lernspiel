@@ -48,7 +48,7 @@
 <text class="lm" x="382" y="330">Ein langer Zellfortsatz</text>
 <text class="dm" x="382" y="352.9">leitet die Information weiter</text>
 <path class="fuehr" d="M556 282V342H528V352"/>
-<text class="lm" x="528" y="394.7">Übergang zur nächsten Zelle</text>
+<text class="lm" x="596" y="394.7">Übergang zur nächsten Zelle</text>
 <text class="dm" x="320" y="430">Der Impuls ist elektrisch und läuft schnell: bis zu 100 Meter in der Sekunde.</text>
 
 <line x1="640" y1="60" x2="640" y2="470" stroke="#C8D3DE" stroke-width="1.6"/>
@@ -78,7 +78,7 @@
 <text class="lm" x="840" y="547.6">Blau: peripheres Nervensystem (PNS)</text>
 <text class="dm" x="840" y="570.5">verbindet das ZNS mit den Organen</text>
 
-<rect x="56" y="482" width="536" height="78" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<rect x="56" y="482" width="536" height="92" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
 <text class="mer" x="324" y="510">Sinneszellen wandeln einen Reiz in elektrische Impulse um.</text>
 <text class="mer" x="324" y="532">Nervenzellen leiten diese Impulse weiter.</text>
 <text class="mer" x="324" y="554">Jede Sinneszelle spricht nur auf einen bestimmten Reiz an.</text>

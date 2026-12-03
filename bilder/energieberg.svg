@@ -1,7 +1,7 @@
 <svg id="bild-energieberg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="energieberg-t">
 <title id="energieberg-t">Das Energieberg-Modell und der Energieverlauf chemischer Reaktionen</title>
 <style>
- #bild-energieberg .k{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-energieberg .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-energieberg .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-energieberg .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-energieberg .lr{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
@@ -50,8 +50,8 @@
 <path d="M784 206V156" stroke="#D99A3C" stroke-width="2" fill="none" marker-start="url(#energieberg-am)" marker-end="url(#energieberg-am)"/>
 <text class="ak" x="784" y="138" style="text-anchor:middle">Aktivierungsenergie</text>
 <path d="M940 206V252" stroke="#C46060" stroke-width="2" fill="none" marker-start="url(#energieberg-ro)" marker-end="url(#energieberg-ro)"/>
-<text class="ex" x="950" y="222">Energie</text>
-<text class="ex" x="950" y="245.3">abgegeben</text>
+<text class="ex" x="1040" y="222" style="text-anchor:end">Energie</text>
+<text class="ex" x="1040" y="245.3" style="text-anchor:end">abgegeben</text>
 <text class="de" x="636" y="198">Ausgangsstoffe</text>
 <text class="de" x="1000" y="276" style="text-anchor:end">Reaktionsprodukte</text>
 
@@ -65,8 +65,8 @@
 <path d="M784 538V436" stroke="#D99A3C" stroke-width="2" fill="none" marker-start="url(#energieberg-am)" marker-end="url(#energieberg-am)"/>
 <text class="ak" x="784" y="418" style="text-anchor:middle">Aktivierungsenergie</text>
 <path d="M940 538V482" stroke="#3A8F6C" stroke-width="2" fill="none" marker-start="url(#energieberg-gr)" marker-end="url(#energieberg-gr)"/>
-<text class="en" x="950" y="504">Energie</text>
-<text class="en" x="950" y="527.3">aufgenommen</text>
+<text class="en" x="1040" y="504" style="text-anchor:end">Energie</text>
+<text class="en" x="1040" y="527.3" style="text-anchor:end">aufgenommen</text>
 <text class="de" x="636" y="558">Ausgangsstoffe</text>
 <text class="de" x="1000" y="462" style="text-anchor:end">Reaktionsprodukte</text>
 

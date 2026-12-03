@@ -32,7 +32,7 @@
 <path d="M860 240v40" stroke="#E8B33C" stroke-width="3" marker-end="url(#serieschaltung-pi)"/>
 <path d="M520 380h-40" stroke="#E8B33C" stroke-width="3" marker-end="url(#serieschaltung-pi)"/>
 <path d="M140 320v-40" stroke="#E8B33C" stroke-width="3" marker-end="url(#serieschaltung-pi)"/>
-<text class="de" x="894" y="268">Elektronenfluss</text>
+<text class="de" x="1000" y="268" style="text-anchor:end">Elektronenfluss</text>
 <text class="lb" x="140" y="486">Durch jedes Bauteil fliesst derselbe Strom.</text>
 <text class="lb" x="140" y="510">Fällt eine Lampe aus, bleibt der ganze Kreis dunkel: der Weg ist unterbrochen.</text>
 <text class="de" x="140" y="534">Die Spannung der Quelle teilt sich auf die Bauteile auf.</text>

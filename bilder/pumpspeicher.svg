@@ -13,7 +13,7 @@
  <marker id="pumpspeicher-auf" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="11" refX="12" refY="5.5" orient="auto">
   <path d="M0 0 L13 5.5 L0 11z" fill="#D99A3C"/></marker>
 </defs>
-<rect width="960" height="480" fill="#F7F9FC"/>
+<rect width="960" height="506" fill="#F7F9FC"/>
 
 
 <!-- Berg und Seen -->
@@ -47,14 +47,14 @@
 <path d="M418 214 L368 193" stroke="#D99A3C" stroke-width="6" fill="none" marker-end="url(#pumpspeicher-auf)"/>
 
 <!-- Legende rechts -->
-<rect x="596" y="64" width="348" height="102" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<rect x="596" y="64" width="348" height="128" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
 <rect x="614" y="84" width="18" height="10" fill="#3D6A9A"/>
 
 
 
 
 
-<rect x="596" y="180" width="348" height="88" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<rect x="596" y="206" width="348" height="122" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
 <rect x="614" y="200" width="18" height="10" fill="#D99A3C"/>
 
 
@@ -62,4 +62,4 @@
 
 
 
-<text class="k" x="24" y="32">Das Pumpspeicherkraftwerk</text><text class="b" x="144" y="197" style="text-anchor:end"><tspan x="144">oberer</tspan><tspan x="144" dy="1.35em">Speichersee</tspan></text><text class="b" x="378" y="155">Staumauer</text><text class="b" x="770" y="426" style="text-anchor:middle">unterer Speichersee</text><g transform="matrix(0.9205 0.39073 -0.39073 0.9205 125.374 -124.233)"><text class="b" x="368" y="246">Druckrohr</text></g><text class="b" x="464" y="311.1" style="text-anchor:end">Kraftwerk mit</text><text class="b" x="464" y="337.3" style="text-anchor:end">Turbine und Pumpe</text><text class="b" x="640" y="94">Turbinenbetrieb</text><text class="s" x="614" y="114"><tspan x="614">Bei hohem Bedarf fliesst</tspan><tspan x="614" dy="1.35em">Wasser nach unten.</tspan></text><text class="s" x="614" y="159.3">Die Turbine treibt den Generator an.</text><text class="s" x="614" y="182.3">So entsteht Strom.</text><text class="b" x="640" y="210">Pumpbetrieb</text><text class="s" x="614" y="230"><tspan x="614">Bei Überschuss wird Wasser</tspan><tspan x="614" dy="1.35em">nach oben gepumpt.</tspan></text><text class="s" x="614" y="275.3"><tspan x="614">Die Energie steckt wieder</tspan><tspan x="614" dy="1.35em">in der Lage des Wassers.</tspan></text><text class="s" x="40" y="446"><tspan x="40">Der Höhenunterschied zwischen den beiden Seen soll möglichst gross sein. Darum stehen solche Werke im</tspan><tspan x="40" dy="1.35em">Gebirge.</tspan></text><text class="s" x="40" y="491.3">Das Kraftwerk Oberhasli beim Grimselpass ist eines der bekanntesten der Schweiz.</text></svg>
+<text class="k" x="24" y="32">Das Pumpspeicherkraftwerk</text><text class="b" x="144" y="197" style="text-anchor:end"><tspan x="144">oberer</tspan><tspan x="144" dy="1.35em">Speichersee</tspan></text><text class="b" x="378" y="155">Staumauer</text><text class="b" x="770" y="426" style="text-anchor:middle">unterer Speichersee</text><g transform="matrix(0.9205 0.39073 -0.39073 0.9205 125.374 -124.233)"><text class="b" x="368" y="246">Druckrohr</text></g><text class="b" x="464" y="311.1" style="text-anchor:end">Kraftwerk mit</text><text class="b" x="464" y="337.3" style="text-anchor:end">Turbine und Pumpe</text><text class="b" x="640" y="94">Turbinenbetrieb</text><text class="s" x="614" y="114"><tspan x="614">Bei hohem Bedarf fliesst</tspan><tspan x="614" dy="1.35em">Wasser nach unten.</tspan></text><text class="s" x="614" y="159.3">Die Turbine treibt den Generator an.</text><text class="s" x="614" y="182.3">So entsteht Strom.</text><text class="b" x="640" y="236">Pumpbetrieb</text><text class="s" x="614" y="256"><tspan x="614">Bei Überschuss wird Wasser</tspan><tspan x="614" dy="1.35em">nach oben gepumpt.</tspan></text><text class="s" x="614" y="301.3"><tspan x="614">Die Energie steckt wieder</tspan><tspan x="614" dy="1.35em">in der Lage des Wassers.</tspan></text><text class="s" x="40" y="446"><tspan x="40">Der Höhenunterschied zwischen den beiden Seen soll möglichst gross sein. Darum stehen solche Werke im</tspan><tspan x="40" dy="1.35em">Gebirge.</tspan></text><text class="s" x="40" y="491.3">Das Kraftwerk Oberhasli beim Grimselpass ist eines der bekanntesten der Schweiz.</text></svg>

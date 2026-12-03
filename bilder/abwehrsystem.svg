@@ -17,8 +17,8 @@
 <rect width="960" height="528" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Das Abwehrsystem bekämpft Krankheitserreger</text>
 
-<rect x="40" y="56" width="420" height="200" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="m" x="250" y="80" style="fill:#3D6A9A">unspezifische Abwehr, angeboren und schnell</text>
+<rect x="40" y="56" width="420" height="232" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
+<text class="m" x="250" y="82" style="fill:#3D6A9A;font-size:17px">unspezifische Abwehr: angeboren und schnell</text>
 
 <!-- Schutzschild -->
 <g transform="translate(130,152)">
@@ -40,8 +40,8 @@
 
 
 
-<rect x="490" y="56" width="440" height="200" rx="12" fill="#F3EEF8" stroke="#8A6FA8" stroke-width="2"/>
-<text class="m" x="710" y="80" style="fill:#8A6FA8">spezifische Abwehr, gezielt gegen diesen Erreger</text>
+<rect x="490" y="56" width="440" height="232" rx="12" fill="#F3EEF8" stroke="#8A6FA8" stroke-width="2"/>
+<text class="m" x="710" y="82" style="fill:#8A6FA8;font-size:17px">spezifische Abwehr: gezielt gegen den Erreger</text>
 
 <!-- Helferzelle -->
 <g transform="translate(602,152)">
@@ -85,7 +85,7 @@
  <circle cx="-6" cy="30" r="20" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-14 -10h22 M-26 12l14 10 M4 6l8 14" stroke="#3A8F6C" stroke-width="6" stroke-linecap="round"/>
 </g>
-<text class="s" x="680" y="475">Verklumpte Erreger sind unschädlich und werden gefressen.</text>
+<text class="s" x="650" y="475">Verklumpte Erreger sind unschädlich und werden gefressen.</text>
 
 <text class="s" x="480" y="512">Nach der Abwehr bleiben Gedächtniszellen zurück. Sie erkennen denselben Erreger später sofort wieder.</text>
 <text class="s" x="130" y="226"><tspan x="130">Haut und Magensäure</tspan><tspan x="130" dy="1.35em">halten die</tspan><tspan x="130" dy="1.35em">meisten Erreger ab.</tspan></text>

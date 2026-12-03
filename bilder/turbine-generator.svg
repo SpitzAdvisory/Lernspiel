@@ -8,7 +8,7 @@
 </style>
 <defs><marker id="turbine-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
-<rect width="880" height="400" fill="#F7F9FC"/>
+<rect width="880" height="413" fill="#F7F9FC"/>
 
 
 <!-- Antrieb -->
@@ -70,4 +70,4 @@
 
 
 
-<text class="k" x="24" y="32">Turbine und Generator</text><text class="m" x="120" y="226">1 Antrieb</text><text class="s" x="120" y="250.3">Wasser, Wind oder Dampf</text><text class="s" x="120" y="273.8">trifft auf die Schaufeln.</text><text class="m" x="330" y="226">2 Turbine</text><text class="s" x="330" y="250.3">Das Schaufelrad dreht sich</text><text class="s" x="330" y="273.8">und treibt die Welle an.</text><text class="s" x="430" y="134">Welle</text><text class="m" x="560" y="226">3 Generator</text><text class="s" x="560" y="250.3">Die Drehung erzeugt im</text><text class="s" x="560" y="273.8"><tspan x="560">Generator</tspan><tspan x="560" dy="1.35em">elektrischen Strom.</tspan></text><text class="m" x="770" y="226">4 Verbraucher</text><text class="s" x="770" y="250.3">Der Strom geht ins Netz</text><text class="s" x="770" y="273.8"><tspan x="770">und zu den</tspan><tspan x="770" dy="1.35em">Geräten.</tspan></text><g transform="matrix(1 0 0 1 0 13)"><text class="m" x="440" y="326">Die Umwandlungskette</text></g><g transform="matrix(1 0 0 1 0 13)"><text class="s" x="440" y="350">Bewegungsenergie des Wassers oder der Luft wird zu Bewegungsenergie der Turbine</text></g><g transform="matrix(1 0 0 1 0 13)"><text class="s" x="440" y="373.5">und im Generator zu elektrischer Energie.</text></g></svg>
+<text class="k" x="24" y="32">Turbine und Generator</text><text class="m" x="120" y="226">1 Antrieb</text><text class="s" x="120" y="250.3">Wasser, Wind oder Dampf</text><text class="s" x="120" y="273.8">trifft auf die Schaufeln.</text><text class="m" x="330" y="226">2 Turbine</text><text class="s" x="330" y="250.3">Das Schaufelrad dreht</text><text class="s" x="330" y="273.8">sich und treibt</text><text class="s" x="330" y="297.3">die Welle an.</text><text class="s" x="430" y="134">Welle</text><text class="m" x="560" y="226">3 Generator</text><text class="s" x="560" y="250.3">Die Drehung erzeugt im</text><text class="s" x="560" y="273.8"><tspan x="560">Generator</tspan><tspan x="560" dy="1.35em">elektrischen Strom.</tspan></text><text class="m" x="770" y="226">4 Verbraucher</text><text class="s" x="770" y="250.3">Der Strom geht ins Netz</text><text class="s" x="770" y="273.8"><tspan x="770">und zu den</tspan><tspan x="770" dy="1.35em">Geräten.</tspan></text><text class="m" x="440" y="339">Die Umwandlungskette</text><text class="s" x="440" y="363">Bewegungsenergie des Wassers oder der Luft wird zu Bewegungsenergie der Turbine</text><text class="s" x="440" y="386.5">und im Generator zu elektrischer Energie.</text></svg>

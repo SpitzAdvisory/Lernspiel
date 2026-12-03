@@ -51,7 +51,7 @@
  <path d="M520 658v28" marker-start="url(#osmose-w)"/>
 </g>
 <text class="dm" x="520" y="716">Innen ist mehr Zucker gelöst als aussen.</text>
-<text class="dm" x="520" y="739.3">Die Zelle schwillt an: die Kirsche platzt.</text>
+<text class="dm" x="460" y="739.3">Die Zelle schwillt an: die Kirsche platzt.</text>
 
 <text class="stm" x="860" y="444">Zelle in Salzlösung</text>
 <text class="fl" x="860" y="469.1">Wasser strömt aus</text>
@@ -64,5 +64,5 @@
  <path d="M860 612v52" marker-end="url(#osmose-w)"/>
 </g>
 <text class="dm" x="860" y="716">Aussen ist mehr Salz gelöst als innen.</text>
-<text class="dm" x="860" y="739.3">Das Plasma schrumpft: der Salat wird schlapp.</text>
+<text class="dm" x="850" y="739.3">Das Plasma schrumpft: der Salat wird schlapp.</text>
 </svg>

@@ -14,7 +14,7 @@
  </g>
 </defs>
 <rect width="880" height="400" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Enzyme arbeiten nach dem Schlüssel-Schloss-Prinzip</text>
+
 
 <!-- 1 Staerke -->
 <g transform="translate(120,140)">
@@ -25,9 +25,9 @@
  <g transform="translate(52,0)"><use href="#enzym-zucker"/></g>
  <path d="M-40 0h2 M-14 0h2 M12 0h2 M38 0h2" stroke="#0A2D56" stroke-width="3"/>
 </g>
-<text class="m" x="120" y="202">1 Stärke</text>
-<text class="s" x="120" y="226.3">Vielfachzucker aus vielen</text>
-<text class="s" x="120" y="249.8">Einfachzucker-Bausteinen</text>
+
+
+
 
 <!-- 2 Enzym dockt an -->
 <g transform="translate(400,140)">
@@ -37,11 +37,11 @@
  <g transform="translate(24,0)"><use href="#enzym-zucker"/></g>
  <g transform="translate(50,0)"><use href="#enzym-zucker"/></g>
  <path d="M10 0h2 M36 0h2" stroke="#0A2D56" stroke-width="3"/>
- <text x="-42" y="4" style="font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#2E8B84;text-anchor:middle">Amylase</text>
+ 
 </g>
-<text class="m" x="400" y="202">2 Das Enzym passt</text>
-<text class="s" x="400" y="226.3">Nur die Stärke passt in diese</text>
-<text class="s" x="400" y="249.8">Mulde, wie ein Schlüssel ins Schloss.</text>
+
+
+
 
 <!-- 3 Malzzucker -->
 <g transform="translate(700,140)">
@@ -55,15 +55,15 @@
  <g transform="translate(4,24)"><use href="#enzym-zucker"/></g>
  <path d="M-10 24h2" stroke="#0A2D56" stroke-width="3"/>
 </g>
-<text class="m" x="700" y="202">3 Malzzucker</text>
-<text class="s" x="700" y="226.3">Aus dem Vielfachzucker werden</text>
-<text class="s" x="700" y="249.8">Zweifachzucker.</text>
+
+
+
 
 <path class="pf" d="M196 140h100"/>
 <path class="pf" d="M486 140h108"/>
 
 <rect x="60" y="280" width="760" height="94" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="s" x="440" y="306">Jedes Verdauungsenzym zerlegt nur einen bestimmten Nährstoff.</text>
-<text class="s" x="440" y="326">Amylase im Speichel spaltet Stärke zu Malzzucker. Für Proteine und Fette gibt es andere Enzyme.</text>
-<text class="s" x="440" y="352">Das Enzym selbst wird dabei nicht verbraucht und kann sofort weiterarbeiten.</text>
-</svg>
+
+
+
+<text class="k" x="24" y="32">Enzyme arbeiten nach dem Schlüssel-Schloss-Prinzip</text><text class="m" x="120" y="202">1 Stärke</text><text class="s" x="120" y="226.3">Vielfachzucker aus vielen</text><text class="s" x="120" y="249.8">Einfachzucker-Bausteinen</text><text x="358" y="144" style="font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#2E8B84;text-anchor:middle">Amylase</text><text class="m" x="400" y="202">2 Das Enzym passt</text><text class="s" x="400" y="226.3">Nur die Stärke passt in diese</text><text class="s" x="400" y="249.8">Mulde, wie ein Schlüssel ins Schloss.</text><text class="m" x="700" y="202">3 Malzzucker</text><text class="s" x="700" y="226.3">Aus dem Vielfachzucker werden</text><text class="s" x="700" y="249.8">Zweifachzucker.</text><text class="s" x="440" y="306">Jedes Verdauungsenzym zerlegt nur einen bestimmten Nährstoff.</text><text class="s" x="440" y="326">Amylase im Speichel spaltet Stärke zu Malzzucker. Für Proteine und Fette gibt es andere Enzyme.</text><text class="s" x="440" y="352">Das Enzym selbst wird dabei nicht verbraucht und kann sofort weiterarbeiten.</text></svg>

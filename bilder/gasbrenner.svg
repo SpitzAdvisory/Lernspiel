@@ -1,6 +1,7 @@
-<svg id="bild-gasbrenner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-labelledby="gasbrenner-t">
+<svg id="bild-gasbrenner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 456" role="img" aria-labelledby="gasbrenner-t">
 <title id="gasbrenner-t">Der Gasbrenner mit seinen Teilen und den beiden Flammen</title>
 <style>
+ #bild-gasbrenner .kk{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-gasbrenner .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
  #bild-gasbrenner .m{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2.5}
  #bild-gasbrenner .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
@@ -8,7 +9,9 @@
  #bild-gasbrenner .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-gasbrenner .s{font:19px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
 <defs><marker id="gasbrenner-luft" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9z" fill="#3D6A9A"/></marker></defs>
-<rect width="620" height="400" fill="#F7F9FC"/>
+<rect width="620" height="456" fill="#F7F9FC"/>
+<text class="kk" x="24" y="34">Der Gasbrenner</text>
+<g transform="translate(0 56)">
 
 <!-- Brenner -->
 <g transform="translate(0,0)">
@@ -56,4 +59,5 @@
 <path class="l" d="M141 312 L236 246"/><text class="b" x="240" y="242">Gasregulierung</text>
 <path class="l" d="M210 328 L252 290"/><text class="b" x="256" y="286">Gasanschluss</text>
 <path class="l" d="M130 364 L236 334"/><text class="b" x="240" y="330">Standfuss</text>
+</g>
 </svg>

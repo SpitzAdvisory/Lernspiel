@@ -1,6 +1,7 @@
-<svg id="bild-wirbelsaeule" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 580" role="img" aria-labelledby="wirbelsaeule-t">
+<svg id="bild-wirbelsaeule" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 636" role="img" aria-labelledby="wirbelsaeule-t">
 <title id="wirbelsaeule-t">Die Wirbelsäule mit ihren Abschnitten und die Bandscheibe im Schnitt</title>
 <style>
+ #bild-wirbelsaeule .kk{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-wirbelsaeule .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.2;stroke-linejoin:round}
  #bild-wirbelsaeule .d{fill:#4FB8B0;stroke:#0A2D56;stroke-width:1.4}
  #bild-wirbelsaeule .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
@@ -8,7 +9,9 @@
  #bild-wirbelsaeule .z{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
  #bild-wirbelsaeule .k{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-wirbelsaeule .warn{stroke:#C46060;stroke-width:2.5;fill:none}</style>
-<rect width="560" height="580" fill="#F7F9FC"/>
+<rect width="610" height="636" fill="#F7F9FC"/>
+<text class="kk" x="24" y="34">Die Wirbelsäule und die Bandscheibe</text>
+<g transform="translate(0 56)">
 
 <!-- Wirbelsaeule, leichte Doppel-S-Form -->
 <g transform="translate(190,0)">
@@ -64,5 +67,6 @@
  <text class="b" x="190" y="20" style="fill:#C46060">Nerv</text>
  <text class="b" x="0" y="124">Der Kern drückt auf den Nerv.</text>
  <text class="b" x="0" y="149.9">Das tut weh und kann lähmen.</text>
+</g>
 </g>
 </svg>

@@ -8,7 +8,7 @@
 </style>
 <defs><marker id="insulin-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
-<rect width="860" height="400" fill="#F7F9FC"/>
+<rect width="860" height="434" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Insulin aus Bakterien</text>
 
 <!-- 1 menschliche Zelle mit Gen -->
@@ -18,9 +18,9 @@
  <rect x="-16" y="-5" width="32" height="10" rx="3" fill="#C46060" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
 <text class="m" x="96" y="212"><tspan x="96">1 Menschliche</tspan><tspan x="96" dy="1.35em">Zelle</tspan></text>
-<text class="s" x="96" y="261.4"><tspan x="96">Das rot</tspan><tspan x="96" dy="1.35em">gezeichnete Gen</tspan></text>
-<text class="s" x="96" y="327.3"><tspan x="96">trägt den</tspan><tspan x="96" dy="1.35em">Bauplan</tspan></text>
-<text class="s" x="96" y="304.2">für Insulin.</text>
+<text class="s" x="96" y="270">Das rot gezeichnete</text><text class="s" x="96" y="293">Gen trägt den</text>
+<text class="s" x="96" y="316">Bauplan für Insulin.</text>
+
 
 <!-- 2 Gen herausschneiden -->
 <g transform="translate(276,140)">
@@ -32,20 +32,20 @@
  <circle cx="15" cy="-62" r="7" fill="none" stroke="#3F4A5C" stroke-width="3.4"/>
  <circle cx="0" cy="-37" r="3.4" fill="#3F4A5C"/>
 </g>
-<text class="m" x="276" y="324.3"><tspan x="276">2 Gen</tspan><tspan x="276" dy="1.35em">ausschneiden</tspan></text>
-<text class="s" x="276" y="230">Bestimmte Enzyme</text>
-<text class="s" x="276" y="253.1">schneiden das Gen</text>
-<text class="s" x="276" y="276.1"><tspan x="276">aus der</tspan><tspan x="276" dy="1.35em">DNA heraus.</tspan></text>
+<text class="m" x="276" y="212"><tspan x="276">2 Gen</tspan><tspan x="276" dy="1.35em">ausschneiden</tspan></text>
+<text class="s" x="276" y="270">Bestimmte Enzyme</text>
+<text class="s" x="276" y="293">schneiden das Gen</text>
+<text class="s" x="276" y="316">aus der DNA heraus.</text>
 
 <!-- 3 Plasmid -->
 <g transform="translate(456,140)">
  <circle cx="0" cy="0" r="40" fill="none" stroke="#3D6A9A" stroke-width="7"/>
  <path d="M-14 -37a40 40 0 0 1 28 0" stroke="#C46060" stroke-width="7" fill="none"/>
 </g>
-<text class="m" x="456" y="212">3 Einbau ins Plasmid</text>
-<text class="s" x="456" y="235.8">Das Gen wird in den</text>
-<text class="s" x="456" y="258.9">Ring-DNA eines</text>
-<text class="s" x="456" y="281.9"><tspan x="456">Bakteriums</tspan><tspan x="456" dy="1.35em">eingesetzt.</tspan></text>
+<text class="m" x="456" y="212"><tspan x="456">3 Einbau</tspan><tspan x="456" dy="1.35em">ins Plasmid</tspan></text>
+<text class="s" x="456" y="270">Das Gen wird in die</text>
+<text class="s" x="456" y="293">Ring-DNA eines</text>
+<text class="s" x="456" y="316">Bakteriums</text><text class="s" x="456" y="339">eingesetzt.</text>
 
 <!-- 4 Bakterien vermehren -->
 <g transform="translate(646,140)">
@@ -56,10 +56,10 @@
  <circle cx="18" cy="2" r="6" fill="none" stroke="#C46060" stroke-width="2.5"/>
  <circle cx="-14" cy="26" r="6" fill="none" stroke="#C46060" stroke-width="2.5"/>
 </g>
-<text class="m" x="646" y="307.9"><tspan x="646">4 Bakterien</tspan><tspan x="646" dy="1.35em">vermehren sich</tspan></text>
-<text class="s" x="646" y="230">Jedes neue Bakterium</text>
-<text class="s" x="646" y="253.1">trägt das Gen und</text>
-<text class="s" x="646" y="276.1">stellt Insulin her.</text>
+<text class="m" x="646" y="212"><tspan x="646">4 Bakterien</tspan><tspan x="646" dy="1.35em">vermehren sich</tspan></text>
+<text class="s" x="646" y="270">Jedes neue Bakterium</text>
+<text class="s" x="646" y="293">trägt das Gen und</text>
+<text class="s" x="646" y="316">stellt Insulin her.</text>
 
 <path class="pf" d="M152 140h66"/>
 <path class="pf" d="M340 140h66"/>

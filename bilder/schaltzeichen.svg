@@ -15,7 +15,6 @@
  <rect class="t" x="40" y="74" width="190" height="112" rx="10"/>
  <path class="z" d="M70 124h26 M96 108v32 M114 100v48 M114 124h46"/>
  <text class="m" x="135" y="166">Spannungsquelle</text>
- <text class="s" x="135" y="189.5">Batterie</text>
 
  <rect class="t" x="250" y="74" width="190" height="112" rx="10"/>
  <circle class="z" cx="345" cy="124" r="20"/>

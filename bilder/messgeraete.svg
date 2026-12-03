@@ -1,4 +1,4 @@
-<svg id="bild-messgeraete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 452" role="img" aria-labelledby="messgeraete-t">
+<svg id="bild-messgeraete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 486" role="img" aria-labelledby="messgeraete-t">
 <title id="messgeraete-t">Amperemeter und Voltmeter richtig in den Stromkreis schalten</title>
 <style>
  #bild-messgeraete .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -7,7 +7,7 @@
  #bild-messgeraete .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-messgeraete .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
 </style>
-<rect width="860" height="430" fill="#F7F9FC"/>
+<rect width="860" height="486" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Messen im Stromkreis</text>
 
 <!-- Amperemeter in Reihe -->
@@ -45,7 +45,7 @@
 <text class="s" x="640" y="330">Das Voltmeter liegt neben dem Bauteil.</text>
 <text class="s" x="640" y="353.1">Es misst den Unterschied zwischen beiden Seiten.</text>
 
-<rect x="30" y="368" width="800" height="52" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2" transform=" translate(0 2)"/>
-<text class="s" x="430" y="392"><tspan x="430">Ein Amperemeter parallel geschaltet führt zum Kurzschluss, ein Voltmeter in Reihe lässt den Strom</tspan><tspan x="430" dy="1.35em">fast versiegen.</tspan></text>
-<text class="s" x="430" y="437.3">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
+<rect x="30" y="370" width="800" height="98" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<text class="s" x="430" y="396">Ein Amperemeter parallel geschaltet führt zum Kurzschluss,</text><text class="s" x="430" y="419.6">ein Voltmeter in Reihe lässt den Strom fast versiegen.</text>
+<text class="s" x="430" y="443.2">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
 </svg>

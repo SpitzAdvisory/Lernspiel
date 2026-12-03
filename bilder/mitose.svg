@@ -20,7 +20,7 @@
   <path d="M0 -18c5 6 5 12 0 18 -5 6-5 12 0 18" stroke-width="7" fill="none" stroke-linecap="round"/>
  </g>
 </defs>
-<rect width="860" height="400" fill="#F7F9FC"/>
+<rect width="860" height="415" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Mitose: aus einer Zelle werden zwei gleiche Zellen</text>
 
 <!-- 1 Interphase -->
@@ -33,9 +33,9 @@
  <g stroke="#C46060" transform="translate(16,16) scale(0.8)"><use href="#mitose-dc"/></g>
 </g>
 <text class="m" x="96" y="240">1 Interphase</text>
-<text class="s" x="96" y="263.8"><tspan x="96">Die DNA</tspan><tspan x="96" dy="1.35em">verdoppelt sich.</tspan></text>
-<text class="s" x="96" y="309.1"><tspan x="96">Jedes</tspan><tspan x="96" dy="1.35em">Chromosom hat</tspan></text>
-<text class="s" x="99" y="354.4"><tspan x="99">nun zwei</tspan><tspan x="99" dy="1.35em">Chromatiden.</tspan></text>
+<text class="s" x="96" y="266">Die DNA verdoppelt</text><text class="s" x="96" y="289">sich. Jedes</text>
+<text class="s" x="96" y="312">Chromosom hat nun</text><text class="s" x="96" y="335">zwei Chromatiden.</text>
+
 
 <!-- 2 Prophase -->
 <g transform="translate(286,150)">
@@ -46,9 +46,9 @@
  <g stroke="#C46060" transform="translate(20,20) rotate(25)"><use href="#mitose-dc"/></g>
 </g>
 <text class="m" x="286" y="240">2 Prophase</text>
-<text class="s" x="286" y="281.1">Die Chromosomen werden</text>
-<text class="s" x="286" y="304.2"><tspan x="286">sichtbar, die</tspan><tspan x="286" dy="1.35em">Kernhülle</tspan></text>
-<text class="s" x="286" y="349.5">löst sich auf.</text>
+<text class="s" x="286" y="266">Die Chromosomen</text><text class="s" x="286" y="289">werden sichtbar,</text>
+<text class="s" x="286" y="312">die Kernhülle löst</text><text class="s" x="286" y="335">sich auf.</text>
+
 
 <!-- 3 Metaphase -->
 <g transform="translate(476,150)">
@@ -60,8 +60,8 @@
  <g stroke="#C46060" transform="translate(26,0)"><use href="#mitose-dc"/></g>
 </g>
 <text class="m" x="476" y="240">3 Metaphase</text>
-<text class="s" x="476" y="333">Die Chromosomen ordnen</text>
-<text class="s" x="476" y="286.9">sich in der Mitte an.</text>
+<text class="s" x="476" y="266">Die Chromosomen</text><text class="s" x="476" y="289">ordnen sich in der</text><text class="s" x="476" y="312">Mitte an.</text>
+
 
 <!-- 4 Anaphase -->
 <g transform="translate(666,150)">
@@ -77,9 +77,9 @@
  <g stroke="#C46060" transform="translate(40,18)"><use href="#mitose-ec"/></g>
 </g>
 <text class="m" x="666" y="240">4 Ana- und Telophase</text>
-<text class="s" x="666" y="263.8">Die Chromatiden werden</text>
-<text class="s" x="666" y="286.9">getrennt und zu den Polen</text>
-<text class="s" x="666" y="309.9">gezogen. Die Zelle teilt sich.</text>
+<text class="s" x="666" y="266">Die Chromatiden</text><text class="s" x="666" y="289">werden getrennt und</text>
+<text class="s" x="666" y="312">zu den Polen gezogen.</text><text class="s" x="666" y="335">Die Zelle teilt sich.</text>
+
 
 <path class="pf" d="M162 150h58"/>
 <path class="pf" d="M352 150h58"/>

@@ -32,8 +32,8 @@
 <text class="de" x="670" y="376"><tspan x="670">Der Kern trägt fast</tspan><tspan x="670" dy="1.35em">die ganze Masse.</tspan></text>
 <text class="de" x="670" y="421.3">Die Hülle bestimmt, wie ein Atom</text>
 <text class="de" x="670" y="444.3">mit anderen Atomen reagiert.</text>
-<text class="de" x="670" y="512">Ein Atom ist nach aussen neutral:</text>
-<text class="de" x="670" y="466">es hat gleich viele Protonen</text>
-<text class="de" x="670" y="489">wie Elektronen.</text>
-<line x1="630" y1="110" x2="630" y2="500" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="de" x="670" y="478">Ein Atom ist nach aussen neutral:</text>
+<text class="de" x="670" y="501">es hat gleich viele Protonen</text>
+<text class="de" x="670" y="524">wie Elektronen.</text>
+<line x1="630" y1="110" x2="630" y2="530" stroke="#C8D3DE" stroke-width="1.6"/>
 </svg>

@@ -9,7 +9,7 @@
  #bild-gelenke .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <defs><marker id="gelenke-pf" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
  <path d="M0 0L11 4.5L0 9z" fill="#D99A3C"/></marker></defs>
-<rect width="740" height="420" fill="#F7F9FC"/>
+<rect width="740" height="478" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Vier Gelenkarten und ihre Bewegungen</text>
 <g transform="translate(98,150)"><path class="u" d="M-14 -72h28v44h-28z"/><path class="u" d="M-28 -4c0 20 13 30 28 30s28-10 28-30c-9 9-18 13-28 13s-19-4-28-13z"/><circle class="kn" cx="0" cy="-12" r="23"/><path class="u" d="M-14 26h28v50h-28z"/><path class="p" d="M36 -26A40 40 0 0 1 36 12"/><path class="p" d="M-36 -26A40 40 0 0 0 -36 12"/><path class="p" d="M-18 -46A34 34 0 0 1 18 -46"/></g>
 <text class="b" x="98" y="272">Kugelgelenk</text>

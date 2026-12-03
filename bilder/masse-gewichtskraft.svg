@@ -1,4 +1,4 @@
-<svg id="bild-masse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-labelledby="masse-t">
+<svg id="bild-masse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" role="img" aria-labelledby="masse-t">
 <title id="masse-t">Masse und Gewichtskraft unterscheiden sich</title>
 <style>
  #bild-masse .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
@@ -7,7 +7,7 @@
  #bild-masse .w{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
  #bild-masse .g{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
 </style>
-<rect width="860" height="470" fill="#F7F9FC"/>
+<rect width="860" height="500" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Masse und Gewichtskraft</text>
 
 <!-- Masse -->
@@ -45,9 +45,9 @@
 <text class="s" x="635" y="290">Der Federkraftmesser zeigt, wie stark</text>
 <text class="s" x="635" y="313.1">die Erde an der Masse zieht.</text>
 
-<rect x="40" y="348" width="780" height="104" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
+<rect x="40" y="348" width="780" height="134" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
 <text class="m" x="430" y="374">Der Zusammenhang auf der Erde</text>
 <text class="s" x="430" y="398">Eine Masse von 1 kg hat auf der Erde eine Gewichtskraft von 10 N.</text>
 <text class="s" x="430" y="421.1">Eine Gewichtskraft von 1 N entspricht einer Masse von 100 g.</text>
-<text class="s" x="430" y="444.1">Der Mond zieht schwächer an derselben Masse: die Gewichtskraft ist kleiner, die Masse bleibt 50 kg.</text>
+<text class="s" x="430" y="444.1">Der Mond zieht schwächer an derselben Masse:</text><text class="s" x="430" y="467.2">die Gewichtskraft ist kleiner, die Masse bleibt 50 kg.</text>
 </svg>

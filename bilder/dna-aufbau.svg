@@ -7,7 +7,7 @@
  #bild-dna-aufbau .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-dna-aufbau .base{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
 </style>
-<rect width="860" height="470" fill="#F7F9FC"/>
+<rect width="860" height="485" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Aufbau der DNA</text>
 
 <!-- Doppelhelix links -->

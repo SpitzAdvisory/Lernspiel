@@ -23,7 +23,7 @@
 <path d="M60 300h420" stroke="#3F4A5C" stroke-width="2.4"/>
 <path d="M60 392h420v88H60z" fill="#3D6A9A" opacity="0.22"/>
 <text class="lb" x="76" y="440">Grundwasser</text>
-<text class="de" x="76" y="332">Boden und Kies filtern.</text>
+<text class="de" x="70" y="332">Boden und Kies</text>
 <rect x="250" y="236" width="40" height="230" rx="6" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/>
 <path d="M258 236v-26h24v26" fill="none" stroke="#0A2D56" stroke-width="2.4"/>
 <path d="M270 440V196" stroke="#3D6A9A" stroke-width="5" marker-end="url(#trinkwasser-pb)"/>
@@ -31,20 +31,20 @@
 <path d="M520 300h180v120a30 30 0 0 1-30 30h-120a30 30 0 0 1-30-30z" fill="#3D6A9A" opacity="0.22" stroke="#3D6A9A" stroke-width="2.4"/>
 <text class="lm" x="610" y="286">See</text>
 <path d="M560 360H340V196" stroke="#3D6A9A" stroke-width="5" fill="none" marker-end="url(#trinkwasser-pb)"/>
-<rect x="216" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
-<text class="lm" x="300" y="142">Filter</text>
-<text class="dm" x="300" y="162">Sand und Kies halten</text>
-<text class="dm" x="300" y="185.3">Schwebstoffe zurück</text>
-<rect x="436" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<rect x="168" y="110" width="200" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="268" y="142">Filter</text>
+<text class="dm" x="268" y="162">Sand und Kies halten</text>
+<text class="dm" x="268" y="185.3">Schwebstoffe zurück</text>
+<rect x="420" y="110" width="200" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
 <text class="lm" x="520" y="142">Aktivkohle</text>
 <text class="dm" x="520" y="162">bindet gelöste Stoffe</text>
 <text class="dm" x="520" y="185.3">und Gerüche</text>
-<rect x="656" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
-<text class="lm" x="740" y="142">Ozon oder UV</text>
-<text class="dm" x="740" y="162">tötet Keime ab</text>
-<path d="M384 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
-<path d="M604 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
-<path d="M824 150h60v40" stroke="#0A2D56" stroke-width="2.6" fill="none" marker-end="url(#trinkwasser-pi)"/>
+<rect x="672" y="110" width="200" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="772" y="142">Ozon oder UV</text>
+<text class="dm" x="772" y="162">tötet Keime ab</text>
+<path d="M368 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
+<path d="M620 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
+<path d="M872 150h30v40" stroke="#0A2D56" stroke-width="2.6" fill="none" marker-end="url(#trinkwasser-pi)"/>
 <path d="M840 210h120v70H840z" fill="#3D6A9A" opacity="0.28" stroke="#0A2D56" stroke-width="2.4"/>
 <text class="lm" x="900" y="252">Reservoir</text>
 <path d="M900 280v126H868" stroke="#3D6A9A" stroke-width="5" fill="none" marker-end="url(#trinkwasser-pb)"/>

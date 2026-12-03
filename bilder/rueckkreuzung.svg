@@ -18,8 +18,8 @@
 </defs>
 <rect width="820" height="440" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Die Rückkreuzung als Test</text>
-<text class="s" x="410" y="56">Die rot blühende Testpflanze wird mit einer reinerbig weissen Pflanze gekreuzt.</text>
-<text class="s" x="410" y="80.2">Das Ergebnis zeigt, ob die Testpflanze mischerbig oder reinerbig war.</text>
+<text class="s" x="410" y="64">Die rot blühende Testpflanze wird mit einer reinerbig weissen Pflanze gekreuzt.</text>
+<text class="s" x="410" y="88">Das Ergebnis zeigt, ob die Testpflanze mischerbig oder reinerbig war.</text>
 
 <!-- Fall 1 -->
 <g transform="translate(0,0)">

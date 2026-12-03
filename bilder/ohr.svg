@@ -15,7 +15,7 @@
  #bild-ohr .fuehr{stroke:#3F4A5C;stroke-width:1.1;fill:none}
 </style>
 <defs><marker id="ohr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker></defs>
-<rect width="1120" height="1060" fill="#F7F9FC"/>
+<rect width="1120" height="1075" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Das Ohr: vom Schall zum elektrischen Impuls</text>
 
 <path d="M166 158C108 160 76 206 78 262C80 312 104 354 130 378C146 392 162 400 178 396C190 392 194 380 188 368C180 352 172 340 176 330C182 316 200 312 206 298C214 278 206 254 206 232C206 196 196 158 166 158z" fill="#F2E3DB" stroke="#0A2D56" stroke-width="2.4"/>

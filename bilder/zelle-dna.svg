@@ -1,13 +1,16 @@
-<svg id="bild-zelle-dna" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" role="img" aria-labelledby="zelle-dna-t">
+<svg id="bild-zelle-dna" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 372" role="img" aria-labelledby="zelle-dna-t">
 <title id="zelle-dna-t">Von der Zelle ueber den Zellkern und das Chromosom zur DNA</title>
 <style>
+ #bild-zelle-dna .kk{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-zelle-dna .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-zelle-dna .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-zelle-dna .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#zelle-dna-sp)}
 </style>
 <defs><marker id="zelle-dna-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
-<rect width="780" height="300" fill="#F7F9FC"/>
+<rect width="780" height="372" fill="#F7F9FC"/>
+<text class="kk" x="24" y="34">Von der Zelle zur DNA</text>
+<g transform="translate(0 56)">
 
 <!-- Zelle -->
 <g transform="translate(100,120)">
@@ -25,7 +28,7 @@
  <path d="M-30 -22c14 10 10 26 24 36 M-6 -34c16 8 12 28 26 34 M-34 10c12 6 16 18 30 20" stroke="#0A2D56" stroke-width="3" fill="none" stroke-linecap="round"/>
 </g>
 <text class="k" x="286" y="226">Zellkern</text>
-<text class="s" x="286" y="270.5">enthält die Chromosomen</text>
+<text class="s" x="286" y="251.1">mit Chromosomen</text>
 
 <!-- Chromosom -->
 <g transform="translate(470,120)">
@@ -34,7 +37,7 @@
  <circle cx="0" cy="-4" r="9" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
 <text class="k" x="470" y="226">Chromosom</text>
-<text class="s" x="470" y="251.1">eng aufgewickelte DNA</text>
+<text class="s" x="470" y="251.1">aufgewickelte DNA</text>
 
 <!-- DNA -->
 <g transform="translate(660,120) scale(0.46)">
@@ -50,4 +53,5 @@
 <path class="pf" d="M510 120h108"/>
 
 <text class="s" x="390" y="294.9">Ein Gen ist ein Abschnitt der DNA. Es bestimmt ein Merkmal, etwa die Blütenfarbe.</text>
+</g>
 </svg>

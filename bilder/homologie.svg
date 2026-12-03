@@ -11,7 +11,7 @@
  #bild-homologie .fi{fill:#C46060;stroke:#0A2D56;stroke-width:2}
  #bild-homologie .fin{stroke:#C46060;stroke-width:8;fill:none;stroke-linecap:round}
 </style>
-<rect width="880" height="420" fill="#F7F9FC"/>
+<rect width="880" height="433" fill="#F7F9FC"/>
 
 
 
@@ -60,4 +60,4 @@
 <rect x="296" y="358" width="16" height="10" fill="#D99A3C" transform=" translate(0 3)"/>
 <rect x="416" y="358" width="16" height="10" fill="#C46060" transform=" translate(0 3)"/>
 
-<text class="k" x="24" y="32">Homologe Merkmale</text><text class="s" x="440" y="56">Flügel, Vorderbein und Arm sehen verschieden aus und haben denselben Grundbauplan.</text><text class="m" x="150" y="306">Fledermaus</text><text class="s" x="150" y="330.3">Flügel zum Fliegen</text><text class="m" x="440" y="306">Pferd</text><text class="s" x="440" y="330.3">Vorderbein zum Laufen</text><text class="m" x="700" y="306">Mensch</text><text class="s" x="700" y="330.3">Arm zum Greifen</text><g transform="matrix(1 0 0 1 0 3)"><text class="leg" x="110" y="367">Oberarm</text></g><g transform="matrix(1 0 0 1 0 3)"><text class="leg" x="210" y="367">Unterarm</text></g><g transform="matrix(1 0 0 1 0 3)"><text class="leg" x="318" y="367">Handwurzel</text></g><g transform="matrix(1 0 0 1 0 3)"><text class="leg" x="438" y="367">Finger und Mittelhand</text></g><g transform="matrix(1 0 0 1 0 3)"><text class="s" x="440" y="392">Derselbe Bauplan in anderer Form spricht für einen gemeinsamen Vorfahren.</text></g></svg>
+<text class="k" x="24" y="32">Homologe Merkmale</text><text class="s" x="440" y="56">Flügel, Vorderbein und Arm sehen verschieden aus und haben denselben Grundbauplan.</text><text class="m" x="150" y="306">Fledermaus</text><text class="s" x="150" y="330.3">Flügel zum Fliegen</text><text class="m" x="440" y="306">Pferd</text><text class="s" x="440" y="330.3">Vorderbein zum Laufen</text><text class="m" x="700" y="306">Mensch</text><text class="s" x="700" y="330.3">Arm zum Greifen</text><text class="leg" x="110" y="370">Oberarm</text><text class="leg" x="210" y="370">Unterarm</text><text class="leg" x="318" y="370">Handwurzel</text><text class="leg" x="438" y="370">Finger und Mittelhand</text><text class="s" x="440" y="395">Derselbe Bauplan in anderer Form spricht für einen gemeinsamen Vorfahren.</text></svg>

@@ -17,7 +17,7 @@
  <marker id="mikroskop-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
  <marker id="mikroskop-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
 </defs>
-<rect width="860" height="640" fill="#F7F9FC"/>
+<rect width="860" height="649" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Aufbau eines Mikroskops</text>
 <path d="M250 566h200a12 12 0 0 0 12-12v-16H238v16a12 12 0 0 0 12 12z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
 <path d="M408 538V214a16 16 0 0 1 16-16h18" fill="none" stroke="#0A2D56" stroke-width="12" stroke-linecap="round"/>

@@ -10,7 +10,7 @@
  #bild-wasservorrat .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs><clipPath id="wasservorrat-erde"><circle cx="220" cy="230" r="110"/></clipPath></defs>
-<rect width="1040" height="620" fill="#F7F9FC"/>
+<rect width="1040" height="632" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Der Wasservorrat der Erde</text>
 
 <text class="st" x="220" y="80">Die Erdoberfläche</text>

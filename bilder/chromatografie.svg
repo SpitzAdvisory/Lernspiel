@@ -18,25 +18,25 @@
  <marker id="chromatografie-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
 </defs>
 <rect width="860" height="560" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Papierchromatografie trennt ein Farbgemisch</text>
-<text class="st" x="240" y="90">vorher</text>
+
+
 <path d="M130 120v300a14 14 0 0 0 14 14h192a14 14 0 0 0 14-14V120" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
 <path d="M133 380h214v40a14 14 0 0 1-14 14h-186a14 14 0 0 1-14-14z" fill="#3D6A9A" opacity="0.22"/>
-<text class="dm" x="240" y="470">Wasser als Laufmittel</text>
+
 <rect x="216" y="130" width="48" height="268" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
 <line x1="216" y1="368" x2="264" y2="368" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text class="de" x="272" y="372">Startlinie</text>
+
 <ellipse cx="240" cy="360" rx="13" ry="7" fill="#4C3B6E"/>
-<text class="de" x="272" y="340">Farbfleck</text>
-<text class="st" x="540" y="90">nachher</text>
+
+
 <path d="M430 120v300a14 14 0 0 0 14 14h192a14 14 0 0 0 14-14V120" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
 <path d="M433 380h214v40a14 14 0 0 1-14 14h-186a14 14 0 0 1-14-14z" fill="#3D6A9A" opacity="0.22"/>
-<text class="dm" x="540" y="470">Wasser als Laufmittel</text>
+
 <rect x="516" y="130" width="48" height="268" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
 <line x1="516" y1="368" x2="564" y2="368" stroke="#3F4A5C" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text class="de" x="572" y="372">Startlinie</text>
+
 <ellipse cx="540" cy="330" rx="13" ry="7" fill="#C0392B"/><ellipse cx="540" cy="284" rx="13" ry="7" fill="#D99A3C"/><ellipse cx="540" cy="236" rx="13" ry="7" fill="#3D6A9A"/><ellipse cx="540" cy="192" rx="13" ry="7" fill="#3A8F6C"/>
 <path d="M490 356v-150" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#chromatografie-pi)"/>
-<text class="de" x="364" y="280">Das Wasser steigt</text><text class="de" x="364" y="303.1">im Papier auf.</text>
-<text class="dm" x="430" y="520">Die Farbstoffe wandern verschieden weit. So zeigt sich, aus wie vielen Farbstoffen die Farbe besteht.</text>
-</svg>
+
+
+<text class="k" x="24" y="32">Papierchromatografie trennt ein Farbgemisch</text><text class="st" x="240" y="90">vorher</text><text class="dm" x="240" y="470">Wasser als Laufmittel</text><text class="de" x="272" y="372">Startlinie</text><text class="de" x="272" y="340">Farbfleck</text><text class="st" x="540" y="90">nachher</text><text class="dm" x="540" y="470">Wasser als Laufmittel</text><text class="de" x="572" y="372">Startlinie</text><text class="de" x="330" y="280">Das Wasser steigt</text><text class="de" x="330" y="303.1">im Papier auf.</text><text class="dm" x="430" y="520">Die Farbstoffe wandern verschieden weit. So zeigt sich, aus wie vielen Farbstoffen die Farbe besteht.</text></svg>

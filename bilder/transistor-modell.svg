@@ -18,23 +18,23 @@
  <marker id="transistor-modell-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
 </defs>
 <rect width="1120" height="660" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Der Transistor im Wasserstrom-Modell</text>
-<text class="lb" x="120" y="100">Das Modell mit Wasser</text>
+
+
 <path d="M120 170H390" stroke="#4FB8B0" stroke-width="16" opacity="0.6" stroke-linecap="round"/>
 <path d="M190 170h40" stroke="#3A8F6C" stroke-width="5" marker-end="url(#transistor-modell-pg)"/>
-<text class="le" x="108" y="174"><tspan x="108">wenig</tspan><tspan x="108" dy="1.35em">Wasser</tspan></text>
-<text class="dm" x="270" y="208">kleiner Steuerstrom öffnet das Ventil</text>
+
+
 <path d="M120 300h480" stroke="#3D6A9A" stroke-width="48" opacity="0.45"/><path d="M120 276h480M120 324h480" stroke="#0A2D56" stroke-width="2.6"/>
-<text class="le" x="108" y="305"><tspan x="108">viel</tspan><tspan x="108" dy="1.35em">Wasser</tspan></text>
-<path d="M620 300h40" stroke="#3D6A9A" stroke-width="7" marker-end="url(#transistor-modell-pb)"/><text class="lb" x="672" y="309.5">grosser Strom</text>
+
+<path d="M620 300h40" stroke="#3D6A9A" stroke-width="7" marker-end="url(#transistor-modell-pb)"/>
 <rect x="388" y="234" width="64" height="132" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.8"/><path d="M388 276h64M388 324h64" stroke="#0A2D56" stroke-width="2"/><path d="M420 234V170" stroke="#0A2D56" stroke-width="5"/><path d="M392 170h56" stroke="#0A2D56" stroke-width="8" stroke-linecap="round"/>
-<text class="lb" x="462" y="174">Hebel am Ventil</text>
-<text class="lm" x="420" y="392">Ventil</text>
-<text class="st" x="880" y="120">Das Bauteil</text>
+
+
+
 <circle cx="880" cy="280" r="62" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M866 244v72" stroke="#0A2D56" stroke-width="7"/><path d="M818 280h48" stroke="#0A2D56" stroke-width="3"/><path d="M866 264l44 -30M866 296l44 30" stroke="#0A2D56" stroke-width="3"/><path d="M910 234v-26M910 326v26" stroke="#0A2D56" stroke-width="3"/>
 <path d="M894 308l16 10l-18 6Z" fill="#0A2D56"/>
-<text class="le" x="810" y="285">Basis</text><text class="lm" x="910" y="198">Kollektor</text><text class="lm" x="910" y="376">Emitter</text>
+
 <rect x="90" y="470" width="940" height="110" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
-<text class="le" x="200" y="506">Ventil</text><path d="M210 501h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><text class="lb" x="258" y="506">Transistor</text><text class="le" x="680" y="506">Hebel am Ventil</text><path d="M690 501h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><text class="lb" x="738" y="506">Basis</text><text class="le" x="200" y="546">grosses Rohr</text><path d="M210 541h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><text class="lb" x="258" y="546">Kollektor und Emitter</text><text class="le" x="680" y="546">wenig Wasser am Hebel</text><path d="M690 541h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><text class="lb" x="738" y="546">kleiner Basisstrom</text>
-<text class="dm" x="560" y="626">Ein kleiner Strom an der Basis schaltet einen viel grösseren Strom. So verstärkt und schaltet der Transistor.</text>
-</svg>
+<path d="M210 501h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><path d="M690 501h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><path d="M210 541h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/><path d="M690 541h40" stroke="#3F4A5C" stroke-width="2" marker-end="url(#transistor-modell-pi)"/>
+
+<text class="k" x="24" y="32">Der Transistor im Wasserstrom-Modell</text><text class="lb" x="120" y="100">Das Modell mit Wasser</text><text class="le" x="108" y="174"><tspan x="108">wenig</tspan><tspan x="108" dy="1.35em">Wasser</tspan></text><text class="dm" x="240" y="232">kleiner Steuerstrom öffnet das Ventil</text><text class="le" x="108" y="305"><tspan x="108">viel</tspan><tspan x="108" dy="1.35em">Wasser</tspan></text><text class="lb" x="672" y="309.5">grosser Strom</text><text class="lb" x="462" y="174">Hebel am Ventil</text><text class="lm" x="420" y="392">Ventil</text><text class="st" x="880" y="120">Das Bauteil</text><text class="le" x="810" y="285">Basis</text><text class="lm" x="910" y="198">Kollektor</text><text class="lm" x="910" y="376">Emitter</text><text class="le" x="200" y="506">Ventil</text><text class="lb" x="258" y="506">Transistor</text><text class="le" x="680" y="506">Hebel am Ventil</text><text class="lb" x="738" y="506">Basis</text><text class="le" x="200" y="546">grosses Rohr</text><text class="lb" x="258" y="546">Kollektor und Emitter</text><text class="le" x="680" y="546">wenig Wasser am Hebel</text><text class="lb" x="738" y="546">kleiner Basisstrom</text><text class="dm" x="560" y="626">Ein kleiner Strom an der Basis schaltet einen viel grösseren Strom. So verstärkt und schaltet der Transistor.</text></svg>

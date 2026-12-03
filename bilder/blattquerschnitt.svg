@@ -9,7 +9,7 @@
  #bild-blattquerschnitt .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-blattquerschnitt .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
-<rect width="1040" height="700" fill="#F7F9FC"/>
+<rect width="1040" height="717" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Der Querschnitt eines Laubblatts: Zellen bilden Gewebe, Gewebe bilden ein Organ</text>
 <ellipse cx="32" cy="58" rx="7" ry="3.6" fill="#3A8F6C"/><text class="leg" x="46" y="62">Chloroplast</text>
 

@@ -9,7 +9,7 @@
  #bild-ionengitter .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-ionengitter .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
 </style>
-<rect width="1000" height="560" fill="#F7F9FC"/>
+<rect width="1000" height="573" fill="#F7F9FC"/>
 
 <circle cx="32" cy="58" r="10" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6"/>
 <circle cx="280" cy="58" r="7" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/>

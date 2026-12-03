@@ -17,7 +17,7 @@
   <circle cx="0" cy="0" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.5"/>
  </g>
 </defs>
-<rect width="860" height="490" fill="#F7F9FC"/>
+<rect width="860" height="516" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">2. Mendel’sche Regel</text>
 
 <g transform="translate(224,94)" fill="#C46060" stroke="#0A2D56" stroke-width="2"><use href="#mendel2-bluete"/></g>

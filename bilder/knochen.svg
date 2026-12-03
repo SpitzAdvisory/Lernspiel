@@ -3,7 +3,7 @@
 <style>
  #bild-knochen .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-knochen .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-knochen .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-knochen .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-knochen .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
 <rect width="620" height="440" fill="#F7F9FC"/>
 <text class="k" x="24" y="34">Oberschenkelknochen im Längsschnitt</text>
