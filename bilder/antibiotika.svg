@@ -1,9 +1,9 @@
-<svg id="bild-antibiotika" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-labelledby="antibiotika-t">
+<svg id="bild-antibiotika" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 485" role="img" aria-labelledby="antibiotika-t">
 <title id="antibiotika-t">Antibiotika gegen Bakterien und die Entstehung von Resistenzen</title>
 <style>
- #bild-antibiotika .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-antibiotika .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-antibiotika .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-antibiotika .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-antibiotika .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-antibiotika .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-antibiotika .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#antibiotika-sp)}
 </style>
 <defs>
@@ -32,10 +32,10 @@
  <g transform="translate(36,-58) rotate(45)"><use href="#antibiotika-bak"/></g>
  <g transform="translate(70,-2) rotate(-10)"><use href="#antibiotika-bak"/></g>
 </g>
-<text class="m" x="160" y="286">Hemmhof um das Antibiotikum</text>
-<text class="s" x="160" y="304">Im hellen Ring wachsen keine Bakterien.</text>
-<text class="s" x="160" y="320">Je grösser der Ring, desto besser wirkt</text>
-<text class="s" x="160" y="336">das Mittel gegen diesen Stamm.</text>
+<text class="m" x="160" y="286"><tspan x="160">Hemmhof um</tspan><tspan x="160" dy="1.35em">das Antibiotikum</tspan></text>
+<text class="s" x="160" y="335.9"><tspan x="160">Im hellen Ring wachsen</tspan><tspan x="160" dy="1.35em">keine Bakterien.</tspan></text>
+<text class="s" x="160" y="447.5"><tspan x="160">Je grösser der Ring,</tspan><tspan x="160" dy="1.35em">desto besser wirkt</tspan></text>
+<text class="s" x="160" y="379.6">das Mittel gegen diesen Stamm.</text>
 
 <path d="M350 70v300" stroke="#C8D3DE" stroke-width="2" fill="none"/>
 <text class="k" x="396" y="32">So entsteht eine Resistenz</text>
@@ -49,8 +49,8 @@
  <g transform="translate(22,12)"><use href="#antibiotika-res"/></g>
 </g>
 <text class="m" x="470" y="208">1 Vorher</text>
-<text class="s" x="470" y="226">Ein Bakterium ist durch</text>
-<text class="s" x="470" y="242">Zufall unempfindlich.</text>
+<text class="s" x="470" y="265.5">Ein Bakterium ist durch</text>
+<text class="s" x="470" y="289">Zufall unempfindlich.</text>
 
 <!-- 2 -->
 <g transform="translate(630,140)">
@@ -60,8 +60,8 @@
  <path d="M4 -34l18 18 M22 -34L4 -16" stroke="#3F4A5C" stroke-width="3"/>
 </g>
 <text class="m" x="630" y="208">2 Behandlung</text>
-<text class="s" x="630" y="226">Das Antibiotikum tötet die</text>
-<text class="s" x="630" y="242">empfindlichen Bakterien.</text>
+<text class="s" x="630" y="312.6">Das Antibiotikum tötet die</text>
+<text class="s" x="630" y="336.1">empfindlichen Bakterien.</text>
 
 <!-- 3 -->
 <g transform="translate(790,140)">
@@ -72,8 +72,8 @@
  <g transform="translate(22,14)"><use href="#antibiotika-res"/></g>
 </g>
 <text class="m" x="790" y="208">3 Nachher</text>
-<text class="s" x="790" y="226">Nur das unempfindliche</text>
-<text class="s" x="790" y="242">vermehrt sich weiter.</text>
+<text class="s" x="790" y="232.3"><tspan x="790">Nur das</tspan><tspan x="790" dy="1.35em">unempfindliche</tspan></text>
+<text class="s" x="790" y="278.1"><tspan x="790">vermehrt</tspan><tspan x="790" dy="1.35em">sich weiter.</tspan></text>
 
 <path class="pf" d="M524 140h58"/>
 <path class="pf" d="M684 140h58"/>

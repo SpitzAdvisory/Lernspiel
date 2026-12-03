@@ -1,15 +1,15 @@
 <svg id="bild-ph-skala" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 480" role="img" aria-labelledby="ph-skala-t">
 <title id="ph-skala-t">Der pH-Wert und der Universalindikator</title>
 <style>
- #bild-ph-skala .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ph-skala .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ph-skala .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ph-skala .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ph-skala .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-ph-skala .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-ph-skala .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-ph-skala .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-ph-skala .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ph-skala .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ph-skala .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ph-skala .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ph-skala .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ph-skala .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-ph-skala .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-ph-skala .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-ph-skala .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-ph-skala .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="ph-skala-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -42,13 +42,13 @@
 <text class="lm" x="478.6" y="96">neutral</text>
 <path d="M164.3 226v22" stroke="#C46060" stroke-width="2.2"/>
 <text class="dm" x="164.3" y="266">Zitronensaft</text>
-<text class="dm" x="164.3" y="284">Essig</text>
+<text class="dm" x="164.3" y="289.4">Essig</text>
 <path d="M478.6 226v22" stroke="#0A2D56" stroke-width="2.2"/>
 <text class="dm" x="478.6" y="266">reines</text>
-<text class="dm" x="478.6" y="284">Wasser</text>
+<text class="dm" x="478.6" y="289.4">Wasser</text>
 <path d="M667.1 226v22" stroke="#3D6A9A" stroke-width="2.2"/>
 <text class="dm" x="667.1" y="266">Natron</text>
-<text class="dm" x="667.1" y="284">Kernseife</text>
+<text class="dm" x="667.1" y="289.4">Kernseife</text>
 <path d="M855.7 226v22" stroke="#3D6A9A" stroke-width="2.2"/>
 <text class="dm" x="855.7" y="266">Waschmittel</text>
 <text class="dm" x="510" y="390">Universalindikator ist ein Gemisch von Indikatoren. Seine Farbe zeigt an, wie sauer oder basisch eine Lösung ist.</text>

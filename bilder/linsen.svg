@@ -1,10 +1,10 @@
 <svg id="bild-linsen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="linsen-t">
 <title id="linsen-t">Sammellinse und Zerstreuungslinse im Strahlengang</title>
 <style>
- #bild-linsen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-linsen .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-linsen .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-linsen .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-linsen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-linsen .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-linsen .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-linsen .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-linsen .str{stroke:#D99A3C;stroke-width:3;fill:none}
  #bild-linsen .ach{stroke:#C8D3DE;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
  #bild-linsen .glas{fill:#CDE8F0;stroke:#0A2D56;stroke-width:2.5}
@@ -30,9 +30,9 @@
  <text class="b" x="330" y="196" style="fill:#C46060">Brennpunkt</text>
 </g>
 <text class="m" x="226" y="262">Sammellinse</text>
-<text class="s" x="226" y="280">In der Mitte dicker als am Rand.</text>
-<text class="s" x="226" y="298">Das Licht wird zur Achse hin gebrochen.</text>
-<text class="s" x="226" y="316">Sie bündelt das Licht im Brennpunkt.</text>
+<text class="s" x="226" y="286.3">In der Mitte dicker als am Rand.</text>
+<text class="s" x="226" y="309.8">Das Licht wird zur Achse hin gebrochen.</text>
+<text class="s" x="226" y="333.3">Sie bündelt das Licht im Brennpunkt.</text>
 
 <path d="M460 80v250" stroke="#C8D3DE" stroke-width="2" fill="none"/>
 
@@ -53,9 +53,9 @@
  <text class="b" x="104" y="104" style="fill:#C46060">gedachter Brennpunkt</text>
 </g>
 <text class="m" x="660" y="262">Zerstreuungslinse</text>
-<text class="s" x="660" y="280">In der Mitte dünner als am Rand.</text>
-<text class="s" x="660" y="298">Sie zerstreut das Licht. Die Strahlen</text>
-<text class="s" x="660" y="316">scheinen aus einem Punkt davor zu kommen.</text>
+<text class="s" x="660" y="286.3">In der Mitte dünner als am Rand.</text>
+<text class="s" x="660" y="309.8">Sie zerstreut das Licht. Die Strahlen</text>
+<text class="s" x="660" y="333.3">scheinen aus einem Punkt davor zu kommen.</text>
 
 <rect x="60" y="346" width="760" height="56" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
 <text class="s" x="440" y="370">Gelb: der Weg des Lichts. Gestrichelt: die gedachte Verlängerung der Strahlen.</text>

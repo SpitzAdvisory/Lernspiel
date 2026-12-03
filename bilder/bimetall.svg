@@ -1,12 +1,12 @@
 <svg id="bild-bimetall" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="bimetall-t">
 <title id="bimetall-t">Das Bimetall: messen, steuern und regeln mit zwei Metallschichten</title>
 <style>
- #bild-bimetall .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-bimetall .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-bimetall .zu{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-bimetall .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-bimetall .lb{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-bimetall .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bimetall .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .zu{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bimetall .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bimetall .lb{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bimetall .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-bimetall .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
  #bild-bimetall .ein{fill:#3A8F6C}
  #bild-bimetall .aus{fill:#C46060}
@@ -27,7 +27,7 @@
 <path d="M76 309c80 0 143 27 177 81l-9 6c-32-50-92-76-168-76z" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.6"/>
 <rect x="60" y="288" width="18" height="42" rx="3" fill="#C8D3DE" stroke="#0A2D56" stroke-width="1.6"/>
 <text class="dm" x="214" y="416">Kupfer dehnt sich stärker aus als Eisen.</text>
-<text class="dm" x="214" y="434">Die längere Schicht liegt aussen, der Streifen krümmt sich.</text>
+<text class="dm" x="214" y="438.9"><tspan x="214">Die längere Schicht liegt aussen,</tspan><tspan x="214" dy="1.35em">der Streifen krümmt sich.</tspan></text>
 
 <line x1="396" y1="60" x2="396" y2="470" stroke="#C8D3DE" stroke-width="1.6"/>
 
@@ -56,7 +56,7 @@
 <path class="z" d="M900 160h70"/>
 <circle class="z" cx="860" cy="256" r="18"/>
 <path class="z" d="M848 244l24 24 M872 244l-24 24"/>
-<text class="zu" x="860" y="310" style="fill:#C46060">Kein Strom, die Lampe bleibt dunkel</text>
+<text class="zu" x="860" y="334.7" style="fill:#C46060">Kein Strom, die Lampe bleibt dunkel</text>
 
 <text class="st" x="716" y="368">Messen: das Bimetall-Thermometer</text>
 <circle cx="716" cy="438" r="58" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.5"/>

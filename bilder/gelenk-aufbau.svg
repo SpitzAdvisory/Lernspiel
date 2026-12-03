@@ -1,15 +1,15 @@
 <svg id="bild-gelenk-aufbau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" role="img" aria-labelledby="gelenk-aufbau-t">
 <title id="gelenk-aufbau-t">Aufbau eines Gelenks</title>
 <style>
- #bild-gelenk-aufbau .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-gelenk-aufbau .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-gelenk-aufbau .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-gelenk-aufbau .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-gelenk-aufbau .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-gelenk-aufbau .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-gelenk-aufbau .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-gelenk-aufbau .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-gelenk-aufbau .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-gelenk-aufbau .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gelenk-aufbau .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-gelenk-aufbau .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gelenk-aufbau .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-gelenk-aufbau .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-gelenk-aufbau .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-gelenk-aufbau .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-gelenk-aufbau .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-gelenk-aufbau .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="gelenk-aufbau-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -33,17 +33,17 @@
 <text class="lb" x="572" y="114">Knochen</text>
 <path d="M420 272L620 208" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="632" y="212">Gelenkknorpel</text>
-<text class="de" x="632" y="230">glatt, federt Stösse ab</text>
+<text class="de" x="632" y="235.4">glatt, federt Stösse ab</text>
 <path d="M400 306L620 300" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="632" y="304">Gelenkspalt</text>
-<text class="de" x="632" y="322">mit Gelenkflüssigkeit</text>
+<text class="de" x="632" y="327.4">mit Gelenkflüssigkeit</text>
 <path d="M498 330L620 392" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="632" y="396">Gelenkkapsel</text>
-<text class="de" x="632" y="414">hält das Gelenk zusammen</text>
+<text class="de" x="632" y="419.4">hält das Gelenk zusammen</text>
 <path d="M290 330L250 392" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="le" x="238" y="396">Band</text>
-<text class="dd" x="238" y="414">führt die Bewegung</text>
+<text class="dd" x="238" y="419.4">führt die Bewegung</text>
 <path d="M360 470L250 480" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="le" x="238" y="484">Knochen</text>
-<text class="dm" x="470" y="562">Der Knorpel lässt die Knochen gleiten, die Flüssigkeit schmiert, die Kapsel und die Bänder halten das Gelenk zusammen.</text>
+<text class="dm" x="470" y="562"><tspan x="470">Der Knorpel lässt die Knochen gleiten, die Flüssigkeit schmiert, die Kapsel und die Bänder halten das Gelenk</tspan><tspan x="470" dy="1.35em">zusammen.</tspan></text>
 </svg>

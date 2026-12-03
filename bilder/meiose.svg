@@ -1,12 +1,12 @@
-<svg id="bild-meiose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" role="img" aria-labelledby="meiose-t">
+<svg id="bild-meiose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 483" role="img" aria-labelledby="meiose-t">
 <title id="meiose-t">Meiose: aus einer Zelle werden vier Keimzellen mit halbem Chromosomensatz</title>
 <style>
- #bild-meiose .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-meiose .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-meiose .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-meiose .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-meiose .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-meiose .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-meiose .z{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5}
  #bild-meiose .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#meiose-sp)}
- #bild-meiose .leg{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-meiose .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
 </style>
 <defs>
  <marker id="meiose-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
@@ -31,9 +31,9 @@
  <g stroke="#E09A9A" transform="translate(12,22) scale(0.8)"><use href="#meiose-dc"/></g>
 </g>
 <text class="m" x="100" y="238">1 Vor der Teilung</text>
-<text class="s" x="100" y="256">Die DNA verdoppelt sich.</text>
-<text class="s" x="100" y="272">Vier Chromosomen,</text>
-<text class="s" x="100" y="288">je zwei Chromatiden.</text>
+<text class="s" x="100" y="279.5"><tspan x="100">Die DNA</tspan><tspan x="100" dy="1.35em">verdoppelt sich.</tspan></text>
+<text class="s" x="100" y="325.3">Vier Chromosomen,</text>
+<text class="s" x="100" y="396.6">je zwei Chromatiden.</text>
 
 <!-- 2 Paarung -->
 <g transform="translate(290,150)">
@@ -46,9 +46,9 @@
  <ellipse cx="13" cy="20" rx="22" ry="23" fill="none" stroke="#3A8F6C" stroke-width="2" stroke-dasharray="5 4"/>
 </g>
 <text class="m" x="290" y="238">2 Paarung</text>
-<text class="s" x="290" y="256">Die gleichartigen Chromosomen</text>
-<text class="s" x="290" y="272">finden sich paarweise</text>
-<text class="s" x="290" y="288">zusammen.</text>
+<text class="s" x="290" y="348.8">Die gleichartigen Chromosomen</text>
+<text class="s" x="290" y="285.8">finden sich paarweise</text>
+<text class="s" x="290" y="309.3">zusammen.</text>
 
 <!-- 3 erste Reifeteilung -->
 <g transform="translate(500,150)">
@@ -60,9 +60,9 @@
  <g stroke="#E09A9A" transform="translate(52,16) scale(0.85)"><use href="#meiose-dc"/></g>
 </g>
 <text class="m" x="500" y="238">3 Erste Reifeteilung</text>
-<text class="s" x="500" y="256">Jede Zelle bekommt aus jedem</text>
-<text class="s" x="500" y="272">Paar ein Chromosom.</text>
-<text class="s" x="500" y="288">Der Satz ist halbiert.</text>
+<text class="s" x="500" y="262.3"><tspan x="500">Jede Zelle bekommt</tspan><tspan x="500" dy="1.35em">aus jedem</tspan></text>
+<text class="s" x="500" y="308.1">Paar ein Chromosom.</text>
+<text class="s" x="500" y="331.6">Der Satz ist halbiert.</text>
 
 <!-- 4 zweite Reifeteilung -->
 <g transform="translate(740,150)">
@@ -80,9 +80,9 @@
  <g stroke="#E09A9A" transform="translate(62,40) scale(0.85)"><use href="#meiose-ec"/></g>
 </g>
 <text class="m" x="740" y="238">4 Zweite Reifeteilung</text>
-<text class="s" x="740" y="256">Die Chromatiden werden</text>
-<text class="s" x="740" y="272">getrennt. Vier Keimzellen</text>
-<text class="s" x="740" y="288">entstehen.</text>
+<text class="s" x="740" y="262.3"><tspan x="740">Die Chromatiden</tspan><tspan x="740" dy="1.35em">werden</tspan></text>
+<text class="s" x="740" y="308.1">getrennt. Vier Keimzellen</text>
+<text class="s" x="740" y="331.6">entstehen.</text>
 
 <path class="pf" d="M166 150h52"/>
 <path class="pf" d="M356 150h50"/>
@@ -90,11 +90,11 @@
 
 <rect x="24" y="320" width="18" height="10" fill="#1F4E79"/>
 <rect x="46" y="320" width="18" height="10" fill="#6FA3D2"/>
-<text class="leg" x="72" y="330">ein Chromosomen-Paar, eines vom Vater und eines von der Mutter</text>
+<text class="leg" x="72" y="373.1">ein Chromosomen-Paar, eines vom Vater und eines von der Mutter</text>
 <rect x="24" y="344" width="18" height="10" fill="#A33F3F"/>
 <rect x="46" y="344" width="18" height="10" fill="#E09A9A"/>
-<text class="leg" x="72" y="354">das zweite Paar</text>
+<text class="leg" x="72" y="420.9">das zweite Paar</text>
 
-<text class="s" x="440" y="404" style="text-anchor:middle">Eine Körperzelle des Menschen hat 46 Chromosomen, eine Keimzelle nur 23.</text>
-<text class="s" x="440" y="422" style="text-anchor:middle">Bei der Befruchtung kommen zwei Keimzellen zusammen und der Satz ist wieder vollständig.</text>
+<text class="s" x="440" y="467.9" style="text-anchor:middle">Eine Körperzelle des Menschen hat 46 Chromosomen, eine Keimzelle nur 23.</text>
+<text class="s" x="440" y="444.4" style="text-anchor:middle">Bei der Befruchtung kommen zwei Keimzellen zusammen und der Satz ist wieder vollständig.</text>
 </svg>

@@ -1,15 +1,15 @@
-<svg id="bild-oekosystem-see" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 580" role="img" aria-labelledby="oekosystem-see-t">
+<svg id="bild-oekosystem-see" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 605" role="img" aria-labelledby="oekosystem-see-t">
 <title id="oekosystem-see-t">Der See und seine Zonen</title>
 <style>
- #bild-oekosystem-see .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-oekosystem-see .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-oekosystem-see .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-oekosystem-see .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-oekosystem-see .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-oekosystem-see .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-oekosystem-see .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-oekosystem-see .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-oekosystem-see .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-oekosystem-see .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-oekosystem-see .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-oekosystem-see .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-oekosystem-see .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-oekosystem-see .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-oekosystem-see .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-oekosystem-see .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-oekosystem-see .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-oekosystem-see .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="oekosystem-see-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -35,7 +35,7 @@
 <path d="M120 86H300" stroke="#0A2D56" stroke-width="2"/><path d="M120 79v14M300 79v14" stroke="#0A2D56" stroke-width="2"/>
 <text class="lm" x="210" y="72">Uferzone</text>
 <text class="dm" x="210" y="112">Pflanzen wurzeln</text>
-<text class="dm" x="210" y="130">im Grund.</text>
+<text class="dm" x="210" y="135.4">im Grund.</text>
 <text class="lm" x="430" y="514">Bodenzone: Bakterien und Würmer zersetzen abgestorbene Reste.</text>
-<text class="dm" x="510" y="568">Jede Zone bietet andere Bedingungen. Licht, Temperatur und Sauerstoff entscheiden, welche Lebewesen dort vorkommen.</text>
+<text class="dm" x="510" y="568"><tspan x="510">Jede Zone bietet andere Bedingungen. Licht, Temperatur und</tspan><tspan x="510" dy="1.35em">Sauerstoff entscheiden, welche Lebewesen dort vorkommen.</tspan></text>
 </svg>

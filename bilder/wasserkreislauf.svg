@@ -1,13 +1,13 @@
 <svg id="bild-wasserkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="wasserkreislauf-t">
 <title id="wasserkreislauf-t">Der Wasserkreislauf der Erde</title>
 <style>
- #bild-wasserkreislauf .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-wasserkreislauf .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-wasserkreislauf .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-wasserkreislauf .lr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-wasserkreislauf .de{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-wasserkreislauf .dm{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-wasserkreislauf .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wasserkreislauf .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wasserkreislauf .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wasserkreislauf .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wasserkreislauf .lr{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-wasserkreislauf .de{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-wasserkreislauf .dm{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-wasserkreislauf .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="wasserkreislauf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
@@ -30,21 +30,21 @@
  <path d="M81 89l-9-9"/><path d="M127 135l9 9"/><path d="M127 89l9-9"/><path d="M81 135l-9 9"/>
 </g>
 <text class="lb" x="64" y="186">Die Sonne</text>
-<text class="de" x="64" y="202">liefert die Energie</text>
+<text class="de" x="64" y="208.9">liefert die Energie</text>
 
 <g stroke="#3D6A9A" stroke-width="2.4" fill="none">
  <path d="M760 390c-14-30 14-46 0-76c-14-30 14-46 0-76" marker-end="url(#wasserkreislauf-b)"/>
  <path d="M880 390c-14-30 14-46 0-76c-14-30 14-46 0-76" marker-end="url(#wasserkreislauf-b)"/>
 </g>
 <text class="lb" x="900" y="286">Verdunsten</text>
-<text class="de" x="900" y="302">flüssig wird gasförmig</text>
+<text class="de" x="900" y="308.9"><tspan x="900">flüssig wird</tspan><tspan x="900" dy="1.35em">gasförmig</tspan></text>
 
 <g fill="#FFFFFF" stroke="#6E7F8C" stroke-width="2">
  <path d="M742 178c0-22 18-38 40-38c12-24 48-26 62-4c22-4 40 12 40 30c0 18-14 30-32 30H770c-16 0-28-10-28-18z"/>
  <path d="M322 164c0-22 18-38 40-38c12-24 48-26 62-4c22-4 40 12 40 30c0 18-14 30-32 30H350c-16 0-28-10-28-18z"/>
 </g>
 <text class="lm" x="806" y="108">Kondensieren</text>
-<text class="dm" x="806" y="124">Wolken entstehen</text>
+<text class="dm" x="806" y="130.9">Wolken entstehen</text>
 <path d="M700 182H520" stroke="#6E7F8C" stroke-width="2.4" fill="none" marker-end="url(#wasserkreislauf-g)"/>
 <text class="lm" x="610" y="172">Wind</text>
 
@@ -52,12 +52,12 @@
  <path d="M350 200l-12 34"/><path d="M386 200l-12 34"/><path d="M422 200l-12 34"/><path d="M458 200l-12 34"/>
 </g>
 <text class="lb" x="330" y="258">Niederschlag</text>
-<text class="de" x="330" y="274">Regen, Schnee, Hagel</text>
+<text class="de" x="330" y="280.9">Regen, Schnee, Hagel</text>
 
 <path d="M316 254C342 300 368 332 404 366C422 388 452 400 500 404H612" stroke="#3D6A9A" stroke-width="4" fill="none" marker-end="url(#wasserkreislauf-b)"/>
 <path d="M486 344L436 372" stroke="#3F4A5C" stroke-width="1.2" fill="none"/>
 <text class="lb" x="492" y="340">Bäche und Flüsse</text>
-<text class="de" x="492" y="356">sammeln den Niederschlag</text>
+<text class="de" x="492" y="362.9">sammeln den Niederschlag</text>
 
 <g stroke="#3D6A9A" stroke-width="2.2" fill="none" stroke-dasharray="6 4">
  <path d="M104 424v38" marker-end="url(#wasserkreislauf-b)"/>
@@ -69,8 +69,8 @@
 <text class="de" x="330" y="514">fliesst unterirdisch zurück ins Meer</text>
 
 <text class="lr" x="996" y="440">Meer</text>
-<text class="de" x="996" y="456" style="text-anchor:end">Salzwasser, rund 35 g Salze je Liter</text>
+<text class="de" x="996" y="462.9" style="text-anchor:end">Salzwasser, rund 35 g Salze je Liter</text>
 
-<text class="mer" x="520" y="562">Das Wasser bewegt sich im Kreis: verdunsten über dem Meer, kondensieren zu Wolken, niederschlagen über Land und Meer,</text>
-<text class="mer" x="520" y="586">zurückfliessen über Bäche, Flüsse und das Grundwasser. Angetrieben wird dieser Kreis allein von der Sonne.</text>
+<text class="mer" x="520" y="562"><tspan x="520">Das Wasser bewegt sich im Kreis: verdunsten über dem Meer, kondensieren zu Wolken, niederschlagen über</tspan><tspan x="520" dy="1.35em">Land und Meer,</tspan></text>
+<text class="mer" x="520" y="611">zurückfliessen über Bäche, Flüsse und das Grundwasser. Angetrieben wird dieser Kreis allein von der Sonne.</text>
 </svg>

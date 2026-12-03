@@ -1,9 +1,9 @@
-<svg id="bild-ghs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 612" role="img" aria-labelledby="ghs-t">
+<svg id="bild-ghs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 629" role="img" aria-labelledby="ghs-t">
 <title id="ghs-t">Die neun GHS-Gefahrensymbole mit ihren Bedeutungen</title>
 <style>
- #bild-ghs .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ghs .c{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ghs .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}</style>
+ #bild-ghs .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ghs .c{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ghs .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}</style>
 <rect width="640" height="612" fill="#F7F9FC"/>
 <text class="c" x="24" y="32">Gefahrensymbole nach GHS</text>
 <defs><g id="ghs-raute"><rect x="-38" y="-38" width="76" height="76" transform="rotate(45)" fill="#FFFFFF" stroke="#C46060" stroke-width="7"/></g></defs>
@@ -23,8 +23,8 @@
 <text class="b" x="400" y="384">Achtung</text>
 <g transform="translate(550,308)"><use href="#ghs-raute"/><circle cx="0" cy="-19" r="8" fill="#0A2D56"/><path fill="#0A2D56" d="M-17 -6c0-4 7-7 17-7s17 3 17 7v24c0 3-2 5-5 5h-24c-3 0-5-2-5-5z"/><path fill="#FFFFFF" d="M0 -2 L3.4 6 L12 6 L5.4 11 L8 20 L0 14.6 L-8 20 L-5.4 11 L-12 6 L-3.4 6z"/></g>
 <text class="b" x="550" y="384">gesundheits-</text>
-<text class="b" x="550" y="400">schädigend</text>
+<text class="b" x="550" y="408.3">schädigend</text>
 <g transform="translate(325,470)"><use href="#ghs-raute"/><path d="M-26 10c7-6 12-6 19 0 7 6 12 6 19 0" stroke="#0A2D56" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-26 20c7-6 12-6 19 0 7 6 12 6 19 0" stroke="#0A2D56" stroke-width="4.5" fill="none" stroke-linecap="round"/><path fill="#0A2D56" d="M22 -8c-6-7-16-9-23-4-5 4-5 11 0 15 7 5 17 3 23-4l5 7v-21z"/><circle cx="4" cy="-4" r="2" fill="#FFFFFF"/><path d="M-17 2v-16" stroke="#0A2D56" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-17 -12l-7-7 M-17 -8l7-8 M-17 -16l-5-7 M-17 -18l6-6" stroke="#0A2D56" stroke-width="3" stroke-linecap="round" fill="none"/></g>
 <text class="b" x="325" y="546">umweltgefährdend</text>
-<text class="s" x="320" y="592">Die Zeichen stehen auf jeder Flasche im Labor. Sie gelten weltweit und sind überall gleich.</text>
+<text class="s" x="320" y="592"><tspan x="320">Die Zeichen stehen auf jeder Flasche im Labor. Sie gelten weltweit und</tspan><tspan x="320" dy="1.35em">sind überall gleich.</tspan></text>
 </svg>

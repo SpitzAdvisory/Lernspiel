@@ -1,9 +1,9 @@
-<svg id="bild-co2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" role="img" aria-labelledby="co2-t">
+<svg id="bild-co2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" role="img" aria-labelledby="co2-t">
 <title id="co2-t">Kreislauf von Sauerstoff und Kohlenstoffdioxid in der Natur</title>
 <style>
- #bild-co2 .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-co2 .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-co2 .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-co2 .k{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-co2 .m{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-co2 .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-co2 .o2{stroke:#3A8F6C;stroke-width:4;fill:none;marker-end:url(#co2-gruen)}
  #bild-co2 .co{stroke:#3F4A5C;stroke-width:4;fill:none;marker-end:url(#co2-grau)}
 </style>
@@ -24,20 +24,19 @@
  <path d="M-40 60h80" stroke="#8A6A4A" stroke-width="6" fill="none"/>
 </g>
 <text class="m" x="150" y="344">Pflanze</text>
-<text class="s" x="150" y="364">Fotosynthese im Licht</text>
-<text class="s" x="150" y="382">nimmt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
-<text class="s" x="150" y="400">gibt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
+<text class="s" x="150" y="369.2">Fotosynthese im Licht</text>
+<text class="s" x="150" y="393.7">nimmt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
+<text class="s" x="150" y="421">gibt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
 
 <!-- Tier und Mensch -->
 <g transform="translate(600,250)">
  <circle cx="0" cy="-40" r="20" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
- <path d="M0 -20v50 M-24 0h48 M0 30l-18 32 M0 30l18 32" stroke="#0A2D56" stroke-width="5"
-       fill="none" stroke-linecap="round"/>
+ <path d="M0 -20v50 M-24 0h48 M0 30l-18 32 M0 30l18 32" stroke="#0A2D56" stroke-width="5" fill="none" stroke-linecap="round"/>
 </g>
 <text class="m" x="600" y="344">Mensch und Tier</text>
-<text class="s" x="600" y="364">Atmung</text>
-<text class="s" x="600" y="382">nimmt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
-<text class="s" x="600" y="400">gibt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
+<text class="s" x="600" y="369.2">Atmung</text>
+<text class="s" x="600" y="393.7">nimmt O<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> auf,</tspan></text>
+<text class="s" x="600" y="421">gibt CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> ab</tspan></text>
 
 <!-- Pfeile -->
 <path class="o2" d="M214 174C320 124 440 124 540 174"/>
@@ -50,10 +49,10 @@
 <g transform="translate(376,214)">
  <rect x="-54" y="-26" width="108" height="52" rx="8" fill="#F2DCDC" stroke="#C46060" stroke-width="2"/>
  <text class="m" x="0" y="-4" style="fill:#C46060">Verbrennung</text>
- <text class="s" x="0" y="14" style="fill:#C46060">Öl, Gas, Kohle</text>
+ <text class="s" x="0" y="21.2" style="fill:#C46060">Öl, Gas, Kohle</text>
 </g>
-<path class="co" d="M376 240v22" />
+<path class="co" d="M376 240v22"/>
 
-<text class="s" x="380" y="432">Das Verbrennen fossiler Energieträger gibt zusätzliches CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> in die Luft. Der Kreislauf gerät aus dem Gleichgewicht.</tspan></text>
+<text class="s" x="380" y="448.2">Das Verbrennen fossiler Energieträger gibt zusätzliches CO<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4"> in die Luft. Der Kreislauf gerät aus dem Gleichgewicht.</tspan></text>
 <g transform="translate(376,186)"><circle r="17" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6" d="M0 12c-7-3-9-9-5-14 0 3 2 5 3 5-2-6 1-11 5-14-1 5 2 7 4 10 2 4 1 9-3 12-1 1-3 1-4 1z"/></g>
 </svg>

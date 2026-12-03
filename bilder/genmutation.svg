@@ -1,67 +1,35 @@
-<svg id="bild-genmutation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="genmutation-t">
-<title id="genmutation-t">Genmutation: eine veraenderte Base veraendert das Merkmal</title>
+<svg id="bild-genmutation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="genmutation-t">
+<title id="genmutation-t">Genmutation: eine Base wird vertauscht</title>
 <style>
- #bild-genmutation .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-genmutation .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-genmutation .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-genmutation .base{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-genmutation .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#genmutation-sp)}
+ #bild-genmutation .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-genmutation .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-genmutation .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-genmutation .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-genmutation .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-genmutation .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-genmutation .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-genmutation .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-genmutation .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
-<defs><marker id="genmutation-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
- <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker></defs>
-<rect width="760" height="400" fill="#F7F9FC"/>
+<defs>
+ <marker id="genmutation-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="genmutation-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="genmutation-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="genmutation-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1120" height="620" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Genmutation: eine Base wird vertauscht</text>
-
-<!-- vorher -->
-<text class="m" x="24" y="88">Gesundes Gen</text>
-<g transform="translate(24,100)">
- <rect x="0" y="0" width="38" height="30" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
- <rect x="38" y="0" width="38" height="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="76" y="0" width="38" height="30" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
- <rect x="114" y="0" width="38" height="30" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="152" y="0" width="38" height="30" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
- <rect x="190" y="0" width="38" height="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="228" y="0" width="38" height="30" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
- <text class="base" x="19" y="20">A</text><text class="base" x="57" y="20">G</text>
- <text class="base" x="95" y="20">T</text><text class="base" x="133" y="20">C</text>
- <text class="base" x="171" y="20">A</text><text class="base" x="209" y="20">G</text>
- <text class="base" x="247" y="20">T</text>
-</g>
-<text class="s" x="24" y="156">Die Zelle liest diese Abfolge und baut danach</text>
-<text class="s" x="24" y="174">das Eiweiss, das den Farbstoff herstellt.</text>
-
-<path class="pf" d="M150 196v30"/>
-<text class="s" x="166" y="216">eine Base wird ausgetauscht</text>
-
-<!-- nachher -->
-<text class="m" x="24" y="256">Verändertes Gen</text>
-<g transform="translate(24,282)">
- <rect x="0" y="0" width="38" height="30" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
- <rect x="38" y="0" width="38" height="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="76" y="0" width="38" height="30" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="114" y="0" width="38" height="30" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="152" y="0" width="38" height="30" fill="#3D6A9A" stroke="#0A2D56" stroke-width="2"/>
- <rect x="190" y="0" width="38" height="30" fill="#3A8F6C" stroke="#0A2D56" stroke-width="2"/>
- <rect x="228" y="0" width="38" height="30" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
- <text class="base" x="19" y="20">A</text><text class="base" x="57" y="20">G</text>
- <text class="base" x="95" y="20">C</text><text class="base" x="133" y="20">C</text>
- <text class="base" x="171" y="20">A</text><text class="base" x="209" y="20">G</text>
- <text class="base" x="247" y="20">T</text>
- <circle cx="95" cy="15" r="22" fill="none" stroke="#C46060" stroke-width="2.5" stroke-dasharray="5 4"/>
-</g>
-<text class="s" x="24" y="340">Die Zelle liest eine andere Abfolge. Das Eiweiss</text>
-<text class="s" x="24" y="358">entsteht nicht und der Farbstoff fehlt.</text>
-
-<path d="M360 70v310" stroke="#C8D3DE" stroke-width="2" fill="none"/>
-
-<text class="m" x="392" y="88">Beispiel Albinismus</text>
-<text class="s" x="392" y="114">Beim Albinismus fehlt dem Körper der Farbstoff</text>
-<text class="s" x="392" y="132">Melanin. Haut, Haare und Augen bleiben hell.</text>
-<text class="s" x="392" y="166">Ursache ist eine einzige veränderte Base in dem</text>
-<text class="s" x="392" y="184">Gen, das den Bauplan für das nötige Eiweiss trägt.</text>
-<text class="m" x="392" y="226">Mutationen sind nicht immer schädlich</text>
-<text class="s" x="392" y="252">Manche ändern nichts am Merkmal. Andere bringen</text>
-<text class="s" x="392" y="270">einen Vorteil und bleiben in der Art erhalten.</text>
-<text class="s" x="392" y="288">Mutationen sind der Stoff, aus dem die Evolution</text>
-<text class="s" x="392" y="306">neue Formen bildet.</text>
+<text class="lb" x="60" y="112">Gesundes Gen</text>
+<rect x="60" y="132" width="58" height="52" rx="6" fill="#3D6A9A" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="89" y="166" style="fill:#FFFFFF">A</text><rect x="122" y="132" width="58" height="52" rx="6" fill="#3A8F6C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="151" y="166" style="fill:#FFFFFF">G</text><rect x="184" y="132" width="58" height="52" rx="6" fill="#C46060" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="213" y="166" style="fill:#FFFFFF">T</text><rect x="246" y="132" width="58" height="52" rx="6" fill="#D99A3C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="275" y="166" style="fill:#FFFFFF">C</text><rect x="308" y="132" width="58" height="52" rx="6" fill="#3D6A9A" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="337" y="166" style="fill:#FFFFFF">A</text><rect x="370" y="132" width="58" height="52" rx="6" fill="#3A8F6C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="399" y="166" style="fill:#FFFFFF">G</text><rect x="432" y="132" width="58" height="52" rx="6" fill="#C46060" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="461" y="166" style="fill:#FFFFFF">T</text>
+<text class="de" x="60" y="218">Die Zelle liest diese Abfolge und baut danach</text><text class="de" x="60" y="242">das Eiweiss, das den Farbstoff herstellt.</text>
+<path d="M100 266v44" stroke="#D99A3C" stroke-width="4" marker-end="url(#genmutation-pb)"/><text class="lb" x="128" y="296">eine Base wird ausgetauscht</text>
+<text class="lb" x="60" y="358">Verändertes Gen</text>
+<rect x="60" y="378" width="58" height="52" rx="6" fill="#3D6A9A" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="89" y="412" style="fill:#FFFFFF">A</text><rect x="122" y="378" width="58" height="52" rx="6" fill="#3A8F6C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="151" y="412" style="fill:#FFFFFF">G</text><rect x="184" y="378" width="58" height="52" rx="6" fill="#D99A3C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="213" y="412" style="fill:#FFFFFF">C</text><rect x="246" y="378" width="58" height="52" rx="6" fill="#D99A3C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="275" y="412" style="fill:#FFFFFF">C</text><rect x="308" y="378" width="58" height="52" rx="6" fill="#3D6A9A" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="337" y="412" style="fill:#FFFFFF">A</text><rect x="370" y="378" width="58" height="52" rx="6" fill="#3A8F6C" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="399" y="412" style="fill:#FFFFFF">G</text><rect x="432" y="378" width="58" height="52" rx="6" fill="#C46060" opacity="0.75" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="461" y="412" style="fill:#FFFFFF">T</text><rect x="178" y="372" width="70" height="64" rx="10" fill="none" stroke="#C46060" stroke-width="3.4" stroke-dasharray="7 5"/>
+<text class="de" x="60" y="464">Die Zelle liest eine andere Abfolge.</text><text class="de" x="60" y="488">Das Eiweiss entsteht nicht und der Farbstoff fehlt.</text>
+<path d="M560 90V540" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="lb" x="610" y="112">Beispiel Albinismus</text>
+<text class="de" x="610" y="142">Beim Albinismus fehlt dem Körper der Farbstoff</text><text class="de" x="610" y="166">Melanin. Haut, Haare und Augen bleiben hell.</text><text class="de" x="610" y="190">Ursache ist eine einzige veränderte Base in dem</text><text class="de" x="610" y="214">Gen, das den Bauplan für das nötige Eiweiss trägt.</text>
+<text class="lb" x="610" y="282">Mutationen sind nicht immer schädlich</text>
+<text class="de" x="610" y="312">Manche ändern nichts am Merkmal. Andere bringen</text><text class="de" x="610" y="336">einen Vorteil und bleiben in der Art erhalten.</text><text class="de" x="610" y="360">Mutationen sind der Stoff, aus dem die Evolution</text><text class="de" x="610" y="384">neue Formen bildet.</text>
+<text class="dm" x="560" y="582">Eine einzige vertauschte Base kann den Bauplan für ein Eiweiss unbrauchbar machen.</text>
 </svg>

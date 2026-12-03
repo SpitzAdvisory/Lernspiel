@@ -1,12 +1,12 @@
 <svg id="bild-massenerhaltung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="massenerhaltung-t">
 <title id="massenerhaltung-t">Das Gesetz von der Erhaltung der Masse</title>
 <style>
- #bild-massenerhaltung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-massenerhaltung .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-massenerhaltung .an{font:600 13px Montserrat,Helvetica,Arial,sans-serif;text-anchor:middle}
- #bild-massenerhaltung .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-massenerhaltung .lb{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-massenerhaltung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-massenerhaltung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-massenerhaltung .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-massenerhaltung .an{font:600 19px Montserrat,Helvetica,Arial,sans-serif;text-anchor:middle}
+ #bild-massenerhaltung .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-massenerhaltung .lb{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-massenerhaltung .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="massenerhaltung-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7F8C"/></marker>
@@ -34,9 +34,9 @@
  <path d="M242 244c-14-10-6-24-20-34c-14-10-6-24-20-34" marker-end="url(#massenerhaltung-gr)"/>
 </g>
 <text class="lb" x="118" y="148">Kohlenstoffdioxid und</text>
-<text class="lb" x="118" y="166">Wasserdampf entweichen</text>
+<text class="lb" x="118" y="171">Wasserdampf entweichen</text>
 <text class="dm" x="260" y="486">Die gasförmigen Reaktionsprodukte gehen in die Luft.</text>
-<text class="dm" x="260" y="504">Die Waage kann sie nicht mehr wägen.</text>
+<text class="dm" x="260" y="509">Die Waage kann sie nicht mehr wägen.</text>
 
 <text class="st" x="730" y="80">Geschlossene Apparatur</text>
 <path d="M730 136c-46 0-70 34-70 74v158h140V210c0-40-24-74-70-74z" fill="#DCF0F5" opacity="0.6" stroke="#3D6A9A" stroke-width="2.6"/>
@@ -49,7 +49,7 @@
  <path d="M704 250c-20 10-26 30-16 48" marker-end="url(#massenerhaltung-gr)"/>
 </g>
 <text class="dm" x="730" y="486">Nichts entweicht und nichts kommt hinzu.</text>
-<text class="dm" x="730" y="504">Die Anzeige verändert sich nicht.</text>
+<text class="dm" x="730" y="509">Die Anzeige verändert sich nicht.</text>
 
 <rect x="60" y="528" width="880" height="56" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
 <text class="mer" x="500" y="552">Bei allen chemischen Reaktionen bleibt die Gesamtmasse der beteiligten Stoffe gleich.</text>

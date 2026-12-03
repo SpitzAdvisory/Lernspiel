@@ -1,10 +1,10 @@
 <svg id="bild-stammbaum" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="stammbaum-t">
 <title id="stammbaum-t">Stammbaum der Wirbeltiere mit den neuen Merkmalen</title>
 <style>
- #bild-stammbaum .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-stammbaum .g{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-stammbaum .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-stammbaum .n{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#2E7D5B}
+ #bild-stammbaum .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stammbaum .g{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stammbaum .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stammbaum .n{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#2E7D5B}
  #bild-stammbaum .ast{stroke:#8A6A4A;stroke-width:5;fill:none;stroke-linecap:square}
 </style>
 <rect width="900" height="480" fill="#F7F9FC"/>

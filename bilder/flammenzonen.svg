@@ -1,0 +1,32 @@
+<svg id="bild-flammenzonen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="flammenzonen-t">
+<title id="flammenzonen-t">Die Zonen der rauschenden Flamme</title>
+<style>
+ #bild-flammenzonen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-flammenzonen .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-flammenzonen .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-flammenzonen .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-flammenzonen .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-flammenzonen .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-flammenzonen .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-flammenzonen .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-flammenzonen .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="flammenzonen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="flammenzonen-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="flammenzonen-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="flammenzonen-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="660" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Zonen der rauschenden Flamme</text>
+<path d="M310 560h140v-16h-140Z" fill="#3F4A5C" opacity="0.5" stroke="#0A2D56" stroke-width="2.4"/><path d="M358 544h44v-150h-44Z" fill="#3F4A5C" opacity="0.35" stroke="#0A2D56" stroke-width="2.4"/>
+<circle cx="358" cy="504" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><path d="M302 504h40" stroke="#3D6A9A" stroke-width="2.6" marker-end="url(#flammenzonen-pb)"/><text class="le" x="296" y="508">Luft strömt ein</text>
+<path d="M380 170C454 250 446 340 420 394H340C314 340 306 250 380 170Z" fill="#3D6A9A" opacity="0.28" stroke="#3D6A9A" stroke-width="2"/>
+<path d="M380 318C410 370 406 390 400 394H360C354 390 350 370 380 318Z" fill="#4FB8B0" opacity="0.5" stroke="#4FB8B0" stroke-width="2"/>
+<circle cx="380" cy="300" r="13" fill="none" stroke="#C46060" stroke-width="3"/>
+<path d="M434 268L700 222" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="434" cy="268" r="3.2" fill="#3F4A5C"/><text class="lb" x="708" y="227"><tspan x="708">äussere Zone: hier verbrennt</tspan><tspan x="708" dy="1.35em">das Gas vollständig</tspan></text>
+<path d="M402 400L700 398" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="402" cy="400" r="3.2" fill="#3F4A5C"/><text class="lb" x="708" y="403"><tspan x="708">innerer Kegel: Gas und</tspan><tspan x="708" dy="1.35em">Luft, noch nicht verbrannt</tspan></text>
+<path d="M393 300L700 300" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="393" cy="300" r="3.2" fill="#3F4A5C"/><text class="lb" x="708" y="305"><tspan x="708">heisseste Stelle, knapp</tspan><tspan x="708" dy="1.35em">über dem Kegel</tspan></text>
+<path d="M348 440L190 440" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="348" cy="440" r="3.2" fill="#3F4A5C"/><text class="le" x="182" y="445">Brennerrohr</text>
+<text class="dm" x="530" y="628"><tspan x="530">Bei offener Luftzufuhr rauscht die Flamme und brennt fast farblos. Zum Erhitzen hält man das Gefäss über die Spitze des</tspan><tspan x="530" dy="1.35em">inneren Kegels.</tspan></text>
+</svg>

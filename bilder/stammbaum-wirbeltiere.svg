@@ -1,0 +1,33 @@
+<svg id="bild-stammbaum-wirbeltiere" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="stammbaum-wirbeltiere-t">
+<title id="stammbaum-wirbeltiere-t">Stammbaum der Wirbeltiere</title>
+<style>
+ #bild-stammbaum-wirbeltiere .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stammbaum-wirbeltiere .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stammbaum-wirbeltiere .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stammbaum-wirbeltiere .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stammbaum-wirbeltiere .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-stammbaum-wirbeltiere .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-stammbaum-wirbeltiere .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stammbaum-wirbeltiere .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-stammbaum-wirbeltiere .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="stammbaum-wirbeltiere-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="stammbaum-wirbeltiere-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="stammbaum-wirbeltiere-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="stammbaum-wirbeltiere-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1120" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Stammbaum der Wirbeltiere</text>
+<path d="M120 620V500H300V420H480V340H660V250H888" fill="none" stroke="#3F4A5C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M120 500V462M300 420V382M480 340V302M660 250V202M888 250V202" stroke="#3F4A5C" stroke-width="4"/>
+<circle cx="120" cy="500" r="6" fill="#0A2D56"/><circle cx="300" cy="420" r="6" fill="#0A2D56"/><circle cx="480" cy="340" r="6" fill="#0A2D56"/><circle cx="660" cy="250" r="6" fill="#0A2D56"/>
+<rect x="120" y="410" width="184" height="60" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="120" cy="440" r="22" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/><path d="M102 440q 18 -14 34 0q -16 14 -34 0Z" fill="#3D6A9A" opacity="0.5" stroke="#0A2D56" stroke-width="1.4"/><path d="M136 440l10 -7v14Z" fill="#3D6A9A" opacity="0.6" stroke="#0A2D56" stroke-width="1.2"/><text class="lb" x="154" y="438">Fische</text><text class="de" x="154" y="458">Kiemen</text>
+<rect x="300" y="330" width="184" height="60" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="300" cy="360" r="22" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/><ellipse cx="300" cy="362" rx="14" ry="9" fill="#3A8F6C" opacity="0.5" stroke="#0A2D56" stroke-width="1.4"/><circle cx="288" cy="355" r="6" fill="#3A8F6C" opacity="0.6" stroke="#0A2D56" stroke-width="1.2"/><path d="M294 369l-6 7M308 369l6 7" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="334" y="358">Lurche</text><text class="de" x="334" y="378">Larve im Wasser</text>
+<rect x="480" y="250" width="184" height="60" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="480" cy="280" r="22" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/><ellipse cx="480" cy="280" rx="16" ry="7" fill="#D99A3C" opacity="0.5" stroke="#0A2D56" stroke-width="1.4"/><path d="M495 280q 12 0 14 -8" fill="none" stroke="#D99A3C" stroke-width="3"/><circle cx="465" cy="277" r="5" fill="#D99A3C" opacity="0.6" stroke="#0A2D56" stroke-width="1.2"/><text class="lb" x="514" y="278">Kriechtiere</text><text class="de" x="514" y="298">Hornschuppen</text>
+<rect x="660" y="150" width="184" height="60" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="660" cy="180" r="22" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/><ellipse cx="660" cy="180" rx="13" ry="8" fill="#4FB8B0" opacity="0.6" stroke="#0A2D56" stroke-width="1.4"/><circle cx="648" cy="172" r="5" fill="#4FB8B0" opacity="0.7" stroke="#0A2D56" stroke-width="1.2"/><path d="M643 172h-6" stroke="#0A2D56" stroke-width="2"/><path d="M672 180l9 -6v12Z" fill="#4FB8B0" opacity="0.7" stroke="#0A2D56" stroke-width="1.2"/><text class="lb" x="694" y="178">Vögel</text><text class="de" x="694" y="198">Federn</text>
+<rect x="888" y="150" width="184" height="60" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/><circle cx="888" cy="180" r="22" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2"/><ellipse cx="888" cy="180" rx="16" ry="9" fill="#C46060" opacity="0.5" stroke="#0A2D56" stroke-width="1.4"/><circle cx="873" cy="175" r="6" fill="#C46060" opacity="0.6" stroke="#0A2D56" stroke-width="1.2"/><path d="M870 170l-2 -6M876 170l2 -6" stroke="#0A2D56" stroke-width="1.6"/><path d="M882 189v8M896 189v8" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="922" y="178">Säugetiere</text><text class="de" x="922" y="198">Haare und Milch</text>
+<path d="M100 620H140" stroke="#3F4A5C" stroke-width="4"/><text class="dd" x="96" y="624">früher</text>
+<text class="dm" x="560" y="640">Die Punkte sind gemeinsame Vorfahren. Je weiter rechts, desto später trennten sich die Gruppen.</text>
+<text class="dm" x="560" y="672">Vögel und Säugetiere teilen darum mehr Merkmale mit den Kriechtieren als mit den Fischen.</text>
+</svg>

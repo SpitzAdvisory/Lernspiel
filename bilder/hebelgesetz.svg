@@ -1,15 +1,15 @@
 <svg id="bild-hebelgesetz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" role="img" aria-labelledby="hebelgesetz-t">
 <title id="hebelgesetz-t">Hebel und Hebelgesetz</title>
 <style>
- #bild-hebelgesetz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-hebelgesetz .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-hebelgesetz .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-hebelgesetz .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-hebelgesetz .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-hebelgesetz .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-hebelgesetz .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-hebelgesetz .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-hebelgesetz .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hebelgesetz .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hebelgesetz .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hebelgesetz .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hebelgesetz .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hebelgesetz .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-hebelgesetz .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-hebelgesetz .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-hebelgesetz .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-hebelgesetz .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="hebelgesetz-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -47,6 +47,6 @@
 <circle cx="300" cy="560" r="14" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3"/>
 <text class="lm" x="284" y="604">Drehpunkt im Ellenbogen</text>
 <path d="M344 542v-46" stroke="#3A8F6C" stroke-width="3" marker-end="url(#hebelgesetz-pg)"/><text class="lb" x="358" y="504">Muskelkraft, sehr kurzer Kraftarm</text>
-<path d="M610 576v56" stroke="#C46060" stroke-width="3" marker-end="url(#hebelgesetz-pr)"/><text class="le" x="598" y="622">Last in der Hand, langer Lastarm</text>
+<path d="M610 576v56" stroke="#C46060" stroke-width="3" marker-end="url(#hebelgesetz-pr)"/><text class="le" x="598" y="628.2">Last in der Hand, langer Lastarm</text>
 <text class="dm" x="530" y="652">Der Muskel muss viel Kraft aufbringen, weil sein Kraftarm sehr kurz ist. Dafür bewegt sich die Hand weit und schnell.</text>
 </svg>

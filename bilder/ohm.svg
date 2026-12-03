@@ -1,14 +1,14 @@
 <svg id="bild-ohm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 446" role="img" aria-labelledby="ohm-t">
 <title id="ohm-t">Das Ohmsche Gesetz im Spannungs-Strom-Diagramm</title>
 <style>
- #bild-ohm .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ohm .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ohm .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-ohm .d{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ohm .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ohm .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ohm .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-ohm .d{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-ohm .ax{stroke:#0A2D56;stroke-width:2.5;fill:none}
  #bild-ohm .gr{stroke:#C8D3DE;stroke-width:1.2;fill:none}
- #bild-ohm .t{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-ohm .te{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-ohm .t{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-ohm .te{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
 </style>
 <rect width="880" height="446" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Spannung und Stromstärke</text>
@@ -42,11 +42,11 @@
 <text class="m" x="674" y="104">Das Ohm’sche Gesetz</text>
 <text class="d" x="674" y="148">R = U : I</text>
 <text class="s" x="674" y="184">Der Widerstand R ist die Spannung U geteilt</text>
-<text class="s" x="674" y="202">durch die Stromstärke I. Die Einheit heisst Ohm.</text>
+<text class="s" x="674" y="207.5">durch die Stromstärke I. Die Einheit heisst Ohm.</text>
 <text class="s" x="674" y="236">Bei gleichbleibendem Widerstand steigt die</text>
-<text class="s" x="674" y="254">Stromstärke im gleichen Mass wie die Spannung.</text>
-<text class="s" x="674" y="272">Der Graph ist dann eine Gerade durch den Nullpunkt.</text>
-<text class="s" x="674" y="306">Je steiler die Gerade, desto kleiner der Widerstand.</text>
+<text class="s" x="674" y="259.5"><tspan x="674">Stromstärke im gleichen</tspan><tspan x="674" dy="1.35em">Mass wie die Spannung.</tspan></text>
+<text class="s" x="674" y="305.3"><tspan x="674">Der Graph ist dann eine</tspan><tspan x="674" dy="1.35em">Gerade durch den Nullpunkt.</tspan></text>
+<text class="s" x="674" y="351.1"><tspan x="674">Je steiler die Gerade, desto</tspan><tspan x="674" dy="1.35em">kleiner der Widerstand.</tspan></text>
 
 <rect x="60" y="372" width="760" height="56" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
 <text class="s" x="440" y="396">Nicht jedes Bauteil hält sich daran. Bei einer Glühlampe steigt der Widerstand mit der Temperatur,</text>

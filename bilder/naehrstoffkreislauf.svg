@@ -1,15 +1,15 @@
 <svg id="bild-naehrstoffkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" role="img" aria-labelledby="naehrstoffkreislauf-t">
 <title id="naehrstoffkreislauf-t">Der Nährstoffkreislauf im Wald</title>
 <style>
- #bild-naehrstoffkreislauf .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-naehrstoffkreislauf .bt{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-naehrstoffkreislauf .bs{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-naehrstoffkreislauf .pf{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
- #bild-naehrstoffkreislauf .pl{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:end}
- #bild-naehrstoffkreislauf .pr{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C}
- #bild-naehrstoffkreislauf .mi{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-naehrstoffkreislauf .so{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#D99A3C}
- #bild-naehrstoffkreislauf .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-naehrstoffkreislauf .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-naehrstoffkreislauf .bt{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-naehrstoffkreislauf .bs{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-naehrstoffkreislauf .pf{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
+ #bild-naehrstoffkreislauf .pl{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:end}
+ #bild-naehrstoffkreislauf .pr{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C}
+ #bild-naehrstoffkreislauf .mi{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-naehrstoffkreislauf .so{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#D99A3C}
+ #bild-naehrstoffkreislauf .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-naehrstoffkreislauf .kas{fill:#EDF3F8;stroke:#3D6A9A;stroke-width:1.8}
  #bild-naehrstoffkreislauf .pfeil{stroke:#3A8F6C;stroke-width:2.6;fill:none}
 </style>
@@ -31,45 +31,45 @@
 <rect class="kas" x="110" y="180" width="240" height="80" rx="12"/>
 <text class="bt" x="230" y="212">Erzeuger: die Pflanzen</text>
 <text class="bs" x="230" y="232">Fotosynthese aus Kohlenstoffdioxid,</text>
-<text class="bs" x="230" y="248">Wasser und Mineralstoffen</text>
+<text class="bs" x="230" y="254.6">Wasser und Mineralstoffen</text>
 
 <rect class="kas" x="590" y="180" width="240" height="80" rx="12"/>
 <text class="bt" x="710" y="212">Verbraucher: die Tiere</text>
 <text class="bs" x="710" y="232">Erstverbraucher, Zweitverbraucher,</text>
-<text class="bs" x="710" y="248">Endverbraucher</text>
+<text class="bs" x="710" y="254.6">Endverbraucher</text>
 
 <rect class="kas" x="590" y="430" width="240" height="80" rx="12"/>
 <text class="bt" x="710" y="462">Zersetzer</text>
 <text class="bs" x="710" y="482">Würmer, Schnecken, Asseln,</text>
-<text class="bs" x="710" y="498">Pilze und Bakterien</text>
+<text class="bs" x="710" y="504.6">Pilze und Bakterien</text>
 
 <rect class="kas" x="110" y="430" width="240" height="80" rx="12"/>
 <text class="bt" x="230" y="462">Boden</text>
 <text class="bs" x="230" y="482">Humus, Mineralstoffe,</text>
-<text class="bs" x="230" y="498">Wasser</text>
+<text class="bs" x="230" y="504.6">Wasser</text>
 
 <path class="pfeil" d="M356 220H582" marker-end="url(#naehrstoffkreislauf-s)"/>
 <text class="pf" x="470" y="190">organische Stoffe</text>
-<text class="pf" x="470" y="206">als Nahrung</text>
+<text class="pf" x="470" y="212.6">als Nahrung</text>
 
 <path class="pfeil" d="M710 266V424" marker-end="url(#naehrstoffkreislauf-s)"/>
 <text class="pr" x="728" y="336">Kot und Reste</text>
-<text class="pr" x="728" y="352">toter Lebewesen</text>
+<text class="pr" x="728" y="358.6">toter Lebewesen</text>
 
 <path class="pfeil" d="M584 470H356" marker-end="url(#naehrstoffkreislauf-s)"/>
 <text class="pf" x="470" y="500">anorganische Stoffe</text>
-<text class="pf" x="470" y="516">aus dem Abbau</text>
+<text class="pf" x="470" y="522.6">aus dem Abbau</text>
 
 <path class="pfeil" d="M230 424V266" marker-end="url(#naehrstoffkreislauf-s)"/>
 <text class="pl" x="212" y="336">Mineralstoffe und</text>
-<text class="pl" x="212" y="352">Wasser über die Wurzeln</text>
+<text class="pl" x="212" y="358.6"><tspan x="212">Wasser über</tspan><tspan x="212" dy="1.35em">die Wurzeln</tspan></text>
 
 <rect x="320" y="300" width="300" height="70" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
 <text class="mi" x="470" y="328">Erzeuger bauen organische Stoffe auf.</text>
-<text class="mi" x="470" y="348">Zersetzer bauen sie wieder ab.</text>
+<text class="mi" x="470" y="352.9">Zersetzer bauen sie wieder ab.</text>
 
-<text class="mer" x="24" y="574">Verbraucher und Zersetzer verbrauchen Sauerstoff und geben Kohlenstoffdioxid ab. Die Pflanzen nehmen es wieder auf.</text>
-<text class="mer" x="24" y="598">Ohne das Licht der Sonne stünde der Kreislauf still: sie treibt die Fotosynthese an.</text>
+<text class="mer" x="24" y="574"><tspan x="24">Verbraucher und Zersetzer verbrauchen Sauerstoff und geben Kohlenstoffdioxid ab. Die Pflanzen</tspan><tspan x="24" dy="1.35em">nehmen es wieder auf.</tspan></text>
+<text class="mer" x="24" y="623.2">Ohne das Licht der Sonne stünde der Kreislauf still: sie treibt die Fotosynthese an.</text>
 <g transform="translate(230,172)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path d="M0 12V-4" stroke="#3A8F6C" stroke-width="2.4" fill="none"/><path d="M0 -2c-7 0-11-4-11-8 6 0 11 3 11 8z" fill="#3A8F6C"/><path d="M0 -5c7 0 11-4 11-9-6 0-11 4-11 9z" fill="#3A8F6C"/><path d="M-8 12h16" stroke="#8A6A4A" stroke-width="3" fill="none" stroke-linecap="round"/></g>
 <g transform="translate(710,172)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path fill="#B9812C" stroke="#0A2D56" stroke-width="1.6" d="M-13 2c0-5 4-8 9-8h6c4 0 7 3 7 7 0 4-3 7-7 7h-8c-4 0-7-2-7-6z"/><circle cx="11" cy="-6" r="5" fill="#B9812C" stroke="#0A2D56" stroke-width="1.6"/><path d="M-9 8v5 M-2 8v5 M5 8v5" stroke="#0A2D56" stroke-width="1.8" stroke-linecap="round"/><path d="M-13 -1l-6-3" stroke="#0A2D56" stroke-width="1.8" stroke-linecap="round"/></g>
 <g transform="translate(710,422)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><circle cx="-5" cy="2" r="5" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.5"/><circle cx="6" cy="-4" r="4" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.5"/><circle cx="7" cy="7" r="3.4" fill="#3A8F6C" stroke="#0A2D56" stroke-width="1.5"/><path d="M-13 -7c3-3 7-4 10-2" stroke="#0A2D56" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>

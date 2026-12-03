@@ -1,15 +1,15 @@
 <svg id="bild-nahrungsnetz-see" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 630" role="img" aria-labelledby="nahrungsnetz-see-t">
 <title id="nahrungsnetz-see-t">Nahrungsketten und Nahrungsnetz im See</title>
 <style>
- #bild-nahrungsnetz-see .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-nahrungsnetz-see .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-nahrungsnetz-see .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-nahrungsnetz-see .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-nahrungsnetz-see .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-nahrungsnetz-see .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-nahrungsnetz-see .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-nahrungsnetz-see .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-nahrungsnetz-see .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nahrungsnetz-see .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nahrungsnetz-see .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nahrungsnetz-see .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nahrungsnetz-see .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nahrungsnetz-see .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-nahrungsnetz-see .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-nahrungsnetz-see .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-nahrungsnetz-see .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-nahrungsnetz-see .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="nahrungsnetz-see-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -48,9 +48,9 @@
 <path d="M786 502C726 544 466 548 294 514" stroke="#3A8F6C" stroke-width="2.2" fill="none" stroke-dasharray="8 6" marker-end="url(#nahrungsnetz-see-pg)"/>
 <text class="de" x="696" y="300">abgestorbene Reste</text>
 <text class="de" x="516" y="578" style="fill:#3A8F6C">Nährstoffe für die Pflanzen</text>
-<text class="le" x="182" y="141">Konsumenten 3. Ordnung</text>
-<text class="le" x="182" y="251">Konsumenten 2. Ordnung</text>
-<text class="le" x="182" y="361">Konsumenten 1. Ordnung</text>
+<text class="le" x="182" y="141"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">3. Ordnung</tspan></text>
+<text class="le" x="182" y="251"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">2. Ordnung</tspan></text>
+<text class="le" x="182" y="361"><tspan x="182">Konsumenten</tspan><tspan x="182" dy="1.35em">1. Ordnung</tspan></text>
 <text class="le" x="182" y="471">Produzenten</text>
 <text class="le" x="770" y="478">Destruenten</text>
 <text class="dm" x="510" y="606">Ein Pfeil bedeutet «wird gefressen von». Viele Ketten zusammen ergeben ein Netz.</text>

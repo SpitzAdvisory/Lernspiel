@@ -3,25 +3,25 @@
 <style>
  #bild-muskel .kn{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
  #bild-muskel .se{stroke:#9AA7B4;stroke-width:6;fill:none;stroke-linecap:round}
- #bild-muskel .b{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-muskel .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-muskel .b{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-muskel .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-muskel .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-muskel .t{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-muskel .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
+ #bild-muskel .t{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-muskel .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <rect width="780" height="440" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Beuger und Strecker: ein Muskel zieht, der andere gibt nach</text>
 <path class="kn" d="M220 62C213 46 247 46 240 62L239 160C248 166 248 180 237 180L223 180C212 180 212 166 221 160z"/><path class="kn" d="M218.0 180.0L223.0 264.0L230.0 272.0L238.0 264.0L240.0 180.0L242.0 162.0L224.0 164.0z"/><path class="se" d="M260 76L237 66"/><path class="se" d="M260 166L241.0 204.0"/><path class="se" d="M200 84L223 66"/><path class="se" d="M200 158L217.0 162.0"/><path d="M260.0 76.0 C270.0 99.4 270.0 142.6 260.0 166.0 C250.0 142.6 250.0 99.4 260.0 76.0z" fill="#E9C5C5" stroke="#0A2D56" stroke-width="2"/><path d="M200.0 84.0 C221.0 103.2 221.0 138.8 200.0 158.0 C179.0 138.8 179.0 103.2 200.0 84.0z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><circle cx="230" cy="178" r="9" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.5"/><path class="kn" d="M610 62C603 46 637 46 630 62L629 160C638 166 638 180 627 180L613 180C602 180 602 166 611 160z"/><path class="kn" d="M627.4 187.7L699.2 143.8L703.0 133.9L692.2 130.6L617.1 168.2L600.2 174.9L610.5 189.9z"/><path class="se" d="M650 84L627 66"/><path class="se" d="M650 158L637.8 156.1"/><path class="se" d="M590 76L613 66"/><path class="se" d="M590 166L612.0 197.0"/><path d="M650.0 84.0 C671.0 103.2 671.0 138.8 650.0 158.0 C629.0 138.8 629.0 103.2 650.0 84.0z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><path d="M590.0 76.0 C600.0 99.4 600.0 142.6 590.0 166.0 C580.0 142.6 580.0 99.4 590.0 76.0z" fill="#E9C5C5" stroke="#0A2D56" stroke-width="2"/><circle cx="620" cy="178" r="9" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.5"/>
-<path class="l" d="M196 92 L120 84"/><text class="t" x="116" y="88" style="text-anchor:end">Strecker, hinten</text>
+<path class="l" d="M196 92 L120 84"/><text class="t" x="116" y="88" style="text-anchor:end"><tspan x="116">Strecker,</tspan><tspan x="116" dy="1.35em">hinten</tspan></text>
 <path class="l" d="M264 92 L350 84"/><text class="t" x="354" y="88">Beuger, vorn</text>
 <path class="l" d="M242 178 L350 170"/><text class="t" x="354" y="174">Gelenk</text>
 <path class="l" d="M250 200 L350 212"/><text class="t" x="354" y="216">Sehne am Unterarmknochen</text>
 
 <text class="b" x="230" y="320">Arm gestreckt</text>
-<text class="s" x="230" y="340">Der Strecker ist angespannt,</text>
-<text class="s" x="230" y="356">der Beuger gibt nach.</text>
+<text class="s" x="230" y="345.1">Der Strecker ist angespannt,</text>
+<text class="s" x="230" y="369.6">der Beuger gibt nach.</text>
 <text class="b" x="620" y="320">Arm gebeugt</text>
-<text class="s" x="620" y="340">Der Beuger ist angespannt,</text>
-<text class="s" x="620" y="356">der Strecker gibt nach.</text>
+<text class="s" x="620" y="345.1">Der Beuger ist angespannt,</text>
+<text class="s" x="620" y="369.6">der Strecker gibt nach.</text>
 
 <rect x="180" y="392" width="18" height="10" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
 <text class="s" x="288" y="401">angespannt, kurz und dick</text>

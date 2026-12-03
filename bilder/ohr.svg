@@ -1,17 +1,17 @@
-<svg id="bild-ohr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1060" role="img" aria-labelledby="ohr-t">
+<svg id="bild-ohr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1075" role="img" aria-labelledby="ohr-t">
 <title id="ohr-t">Das Ohr als Schallempfänger</title>
 <style>
- #bild-ohr .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ohr .nr{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-ohr .lg{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ohr .lt{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-ohr .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ohr .lr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-ohr .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ohr .de{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-ohr .dr{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-ohr .dm{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-ohr .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ohr .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ohr .nr{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-ohr .lg{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ohr .lt{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-ohr .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ohr .lr{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-ohr .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ohr .de{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-ohr .dr{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-ohr .dm{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-ohr .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-ohr .fuehr{stroke:#3F4A5C;stroke-width:1.1;fill:none}
 </style>
 <defs><marker id="ohr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker></defs>
@@ -72,8 +72,8 @@
 <path class="fuehr" d="M436 578L356 600"/><text class="lb" x="442" y="574">Steigbügel</text>
 <path class="fuehr" d="M436 660L386 634"/><text class="lb" x="442" y="664">ovales Fenster</text>
 <text class="lm" x="300" y="760">Ausschnitt: das Mittelohr</text>
-<text class="dm" x="300" y="778">Die drei Knöchelchen sind gelenkig verbunden.</text>
-<text class="dm" x="300" y="794">Sie wirken wie Hebel und verstärken die Schwingung.</text>
+<text class="dm" x="300" y="783.5">Die drei Knöchelchen sind gelenkig verbunden.</text>
+<text class="dm" x="300" y="806.1">Sie wirken wie Hebel und verstärken die Schwingung.</text>
 
 <circle cx="820" cy="600" r="128" fill="#FFFFFF" stroke="#3D6A9A" stroke-width="2.2"/>
 <path d="M760 240L820 472" stroke="#C8D3DE" stroke-width="1.6" fill="none"/>
@@ -85,10 +85,10 @@
 <text class="dm" x="820" y="516">Flüssigkeit in der Hörschnecke</text>
 <text class="dm" x="820" y="684">Fasern zum Hörnerv</text>
 <text class="lm" x="820" y="760">Ausschnitt: die Hörsinneszellen</text>
-<text class="dm" x="820" y="778">Die bewegte Flüssigkeit biegt die feinen Härchen.</text>
-<text class="dm" x="820" y="794">Erst dadurch entsteht der elektrische Impuls.</text>
+<text class="dm" x="820" y="783.5">Die bewegte Flüssigkeit biegt die feinen Härchen.</text>
+<text class="dm" x="820" y="806.1">Erst dadurch entsteht der elektrische Impuls.</text>
 
 <line x1="24" y1="818" x2="1096" y2="818" stroke="#C8D3DE" stroke-width="1.6"/>
-<circle cx="76" cy="851" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="855.6">1</text><text class="lg" x="98" y="856">Ohrmuschel und Gehörgang</text><text class="lt" x="376" y="856">fangen den Schall auf und leiten ihn zum Trommelfell</text><circle cx="76" cy="883" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="887.6">2</text><text class="lg" x="98" y="888">Trommelfell</text><text class="lt" x="376" y="888">wird vom Schall in Schwingungen versetzt</text><circle cx="76" cy="915" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="919.6">3</text><text class="lg" x="98" y="920">Hammer, Amboss und Steigbügel</text><text class="lt" x="376" y="920">wirken wie Hebel und verstärken die Schwingung</text><circle cx="76" cy="947" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="951.6">4</text><text class="lg" x="98" y="952">Hörschnecke</text><text class="lt" x="376" y="952">der Steigbügel setzt die Flüssigkeit darin in Bewegung</text><circle cx="76" cy="979" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="983.6">5</text><text class="lg" x="98" y="984">Hörsinneszellen und Hörnerv</text><text class="lt" x="376" y="984">wandeln die Bewegung in elektrische Impulse und leiten sie zum Gehirn</text>
-<text class="mer" x="560" y="1036">Erst im Gehirn wird aus den Impulsen ein Geräusch. Weil unsere Ohren auseinanderliegen, errechnet es aus dem Zeitunterschied auch die Richtung.</text>
+<circle cx="76" cy="851" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="855.6">1</text><text class="lg" x="98" y="856">Ohrmuschel und Gehörgang</text><text class="lt" x="376" y="856">fangen den Schall auf und leiten ihn zum Trommelfell</text><circle cx="76" cy="883" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="887.6">2</text><text class="lg" x="98" y="888">Trommelfell</text><text class="lt" x="376" y="888">wird vom Schall in Schwingungen versetzt</text><circle cx="76" cy="915" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="919.6">3</text><text class="lg" x="98" y="920">Hammer, Amboss und Steigbügel</text><text class="lt" x="376" y="944.5">wirken wie Hebel und verstärken die Schwingung</text><circle cx="76" cy="947" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="951.6">4</text><text class="lg" x="98" y="952">Hörschnecke</text><text class="lt" x="376" y="968.9">der Steigbügel setzt die Flüssigkeit darin in Bewegung</text><circle cx="76" cy="979" r="13" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="76" y="983.6">5</text><text class="lg" x="98" y="984"><tspan x="98">Hörsinneszellen</tspan><tspan x="98" dy="1.35em">und Hörnerv</tspan></text><text class="lt" x="376" y="993.4">wandeln die Bewegung in elektrische Impulse und leiten sie zum Gehirn</text>
+<text class="mer" x="560" y="1036"><tspan x="560">Erst im Gehirn wird aus den Impulsen ein Geräusch. Weil unsere Ohren auseinanderliegen, errechnet es aus dem</tspan><tspan x="560" dy="1.35em">Zeitunterschied auch die Richtung.</tspan></text>
 </svg>

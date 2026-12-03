@@ -1,13 +1,13 @@
-<svg id="bild-reiz-reaktion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="reiz-reaktion-t">
+<svg id="bild-reiz-reaktion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 652" role="img" aria-labelledby="reiz-reaktion-t">
 <title id="reiz-reaktion-t">Das erweiterte Reiz-Reaktions-Modell</title>
 <style>
- #bild-reiz-reaktion .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-reiz-reaktion .bt{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-reiz-reaktion .bs{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-reiz-reaktion .pf{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C}
- #bild-reiz-reaktion .pr{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:end}
- #bild-reiz-reaktion .gr{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
- #bild-reiz-reaktion .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-reiz-reaktion .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-reiz-reaktion .bt{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-reiz-reaktion .bs{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-reiz-reaktion .pf{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C}
+ #bild-reiz-reaktion .pr{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:end}
+ #bild-reiz-reaktion .gr{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-reiz-reaktion .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-reiz-reaktion .kas{fill:#EDF3F8;stroke:#3D6A9A;stroke-width:1.8}
  #bild-reiz-reaktion .zns{fill:#FBF0DC;stroke:#D99A3C;stroke-width:2.2}
  #bild-reiz-reaktion .pfeil{stroke:#3A8F6C;stroke-width:3;fill:none}
@@ -20,35 +20,35 @@
 <rect class="zns" x="420" y="112" width="200" height="76" rx="12"/>
 <text class="bt" x="520" y="144">Gehirn</text>
 <text class="bs" x="520" y="164">oberste Schaltstelle:</text>
-<text class="bs" x="520" y="180">verarbeitet und entscheidet</text>
+<text class="bs" x="520" y="186.9">verarbeitet und entscheidet</text>
 
 <rect class="zns" x="420" y="256" width="200" height="76" rx="12"/>
 <text class="bt" x="520" y="288">Rückenmark</text>
 <text class="bs" x="520" y="308">leitet die Impulse</text>
-<text class="bs" x="520" y="324">in beide Richtungen</text>
+<text class="bs" x="520" y="330.9">in beide Richtungen</text>
 
 <rect class="kas" x="116" y="416" width="248" height="88" rx="12"/>
 <text class="bt" x="240" y="448">Sinnesorgan</text>
 <text class="bs" x="240" y="468">Auge, Ohr, Haut, Nase, Mund</text>
-<text class="bs" x="240" y="486">Sinneszellen wandeln den Reiz um</text>
+<text class="bs" x="240" y="490.9">Sinneszellen wandeln den Reiz um</text>
 
 <rect class="kas" x="676" y="416" width="248" height="88" rx="12"/>
 <text class="bt" x="800" y="448">Ausführendes Organ</text>
 <text class="bs" x="800" y="468">zum Beispiel ein Muskel</text>
-<text class="bs" x="800" y="486">führt den Befehl aus</text>
+<text class="bs" x="800" y="490.9">führt den Befehl aus</text>
 
 <path d="M40 460H108" stroke="#C46060" stroke-width="3" fill="none" marker-end="url(#reiz-reaktion-r)"/>
 <text class="gr" x="74" y="440">Reiz</text>
 <text class="bs" x="74" y="522">Schall, Licht,</text>
-<text class="bs" x="74" y="538">Wärme, Berührung</text>
+<text class="bs" x="74" y="544.9"><tspan x="74">Wärme,</tspan><tspan x="74" dy="1.35em">Berührung</tspan></text>
 
 <path class="pfeil" d="M364 440C436 440 448 406 466 340" marker-end="url(#reiz-reaktion-s)"/>
 <text class="pr" x="430" y="372">sensorische Nervenzellen</text>
-<text class="bs" x="430" y="390" style="text-anchor:end">leiten hin</text>
+<text class="bs" x="430" y="394.9" style="text-anchor:end">leiten hin</text>
 
 <path class="pfeil" d="M574 340C592 406 604 440 672 440" marker-end="url(#reiz-reaktion-s)"/>
 <text class="pf" x="612" y="372">motorische Nervenzellen</text>
-<text class="bs" x="612" y="390" style="text-anchor:start">leiten zurück</text>
+<text class="bs" x="612" y="394.9" style="text-anchor:start">leiten zurück</text>
 
 <path class="pfeil" d="M490 250V194" marker-end="url(#reiz-reaktion-s)"/>
 <path class="pfeil" d="M550 194V250" marker-end="url(#reiz-reaktion-s)"/>
@@ -57,8 +57,8 @@
 <text class="gr" x="966" y="440">Reaktion</text>
 
 <rect x="56" y="562" width="928" height="60" rx="12" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
-<text class="mer" x="520" y="588">Beispiel: Emma hört hinter sich ihren Namen. Das Ohr nimmt den Schall auf, das Gehirn entscheidet anzuhalten,</text>
-<text class="mer" x="520" y="610">und die Muskeln im Unterarm ziehen die Bremse. Alles in Bruchteilen einer Sekunde.</text>
+<text class="mer" x="520" y="588"><tspan x="520">Beispiel: Emma hört hinter sich ihren Namen. Das Ohr nimmt den Schall auf, das Gehirn entscheidet</tspan><tspan x="520" dy="1.35em">anzuhalten,</tspan></text>
+<text class="mer" x="520" y="637">und die Muskeln im Unterarm ziehen die Bremse. Alles in Bruchteilen einer Sekunde.</text>
 <g transform="translate(520,104)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path d="M-11 6c-5-2-6-8-3-12-2-5 2-10 7-9 3-4 9-4 11 1 5 0 8 6 5 10 2 5-2 10-7 10z" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2"/><path d="M-4 -12v20 M-4 -4c-3 0-5 2-5 4 M-4 2c3 0 5 2 5 4 M1 -11c2 1 3 4 2 6" stroke="#0A2D56" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
 <g transform="translate(520,248)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><g><rect x="-7" y="-14" width="14" height="6" rx="2" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.6"/><rect x="-7" y="-6" width="14" height="6" rx="2" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.6"/><rect x="-7" y="2" width="14" height="6" rx="2" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.6"/><rect x="-7" y="10" width="14" height="6" rx="2" fill="#DCE6F0" stroke="#0A2D56" stroke-width="1.6"/><path d="M0 -16v36" stroke="#0A2D56" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>
 <g transform="translate(240,408)"><circle r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/><path d="M-14 0c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10s-10-3-14-10z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><circle cx="0" cy="0" r="5" fill="#0A2D56"/></g>

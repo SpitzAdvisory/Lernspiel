@@ -1,15 +1,15 @@
-<svg id="bild-hand-fuss-skelett" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 790" role="img" aria-labelledby="hand-fuss-skelett-t">
+<svg id="bild-hand-fuss-skelett" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 815" role="img" aria-labelledby="hand-fuss-skelett-t">
 <title id="hand-fuss-skelett-t">Das Skelett von Hand und Fuss</title>
 <style>
- #bild-hand-fuss-skelett .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-hand-fuss-skelett .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-hand-fuss-skelett .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-hand-fuss-skelett .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-hand-fuss-skelett .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-hand-fuss-skelett .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-hand-fuss-skelett .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-hand-fuss-skelett .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-hand-fuss-skelett .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hand-fuss-skelett .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hand-fuss-skelett .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hand-fuss-skelett .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hand-fuss-skelett .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hand-fuss-skelett .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-hand-fuss-skelett .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-hand-fuss-skelett .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-hand-fuss-skelett .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-hand-fuss-skelett .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="hand-fuss-skelett-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -54,5 +54,5 @@
 <text class="lm" x="790" y="702">Senkfuss</text>
 <path d="M690 742h200" stroke="#3F4A5C" stroke-width="3"/>
 <path d="M706 742C728 730 846 730 874 742" fill="none" stroke="#C46060" stroke-width="8" stroke-linecap="round"/>
-<text class="dm" x="540" y="778">Hand und Fuss sind ähnlich gebaut: eine Wurzel, Mittelknochen und Glieder. Das Gewölbe des Normalfusses federt, beim Senkfuss ist es abgesenkt.</text>
+<text class="dm" x="540" y="778"><tspan x="540">Hand und Fuss sind ähnlich gebaut: eine Wurzel, Mittelknochen und Glieder. Das Gewölbe des Normalfusses federt, beim</tspan><tspan x="540" dy="1.35em">Senkfuss ist es abgesenkt.</tspan></text>
 </svg>

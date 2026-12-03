@@ -1,15 +1,15 @@
 <svg id="bild-lochkamera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" role="img" aria-labelledby="lochkamera-t">
 <title id="lochkamera-t">Bildentstehung bei der Lochkamera</title>
 <style>
- #bild-lochkamera .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-lochkamera .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-lochkamera .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-lochkamera .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-lochkamera .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-lochkamera .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-lochkamera .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-lochkamera .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-lochkamera .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-lochkamera .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-lochkamera .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-lochkamera .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-lochkamera .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-lochkamera .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-lochkamera .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-lochkamera .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-lochkamera .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-lochkamera .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="lochkamera-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -30,5 +30,5 @@
 <path d="M480 310m-6 0h-54" stroke="#C8D3DE" stroke-width="1.4"/><text class="le" x="414" y="315">Loch</text>
 <path d="M830 150v-28h-40" stroke="#C8D3DE" stroke-width="1.4" fill="none"/><text class="le" x="782" y="126">Schirm</text>
 <text class="dm" x="655" y="534">dunkler Kasten</text>
-<text class="dm" x="530" y="594">Durch das kleine Loch gelangt von jedem Punkt nur ein schmales Lichtbündel auf den Schirm. Oben und unten vertauschen sich dabei.</text>
+<text class="dm" x="530" y="594"><tspan x="530">Durch das kleine Loch gelangt von jedem Punkt nur ein schmales Lichtbündel auf den Schirm. Oben und unten vertauschen</tspan><tspan x="530" dy="1.35em">sich dabei.</tspan></text>
 </svg>

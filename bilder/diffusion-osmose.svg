@@ -1,11 +1,11 @@
 <svg id="bild-diffusion-osmose" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 760" role="img" aria-labelledby="diffusion-osmose-t">
 <title id="diffusion-osmose-t">Diffusion und Osmose</title>
 <style>
- #bild-diffusion-osmose .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-diffusion-osmose .stm{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-diffusion-osmose .fl{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
- #bild-diffusion-osmose .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-diffusion-osmose .leg{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-diffusion-osmose .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-diffusion-osmose .stm{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-diffusion-osmose .fl{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
+ #bild-diffusion-osmose .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-diffusion-osmose .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
 </style>
 <defs><marker id="osmose-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
  <path d="M0 0 L10 5 L0 10 z" fill="#3F4A5C"/></marker>
@@ -28,7 +28,7 @@
 <text class="k" x="24" y="408">Osmose: Wasser strömt durch die halbdurchlässige Membran</text>
 
 <text class="stm" x="180" y="444">Die halbdurchlässige Membran</text>
-<text class="fl" x="180" y="464">Wasser kommt durch, Zucker nicht</text>
+<text class="fl" x="180" y="469.1">Wasser kommt durch, Zucker nicht</text>
 <rect x="76" y="486" width="208" height="150" rx="10" fill="#DCF0F5" stroke="#C8D3DE" stroke-width="1.6"/>
 <path d="M180 486v150" stroke="#0A2D56" stroke-width="5" stroke-dasharray="16 9"/>
 <circle cx="126.0" cy="516.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="112.0" cy="572.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/><circle cx="146.0" cy="608.0" r="6.5" fill="#D99A3C" stroke="#A8702A" stroke-width="1.1"/>
@@ -38,10 +38,10 @@
 <path d="M134 516h28" stroke="#C46060" stroke-width="2" fill="none"/>
 <path d="M174 508l12 16M186 508l-12 16" stroke="#C46060" stroke-width="2.6" fill="none"/>
 <text class="dm" x="180" y="664">Wasser-Teilchen kommen durch,</text>
-<text class="dm" x="180" y="680">gelöste Teilchen nicht.</text>
+<text class="dm" x="180" y="687.3">gelöste Teilchen nicht.</text>
 
 <text class="stm" x="520" y="444">Zelle im Wasser</text>
-<text class="fl" x="520" y="464">Wasser strömt ein</text>
+<text class="fl" x="520" y="469.1">Wasser strömt ein</text>
 <circle cx="520" cy="572" r="76" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="6"/>
 <circle cx="520" cy="572" r="69" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2.2"/>
 <g stroke="#3D6A9A" stroke-width="2.4" fill="none">
@@ -51,10 +51,10 @@
  <path d="M520 658v28" marker-start="url(#osmose-w)"/>
 </g>
 <text class="dm" x="520" y="716">Innen ist mehr Zucker gelöst als aussen.</text>
-<text class="dm" x="520" y="732">Die Zelle schwillt an: die Kirsche platzt.</text>
+<text class="dm" x="520" y="739.3">Die Zelle schwillt an: die Kirsche platzt.</text>
 
 <text class="stm" x="860" y="444">Zelle in Salzlösung</text>
-<text class="fl" x="860" y="464">Wasser strömt aus</text>
+<text class="fl" x="860" y="469.1">Wasser strömt aus</text>
 <circle cx="860" cy="572" r="76" fill="#EFF4F9" stroke="#6E7F8C" stroke-width="6"/>
 <circle cx="860" cy="572" r="48" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2.2"/>
 <g stroke="#3D6A9A" stroke-width="2.4" fill="none">
@@ -64,5 +64,5 @@
  <path d="M860 612v52" marker-end="url(#osmose-w)"/>
 </g>
 <text class="dm" x="860" y="716">Aussen ist mehr Salz gelöst als innen.</text>
-<text class="dm" x="860" y="732">Das Plasma schrumpft: der Salat wird schlapp.</text>
+<text class="dm" x="860" y="739.3">Das Plasma schrumpft: der Salat wird schlapp.</text>
 </svg>

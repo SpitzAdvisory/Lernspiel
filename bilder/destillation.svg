@@ -1,10 +1,10 @@
 <svg id="bild-destillation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-labelledby="destillation-t">
 <title id="destillation-t">Fraktionierte Destillation des Rohoels im Destillationsturm</title>
 <style>
- #bild-destillation .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-destillation .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-destillation .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-destillation .t{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-destillation .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillation .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillation .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-destillation .t{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
  #bild-destillation .l{stroke:#3F4A5C;stroke-width:1.4;fill:none}
 </style>
 <defs><marker id="destillation-auf" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9z" fill="#3D6A9A"/></marker></defs>
@@ -28,7 +28,7 @@
 <path d="M110 360h94" stroke="#3F4A5C" stroke-width="7" fill="none"/>
 <circle cx="108" cy="360" r="26" fill="#FBF0DC" stroke="#0A2D56" stroke-width="2.5"/><path d="M108 374c-9-4-11-11-7-17 0 4 2 6 4 7-3-7 1-14 7-18-2 7 2 9 5 13 3 5 2 11-4 14-2 1-4 1-5 1z" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.6"/>
 <text class="s" x="62" y="404">Ofen, 400 °C</text>
-<text class="s" x="62" y="422">Das Rohöl verdampft.</text>
+<text class="s" x="62" y="428.5">Das Rohöl verdampft.</text>
 
 <!-- Temperaturachse -->
 <path class="l" d="M186 80v250"/>
@@ -37,20 +37,20 @@
 
 <!-- Fraktionen -->
 <path class="l" d="M396 100h22"/><text class="b" x="424" y="96">Gase</text>
-<text class="s" x="424" y="114">Flüssiggas für Feuerzeug und Campingkocher</text>
+<text class="s" x="424" y="120.5"><tspan x="424">Flüssiggas für Feuerzeug</tspan><tspan x="424" dy="1.35em">und Campingkocher</tspan></text>
 
-<path class="l" d="M396 160h22"/><text class="b" x="424" y="156">Benzine, 35 bis 140 °C</text>
-<text class="s" x="424" y="174">Treibstoff für Automotoren</text>
+<path class="l" d="M396 160h22"/><text class="b" x="424" y="169.8">Benzine, 35 bis 140 °C</text>
+<text class="s" x="424" y="194.3">Treibstoff für Automotoren</text>
 
-<path class="l" d="M396 220h22"/><text class="b" x="424" y="216">Petroleum und Kerosin, 150 bis 250 °C</text>
-<text class="s" x="424" y="234">Treibstoff für Flugzeuge</text>
+<path class="l" d="M396 220h22"/><text class="b" x="424" y="216"><tspan x="424">Petroleum und</tspan><tspan x="424" dy="1.35em">Kerosin, 150 bis 250 °C</tspan></text>
+<text class="s" x="424" y="266.1">Treibstoff für Flugzeuge</text>
 
-<path class="l" d="M396 280h22"/><text class="b" x="424" y="276">Dieselöl und leichtes Heizöl, 250 bis 360 °C</text>
-<text class="s" x="424" y="294">Lastwagen und Heizungen</text>
+<path class="l" d="M396 280h22"/><text class="b" x="424" y="291.9"><tspan x="424">Dieselöl und leichtes</tspan><tspan x="424" dy="1.35em">Heizöl, 250 bis 360 °C</tspan></text>
+<text class="s" x="424" y="342">Lastwagen und Heizungen</text>
 
-<path class="l" d="M396 352h22"/><text class="b" x="424" y="348">Rückstand, über 400 °C</text>
+<path class="l" d="M396 352h22"/><text class="b" x="424" y="391.8">Rückstand, über 400 °C</text>
 <text class="s" x="424" y="366">schweres Heizöl und Paraffin für Kerzen</text>
 
 <text class="s" x="24" y="462">Unten im Turm ist es am heissesten, nach oben nimmt die Temperatur ab.</text>
-<text class="s" x="24" y="480">Auf jedem Boden kondensieren die Stoffe mit ähnlicher Siedetemperatur.</text>
+<text class="s" x="24" y="486.5">Auf jedem Boden kondensieren die Stoffe mit ähnlicher Siedetemperatur.</text>
 </svg>

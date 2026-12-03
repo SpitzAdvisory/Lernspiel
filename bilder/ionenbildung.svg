@@ -1,15 +1,15 @@
-<svg id="bild-ionenbildung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" role="img" aria-labelledby="ionenbildung-t">
+<svg id="bild-ionenbildung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 622" role="img" aria-labelledby="ionenbildung-t">
 <title id="ionenbildung-t">Die Bildung von Ionen bei der Reaktion von Natrium und Chlor</title>
 <style>
- #bild-ionenbildung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ionenbildung .kern{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-ionenbildung .nam{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ionenbildung .det{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-ionenbildung .st{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-ionenbildung .pf{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
- #bild-ionenbildung .leg{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-ionenbildung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-ionenbildung .lad{font:600 15px Montserrat,Helvetica,Arial,sans-serif;text-anchor:middle}
+ #bild-ionenbildung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ionenbildung .kern{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-ionenbildung .nam{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-ionenbildung .det{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-ionenbildung .st{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-ionenbildung .pf{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-ionenbildung .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-ionenbildung .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ionenbildung .lad{font:600 22px Montserrat,Helvetica,Arial,sans-serif;text-anchor:middle}
 </style>
 <defs><marker id="ionenbildung-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
  <path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
@@ -24,10 +24,10 @@
 <text class="st" x="24" y="104">Vor der Reaktion</text>
 <g transform="translate(250,196)"><circle r="65" fill="#FFFFFF" opacity="0"/><circle r="26" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="45" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="65" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="15" fill="#3D6A9A"/><text class="kern" y="4.5">Na</text><circle cx="0.0" cy="-26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="0.0" cy="26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="13.2" cy="-43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="39.7" cy="-21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="43.0" cy="13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="21.1" cy="39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-13.2" cy="43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-39.7" cy="21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-43.0" cy="-13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-21.1" cy="-39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="36.3" cy="-53.9" r="5.800000000000001" fill="#D99A3C" stroke="#C46060" stroke-width="2"/></g>
 <text class="nam" x="250" y="286">Natrium-Atom Na</text>
-<text class="det" x="250" y="304">11 Protonen, 11 Elektronen, 1 Aussenelektron</text>
+<text class="det" x="250" y="309.4">11 Protonen, 11 Elektronen, 1 Aussenelektron</text>
 <g transform="translate(690,196)"><circle r="65" fill="#FFFFFF" opacity="0"/><circle r="26" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="45" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="65" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="15" fill="#3D6A9A"/><text class="kern" y="4.5">Cl</text><circle cx="0.0" cy="-26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="0.0" cy="26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="13.2" cy="-43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="39.7" cy="-21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="43.0" cy="13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="21.1" cy="39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-13.2" cy="43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-39.7" cy="21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-43.0" cy="-13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-21.1" cy="-39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="36.3" cy="-53.9" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="64.8" cy="-5.2" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="44.4" cy="47.4" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-9.4" cy="64.3" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-56.1" cy="32.8" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-60.6" cy="-23.4" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-19.5" cy="-62.0" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/></g>
 <text class="nam" x="690" y="286">Chlor-Atom Cl</text>
-<text class="det" x="690" y="304">17 Protonen, 17 Elektronen, 7 Aussenelektronen</text>
+<text class="det" x="690" y="309.4">17 Protonen, 17 Elektronen, 7 Aussenelektronen</text>
 <path d="M300 150 C 420 104 520 104 638 150" fill="none" stroke="#C46060" stroke-width="2.2" marker-end="url(#ionenbildung-sp)"/>
 <text class="pf" x="470" y="104">ein Elektron wird übertragen</text>
 
@@ -38,11 +38,11 @@
 <circle cx="294" cy="403" r="11.5" fill="#F7F9FC" stroke="#C46060" stroke-width="2"/>
 <path d="M288 403h12 M294 397v12" stroke="#C46060" stroke-width="2.8" fill="none" stroke-linecap="round"/>
 <text class="nam" x="250" y="528">Natrium-Ion Na<tspan dy="-5" font-size="0.72em">+</tspan><tspan dy="5"> (Kation)</tspan></text>
-<text class="det" x="250" y="546">11 Protonen, 10 Elektronen, volle Aussenschale</text>
+<text class="det" x="250" y="551.4">11 Protonen, 10 Elektronen, volle Aussenschale</text>
 <g transform="translate(690,448)"><circle r="65" fill="#FFFFFF" opacity="0"/><circle r="26" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="45" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="65" fill="none" stroke="#C8D3DE" stroke-width="1.4"/><circle r="15" fill="#3D6A9A"/><text class="kern" y="4.5">Cl</text><circle cx="0.0" cy="-26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="0.0" cy="26.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="13.2" cy="-43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="39.7" cy="-21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="43.0" cy="13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="21.1" cy="39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-13.2" cy="43.0" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-39.7" cy="21.1" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-43.0" cy="-13.2" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="-21.1" cy="-39.7" r="4.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1"/><circle cx="36.3" cy="-53.9" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="63.8" cy="-12.4" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="53.9" cy="36.3" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="12.4" cy="63.8" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-36.3" cy="53.9" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-63.8" cy="12.4" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-53.9" cy="-36.3" r="4.4" fill="#D99A3C" stroke="#0A2D56" stroke-width="1"/><circle cx="-12.4" cy="-63.8" r="5.800000000000001" fill="#D99A3C" stroke="#C46060" stroke-width="2"/></g>
 <circle cx="749" cy="389" r="11.5" fill="#F7F9FC" stroke="#3D6A9A" stroke-width="2"/>
 <path d="M743 389h12" stroke="#3D6A9A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
 <text class="nam" x="690" y="528">Chlorid-Ion Cl<tspan dy="-5" font-size="0.72em">−</tspan><tspan dy="5"> (Anion)</tspan></text>
-<text class="det" x="690" y="546">17 Protonen, 18 Elektronen, volle Aussenschale</text>
-<text class="mer" x="24" y="582">Beide Teilchen haben nun acht Aussenelektronen. Das Kation und das Anion ziehen sich an: diese Kraft heisst Ionenbindung.</text>
+<text class="det" x="690" y="551.4">17 Protonen, 18 Elektronen, volle Aussenschale</text>
+<text class="mer" x="24" y="582"><tspan x="24">Beide Teilchen haben nun acht Aussenelektronen. Das Kation und das Anion ziehen sich an:</tspan><tspan x="24" dy="1.35em">diese Kraft heisst Ionenbindung.</tspan></text>
 </svg>

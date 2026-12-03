@@ -1,12 +1,12 @@
-<svg id="bild-blattquerschnitt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" role="img" aria-labelledby="blattquerschnitt-t">
+<svg id="bild-blattquerschnitt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 717" role="img" aria-labelledby="blattquerschnitt-t">
 <title id="blattquerschnitt-t">Der Querschnitt eines Laubblatts</title>
 <style>
- #bild-blattquerschnitt .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blattquerschnitt .lb{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blattquerschnitt .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-blattquerschnitt .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-blattquerschnitt .lm{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-blattquerschnitt .leg{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-blattquerschnitt .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blattquerschnitt .lb{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blattquerschnitt .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-blattquerschnitt .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-blattquerschnitt .lm{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blattquerschnitt .leg{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-blattquerschnitt .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
 <rect width="1040" height="700" fill="#F7F9FC"/>
@@ -28,19 +28,19 @@
 <path d="M300 420v18" stroke="#3D6A9A" stroke-width="2" fill="none"/>
 <text class="dm" x="300" y="454">Spaltöffnung</text>
 
-<path class="fuehr" d="M680 134H700"/><text class="lb" x="708" y="130">Kutikula</text><text class="de" x="708" y="148">Wachsschicht gegen Austrocknung</text>
-<path class="fuehr" d="M680 170H700"/><text class="lb" x="708" y="184">Obere Epidermis</text><text class="de" x="708" y="202">verzahnte Zellen, dichter Abschluss</text>
-<path class="fuehr" d="M680 232H700"/><text class="lb" x="708" y="238">Palisadengewebe</text><text class="de" x="708" y="256">dicht gepackt, viele Chloroplasten</text>
-<path class="fuehr" d="M606 330H620V282H700"/><text class="lb" x="708" y="286">Blattader</text><text class="de" x="708" y="304">Leitungen für Wasser und Stoffe</text>
-<path class="fuehr" d="M680 352H700"/><text class="lb" x="708" y="346">Schwammgewebe</text><text class="de" x="708" y="364">locker, mit Hohlräumen für die Luft</text>
-<path class="fuehr" d="M680 398H700"/><text class="lb" x="708" y="400">Untere Epidermis</text><text class="de" x="708" y="418">mit den Schliesszellen</text>
+<path class="fuehr" d="M680 134H700"/><text class="lb" x="708" y="130">Kutikula</text><text class="de" x="708" y="152.9">Wachsschicht gegen Austrocknung</text>
+<path class="fuehr" d="M680 170H700"/><text class="lb" x="708" y="184">Obere Epidermis</text><text class="de" x="708" y="206.9">verzahnte Zellen, dichter Abschluss</text>
+<path class="fuehr" d="M680 232H700"/><text class="lb" x="708" y="238">Palisadengewebe</text><text class="de" x="708" y="260.9">dicht gepackt, viele Chloroplasten</text>
+<path class="fuehr" d="M606 330H620V282H700"/><text class="lb" x="708" y="286">Blattader</text><text class="de" x="708" y="308.9">Leitungen für Wasser und Stoffe</text>
+<path class="fuehr" d="M680 352H700"/><text class="lb" x="708" y="346">Schwammgewebe</text><text class="de" x="708" y="368.9">locker, mit Hohlräumen für die Luft</text>
+<path class="fuehr" d="M680 398H700"/><text class="lb" x="708" y="400">Untere Epidermis</text><text class="de" x="708" y="422.9">mit den Schliesszellen</text>
 
 <line x1="24" y1="500" x2="1016" y2="500" stroke="#C8D3DE" stroke-width="1.6"/>
 <text class="k" x="24" y="534">Die Schliesszellen öffnen und schliessen die Spaltöffnung</text>
 <g transform="translate(0,52)"><path d="M230 546C198 550 198 594 230 598C212 587 212 557 230 546z" fill="#D7EFE4" stroke="#2E7357" stroke-width="2"/><path d="M230 546C262 550 262 594 230 598C248 587 248 557 230 546z" fill="#D7EFE4" stroke="#2E7357" stroke-width="2"/></g>
 <text class="lm" x="230" y="662">offen</text>
-<text class="dm" x="230" y="680">bei Licht: die Zellen nehmen Wasser auf und wölben sich</text>
+<text class="dm" x="230" y="684.9"><tspan x="230">bei Licht: die Zellen nehmen</tspan><tspan x="230" dy="1.35em">Wasser auf und wölben sich</tspan></text>
 <g transform="translate(0,52)"><path d="M700 546C668 550 668 594 700 598C700 587 700 557 700 546z" fill="#D7EFE4" stroke="#2E7357" stroke-width="2"/><path d="M700 546C732 550 732 594 700 598C700 587 700 557 700 546z" fill="#D7EFE4" stroke="#2E7357" stroke-width="2"/></g>
 <text class="lm" x="700" y="662">geschlossen</text>
-<text class="dm" x="700" y="680">über 30 °C: die Zellen geben Wasser ab und erschlaffen</text>
+<text class="dm" x="700" y="684.9">über 30 °C: die Zellen geben Wasser ab und erschlaffen</text>
 </svg>

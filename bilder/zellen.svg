@@ -1,12 +1,12 @@
-<svg id="bild-zellen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 800" role="img" aria-labelledby="zellen-t">
+<svg id="bild-zellen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 816" role="img" aria-labelledby="zellen-t">
 <title id="zellen-t">Pflanzenzelle und Tierzelle im Vergleich</title>
 <style>
- #bild-zellen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-zellen .stm{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-zellen .nr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-zellen .lg{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-zellen .lt{font:12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-zellen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .stm{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-zellen .nr{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-zellen .lg{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zellen .lt{font:18px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-zellen .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-zellen .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
 <rect width="1060" height="800" fill="#F7F9FC"/>
@@ -43,15 +43,15 @@
 <path class="fuehr" d="M944 270H976"/><circle cx="992" cy="270" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="992" y="274.3">2</text>
 
 <line x1="24" y1="462" x2="1036" y2="462" stroke="#C8D3DE" stroke-width="1.6"/>
-<circle cx="90" cy="504" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="508.3">1</text><text class="lg" x="112" y="508">Zellwand</text><text class="lt" x="112" y="525">macht die Zelle stabil und gibt ihr die Form</text>
-<circle cx="90" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="546.3">2</text><text class="lg" x="112" y="546">Zellmembran</text><text class="lt" x="112" y="563">schliesst die Zelle ab, halbdurchlässig</text>
-<circle cx="90" cy="580" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="584.3">3</text><text class="lg" x="112" y="584">Zellplasma</text><text class="lt" x="112" y="601">gelartige Masse, in der die Organellen liegen</text>
-<circle cx="90" cy="618" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="622.3">4</text><text class="lg" x="112" y="622">Zellkern</text><text class="lt" x="112" y="639">steuert alle Vorgänge, enthält das Erbmaterial</text>
-<circle cx="590" cy="504" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="508.3">5</text><text class="lg" x="612" y="508">Endoplasmatisches Retikulum</text><text class="lt" x="612" y="525">stellt Stoffe her und verteilt sie</text>
-<circle cx="590" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="546.3">6</text><text class="lg" x="612" y="546">Mitochondrium</text><text class="lt" x="612" y="563">gewinnt Energie für Leben und Wachstum</text>
-<circle cx="590" cy="580" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="584.3">7</text><text class="lg" x="612" y="584">Vakuole</text><text class="lt" x="612" y="601">Speicher für Wasser, Nährstoffe und Abfallstoffe</text>
-<circle cx="590" cy="618" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="622.3">8</text><text class="lg" x="612" y="622">Chloroplast</text><text class="lt" x="612" y="639">stellt Traubenzucker her (Fotosynthese)</text>
-<text class="mer" x="24" y="706">Grün: nur die Pflanzenzelle hat eine Zellwand, eine Vakuole und Chloroplasten.</text>
-<text class="mer" x="24" y="730">Alle übrigen Bestandteile kommen in beiden Zellen vor. Der Grundbauplan ist derselbe.</text>
-<text class="mer" x="24" y="766">Die Zeichnung ist ein Schema: die Grössenverhältnisse der Organellen sind nicht massstäblich.</text>
+<circle cx="90" cy="504" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="508.3">1</text><text class="lg" x="112" y="508">Zellwand</text><text class="lt" x="112" y="533.1">macht die Zelle stabil und gibt ihr die Form</text>
+<circle cx="90" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="546.3">2</text><text class="lg" x="112" y="558.2">Zellmembran</text><text class="lt" x="112" y="583.3">schliesst die Zelle ab, halbdurchlässig</text>
+<circle cx="90" cy="580" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="584.3">3</text><text class="lg" x="112" y="608.3">Zellplasma</text><text class="lt" x="112" y="633.4">gelartige Masse, in der die Organellen liegen</text>
+<circle cx="90" cy="618" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="90" y="622.3">4</text><text class="lg" x="112" y="658.5">Zellkern</text><text class="lt" x="112" y="683.6">steuert alle Vorgänge, enthält das Erbmaterial</text>
+<circle cx="590" cy="504" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="508.3">5</text><text class="lg" x="612" y="508">Endoplasmatisches Retikulum</text><text class="lt" x="612" y="533.1">stellt Stoffe her und verteilt sie</text>
+<circle cx="590" cy="542" r="11.5" fill="#0A2D56" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="546.3">6</text><text class="lg" x="612" y="558.2">Mitochondrium</text><text class="lt" x="612" y="583.3">gewinnt Energie für Leben und Wachstum</text>
+<circle cx="590" cy="580" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="584.3">7</text><text class="lg" x="612" y="608.3">Vakuole</text><text class="lt" x="612" y="633.4">Speicher für Wasser, Nährstoffe und Abfallstoffe</text>
+<circle cx="590" cy="618" r="11.5" fill="#3A8F6C" stroke="#F7F9FC" stroke-width="2"/><text class="nr" x="590" y="622.3">8</text><text class="lg" x="612" y="658.5">Chloroplast</text><text class="lt" x="612" y="683.6">stellt Traubenzucker her (Fotosynthese)</text>
+<text class="mer" x="24" y="722">Grün: nur die Pflanzenzelle hat eine Zellwand, eine Vakuole und Chloroplasten.</text>
+<text class="mer" x="24" y="748">Alle übrigen Bestandteile kommen in beiden Zellen vor. Der Grundbauplan ist derselbe.</text>
+<text class="mer" x="24" y="774">Die Zeichnung ist ein Schema: die Grössenverhältnisse der Organellen sind nicht massstäblich.</text>
 </svg>

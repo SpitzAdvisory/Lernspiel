@@ -1,9 +1,9 @@
 <svg id="bild-auge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="auge-t">
 <title id="auge-t">Bau des menschlichen Auges im Schnitt</title>
 <style>
- #bild-auge .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-auge .b{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-auge .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-auge .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-auge .b{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-auge .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-auge .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-auge .str{stroke:#D99A3C;stroke-width:3;fill:none}
 </style>
@@ -31,18 +31,18 @@
 </g>
 
 <path class="l" d="M286 158 L210 110"/><text class="b" x="204" y="115" style="text-anchor:end">Hornhaut</text>
-<text class="s" x="204" y="132" style="text-anchor:end">bricht das Licht am stärksten</text>
+<text class="s" x="204" y="138" style="text-anchor:end"><tspan x="204">bricht das Licht</tspan><tspan x="204" dy="1.35em">am stärksten</tspan></text>
 <path class="l" d="M296 266 L210 300"/><text class="b" x="204" y="305" style="text-anchor:end">Iris mit Pupille</text>
-<text class="s" x="204" y="322" style="text-anchor:end">regelt die Lichtmenge</text>
+<text class="s" x="204" y="328" style="text-anchor:end">regelt die Lichtmenge</text>
 <path class="l" d="M330 208 L240 196"/><text class="b" x="234" y="201" style="text-anchor:end">Linse</text>
-<text class="s" x="234" y="218" style="text-anchor:end">stellt scharf, Akkommodation</text>
+<text class="s" x="234" y="224" style="text-anchor:end"><tspan x="234">stellt scharf,</tspan><tspan x="234" dy="1.35em">Akkommodation</tspan></text>
 
 <path class="l" d="M510 150 L650 112"/><text class="b" x="656" y="117">Glaskörper</text>
 <path class="l" d="M514 254 L650 230"/><text class="b" x="656" y="235">Netzhaut</text>
-<text class="s" x="656" y="252">hier entsteht das Bild, verkehrt herum</text>
+<text class="s" x="656" y="258">hier entsteht das Bild, verkehrt herum</text>
 <path class="l" d="M566 288 L650 320"/><text class="b" x="656" y="325">Sehnerv</text>
-<text class="s" x="656" y="342">leitet die Bilddaten ins Gehirn</text>
+<text class="s" x="656" y="348">leitet die Bilddaten ins Gehirn</text>
 
 <text class="s" x="24" y="410">Das Bild auf der Netzhaut steht auf dem Kopf und ist seitenverkehrt. Das Gehirn dreht es wieder um.</text>
-<text class="s" x="24" y="428">Hornhaut und Linse zusammen wirken wie das Objektiv einer Kamera, die Netzhaut wie ihr Sensor.</text>
+<text class="s" x="24" y="433">Hornhaut und Linse zusammen wirken wie das Objektiv einer Kamera, die Netzhaut wie ihr Sensor.</text>
 </svg>

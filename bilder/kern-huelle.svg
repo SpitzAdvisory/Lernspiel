@@ -1,15 +1,15 @@
 <svg id="bild-kern-huelle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="kern-huelle-t">
 <title id="kern-huelle-t">Das Kern-Hülle-Modell des Atoms</title>
 <style>
- #bild-kern-huelle .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-kern-huelle .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-kern-huelle .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-kern-huelle .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-kern-huelle .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-kern-huelle .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-kern-huelle .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-kern-huelle .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-kern-huelle .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kern-huelle .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kern-huelle .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kern-huelle .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kern-huelle .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kern-huelle .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-kern-huelle .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-kern-huelle .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kern-huelle .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-kern-huelle .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="kern-huelle-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -25,15 +25,15 @@
 <circle cx="516.6" cy="233.8" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/><circle cx="495.6" cy="402.5" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/><circle cx="339.0" cy="468.7" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/><circle cx="203.4" cy="366.2" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/><circle cx="224.4" cy="197.5" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/><circle cx="381.0" cy="131.3" r="9" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.4"/>
 <path d="M390 276L660 150" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="670" y="154">Atomkern: Protonen (rot)</text>
-<text class="lb" x="670" y="172">und Neutronen (grau)</text>
+<text class="lb" x="670" y="177.8">und Neutronen (grau)</text>
 <path d="M530 300L660 300" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="670" y="304">Atomhülle: Elektronen</text>
-<text class="lb" x="670" y="322">umgeben den Kern</text>
-<text class="de" x="670" y="376">Der Kern trägt fast die ganze Masse.</text>
-<text class="de" x="670" y="394">Die Hülle bestimmt, wie ein Atom</text>
-<text class="de" x="670" y="412">mit anderen Atomen reagiert.</text>
-<text class="de" x="670" y="448">Ein Atom ist nach aussen neutral:</text>
+<text class="lb" x="670" y="327.8">umgeben den Kern</text>
+<text class="de" x="670" y="376"><tspan x="670">Der Kern trägt fast</tspan><tspan x="670" dy="1.35em">die ganze Masse.</tspan></text>
+<text class="de" x="670" y="421.3">Die Hülle bestimmt, wie ein Atom</text>
+<text class="de" x="670" y="444.3">mit anderen Atomen reagiert.</text>
+<text class="de" x="670" y="512">Ein Atom ist nach aussen neutral:</text>
 <text class="de" x="670" y="466">es hat gleich viele Protonen</text>
-<text class="de" x="670" y="484">wie Elektronen.</text>
+<text class="de" x="670" y="489">wie Elektronen.</text>
 <line x1="630" y1="110" x2="630" y2="500" stroke="#C8D3DE" stroke-width="1.6"/>
 </svg>

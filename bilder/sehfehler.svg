@@ -1,11 +1,11 @@
 <svg id="bild-sehfehler" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-labelledby="sehfehler-t">
 <title id="sehfehler-t">Kurzsichtigkeit und Weitsichtigkeit mit ihrer Korrektur</title>
 <style>
- #bild-sehfehler .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-sehfehler .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-sehfehler .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-sehfehler .b{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
- #bild-sehfehler .g{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
+ #bild-sehfehler .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-sehfehler .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-sehfehler .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-sehfehler .b{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#C46060;text-anchor:middle}
+ #bild-sehfehler .g{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C;text-anchor:middle}
  #bild-sehfehler .str{stroke:#D99A3C;stroke-width:2.6;fill:none;stroke-linejoin:round}
  #bild-sehfehler .ged{stroke:#C8D3DE;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
  #bild-sehfehler .glas{fill:#CDE8F0;stroke:#0A2D56;stroke-width:2}
@@ -36,7 +36,7 @@
  <text class="b" x="10" y="-30">Bild zu früh</text>
 </g>
 <text class="s" x="232" y="232">Das scharfe Bild entsteht vor der Netzhaut.</text>
-<text class="s" x="232" y="250">Entfernte Dinge wirken verschwommen.</text>
+<text class="s" x="232" y="255.3">Entfernte Dinge wirken verschwommen.</text>
 
 <g transform="translate(206,344)">
  <path class="ach" d="M-170 0H92"/>
@@ -63,7 +63,7 @@
  <text class="b" x="104" y="-22">Bild zu spät</text>
 </g>
 <text class="s" x="672" y="232">Das scharfe Bild läge hinter der Netzhaut.</text>
-<text class="s" x="672" y="250">Nahe Dinge wirken verschwommen.</text>
+<text class="s" x="672" y="255.3">Nahe Dinge wirken verschwommen.</text>
 
 <g transform="translate(646,344)">
  <path class="ach" d="M-170 0H130"/>

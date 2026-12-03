@@ -1,10 +1,10 @@
-<svg id="bild-chromosom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" role="img" aria-labelledby="chromosom-t">
+<svg id="bild-chromosom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 437" role="img" aria-labelledby="chromosom-t">
 <title id="chromosom-t">Bau eines Chromosoms: Einchromatid und Doppelchromosom</title>
 <style>
- #bild-chromosom .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-chromosom .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-chromosom .m{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-chromosom .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-chromosom .k{font:600 20px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-chromosom .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-chromosom .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-chromosom .s{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-chromosom .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
 </style>
 <rect width="700" height="380" fill="#F7F9FC"/>
@@ -12,29 +12,26 @@
 
 <!-- Einchromatid -->
 <g transform="translate(130,180)">
- <path d="M0 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20"
-       fill="none" stroke-linecap="round"/>
+ <path d="M0 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20" fill="none" stroke-linecap="round"/>
  <circle cx="0" cy="-26" r="9" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
-<text class="m" x="130" y="304">Einchromatid-Chromosom</text>
-<text class="s" x="130" y="324">vor der Verdopplung</text>
+<text class="m" x="133" y="304">Einchromatid-Chromosom</text>
+<text class="s" x="130" y="348.6">vor der Verdopplung</text>
 
 <!-- Doppelchromosom -->
 <g transform="translate(400,180)">
- <path d="M-22 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20"
-       fill="none" stroke-linecap="round"/>
- <path d="M22 -92c-12 20-12 44 0 64 12 20 12 44 0 64" stroke="#3D6A9A" stroke-width="20"
-       fill="none" stroke-linecap="round"/>
+ <path d="M-22 -92c12 20 12 44 0 64 -12 20-12 44 0 64" stroke="#3D6A9A" stroke-width="20" fill="none" stroke-linecap="round"/>
+ <path d="M22 -92c-12 20-12 44 0 64 12 20 12 44 0 64" stroke="#3D6A9A" stroke-width="20" fill="none" stroke-linecap="round"/>
  <circle cx="0" cy="-26" r="11" fill="#F7F9FC" stroke="#0A2D56" stroke-width="2.5"/>
 </g>
 <text class="m" x="400" y="304">Doppelchromosom</text>
-<text class="s" x="400" y="324">nach der Verdopplung, zwei gleiche Chromatiden</text>
+<text class="s" x="400" y="329.2">nach der Verdopplung, zwei gleiche Chromatiden</text>
 
 <path class="l" d="M424 110 L540 72"/><text class="b" x="546" y="77">Chromatide</text>
 <path class="l" d="M412 154 L540 140"/><text class="b" x="546" y="145">Zentromer</text>
 <path class="l" d="M378 110 L300 150"/><text class="b" x="296" y="155" style="text-anchor:end">Schwester-</text>
-<text class="b" x="296" y="172" style="text-anchor:end">chromatide</text>
+<text class="b" x="296" y="181.3" style="text-anchor:end">chromatide</text>
 
-<text class="s" x="350" y="356" style="text-anchor:middle">Vor jeder Zellteilung verdoppelt sich die DNA. Aus einem Chromatid werden zwei.</text>
-<text class="s" x="350" y="374" style="text-anchor:middle">Das Zentromer hält die beiden zusammen, bis sie getrennt werden.</text>
+<text class="s" x="350" y="373.2" style="text-anchor:middle"><tspan x="350">Vor jeder Zellteilung verdoppelt sich die</tspan><tspan x="350" dy="1.35em">DNA. Aus einem Chromatid werden zwei.</tspan></text>
+<text class="s" x="350" y="421.4" style="text-anchor:middle">Das Zentromer hält die beiden zusammen, bis sie getrennt werden.</text>
 </svg>

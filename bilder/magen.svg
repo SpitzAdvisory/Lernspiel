@@ -1,15 +1,15 @@
 <svg id="bild-magen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" role="img" aria-labelledby="magen-t">
 <title id="magen-t">Aufbau des Magens</title>
 <style>
- #bild-magen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-magen .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-magen .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-magen .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-magen .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-magen .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-magen .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-magen .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-magen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-magen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-magen .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-magen .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-magen .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-magen .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-magen .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-magen .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-magen .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-magen .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="magen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -27,7 +27,7 @@
 <path d="M300 170L246 146" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="300" cy="170" r="3.2" fill="#3F4A5C"/><text class="le" x="238" y="151">Speiseröhre</text>
 <path d="M306 250L232 238" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="306" cy="250" r="3.2" fill="#3F4A5C"/><text class="le" x="224" y="243">Mageneingang</text>
 <path d="M196 268L148 262" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="196" cy="268" r="3.2" fill="#3F4A5C"/><text class="le" x="140" y="267">Magenkuppel</text>
-<path d="M244 470L230 520" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="244" cy="470" r="3.2" fill="#3F4A5C"/><text class="le" x="222" y="525">Magenschleimhaut mit Falten</text>
+<path d="M244 470L230 520" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="244" cy="470" r="3.2" fill="#3F4A5C"/><text class="le" x="222" y="525"><tspan x="222">Magenschleimhaut</tspan><tspan x="222" dy="1.35em">mit Falten</tspan></text>
 <path d="M460 374L536 352" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="460" cy="374" r="3.2" fill="#3F4A5C"/><text class="lb" x="544" y="357">Magenpförtner</text>
 <path d="M502 318L546 262" stroke="#C8D3DE" stroke-width="1.4"/><circle cx="502" cy="318" r="3.2" fill="#3F4A5C"/><text class="lb" x="554" y="267">Zwölffingerdarm</text>
 <rect x="620" y="430" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>

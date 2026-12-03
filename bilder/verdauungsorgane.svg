@@ -1,9 +1,9 @@
 <svg id="bild-verdauung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" role="img" aria-labelledby="verdauung-t">
 <title id="verdauung-t">Die Verdauungsorgane des Menschen</title>
 <style>
- #bild-verdauung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-verdauung .b{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-verdauung .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-verdauung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verdauung .b{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verdauung .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-verdauung .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-verdauung .o{stroke:#0A2D56;stroke-width:2.5}
 </style>
@@ -12,55 +12,47 @@
 
 <g transform="translate(150,0)">
 <!-- Umriss -->
-<path d="M250 66c20 0 35 16 35 35 0 13-6 23-14 29l4 10c18 3 34 9 47 18 15 10 24 26 24 47v180
-         c0 32-32 50-96 50s-96-18-96-50V205c0-21 9-37 24-47 13-9 29-15 47-18l4-10
-         c-8-6-14-16-14-29 0-19 15-35 35-35z"
-      fill="#EDF1F6" stroke="#C8D3DE" stroke-width="2"/>
+<path d="M250 66c20 0 35 16 35 35 0 13-6 23-14 29l4 10c18 3 34 9 47 18 15 10 24 26 24 47v180&#10;         c0 32-32 50-96 50s-96-18-96-50V205c0-21 9-37 24-47 13-9 29-15 47-18l4-10&#10;         c-8-6-14-16-14-29 0-19 15-35 35-35z" fill="#EDF1F6" stroke="#C8D3DE" stroke-width="2"/>
 
 <!-- Mund -->
 <ellipse cx="250" cy="104" rx="16" ry="9" class="o" fill="#C46060"/>
 <path class="l" d="M268 102 L390 86"/><text class="b" x="396" y="91">Mund mit Speichel</text>
-<text class="s" x="396" y="108">kaut und mischt, Amylase beginnt</text>
+<text class="s" x="396" y="115.2">kaut und mischt, Amylase beginnt</text>
 
 <!-- Speiseroehre -->
 <path class="o" d="M250 118v70" fill="none" stroke-width="11" stroke-linecap="round"/>
 <path class="o" d="M250 118v70" fill="none" stroke="#DCE6F0" stroke-width="7" stroke-linecap="round"/>
 <path class="l" d="M258 150 L390 140"/><text class="b" x="396" y="145">Speiseröhre</text>
-<text class="s" x="396" y="162">schiebt den Brei zum Magen</text>
+<text class="s" x="396" y="169.2">schiebt den Brei zum Magen</text>
 
 <!-- Magen -->
-<path class="o" d="M250 190c34-4 54 18 54 44 0 30-22 48-48 48-20 0-34-14-34-34 0-26 14-40 28-58z"
-      fill="#E9C5C5"/>
+<path class="o" d="M250 190c34-4 54 18 54 44 0 30-22 48-48 48-20 0-34-14-34-34 0-26 14-40 28-58z" fill="#E9C5C5"/>
 <path class="l" d="M306 226 L390 196"/><text class="b" x="396" y="201">Magen</text>
-<text class="s" x="396" y="218">Säure und Enzyme zerlegen Proteine</text>
+<text class="s" x="396" y="225.2">Säure und Enzyme zerlegen Proteine</text>
 
 <!-- Leber -->
 <path class="o" d="M196 198c-22 2-34 16-34 32 0 14 12 24 30 24 14 0 24-8 28-18z" fill="#C08A6A"/>
 <path class="l" d="M162 216 L96 196"/><text class="b" x="90" y="201" style="text-anchor:end">Leber</text>
-<text class="s" x="90" y="218" style="text-anchor:end">bildet Gallenflüssigkeit</text>
+<text class="s" x="90" y="225.2" style="text-anchor:end">bildet Gallenflüssigkeit</text>
 
 <!-- Bauchspeicheldruese -->
 <path class="o" d="M216 268c-26 2-44 10-54 18 10 10 30 16 54 14z" fill="#D9C27A"/>
 <path class="l" d="M162 290 L96 300"/><text class="b" x="90" y="305" style="text-anchor:end">Bauchspeicheldrüse</text>
-<text class="s" x="90" y="322" style="text-anchor:end">liefert Verdauungsenzyme</text>
+<text class="s" x="90" y="329.2" style="text-anchor:end">liefert Verdauungsenzyme</text>
 
 <!-- Duenndarm -->
-<path d="M298 306H218a15 15 0 0 0 0 30h80a15 15 0 0 1 0 30h-80a15 15 0 0 0 0 30h80"
-      fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/>
-<path d="M298 306H218a15 15 0 0 0 0 30h80a15 15 0 0 1 0 30h-80a15 15 0 0 0 0 30h80"
-      fill="none" stroke="#F0C9A8" stroke-width="15" stroke-linecap="round"/>
+<path d="M298 306H218a15 15 0 0 0 0 30h80a15 15 0 0 1 0 30h-80a15 15 0 0 0 0 30h80" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/>
+<path d="M298 306H218a15 15 0 0 0 0 30h80a15 15 0 0 1 0 30h-80a15 15 0 0 0 0 30h80" fill="none" stroke="#F0C9A8" stroke-width="15" stroke-linecap="round"/>
 <path class="l" d="M310 336 L390 316"/><text class="b" x="396" y="321">Dünndarm</text>
-<text class="s" x="396" y="338">nimmt die Grundbausteine ins Blut auf</text>
+<text class="s" x="396" y="345.2">nimmt die Grundbausteine ins Blut auf</text>
 
 <!-- Dickdarm -->
-<path class="o" d="M176 288v110c0 16 16 26 40 26h74c18 0 30-10 30-24V288"
-      fill="none" stroke-width="16"/>
-<path d="M176 288v110c0 16 16 26 40 26h74c18 0 30-10 30-24V288"
-      fill="none" stroke="#C8A98A" stroke-width="11"/>
+<path class="o" d="M176 288v110c0 16 16 26 40 26h74c18 0 30-10 30-24V288" fill="none" stroke-width="16"/>
+<path d="M176 288v110c0 16 16 26 40 26h74c18 0 30-10 30-24V288" fill="none" stroke="#C8A98A" stroke-width="11"/>
 <path class="l" d="M320 390 L390 392"/><text class="b" x="396" y="397">Dickdarm</text>
-<text class="s" x="396" y="414">entzieht dem Rest das Wasser</text>
+<text class="s" x="396" y="421.2">entzieht dem Rest das Wasser</text>
 
 </g>
 <text class="s" x="24" y="470">Jedes Verdauungsenzym zerlegt nur einen bestimmten Nährstoff, nach dem Schlüssel-Schloss-Prinzip.</text>
-<text class="s" x="24" y="488">Die Grundbausteine gelangen im Dünndarm ins Blut und von dort zu den Zellen.</text>
+<text class="s" x="24" y="493.4">Die Grundbausteine gelangen im Dünndarm ins Blut und von dort zu den Zellen.</text>
 </svg>

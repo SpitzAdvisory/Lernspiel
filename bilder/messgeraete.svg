@@ -1,10 +1,10 @@
-<svg id="bild-messgeraete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" role="img" aria-labelledby="messgeraete-t">
+<svg id="bild-messgeraete" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 452" role="img" aria-labelledby="messgeraete-t">
 <title id="messgeraete-t">Amperemeter und Voltmeter richtig in den Stromkreis schalten</title>
 <style>
- #bild-messgeraete .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-messgeraete .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-messgeraete .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-messgeraete .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-messgeraete .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-messgeraete .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-messgeraete .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-messgeraete .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-messgeraete .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
 </style>
 <rect width="860" height="430" fill="#F7F9FC"/>
@@ -24,7 +24,7 @@
  <text class="b" x="250" y="274">Lampe</text>
 </g>
 <text class="s" x="220" y="330">Das Amperemeter liegt im Weg des Stroms.</text>
-<text class="s" x="220" y="348">Der ganze Strom fliesst hindurch.</text>
+<text class="s" x="220" y="353.1">Der ganze Strom fliesst hindurch.</text>
 
 <!-- Voltmeter parallel -->
 <rect x="450" y="56" width="380" height="248" rx="12" fill="#FBEDED" stroke="#C46060" stroke-width="2"/>
@@ -43,9 +43,9 @@
  <circle cx="288" cy="240" r="4.2" fill="#0A2D56"/>
 </g>
 <text class="s" x="640" y="330">Das Voltmeter liegt neben dem Bauteil.</text>
-<text class="s" x="640" y="348">Es misst den Unterschied zwischen beiden Seiten.</text>
+<text class="s" x="640" y="353.1">Es misst den Unterschied zwischen beiden Seiten.</text>
 
 <rect x="30" y="368" width="800" height="52" rx="10" fill="#FBF0DC" stroke="#D99A3C" stroke-width="2"/>
-<text class="s" x="430" y="392">Ein Amperemeter parallel geschaltet führt zum Kurzschluss, ein Voltmeter in Reihe lässt den Strom fast versiegen.</text>
-<text class="s" x="430" y="410">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
+<text class="s" x="430" y="392"><tspan x="430">Ein Amperemeter parallel geschaltet führt zum Kurzschluss, ein Voltmeter in Reihe lässt den Strom</tspan><tspan x="430" dy="1.35em">fast versiegen.</tspan></text>
+<text class="s" x="430" y="437.3">Vor dem Einschalten darum immer prüfen, wie das Gerät im Kreis liegt.</text>
 </svg>

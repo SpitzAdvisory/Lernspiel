@@ -9,7 +9,7 @@ const fs=require('fs'),path=require('path');
 const D=__dirname;
 const W=/^(Warum|Wenn|Was|Wer|Wo|Wie|Wann|Welche[rsnm]?|Worum|Weshalb|Wem|Wen|Wobei|Womit|Wodurch|Woraus|Wofür|Why|When|What|Who|Where|How|Which|Whom|Whose)\b/;
 const ERLAUBT=new Set(['true','value','destruent','destruenten','konstituenten','neue','neuen','neuer','neues','blaue','blauen','graue','grauen',
- 'zuerst','zuerkannt','duell','duett','poet','poesie','aerosol','israel','michael','raphael','samuel','manuel']);
+ 'zuerst','zuerkannt','duell','duett','poet','poesie','aerosol','israel','michael','raphael','samuel','manuel','archaeopteryx','archaeen','palaeozoikum']);
 /* Woerter auf -uell (aktuell, individuell, visuell) sind keine Behelfsschreibung. */
 const ERLAUBT_ENDE=['uell','uelle','uellen','uelles','ueller','uerst'];
 const dateien=process.argv.slice(2).length?process.argv.slice(2)
@@ -20,6 +20,16 @@ for(const f of dateien){
  const fehler=[];
  const texte=[...roh.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map(m=>m[1]
    .replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
+ /* Der <title> traegt die Vorlesefassung und faellt unter dieselbe
+    Satzanfangsregel wie die sichtbare Schrift. */
+ const titel=[...roh.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/g)].map(m=>m[1].trim()).filter(Boolean);
+ for(const t of titel){
+  for(const satz of t.split(/(?<=[.!?])\s+/)){
+   const s=satz.trim();
+   if(s&&W.test(s)&&!s.endsWith('?'))fehler.push('W-Wort im <title>: «'+s.slice(0,48)+'»');
+  }
+  if(/ß/.test(t))fehler.push('scharfes s im <title>: '+t.slice(0,40));
+ }
  for(const t of texte){
   for(const satz of t.split(/(?<=[.!?])\s+/)){
    const s=satz.trim();

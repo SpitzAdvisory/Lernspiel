@@ -1,0 +1,42 @@
+<svg id="bild-kollektor-solarzelle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" role="img" aria-labelledby="kollektor-solarzelle-t">
+<title id="kollektor-solarzelle-t">Sonnenkollektor und Solarzelle im Vergleich</title>
+<style>
+ #bild-kollektor-solarzelle .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kollektor-solarzelle .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kollektor-solarzelle .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kollektor-solarzelle .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kollektor-solarzelle .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-kollektor-solarzelle .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-kollektor-solarzelle .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kollektor-solarzelle .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-kollektor-solarzelle .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="kollektor-solarzelle-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="kollektor-solarzelle-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="kollektor-solarzelle-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="kollektor-solarzelle-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Sonnenkollektor und Solarzelle im Vergleich</text>
+<text class="st" x="270" y="118">Sonnenkollektor</text>
+<circle cx="110" cy="170" r="24" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2"/><path d="M140.0 170.0l11.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M131.2 191.2l7.8 7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M110.0 200.0l0.0 11.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M88.8 191.2l-7.8 7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M80.0 170.0l-11.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M88.8 148.8l-7.8 -7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M110.0 140.0l-0.0 -11.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M131.2 148.8l7.8 -7.8" stroke="#D99A3C" stroke-width="2.6"/>
+<path d="M208 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M263 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M318 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M373 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/>
+<rect x="160" y="270" width="260" height="120" rx="6" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><rect x="170" y="296" width="240" height="84" rx="4" fill="#3F4A5C" opacity="0.65"/>
+<path d="M160 362h210v-22h-210v-22h210v-22h-210v-22" fill="none" stroke="#C46060" stroke-width="5" stroke-linejoin="round" transform="translate(16,0)"/>
+<path d="M120 362h40" stroke="#3D6A9A" stroke-width="5" marker-end="url(#kollektor-solarzelle-pb)"/><text class="le" x="116" y="366"><tspan x="116">kaltes</tspan><tspan x="116" dy="1.35em">Wasser</tspan></text>
+<path d="M420 296h40" stroke="#C46060" stroke-width="5" marker-end="url(#kollektor-solarzelle-pr)"/><text class="lb" x="466" y="312.2">warmes Wasser</text>
+<text class="lm" x="290" y="440">Lichtenergie wird zu thermischer Energie.</text>
+<text class="dm" x="290" y="470"><tspan x="290">Die dunkle Platte nimmt das Licht auf</tspan><tspan x="290" dy="1.35em">und gibt die Wärme ans Wasser ab.</tspan></text>
+<text class="st" x="790" y="118">Solarzelle</text>
+<circle cx="640" cy="170" r="24" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2"/><path d="M670.0 170.0l11.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M661.2 191.2l7.8 7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M640.0 200.0l0.0 11.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M618.8 191.2l-7.8 7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M610.0 170.0l-11.0 0.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M618.8 148.8l-7.8 -7.8" stroke="#D99A3C" stroke-width="2.6"/><path d="M640.0 140.0l-0.0 -11.0" stroke="#D99A3C" stroke-width="2.6"/><path d="M661.2 148.8l7.8 -7.8" stroke="#D99A3C" stroke-width="2.6"/>
+<path d="M728 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M783 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M838 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/><path d="M893 190V266" stroke="#D99A3C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#kollektor-solarzelle-pb)"/>
+<rect x="680" y="270" width="240" height="26" fill="#3D6A9A" opacity="0.5" stroke="#0A2D56" stroke-width="2.2"/><rect x="680" y="296" width="240" height="26" fill="#0A2D56" opacity="0.35" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M664 283h12M664 309h12" stroke="#C8D3DE" stroke-width="1.4"/><text class="dd" x="658" y="288">obere Schicht</text><text class="dd" x="658" y="335.5">untere Schicht</text>
+<path d="M680 282H600v120h340V308h-20" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="770" cy="402" r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M755 387l30 30M785 387l-30 30" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M600 330v44" stroke="#3A8F6C" stroke-width="3" marker-end="url(#kollektor-solarzelle-pg)"/><text class="le" x="590" y="356" style="fill:#3A8F6C">Elektronen</text>
+<text class="lm" x="790" y="470">Lichtenergie wird zu elektrischer Energie.</text>
+<text class="dm" x="790" y="500"><tspan x="790">Das Licht löst in der Zelle Elektronen,</tspan><tspan x="790" dy="1.35em">die durch den Draht wandern.</tspan></text>
+<text class="dm" x="530" y="600">Beide nutzen dieselbe Quelle, liefern aber verschiedene Energieformen: der Kollektor Wärme, die Zelle Strom.</text>
+</svg>

@@ -1,15 +1,15 @@
 <svg id="bild-elektromagnet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 580" role="img" aria-labelledby="elektromagnet-t">
 <title id="elektromagnet-t">Der Elektromagnet</title>
 <style>
- #bild-elektromagnet .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-elektromagnet .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-elektromagnet .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-elektromagnet .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-elektromagnet .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-elektromagnet .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-elektromagnet .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-elektromagnet .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-elektromagnet .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-elektromagnet .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-elektromagnet .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-elektromagnet .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-elektromagnet .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-elektromagnet .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-elektromagnet .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-elektromagnet .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-elektromagnet .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-elektromagnet .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="elektromagnet-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -29,8 +29,8 @@
 <text class="le" x="166" y="266">Spannungsquelle</text>
 <rect x="700" y="246" width="60" height="30" fill="#F7F9FC"/><path d="M706 262h44" stroke="#0A2D56" stroke-width="2.8"/><circle cx="706" cy="262" r="3.6" fill="#0A2D56"/><circle cx="750" cy="262" r="3.6" fill="#0A2D56"/>
 <text class="lb" x="772" y="266">Schalter</text>
-<circle cx="300" cy="264" r="26" fill="#3D6A9A" opacity="0.18"/><text class="lm" x="300" y="270" style="font-size:20px">N</text>
-<circle cx="600" cy="264" r="26" fill="#C46060" opacity="0.18"/><text class="lm" x="600" y="270" style="font-size:20px">S</text>
+<circle cx="300" cy="264" r="26" fill="#3D6A9A" opacity="0.18"/><text class="lm" x="300" y="270" style="font-size:29px">N</text>
+<circle cx="600" cy="264" r="26" fill="#C46060" opacity="0.18"/><text class="lm" x="600" y="270" style="font-size:29px">S</text>
 <path d="M300 236C252 176 648 176 600 236" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/><path d="M300 292C252 352 648 352 600 292" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/><path d="M300 236C224.8 142 675.2 142 600 236" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/><path d="M300 292C224.8 386 675.2 386 600 292" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/><path d="M300 236C197.6 108 702.4 108 600 236" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/><path d="M300 292C197.6 420 702.4 420 600 292" fill="none" stroke="#3D6A9A" stroke-width="2" opacity="0.65"/>
 <text class="de" x="640" y="152">Magnetfeld</text>
 <path d="M258 250c-14-6-22 10-8 14c12 4 16-12 2-16" fill="none" stroke="#3F4A5C" stroke-width="3"/>

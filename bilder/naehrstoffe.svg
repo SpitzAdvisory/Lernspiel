@@ -1,17 +1,17 @@
 <svg id="bild-naehrstoffe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="naehrstoffe-t">
 <title id="naehrstoffe-t">Die drei Hauptnaehrstoffe und ihre Grundbausteine</title>
 <style>
- #bild-naehrstoffe .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-naehrstoffe .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-naehrstoffe .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-naehrstoffe .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-naehrstoffe .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-naehrstoffe .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-naehrstoffe .t{fill:#F2F6FA;stroke:#C8D3DE;stroke-width:2}
 </style>
 <rect width="900" height="430" fill="#F7F9FC"/>
-<text class="k" x="24" y="32">Die Hauptnährstoffe</text>
+
 
 <!-- Kohlenhydrate -->
 <rect class="t" x="40" y="56" width="256" height="212" rx="10"/>
-<text class="m" x="168" y="84">Kohlenhydrate</text>
+
 <g transform="translate(168,140)">
  <path d="M-42.7 6.5L-54.0 13.0L-65.3 6.5L-65.3 -6.5L-54.0 -13.0L-42.7 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-14.7 6.5L-26.0 13.0L-37.3 6.5L-37.3 -6.5L-26.0 -13.0L-14.7 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
@@ -20,43 +20,42 @@
  <path d="M69.3 6.5L58.0 13.0L46.7 6.5L46.7 -6.5L58.0 -13.0L69.3 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-41 0h2 M-13 0h2 M15 0h2 M43 0h2" stroke="#0A2D56" stroke-width="3"/>
 </g>
-<text class="s" x="168" y="184">Grundbaustein: Einfachzucker</text>
-<text class="s" x="168" y="206">Einfach-, Zweifach- und Vielfachzucker</text>
-<text class="s" x="168" y="228">wie Stärke und Cellulose</text>
-<text class="s" x="168" y="254">Aufgabe: liefert rasch Energie</text>
+
+
+
+
 
 <!-- Fette -->
 <rect class="t" x="320" y="56" width="256" height="212" rx="10"/>
-<text class="m" x="448" y="84">Fette</text>
+
 <g transform="translate(448,140)">
  <rect x="-54" y="-24" width="16" height="48" rx="4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-38 -16h92 M-38 0h92 M-38 16h92" stroke="#D9A441" stroke-width="8" stroke-linecap="round"/>
  <path d="M-38 -16h92 M-38 0h92 M-38 16h92" stroke="#0A2D56" stroke-width="1.5" fill="none"/>
 </g>
-<text class="s" x="448" y="184">Grundbausteine: Glycerin und Fettsäuren</text>
-<text class="s" x="448" y="206">Der türkise Block ist das Glycerin,</text>
-<text class="s" x="448" y="228">die gelben Ketten sind die Fettsäuren.</text>
-<text class="s" x="448" y="254">Aufgabe: speichert Energie und wärmt</text>
+
+
+
+
 
 <!-- Proteine -->
 <rect class="t" x="600" y="56" width="256" height="212" rx="10"/>
-<text class="m" x="728" y="84">Proteine</text>
+
 <g transform="translate(728,140)">
- <path d="M-56 10c12-26 24 24 36 -2 12-26 24 24 36 -2 8-18 14-4 20 4"
-       stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M-56 10c12-26 24 24 36 -2 12-26 24 24 36 -2 8-18 14-4 20 4" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
  <circle cx="-56" cy="10" r="8" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
  <circle cx="-20" cy="8" r="8" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
  <circle cx="16" cy="6" r="8" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
  <circle cx="36" cy="2" r="8" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
 </g>
-<text class="s" x="728" y="184">Grundbausteine: Aminosäuren</text>
-<text class="s" x="728" y="206">Viele Aminosäuren bilden eine Kette,</text>
-<text class="s" x="728" y="228">die sich zu einer Form faltet.</text>
-<text class="s" x="728" y="254">Aufgabe: Baustoff für Muskeln und Haut</text>
+
+
+
+
 
 <rect x="40" y="296" width="816" height="112" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
-<text class="m" x="448" y="322">Stoffwechsel</text>
-<text class="s" x="448" y="346">Aufnahme, Transport, Umwandlung und Abgabe der Stoffe zusammen heissen Stoffwechsel.</text>
-<text class="s" x="448" y="368">Die Verdauung zerlegt die Nährstoffe in ihre Grundbausteine, damit das Blut sie aufnehmen kann.</text>
-<text class="s" x="448" y="394">Dazu kommen Vitamine, Mineralstoffe und Ballaststoffe in kleineren Mengen.</text>
-</svg>
+
+
+
+
+<text class="k" x="24" y="32">Die Hauptnährstoffe</text><text class="m" x="168" y="84">Kohlenhydrate</text><text class="s" x="168" y="184">Grundbaustein: Einfachzucker</text><text class="s" x="168" y="206">Einfach-, Zweifach- und Vielfachzucker</text><text class="s" x="168" y="228">wie Stärke und Cellulose</text><text class="s" x="168" y="254">Aufgabe: liefert rasch Energie</text><text class="m" x="448" y="84">Fette</text><text class="s" x="448" y="273.5">Grundbausteine: Glycerin und Fettsäuren</text><text class="s" x="448" y="345.3">Der türkise Block ist das Glycerin,</text><text class="s" x="448" y="228"><tspan x="448">die gelben Ketten</tspan><tspan x="448" dy="1.35em">sind die Fettsäuren.</tspan></text><text class="s" x="448" y="296.8">Aufgabe: speichert Energie und wärmt</text><text class="m" x="728" y="84">Proteine</text><text class="s" x="728" y="184">Grundbausteine: Aminosäuren</text><text class="s" x="728" y="206">Viele Aminosäuren bilden eine Kette,</text><text class="s" x="728" y="228"><tspan x="728">die sich zu einer</tspan><tspan x="728" dy="1.35em">Form faltet.</tspan></text><text class="s" x="728" y="321"><tspan x="728">Aufgabe: Baustoff für</tspan><tspan x="728" dy="1.35em">Muskeln und Haut</tspan></text><text class="m" x="448" y="322">Stoffwechsel</text><text class="s" x="448" y="391.3">Aufnahme, Transport, Umwandlung und Abgabe der Stoffe zusammen heissen Stoffwechsel.</text><text class="s" x="448" y="368">Die Verdauung zerlegt die Nährstoffe in ihre Grundbausteine, damit das Blut sie aufnehmen kann.</text><text class="s" x="448" y="414.5">Dazu kommen Vitamine, Mineralstoffe und Ballaststoffe in kleineren Mengen.</text></svg>

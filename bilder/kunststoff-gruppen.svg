@@ -1,15 +1,15 @@
 <svg id="bild-kunststoff-gruppen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" role="img" aria-labelledby="kunststoff-gruppen-t">
 <title id="kunststoff-gruppen-t">Die drei Gruppen der Kunststoffe</title>
 <style>
- #bild-kunststoff-gruppen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-kunststoff-gruppen .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-kunststoff-gruppen .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-kunststoff-gruppen .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-kunststoff-gruppen .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-kunststoff-gruppen .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-kunststoff-gruppen .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-kunststoff-gruppen .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-kunststoff-gruppen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kunststoff-gruppen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kunststoff-gruppen .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kunststoff-gruppen .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kunststoff-gruppen .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kunststoff-gruppen .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-kunststoff-gruppen .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-kunststoff-gruppen .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kunststoff-gruppen .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-kunststoff-gruppen .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="kunststoff-gruppen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -36,6 +36,6 @@
 <text class="dm" x="830" y="380">Beispiel: Steckdosengehäuse</text>
 <circle cx="430" cy="440" r="0" fill="none"/><path d="M300 442h30" stroke="#C46060" stroke-width="3.4"/><text class="lb" x="342" y="447">Querverbindung zwischen den Polymeren</text>
 <path d="M300 474h30" stroke="#3D6A9A" stroke-width="4.4"/><text class="lb" x="342" y="479">Polymer-Molekül</text>
-<text class="dm" x="520" y="534">Ohne Querverbindungen gleiten die Ketten beim Erwärmen aneinander vorbei. Wenige Querverbindungen machen den Kunststoff elastisch,</text>
-<text class="dm" x="520" y="558">viele machen ihn hart und spröde.</text>
+<text class="dm" x="520" y="534"><tspan x="520">Ohne Querverbindungen gleiten die Ketten beim Erwärmen aneinander vorbei. Wenige Querverbindungen machen den</tspan><tspan x="520" dy="1.35em">Kunststoff elastisch,</tspan></text>
+<text class="dm" x="520" y="579.2">viele machen ihn hart und spröde.</text>
 </svg>

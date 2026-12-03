@@ -1,10 +1,10 @@
 <svg id="bild-virus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 406" role="img" aria-labelledby="virus-t">
 <title id="virus-t">Bauplan eines Virus und seine Vermehrung in der Wirtszelle</title>
 <style>
- #bild-virus .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-virus .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-virus .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-virus .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-virus .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-virus .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-virus .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-virus .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-virus .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-virus .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#virus-sp)}
 </style>
@@ -13,8 +13,7 @@
   <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
  <g id="virus-klein">
   <circle cx="0" cy="0" r="13" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
-  <path d="M0 -13v-7 M0 13v7 M-13 0h-7 M13 0h7 M-9 -9l-5-5 M9 9l5 5 M-9 9l-5 5 M9 -9l5-5"
-        stroke="#0A2D56" stroke-width="2.5"/>
+  <path d="M0 -13v-7 M0 13v7 M-13 0h-7 M13 0h7 M-9 -9l-5-5 M9 9l5 5 M-9 9l-5 5 M9 -9l5-5" stroke="#0A2D56" stroke-width="2.5"/>
  </g>
 </defs>
 <rect width="1000" height="406" fill="#F7F9FC"/>
@@ -23,8 +22,7 @@
 <!-- grosses Virus -->
 <g transform="translate(150,150)">
  <circle cx="0" cy="0" r="52" fill="#E9C5C5" stroke="#0A2D56" stroke-width="2.5"/>
- <path d="M0 -52v-18 M0 52v18 M-52 0h-18 M52 0h18 M-37 -37l-13-13 M37 37l13 13
-          M-37 37l-13 13 M37 -37l13-13" stroke="#0A2D56" stroke-width="3"/>
+ <path d="M0 -52v-18 M0 52v18 M-52 0h-18 M52 0h18 M-37 -37l-13-13 M37 37l13 13&#10;          M-37 37l-13 13 M37 -37l13-13" stroke="#0A2D56" stroke-width="3"/>
  <path d="M-20 -8c12-10 26 6 38-4" stroke="#C46060" stroke-width="5" fill="none"/>
  <path d="M-22 10c14-8 24 10 40 0" stroke="#C46060" stroke-width="5" fill="none"/>
 </g>
@@ -32,8 +30,8 @@
 <path class="l" d="M172 150 L260 134"/><text class="b" x="266" y="139">Erbmaterial</text>
 <path class="l" d="M206 192 L260 182"/><text class="b" x="266" y="187">Fortsätze</text>
 <text class="s" x="150" y="248">Ein Virus ist keine Zelle.</text>
-<text class="s" x="150" y="266">Durchmesser 0,02 bis 0,3 µm,</text>
-<text class="s" x="150" y="284">rund 100-mal kleiner als ein Bakterium.</text>
+<text class="s" x="150" y="271">Durchmesser 0,02 bis 0,3 µm,</text>
+<text class="s" x="150" y="294"><tspan x="150">rund 100-mal kleiner</tspan><tspan x="150" dy="1.35em">als ein Bakterium.</tspan></text>
 
 <path d="M430 60v284" stroke="#C8D3DE" stroke-width="2" fill="none"/>
 <text class="k" x="470" y="32">Vermehrung in der Wirtszelle</text>
@@ -45,9 +43,9 @@
  <g transform="translate(0,-56)"><use href="#virus-klein"/></g>
 </g>
 <text class="m" x="530" y="192">1 Andocken</text>
-<text class="s" x="530" y="210">Die Fortsätze passen auf die</text>
-<text class="s" x="530" y="226">Wirtszelle wie ein Schlüssel</text>
-<text class="s" x="530" y="242">ins Schloss.</text>
+<text class="s" x="530" y="215.8">Die Fortsätze passen auf die</text>
+<text class="s" x="530" y="238.8">Wirtszelle wie ein Schlüssel</text>
+<text class="s" x="530" y="261.8">ins Schloss.</text>
 
 <!-- 2 umprogrammieren -->
 <g transform="translate(760,120)">
@@ -57,14 +55,14 @@
  <g transform="translate(-2,-14) scale(0.7)"><use href="#virus-klein"/></g>
 </g>
 <text class="m" x="760" y="192">2 Umprogrammieren</text>
-<text class="s" x="760" y="210">Die Zelle baut nach dem</text>
-<text class="s" x="760" y="226">fremden Bauplan neue Viren</text>
-<text class="s" x="760" y="242">statt eigener Bausteine.</text>
+<text class="s" x="760" y="215.8">Die Zelle baut nach dem</text>
+<text class="s" x="760" y="238.8">fremden Bauplan neue Viren</text>
+<text class="s" x="760" y="261.8">statt eigener Bausteine.</text>
 
 <path class="pf" d="M592 120h108"/>
 
-<text class="s" x="660" y="300">Die Wirtszelle geht dabei zugrunde. Die neuen Viren werden frei und befallen weitere Zellen.</text>
-<text class="s" x="660" y="318">Ein Antibiotikum hilft gegen Viren nicht, denn es greift den Stoffwechsel von Bakterien an.</text>
+<text class="s" x="660" y="300"><tspan x="660">Die Wirtszelle geht dabei zugrunde. Die neuen</tspan><tspan x="660" dy="1.35em">Viren werden frei und befallen weitere Zellen.</tspan></text>
+<text class="s" x="660" y="345.3"><tspan x="660">Ein Antibiotikum hilft gegen Viren nicht, denn</tspan><tspan x="660" dy="1.35em">es greift den Stoffwechsel von Bakterien an.</tspan></text>
 
-<text class="s" x="500" y="382">Viren verursachen Krankheiten wie Masern, Mumps, Wilde Blattern, Herpes, Hepatitis und Aids.</text>
+<text class="s" x="500" y="390.6">Viren verursachen Krankheiten wie Masern, Mumps, Wilde Blattern, Herpes, Hepatitis und Aids.</text>
 </svg>

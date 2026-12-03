@@ -1,77 +1,40 @@
-<svg id="bild-fossil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="fossil-t">
-<title id="fossil-t">Entstehung eines Fossils in vier Schritten</title>
+<svg id="bild-fossil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="fossil-t">
+<title id="fossil-t">So entsteht ein Fossil</title>
 <style>
- #bild-fossil .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-fossil .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-fossil .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-fossil .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#fossil-sp)}
+ #bild-fossil .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-fossil .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-fossil .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-fossil .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-fossil .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-fossil .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-fossil .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-fossil .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-fossil .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
- <marker id="fossil-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
-  <path d="M0 0 L12 5 L0 10z" fill="#D99A3C"/></marker>
- <g id="fossil-tier">
-  <path d="M-30 0c6-12 22-16 34-10 8-10 18-8 22 0 10 2 12 10 6 14-10 8-28 10-42 6-12-2-20-6-20-10z"
-        fill="#C8D3DE" stroke="#0A2D56" stroke-width="2"/>
-  <path d="M-30 0l-12-8 2 16z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2"/>
- </g>
- <g id="fossil-knochen">
-  <path d="M-26 2c8-6 18-8 28-6 8-6 16-4 20 2 8 2 8 8 2 10-10 4-24 6-36 2-10-2-16-6-14-8z"
-        fill="none" stroke="#0A2D56" stroke-width="2" stroke-dasharray="4 3"/>
-  <path d="M-20 2h40 M-12 -4v12 M0 -5v13 M12 -4v12" stroke="#0A2D56" stroke-width="2"/>
- </g>
+ <marker id="fossil-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="fossil-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="fossil-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="fossil-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
 </defs>
-<rect width="900" height="400" fill="#F7F9FC"/>
+<rect width="1120" height="560" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">So entsteht ein Fossil</text>
-
-<!-- 1 -->
-<g transform="translate(120,150)">
- <rect x="-78" y="-56" width="156" height="60" fill="#DCE6F0" stroke="none"/>
- <rect x="-78" y="4" width="156" height="60" fill="#E7DCC4" stroke="#8A6A4A" stroke-width="2"/>
- <g transform="translate(0,-16)"><use href="#fossil-tier"/></g>
- <path d="M-70 -46c14 6 26-4 40 2 12 6 24-2 36 2" stroke="#4FB8B0" stroke-width="2" fill="none"/>
-</g>
-<text class="m" x="120" y="246">1 Das Tier stirbt</text>
-<text class="s" x="120" y="264">Es sinkt auf den Grund</text>
-<text class="s" x="120" y="280">eines Gewässers.</text>
-
-<!-- 2 -->
-<g transform="translate(340,150)">
- <rect x="-78" y="-56" width="156" height="40" fill="#DCE6F0" stroke="none"/>
- <rect x="-78" y="-16" width="156" height="80" fill="#E7DCC4" stroke="#8A6A4A" stroke-width="2"/>
- <path d="M-78 10h156" stroke="#C9B894" stroke-width="2"/>
- <g transform="translate(0,28)"><use href="#fossil-knochen"/></g>
-</g>
-<text class="m" x="340" y="246">2 Sediment deckt zu</text>
-<text class="s" x="340" y="264">Sand und Schlamm legen sich</text>
-<text class="s" x="340" y="280">Schicht um Schicht darüber.</text>
-
-<!-- 3 -->
-<g transform="translate(560,150)">
- <rect x="-78" y="-56" width="156" height="120" fill="#E7DCC4" stroke="#8A6A4A" stroke-width="2"/>
- <path d="M-78 -26h156 M-78 4h156 M-78 32h156" stroke="#C9B894" stroke-width="2"/>
- <g transform="translate(0,46)"><use href="#fossil-knochen"/></g>
- <path d="M-50 -70v10 M0 -70v10 M50 -70v10" stroke="#3F4A5C" stroke-width="4"/>
-</g>
-<text class="m" x="560" y="246">3 Druck versteinert</text>
-<text class="s" x="560" y="264">Die Knochen werden unter Druck</text>
-<text class="s" x="560" y="280">zu Stein umgewandelt.</text>
-
-<!-- 4 -->
-<g transform="translate(780,150)">
- <path d="M-78 64h156V-20L30 -50 -20 -16-78 -40z" fill="#E7DCC4" stroke="#8A6A4A" stroke-width="2"/>
- <path d="M-78 -8h156" stroke="#C9B894" stroke-width="2"/>
- <g transform="translate(6,30)"><use href="#fossil-knochen"/></g>
- <path d="M-30 -6l-10-16 M-10 -14l-4-18" stroke="#3A8F6C" stroke-width="3"/>
-</g>
-<text class="m" x="780" y="246">4 Freilegung</text>
-<text class="s" x="780" y="264">Wind und Wasser tragen das</text>
-<text class="s" x="780" y="280">Gestein ab, das Fossil kommt ans Licht.</text>
-
-<path class="pf" d="M206 150h94"/>
-<path class="pf" d="M426 150h94"/>
-<path class="pf" d="M646 150h50"/>
-
-<text class="s" x="450" y="340">Fossilien sind Reste oder Spuren von Lebewesen aus früheren Erdzeitaltern.</text>
-<text class="s" x="450" y="358">Sie zeigen, welche Arten wann gelebt haben, und belegen damit die Evolution.</text>
-<text class="s" x="450" y="382">Im aargauischen Frick wurde ein Skelett des Plateosauriers gefunden.</text>
+<rect x="50" y="150" width="200" height="150" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.2"/><rect x="50" y="150" width="200" height="58" fill="#3D6A9A" opacity="0.3"/><ellipse cx="146" cy="182" rx="34" ry="14" fill="#3D6A9A" opacity="0.7" stroke="#0A2D56" stroke-width="2"/><path d="M180 182l18 -11v22Z" fill="#3D6A9A" opacity="0.7" stroke="#0A2D56" stroke-width="2"/><circle cx="128" cy="178" r="3" fill="#0A2D56"/>
+<text class="lm" x="150" y="342">1 Das Tier stirbt</text>
+<text class="dm" x="150" y="368">Es sinkt auf den Grund</text><text class="dm" x="150" y="392">eines Gewässers.</text>
+<path d="M262 224h42" stroke="#D99A3C" stroke-width="3.4" marker-end="url(#fossil-pb)"/>
+<rect x="318" y="150" width="200" height="150" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.2"/><rect x="318" y="150" width="200" height="38" fill="#3D6A9A" opacity="0.3"/><path d="M318 226h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><ellipse cx="418" cy="260" rx="40" ry="15" fill="none" stroke="#0A2D56" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M394 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M406 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M418 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M430 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M442 252v16" stroke="#0A2D56" stroke-width="2"/>
+<text class="lm" x="418" y="342">2 Sediment deckt zu</text>
+<text class="dm" x="418" y="368">Sand und Schlamm legen sich</text><text class="dm" x="418" y="392">Schicht um Schicht darüber.</text>
+<path d="M530 224h42" stroke="#D99A3C" stroke-width="3.4" marker-end="url(#fossil-pb)"/>
+<rect x="586" y="150" width="200" height="150" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.2"/><rect x="586" y="150" width="200" height="38" fill="#3D6A9A" opacity="0.3"/><path d="M586 226h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><path d="M586 248h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><ellipse cx="686" cy="260" rx="40" ry="15" fill="none" stroke="#0A2D56" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M662 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M674 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M686 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M698 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M710 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M626 132v14" stroke="#0A2D56" stroke-width="4"/><path d="M686 132v14" stroke="#0A2D56" stroke-width="4"/><path d="M746 132v14" stroke="#0A2D56" stroke-width="4"/>
+<text class="lm" x="686" y="342">3 Druck versteinert</text>
+<text class="dm" x="686" y="368">Die Knochen werden unter</text><text class="dm" x="686" y="392">Druck zu Stein umgewandelt.</text>
+<path d="M798 224h42" stroke="#D99A3C" stroke-width="3.4" marker-end="url(#fossil-pb)"/>
+<rect x="854" y="150" width="200" height="150" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.2"/><path d="M854 202h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><path d="M854 224h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><path d="M854 246h200" stroke="#0A2D56" stroke-width="1.6" opacity="0.35"/><ellipse cx="954" cy="260" rx="40" ry="15" fill="none" stroke="#0A2D56" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M930 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M942 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M954 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M966 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M978 252v16" stroke="#0A2D56" stroke-width="2"/><path d="M854 190L914 150h80L1054 190" fill="#F7F9FC" stroke="none"/><path d="M854 190L914 150h80L1054 190" fill="none" stroke="#0A2D56" stroke-width="2.2"/><path d="M958 162l22 28" stroke="#3A8F6C" stroke-width="4"/>
+<text class="lm" x="954" y="342">4 Freilegung</text>
+<text class="dm" x="954" y="368">Wind und Wasser tragen das</text><text class="dm" x="954" y="392">Gestein ab, das Fossil</text><text class="dm" x="954" y="416">kommt ans Licht.</text>
+<text class="dm" x="560" y="488">Fossilien sind Reste oder Spuren von Lebewesen aus früheren Erdzeitaltern.</text>
+<text class="dm" x="560" y="514">Sie zeigen, welche Arten wann gelebt haben, und belegen damit die Evolution.</text>
+<text class="dm" x="560" y="540">Im aargauischen Frick wurde ein Skelett des Plateosauriers gefunden.</text>
 </svg>

@@ -1,26 +1,21 @@
-<svg id="bild-herz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="herz-t">
+<svg id="bild-herz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 586" role="img" aria-labelledby="herz-t">
 <title id="herz-t">Das Herz im Schnitt: zwei Vorhoefe, zwei Kammern</title>
 <style>
- #bild-herz .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-herz .i{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
- #bild-herz .a{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-herz .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-herz .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-herz .i{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-herz .a{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-herz .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-herz .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-herz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
+ #bild-herz .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <defs><marker id="herz-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
  <path d="M0 0 L12 5 L0 10z" fill="#FFFFFF" stroke="#3F4A5C" stroke-width="1"/></marker></defs>
 <rect width="1000" height="560" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Das Herz: zwei Vorhöfe, zwei Kammern, eine Pumpe für zwei Kreisläufe</text>
-<path d="M258 196C258 146 296 124 340 134C368 140 390 156 400 172
- C412 154 436 134 472 132C522 130 556 160 556 206
- C556 252 546 306 520 356C494 406 452 440 408 440
- C364 440 324 408 298 358C272 308 258 246 258 196z"
- fill="#C9D6E2" stroke="#0A2D56" stroke-width="3"/><path d="M292 186C292 158 312 148 334 152C356 156 372 170 372 190C372 210 354 222 332 222C310 222 292 210 292 186z" fill="#5A80A8" stroke="#0A2D56" stroke-width="2"/><path d="M432 186C432 162 452 148 476 148C502 148 522 164 522 190C522 212 502 224 478 224C454 224 432 208 432 186z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><path d="M296 248C296 236 310 232 330 234C356 237 376 250 378 272L380 356C380 384 362 404 342 404C322 404 306 380 300 346C294 312 292 272 296 248z" fill="#5A80A8" stroke="#0A2D56" stroke-width="2"/><path d="M436 254C444 240 466 236 484 244C500 251 504 268 500 292C494 328 480 370 460 390C446 404 430 396 424 370L420 300C418 274 428 266 436 254z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><path d="M402 170C396 212 398 292 404 356C407 388 410 414 410 436"
- fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-dasharray="0"/><g transform="translate(334,230) rotate(0)"><path d="M-22 0L-6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 0L6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(474,232) rotate(0)"><path d="M-22 0L-6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 0L6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(306,330) rotate(90)"><path d="M-14 0L-4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 0L4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(500,330) rotate(-90)"><path d="M-14 0L-4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 0L4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><path d="M176 180C220 180 258 183 296 187" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M176 180C220 180 258 183 296 187" fill="none" stroke="#5A80A8" stroke-width="14" stroke-linecap="round"/><path d="M176 334C214 334 258 332 300 330" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M176 334C214 334 258 332 300 330" fill="none" stroke="#5A80A8" stroke-width="14" stroke-linecap="round"/><path d="M524 190C566 190 606 186 644 182" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M524 190C566 190 606 186 644 182" fill="none" stroke="#C46060" stroke-width="14" stroke-linecap="round"/><path d="M500 330C550 330 606 330 644 332" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M500 330C550 330 606 330 644 332" fill="none" stroke="#C46060" stroke-width="14" stroke-linecap="round"/><path d="M198 181l32 1" stroke="#EAF1F8" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M254 333l-32 1" stroke="#EAF1F8" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M610 187l-32 2" stroke="#FBECEC" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M566 330l32 1" stroke="#FBECEC" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/>
-<text class="i" x="332" y="188">rechter</text><text class="i" x="332" y="203">Vorhof</text>
-<text class="i" x="477" y="188">linker</text><text class="i" x="477" y="203">Vorhof</text>
-<text class="i" x="334" y="300">rechte</text><text class="i" x="334" y="315">Kammer</text>
-<text class="i" x="464" y="310">linke</text><text class="i" x="464" y="325">Kammer</text>
+<path d="M258 196C258 146 296 124 340 134C368 140 390 156 400 172&#10; C412 154 436 134 472 132C522 130 556 160 556 206&#10; C556 252 546 306 520 356C494 406 452 440 408 440&#10; C364 440 324 408 298 358C272 308 258 246 258 196z" fill="#C9D6E2" stroke="#0A2D56" stroke-width="3"/><path d="M292 186C292 158 312 148 334 152C356 156 372 170 372 190C372 210 354 222 332 222C310 222 292 210 292 186z" fill="#5A80A8" stroke="#0A2D56" stroke-width="2"/><path d="M432 186C432 162 452 148 476 148C502 148 522 164 522 190C522 212 502 224 478 224C454 224 432 208 432 186z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><path d="M296 248C296 236 310 232 330 234C356 237 376 250 378 272L380 356C380 384 362 404 342 404C322 404 306 380 300 346C294 312 292 272 296 248z" fill="#5A80A8" stroke="#0A2D56" stroke-width="2"/><path d="M436 254C444 240 466 236 484 244C500 251 504 268 500 292C494 328 480 370 460 390C446 404 430 396 424 370L420 300C418 274 428 266 436 254z" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><path d="M402 170C396 212 398 292 404 356C407 388 410 414 410 436" fill="none" stroke="#0A2D56" stroke-width="2.4" stroke-dasharray="0"/><g transform="translate(334,230) rotate(0)"><path d="M-22 0L-6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 0L6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(474,232) rotate(0)"><path d="M-22 0L-6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 0L6.6 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(306,330) rotate(90)"><path d="M-14 0L-4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 0L4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g transform="translate(500,330) rotate(-90)"><path d="M-14 0L-4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 0L4.2 11" stroke="#0A2D56" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><path d="M176 180C220 180 258 183 296 187" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M176 180C220 180 258 183 296 187" fill="none" stroke="#5A80A8" stroke-width="14" stroke-linecap="round"/><path d="M176 334C214 334 258 332 300 330" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M176 334C214 334 258 332 300 330" fill="none" stroke="#5A80A8" stroke-width="14" stroke-linecap="round"/><path d="M524 190C566 190 606 186 644 182" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M524 190C566 190 606 186 644 182" fill="none" stroke="#C46060" stroke-width="14" stroke-linecap="round"/><path d="M500 330C550 330 606 330 644 332" fill="none" stroke="#0A2D56" stroke-width="20" stroke-linecap="round"/><path d="M500 330C550 330 606 330 644 332" fill="none" stroke="#C46060" stroke-width="14" stroke-linecap="round"/><path d="M198 181l32 1" stroke="#EAF1F8" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M254 333l-32 1" stroke="#EAF1F8" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M610 187l-32 2" stroke="#FBECEC" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/><path d="M566 330l32 1" stroke="#FBECEC" stroke-width="4.5" fill="none" marker-end="url(#herz-sp)"/>
+<text class="i" x="332" y="188">rechter</text><text class="i" x="332" y="211.8">Vorhof</text>
+<text class="i" x="477" y="188">linker</text><text class="i" x="477" y="211.8">Vorhof</text>
+<text class="i" x="334" y="300">rechte</text><text class="i" x="334" y="323.8">Kammer</text>
+<text class="i" x="464" y="310">linke</text><text class="i" x="464" y="333.8">Kammer</text>
 
 <text class="a" x="166" y="164" style="text-anchor:end">aus dem Körper</text>
 <text class="a" x="166" y="366" style="text-anchor:end">zur Lunge</text>
@@ -29,14 +24,14 @@
 
 <path class="l" d="M496 240 L714 232"/><text class="b" x="720" y="236">Herzklappe</text>
 <path class="l" d="M408 290 L714 282"/><text class="b" x="720" y="286">Herzscheidewand</text>
-<path class="l" d="M504 300 L714 332"/><text class="b" x="720" y="336">dicke Wand der linken Kammer</text>
-<text class="s" x="720" y="356">Sie drückt das Blut in den ganzen Körper.</text>
-<path class="l" d="M318 374 L714 404"/><text class="b" x="720" y="408">dünnere Wand der rechten Kammer</text>
-<text class="s" x="720" y="428">Sie drückt das Blut nur in die Lunge.</text>
+<path class="l" d="M504 300 L714 332"/><text class="b" x="720" y="336"><tspan x="720">dicke Wand der</tspan><tspan x="720" dy="1.35em">linken Kammer</tspan></text>
+<text class="s" x="720" y="386.3"><tspan x="720">Sie drückt das Blut in</tspan><tspan x="720" dy="1.35em">den ganzen Körper.</tspan></text>
+<path class="l" d="M318 374 L714 404"/><text class="b" x="720" y="435.4"><tspan x="720">dünnere Wand der</tspan><tspan x="720" dy="1.35em">rechten Kammer</tspan></text>
+<text class="s" x="720" y="485.8"><tspan x="720">Sie drückt das Blut</tspan><tspan x="720" dy="1.35em">nur in die Lunge.</tspan></text>
 
 <rect x="24" y="490" width="16" height="12" rx="2" fill="#5A80A8" stroke="#0A2D56" stroke-width="1.4"/>
-<text class="s" x="48" y="500">sauerstoffarmes Blut</text>
+<text class="s" x="48" y="500"><tspan x="48">sauerstoffarmes</tspan><tspan x="48" dy="1.35em">Blut</tspan></text>
 <rect x="206" y="490" width="16" height="12" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
 <text class="s" x="230" y="500">sauerstoffreiches Blut</text>
-<text class="s" x="24" y="528">Die Klappen lassen das Blut nur in eine Richtung durch. Rechte und linke Hälfte sind durch die Scheidewand getrennt.</text>
+<text class="s" x="24" y="547.5"><tspan x="24">Die Klappen lassen das Blut nur in eine Richtung durch. Rechte und linke Hälfte sind durch die Scheidewand</tspan><tspan x="24" dy="1.35em">getrennt.</tspan></text>
 </svg>

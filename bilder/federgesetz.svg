@@ -1,15 +1,15 @@
 <svg id="bild-federgesetz" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="federgesetz-t">
 <title id="federgesetz-t">Die Feder und das Kraft-Ausdehnungs-Diagramm</title>
 <style>
- #bild-federgesetz .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-federgesetz .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-federgesetz .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-federgesetz .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-federgesetz .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-federgesetz .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-federgesetz .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-federgesetz .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-federgesetz .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-federgesetz .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-federgesetz .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-federgesetz .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-federgesetz .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-federgesetz .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-federgesetz .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-federgesetz .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-federgesetz .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-federgesetz .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="federgesetz-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -41,5 +41,5 @@
 <path d="M600 460L888 232" stroke="#3D6A9A" stroke-width="3.4"/>
 <circle cx="696" cy="384" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><circle cx="792" cy="308" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/><circle cx="888" cy="232" r="6" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
 <text class="lm" x="765" y="168">Doppelte Kraft, doppelte Ausdehnung</text>
-<text class="dm" x="530" y="568">Die Feder dehnt sich gleichmässig aus, solange sie nicht überlastet wird. Die Messpunkte liegen auf einer Geraden durch den Nullpunkt.</text>
+<text class="dm" x="530" y="568"><tspan x="530">Die Feder dehnt sich gleichmässig aus, solange sie nicht überlastet wird. Die Messpunkte liegen auf einer Geraden durch</tspan><tspan x="530" dy="1.35em">den Nullpunkt.</tspan></text>
 </svg>

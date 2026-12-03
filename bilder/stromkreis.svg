@@ -1,10 +1,10 @@
 <svg id="bild-stromkreis" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" role="img" aria-labelledby="stromkreis-t">
 <title id="stromkreis-t">Der einfache Stromkreis als Bild und als Schaltplan</title>
 <style>
- #bild-stromkreis .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-stromkreis .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-stromkreis .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-stromkreis .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stromkreis .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-stromkreis .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-stromkreis .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-stromkreis .b{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-stromkreis .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
  #bild-stromkreis .draht{stroke:#3F4A5C;stroke-width:4;fill:none}
 </style>

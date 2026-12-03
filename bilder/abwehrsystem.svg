@@ -1,9 +1,9 @@
 <svg id="bild-abwehr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" role="img" aria-labelledby="abwehr-t">
 <title id="abwehr-t">Das Abwehrsystem des Koerpers, unspezifisch und spezifisch</title>
 <style>
- #bild-abwehr .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-abwehr .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-abwehr .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-abwehr .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-abwehr .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-abwehr .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-abwehr .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#abwehr-sp)}
 </style>
 <defs>
@@ -22,14 +22,13 @@
 
 <!-- Schutzschild -->
 <g transform="translate(130,152)">
- <path d="M0 -42c18 8 30 8 36 4 2 30-10 52-36 64-26-12-38-34-36-64 6 4 18 4 36-4z"
-       fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M0 -42c18 8 30 8 36 4 2 30-10 52-36 64-26-12-38-34-36-64 6 4 18 4 36-4z" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
  <g transform="translate(-34,-48) scale(0.8)"><use href="#abwehr-erreger"/></g>
  <g transform="translate(36,-44) scale(0.8)"><use href="#abwehr-erreger"/></g>
 </g>
 <text class="m" x="130" y="206">1 Schutzschild</text>
-<text class="s" x="130" y="224">Haut und Magensäure halten</text>
-<text class="s" x="130" y="240">die meisten Erreger ab.</text>
+
+
 
 <!-- Fresszelle -->
 <g transform="translate(360,152)">
@@ -38,8 +37,8 @@
  <path d="M-30 -30h8v8h-8z M8 -34h8v8h-8z M26 -18h8v8h-8z" fill="#C46060" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
 <text class="m" x="360" y="206">2 Fresszelle</text>
-<text class="s" x="360" y="224">Sie frisst Erreger und zeigt</text>
-<text class="s" x="360" y="240">Bruchstücke an der Oberfläche.</text>
+
+
 
 <rect x="490" y="56" width="440" height="200" rx="12" fill="#F3EEF8" stroke="#8A6FA8" stroke-width="2"/>
 <text class="m" x="710" y="80" style="fill:#8A6FA8">spezifische Abwehr, gezielt gegen diesen Erreger</text>
@@ -50,18 +49,17 @@
  <circle cx="0" cy="0" r="14" fill="#8A6FA8" stroke="#0A2D56" stroke-width="2"/>
 </g>
 <text class="m" x="602" y="206">3 Helferzelle</text>
-<text class="s" x="602" y="224">Sie erkennt die Bruchstücke und</text>
-<text class="s" x="602" y="240">weckt Killerzellen und B-Zellen.</text>
+<text class="s" x="602" y="229.8"><tspan x="602">Sie erkennt die</tspan><tspan x="602" dy="1.35em">Bruchstücke und</tspan></text>
+<text class="s" x="602" y="275.8">weckt Killerzellen und B-Zellen.</text>
 
 <!-- Plasmazelle -->
 <g transform="translate(830,152)">
  <circle cx="0" cy="0" r="34" fill="#DCD2EC" stroke="#0A2D56" stroke-width="2.5"/>
- <path d="M-46 -34l10 10 M-50 0h14 M-46 34l10-10 M46 -34l-10 10 M50 0h-14 M46 34l-10-10"
-       stroke="#3A8F6C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path d="M-46 -34l10 10 M-50 0h14 M-46 34l10-10 M46 -34l-10 10 M50 0h-14 M46 34l-10-10" stroke="#3A8F6C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 </g>
 <text class="m" x="830" y="206">4 Plasmazelle</text>
-<text class="s" x="830" y="224">Sie stellt grosse Mengen</text>
-<text class="s" x="830" y="240">Antikörper her.</text>
+<text class="s" x="830" y="229.8">Sie stellt grosse Mengen</text>
+<text class="s" x="830" y="252.8">Antikörper her.</text>
 
 <path class="pf" d="M196 152h110"/>
 <path class="pf" d="M410 152h152"/>
@@ -72,13 +70,12 @@
 <text class="m" x="480" y="324" style="fill:#3A8F6C">Antikörper nach dem Schlüssel-Schloss-Prinzip</text>
 
 <g transform="translate(270,400)">
- <path d="M0 28V2 M0 2L-22 -24 M0 2L22 -24" stroke="#3A8F6C" stroke-width="8"
-       fill="none" stroke-linecap="round"/>
+ <path d="M0 28V2 M0 2L-22 -24 M0 2L22 -24" stroke="#3A8F6C" stroke-width="8" fill="none" stroke-linecap="round"/>
  <circle cx="0" cy="-48" r="22" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
  <path d="M-14 -34l-8 10 M14 -34l8 10" stroke="#C46060" stroke-width="8" stroke-linecap="round"/>
  <path d="M-14 -34l-8 10 M14 -34l8 10" stroke="#0A2D56" stroke-width="2" fill="none"/>
- <text x="56" y="-48" style="font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56">Erreger</text>
- <text x="56" y="8" style="font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C">Antikörper</text>
+ <text x="56" y="-48" style="font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56">Erreger</text>
+ <text x="56" y="8" style="font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3A8F6C">Antikörper</text>
 </g>
 <text class="s" x="270" y="452">Der Antikörper passt genau auf diesen einen Erreger.</text>
 
@@ -88,7 +85,9 @@
  <circle cx="-6" cy="30" r="20" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-14 -10h22 M-26 12l14 10 M4 6l8 14" stroke="#3A8F6C" stroke-width="6" stroke-linecap="round"/>
 </g>
-<text class="s" x="680" y="452">Verklumpte Erreger sind unschädlich und werden gefressen.</text>
+<text class="s" x="680" y="475">Verklumpte Erreger sind unschädlich und werden gefressen.</text>
 
 <text class="s" x="480" y="512">Nach der Abwehr bleiben Gedächtniszellen zurück. Sie erkennen denselben Erreger später sofort wieder.</text>
+<text class="s" x="130" y="226"><tspan x="130">Haut und Magensäure</tspan><tspan x="130" dy="1.35em">halten die meisten</tspan><tspan x="130" dy="1.35em">Erreger ab.</tspan></text>
+<text class="s" x="360" y="226"><tspan x="360">Sie frisst Erreger und</tspan><tspan x="360" dy="1.35em">zeigt Bruchstücke an</tspan><tspan x="360" dy="1.35em">der Oberfläche.</tspan></text>
 </svg>

@@ -1,13 +1,13 @@
 <svg id="bild-transistor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="transistor-t">
 <title id="transistor-t">Der Transistor: drei Anschlüsse, zwei Stromkreise</title>
 <style>
- #bild-transistor .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-transistor .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-transistor .an{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-transistor .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-transistor .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-transistor .lg{font:600 11.5px Montserrat,Helvetica,Arial,sans-serif}
- #bild-transistor .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-transistor .k{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-transistor .st{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-transistor .an{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-transistor .de{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-transistor .dm{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-transistor .lg{font:600 12px Montserrat,Helvetica,Arial,sans-serif}
+ #bild-transistor .mer{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-transistor .tz{stroke:#0A2D56;stroke-width:3;fill:none}
 </style>
 <defs>
@@ -32,7 +32,7 @@
 <text class="an" x="270" y="334">E</text>
 <text class="de" x="286" y="334">Emitter</text>
 <text class="dm" x="220" y="384">Der Pfeil am Emitter zeigt die Richtung,</text>
-<text class="dm" x="220" y="402">in der der Strom den Transistor verlässt.</text>
+<text class="dm" x="220" y="406.9">in der der Strom den Transistor verlässt.</text>
 
 <line x1="420" y1="60" x2="420" y2="430" stroke="#C8D3DE" stroke-width="1.6"/>
 
@@ -53,9 +53,9 @@
 <path d="M632 300h-22" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
 <path d="M610 300v70 M598 370h24 M603 382h14 M610 382v48" stroke="#3A8F6C" stroke-width="2.5" fill="none"/>
 <text class="lg" x="676" y="342" style="fill:#3A8F6C">Steuerstromkreis</text>
-<text class="lg" x="676" y="358" style="fill:#3A8F6C">über die Basis</text>
-<text class="dm" x="650" y="282" style="fill:#3A8F6C">Sensor oder Schalter</text>
-<text class="de" x="630" y="378" style="fill:#3A8F6C">Batterie</text>
+<text class="lg" x="676" y="364.9" style="fill:#3A8F6C">über die Basis</text>
+<text class="dm" x="650" y="282" style="fill:#3A8F6C"><tspan x="650">Sensor oder</tspan><tspan x="650" dy="1.35em">Schalter</tspan></text>
+<text class="de" x="630" y="387.9" style="fill:#3A8F6C">Batterie</text>
 
 <g>
  <path class="tz" d="M782 268v64"/>
@@ -75,5 +75,5 @@
 <text class="mer" x="520" y="510">Der Steuerstrom fliesst über die Basis hinein und über den Emitter hinaus.</text>
 <text class="mer" x="520" y="534">Der Arbeitsstrom fliesst über den Kollektor hinein und ebenfalls über den Emitter hinaus.</text>
 <text class="mer" x="520" y="558">Erreicht die Spannung zwischen Basis und Emitter 0,6 V, schaltet der Transistor ein und beide Ströme fliessen.</text>
-<text class="mer" x="520" y="582">Unterhalb von 0,6 V bleibt er gesperrt: ein winziger Steuerstrom beherrscht so einen weit grösseren Arbeitsstrom.</text>
+<text class="mer" x="520" y="582"><tspan x="520">Unterhalb von 0,6 V bleibt er gesperrt: ein winziger Steuerstrom beherrscht so einen weit grösseren</tspan><tspan x="520" dy="1.35em">Arbeitsstrom.</tspan></text>
 </svg>

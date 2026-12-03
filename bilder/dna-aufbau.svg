@@ -1,11 +1,11 @@
-<svg id="bild-dna-aufbau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-labelledby="dna-aufbau-t">
+<svg id="bild-dna-aufbau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 485" role="img" aria-labelledby="dna-aufbau-t">
 <title id="dna-aufbau-t">Aufbau der DNA: Strickleiter aus Zucker, Phosphat und Basenpaaren</title>
 <style>
- #bild-dna-aufbau .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-dna-aufbau .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-dna-aufbau .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-dna-aufbau .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dna-aufbau .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dna-aufbau .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-dna-aufbau .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-dna-aufbau .base{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
+ #bild-dna-aufbau .base{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#FFFFFF;text-anchor:middle}
 </style>
 <rect width="860" height="470" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Aufbau der DNA</text>
@@ -14,11 +14,10 @@
 <g transform="translate(110,0)">
  <path d="M-40 60c56 30 56 56 0 86 -56 30-56 56 0 86 56 30 56 56 0 86" stroke="#3D6A9A" stroke-width="6" fill="none"/>
  <path d="M40 60c-56 30-56 56 0 86 56 30 56 56 0 86 -56 30-56 56 0 86" stroke="#3D6A9A" stroke-width="6" fill="none"/>
- <path d="M-28 82h56 M-36 112h72 M-28 142h56 M-36 172h72 M-28 202h56 M-36 232h72 M-28 262h56 M-36 292h72 M-28 322h56"
-       stroke="#C46060" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-28 82h56 M-36 112h72 M-28 142h56 M-36 172h72 M-28 202h56 M-36 232h72 M-28 262h56 M-36 292h72 M-28 322h56" stroke="#C46060" stroke-width="5" stroke-linecap="round"/>
 </g>
 <text class="b" x="62" y="372">Doppelhelix</text>
-<text class="s" x="40" y="392">verdrehte Strickleiter</text>
+<text class="s" x="40" y="397.2">verdrehte Strickleiter</text>
 
 <!-- Leiter aufgeklappt rechts -->
 <g transform="translate(300,0)">
@@ -56,7 +55,7 @@
 <path class="l" d="M410 276v16H596"/><text class="b" x="602" y="297">Wasserstoffbrücken</text>
 
 <text class="b" x="300" y="376">Die Basen passen nur paarweise</text>
-<text class="s" x="300" y="398">A immer zu T, G immer zu C. Darum lässt sich aus einem Strang</text>
-<text class="s" x="300" y="416">der andere ablesen und die DNA verdoppeln.</text>
-<text class="s" x="300" y="442">Zwei Brücken halten A und T, drei halten G und C.</text>
+<text class="s" x="300" y="398"><tspan x="300">A immer zu T, G immer zu C.</tspan><tspan x="300" dy="1.35em">Darum lässt sich aus einem Strang</tspan></text>
+<text class="s" x="300" y="446.1">der andere ablesen und die DNA verdoppeln.</text>
+<text class="s" x="300" y="470.6">Zwei Brücken halten A und T, drei halten G und C.</text>
 </svg>

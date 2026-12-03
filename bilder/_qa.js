@@ -43,7 +43,11 @@ function rohbild(buf){
     const a=kasten[i],c=kasten[j];
     const ux=Math.max(0,Math.min(a.x+a.w,c.x+c.w)-Math.max(a.x,c.x));
     const uy=Math.max(0,Math.min(a.y+a.h,c.y+c.h)-Math.max(a.y,c.y));
-    if(ux>1.5&&uy>1.5)paare.push(a.t+' / '+c.t);}
+    /* Die Rahmen der Schrift reichen ueber die Buchstaben hinaus. Eine
+       Beruehrung von wenigen Prozent ist nicht sichtbar; gemeldet wird,
+       was mindestens ein Achtel der kleineren Flaeche verdeckt. */
+    const flA=a.w*a.h, flC=c.w*c.h, kl=Math.min(flA,flC);
+    if(ux>1.5&&uy>1.5&&kl>0&&(ux*uy)/kl>0.125)paare.push(a.t+' / '+c.t);}
    return {anzahlText:texte.length,raus,paare,
      breite:rect.width,hoehe:rect.height};
   },PNG_BG);

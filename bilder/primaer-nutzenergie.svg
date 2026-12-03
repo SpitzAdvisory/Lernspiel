@@ -1,0 +1,31 @@
+<svg id="bild-primaer-nutzenergie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="primaer-nutzenergie-t">
+<title id="primaer-nutzenergie-t">Von der Primärenergie zur Nutzenergie</title>
+<style>
+ #bild-primaer-nutzenergie .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-primaer-nutzenergie .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-primaer-nutzenergie .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-primaer-nutzenergie .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-primaer-nutzenergie .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-primaer-nutzenergie .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-primaer-nutzenergie .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-primaer-nutzenergie .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-primaer-nutzenergie .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="primaer-nutzenergie-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="primaer-nutzenergie-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="primaer-nutzenergie-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="primaer-nutzenergie-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1120" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Von der Primärenergie zur Nutzenergie</text>
+<rect x="65" y="205" width="230" height="150" rx="12" fill="#D99A3C" opacity="0.18" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="180" y="239">Primärenergie</text><text class="dm" x="180" y="271">Sonne, Wind, Wasser</text><text class="dm" x="180" y="297">Erdöl, Gas, Holz</text><text class="dm" x="180" y="323">Uran</text>
+<rect x="445" y="205" width="230" height="150" rx="12" fill="#3D6A9A" opacity="0.18" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="560" y="239">Sekundärenergie</text><text class="dm" x="560" y="271">elektrischer Strom</text><text class="dm" x="560" y="297">Benzin und Diesel</text><text class="dm" x="560" y="323">Fernwärme</text>
+<rect x="825" y="205" width="230" height="150" rx="12" fill="#3A8F6C" opacity="0.18" stroke="#0A2D56" stroke-width="2.6"/><text class="st" x="940" y="239">Nutzenergie</text><text class="dm" x="940" y="271">Licht</text><text class="dm" x="940" y="297">Wärme</text><text class="dm" x="940" y="323">Bewegung</text>
+<path d="M295 280H445" stroke="#0A2D56" stroke-width="4" marker-end="url(#primaer-nutzenergie-pi)"/><text class="lm" x="370" y="236">Kraftwerk</text><text class="lm" x="370" y="258">Raffinerie</text>
+<path d="M675 280H825" stroke="#0A2D56" stroke-width="4" marker-end="url(#primaer-nutzenergie-pi)"/><text class="lm" x="750" y="236">Lampe, Motor</text><text class="lm" x="750" y="258">Heizung</text>
+<path d="M370 288v70" stroke="#C46060" stroke-width="3" marker-end="url(#primaer-nutzenergie-pr)"/><text class="lm" x="370" y="380" style="fill:#C46060">Abwärme</text>
+<path d="M750 288v70" stroke="#C46060" stroke-width="3" marker-end="url(#primaer-nutzenergie-pr)"/><text class="lm" x="750" y="380" style="fill:#C46060">Abwärme</text>
+<text class="dm" x="560" y="484">Bei jeder Umwandlung geht ein Teil der Energie als Wärme an die Umgebung.</text>
+<text class="dm" x="560" y="516">Verloren ist sie nicht: sie ist nur so verteilt, dass sie niemand mehr nutzen kann.</text>
+</svg>

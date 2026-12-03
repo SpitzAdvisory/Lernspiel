@@ -1,15 +1,15 @@
 <svg id="bild-bakterium" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="bakterium-t">
 <title id="bakterium-t">Aufbau eines Bakteriums</title>
 <style>
- #bild-bakterium .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-bakterium .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-bakterium .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-bakterium .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-bakterium .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-bakterium .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-bakterium .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-bakterium .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-bakterium .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bakterium .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bakterium .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bakterium .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bakterium .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bakterium .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-bakterium .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bakterium .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bakterium .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-bakterium .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="bakterium-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -26,12 +26,12 @@
 <path d="M398 266C388 210 450 186 500 202C552 218 566 278 536 318C508 356 444 352 414 318C400 302 400 286 398 266Z" fill="none" stroke="#3D6A9A" stroke-width="4.4"/>
 <ellipse cx="606" cy="330" rx="30" ry="19" fill="none" stroke="#3A8F6C" stroke-width="3.4"/>
 <circle cx="302.0" cy="216.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="330.0" cy="302.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="366.0" cy="346.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="440.0" cy="358.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="514.0" cy="190.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="588.0" cy="218.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="640.0" cy="278.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="284.0" cy="316.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="540.0" cy="352.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="176.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/>
-<path d="M222 190L196 128" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="222" cy="190" r="3.4" fill="#3F4A5C"/><text class="le" x="190" y="133">Zellwand</text>
+<path d="M222 190L196 128" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="222" cy="190" r="3.4" fill="#3F4A5C"/><text class="le" x="190" y="141.2">Zellwand</text>
 <path d="M233 222L196 170" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="233" cy="222" r="3.4" fill="#3F4A5C"/><text class="le" x="190" y="175">Zellmembran</text>
 <path d="M460 228L400 112" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="460" cy="228" r="3.4" fill="#3F4A5C"/><text class="le" x="394" y="117">Ring-DNA mit dem Erbgut</text>
 <path d="M606 330L740 436" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="606" cy="330" r="3.4" fill="#3F4A5C"/><text class="lb" x="746" y="441">Plasmid: ein kleiner Extra-Ring</text>
-<path d="M514 186L760 112" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="514" cy="186" r="3.4" fill="#3F4A5C"/><text class="lb" x="766" y="117">Ribosomen: hier entstehen Eiweisse</text>
-<path d="M856 272L1010 452" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="856" cy="272" r="3.4" fill="#3F4A5C"/><text class="le" x="1004" y="457">Geissel für die Fortbewegung</text>
+<path d="M514 186L760 112" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="514" cy="186" r="3.4" fill="#3F4A5C"/><text class="lb" x="766" y="117"><tspan x="766">Ribosomen: hier</tspan><tspan x="766" dy="1.35em">entstehen Eiweisse</tspan></text>
+<path d="M856 272L1010 452" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="856" cy="272" r="3.4" fill="#3F4A5C"/><text class="le" x="1004" y="465.2">Geissel für die Fortbewegung</text>
 <path d="M198 334L236 452" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="198" cy="334" r="3.4" fill="#3F4A5C"/><text class="le" x="230" y="457">Pili zum Anheften</text>
 <text class="dm" x="530" y="520">Ein Bakterium hat keinen Zellkern. Sein Erbgut liegt frei als Ring im Zytoplasma.</text>
 <path d="M70 548H990" stroke="#C8D3DE" stroke-width="1.8"/>

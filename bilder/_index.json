@@ -1,7 +1,9 @@
 {
  "1 Arbeiten und Forschen in Natur und Technik": [
   "gasbrenner",
-  "ghs"
+  "ghs",
+  "flammenzonen",
+  "experimentierzyklus"
  ],
  "2 Unser Körper": [
   "skelett",
@@ -137,7 +139,10 @@
   "halfpipe",
   "wirkungsgrad",
   "turbine-generator",
-  "pumpspeicher"
+  "pumpspeicher",
+  "volta-galvanisch",
+  "primaer-nutzenergie",
+  "kollektor-solarzelle"
  ],
  "18 Natürliche Ressourcen": [
   "atombindung",
@@ -160,13 +165,20 @@
   "stammbaum",
   "homologie",
   "selektion",
-  "artbildung"
+  "artbildung",
+  "stammbaum-wirbeltiere",
+  "darwinfinken",
+  "lamarck-darwin",
+  "archaeopteryx"
  ],
  "20 Elektrisch steuern und regeln": [
   "bimetall",
   "relais",
   "transistor",
-  "regelkreis"
+  "regelkreis",
+  "sensor-widerstaende",
+  "potentiometer",
+  "transistor-modell"
  ],
  "21 Genetik und Gentechnik": [
   "zelle-dna",

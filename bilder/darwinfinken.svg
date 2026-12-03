@@ -1,0 +1,29 @@
+<svg id="bild-darwinfinken" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" role="img" aria-labelledby="darwinfinken-t">
+<title id="darwinfinken-t">Die Schnäbel der Finken auf den Galapagos-Inseln</title>
+<style>
+ #bild-darwinfinken .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-darwinfinken .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-darwinfinken .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-darwinfinken .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-darwinfinken .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-darwinfinken .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-darwinfinken .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-darwinfinken .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-darwinfinken .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="darwinfinken-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="darwinfinken-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="darwinfinken-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="darwinfinken-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Schnäbel der Finken auf den Galapagos-Inseln</text>
+<circle cx="130" cy="250" r="46" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><circle cx="144" cy="236" r="6" fill="#0A2D56"/><path d="M170 232L228 252L170 274Z" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2.4"/><path d="M170 252H226" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="130" y="346">kurz und kräftig</text><text class="dm" x="130" y="372">knackt harte Samen</text>
+<circle cx="390" cy="250" r="46" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><circle cx="404" cy="236" r="6" fill="#0A2D56"/><path d="M430 238L490 252L430 268Z" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2.4"/><path d="M430 252H488" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="390" y="346">mittlerer Schnabel</text><text class="dm" x="390" y="372">frisst Knospen und Früchte</text>
+<circle cx="650" cy="250" r="46" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><circle cx="664" cy="236" r="6" fill="#0A2D56"/><path d="M690 243L754 252L690 261Z" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2.4"/><path d="M690 252H752" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="650" y="346">schlank und spitz</text><text class="dm" x="650" y="372">pickt kleine Insekten</text>
+<circle cx="890" cy="250" r="46" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><circle cx="904" cy="236" r="6" fill="#0A2D56"/><path d="M930 244L1014 251L930 259Z" fill="#D99A3C" opacity="0.8" stroke="#0A2D56" stroke-width="2.4"/><path d="M930 251H1012" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="890" y="346">lang und gerade</text><text class="dm" x="890" y="372">holt Insekten aus Spalten</text>
+<text class="dm" x="530" y="440">Alle diese Arten stammen von einer einzigen Finkenart ab, die vor langer Zeit auf die Inseln gelangte.</text>
+<text class="dm" x="530" y="472">Auf jeder Insel gab es anderes Futter. Finken mit dem passenden Schnabel fanden mehr Nahrung.</text>
+<text class="dm" x="530" y="504">So entstanden über viele Generationen verschiedene Arten.</text>
+</svg>

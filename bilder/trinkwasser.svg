@@ -1,15 +1,15 @@
 <svg id="bild-trinkwasser" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="trinkwasser-t">
 <title id="trinkwasser-t">Vom Grundwasser und vom See zum Trinkwasser</title>
 <style>
- #bild-trinkwasser .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-trinkwasser .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-trinkwasser .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-trinkwasser .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-trinkwasser .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-trinkwasser .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-trinkwasser .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-trinkwasser .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-trinkwasser .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trinkwasser .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trinkwasser .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trinkwasser .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trinkwasser .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trinkwasser .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-trinkwasser .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-trinkwasser .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-trinkwasser .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-trinkwasser .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="trinkwasser-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -34,11 +34,11 @@
 <rect x="216" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
 <text class="lm" x="300" y="142">Filter</text>
 <text class="dm" x="300" y="162">Sand und Kies halten</text>
-<text class="dm" x="300" y="178">Schwebstoffe zurück</text>
+<text class="dm" x="300" y="185.3">Schwebstoffe zurück</text>
 <rect x="436" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
 <text class="lm" x="520" y="142">Aktivkohle</text>
 <text class="dm" x="520" y="162">bindet gelöste Stoffe</text>
-<text class="dm" x="520" y="178">und Gerüche</text>
+<text class="dm" x="520" y="185.3">und Gerüche</text>
 <rect x="656" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
 <text class="lm" x="740" y="142">Ozon oder UV</text>
 <text class="dm" x="740" y="162">tötet Keime ab</text>

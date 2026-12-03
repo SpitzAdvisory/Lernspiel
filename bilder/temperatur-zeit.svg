@@ -1,15 +1,15 @@
 <svg id="bild-temperatur-zeit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" role="img" aria-labelledby="temperatur-zeit-t">
 <title id="temperatur-zeit-t">Temperatur-Zeit-Diagramm von Wasser beim Erwärmen</title>
 <style>
- #bild-temperatur-zeit .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-temperatur-zeit .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-temperatur-zeit .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-temperatur-zeit .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-temperatur-zeit .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-temperatur-zeit .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-temperatur-zeit .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-temperatur-zeit .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-temperatur-zeit .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-temperatur-zeit .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-temperatur-zeit .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-temperatur-zeit .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-temperatur-zeit .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-temperatur-zeit .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-temperatur-zeit .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-temperatur-zeit .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-temperatur-zeit .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-temperatur-zeit .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="temperatur-zeit-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -44,12 +44,12 @@
 <rect x="470" y="140.7" width="230" height="10" rx="5" fill="#3D6A9A" opacity="0.18"/>
 <text class="lm" x="270" y="362.3">Schmelzen</text>
 <text class="dm" x="270" y="382.3">Eis und Wasser</text>
-<text class="dm" x="270" y="400.3">nebeneinander, 0 °C</text>
+<text class="dm" x="270" y="404.9">nebeneinander, 0 °C</text>
 <text class="lm" x="585" y="127.7">Sieden</text>
 <text class="dm" x="585" y="185.7">Wasser und Dampf</text>
-<text class="dm" x="585" y="203.7">nebeneinander, 100 °C</text>
+<text class="dm" x="585" y="208.3">nebeneinander, 100 °C</text>
 <text class="dm" x="146" y="374.1">Eis</text>
 <text class="dm" x="408" y="271.0">Wasser</text>
 <text class="dm" x="790" y="125.6">Dampf</text>
-<text class="dm" x="470" y="530">Während ein Stoff seinen Zustand wechselt, steigt die Temperatur nicht. Die zugeführte Energie löst die Teilchen voneinander.</text>
+<text class="dm" x="470" y="530"><tspan x="470">Während ein Stoff seinen Zustand wechselt, steigt die Temperatur nicht. Die zugeführte Energie löst die</tspan><tspan x="470" dy="1.35em">Teilchen voneinander.</tspan></text>
 </svg>

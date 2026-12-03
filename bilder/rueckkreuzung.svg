@@ -1,10 +1,10 @@
 <svg id="bild-rueckkreuzung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" role="img" aria-labelledby="rueckkreuzung-t">
 <title id="rueckkreuzung-t">Rueckkreuzung als Testkreuzung: mischerbig oder reinerbig</title>
 <style>
- #bild-rueckkreuzung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-rueckkreuzung .g{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-rueckkreuzung .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-rueckkreuzung .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-rueckkreuzung .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-rueckkreuzung .g{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-rueckkreuzung .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-rueckkreuzung .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-rueckkreuzung .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#rueckkreuzung-sp)}
 </style>
 <defs>
@@ -19,7 +19,7 @@
 <rect width="820" height="440" fill="#F7F9FC"/>
 <text class="k" x="24" y="32">Die Rückkreuzung als Test</text>
 <text class="s" x="410" y="56">Die rot blühende Testpflanze wird mit einer reinerbig weissen Pflanze gekreuzt.</text>
-<text class="s" x="410" y="74">Das Ergebnis zeigt, ob die Testpflanze mischerbig oder reinerbig war.</text>
+<text class="s" x="410" y="80.2">Das Ergebnis zeigt, ob die Testpflanze mischerbig oder reinerbig war.</text>
 
 <!-- Fall 1 -->
 <g transform="translate(0,0)">
@@ -42,7 +42,7 @@
   <text class="m" x="-10" y="75" style="text-anchor:end">b</text>
  </g>
  <text class="m" x="206" y="366">rot zu weiss wie 1 zu 1</text>
- <text class="s" x="206" y="386">Die Hälfte blüht weiss.</text>
+ <text class="s" x="206" y="390.9">Die Hälfte blüht weiss.</text>
 </g>
 
 <path d="M410 100v300" stroke="#C8D3DE" stroke-width="2" fill="none"/>
@@ -68,7 +68,7 @@
   <text class="m" x="-10" y="75" style="text-anchor:end">b</text>
  </g>
  <text class="m" x="206" y="366">alle blühen rot</text>
- <text class="s" x="206" y="386">Keine weisse Blüte tritt auf.</text>
+ <text class="s" x="206" y="390.9">Keine weisse Blüte tritt auf.</text>
 </g>
 
 <text class="s" x="410" y="424">Rot gefärbte Felder blühen rot, weisse Felder blühen weiss.</text>

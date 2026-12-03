@@ -4,9 +4,9 @@
  #bild-gasbrenner .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
  #bild-gasbrenner .m{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2.5}
  #bild-gasbrenner .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-gasbrenner .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-gasbrenner .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-gasbrenner .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
+ #bild-gasbrenner .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gasbrenner .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-gasbrenner .s{font:19px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
 <defs><marker id="gasbrenner-luft" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9z" fill="#3D6A9A"/></marker></defs>
 <rect width="620" height="400" fill="#F7F9FC"/>
 
@@ -45,11 +45,11 @@
 </g>
 
 <text class="k" x="78" y="40">rauschende Flamme</text>
-<text class="s" x="78" y="58">Luftzufuhr offen</text>
-<text class="s" x="78" y="74">heiss, blau, zum Erhitzen</text>
+<text class="s" x="78" y="66.8">Luftzufuhr offen</text>
+<text class="s" x="78" y="93">heiss, blau, zum Erhitzen</text>
 <text class="k" x="378" y="40">leuchtende Flamme</text>
-<text class="s" x="378" y="58">Luftzufuhr geschlossen</text>
-<text class="s" x="378" y="74">kühler, gelb, zum Warten</text>
+<text class="s" x="378" y="66.8">Luftzufuhr geschlossen</text>
+<text class="s" x="378" y="93"><tspan x="378">kühler, gelb,</tspan><tspan x="378" dy="1.35em">zum Warten</tspan></text>
 
 <path class="l" d="M138 206 L236 150"/><text class="b" x="240" y="146">Brennerrohr</text>
 <path class="l" d="M148 249 L236 198"/><text class="b" x="240" y="194">Luftregulierung</text>

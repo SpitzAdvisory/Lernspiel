@@ -1,0 +1,38 @@
+<svg id="bild-potentiometer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" role="img" aria-labelledby="potentiometer-t">
+<title id="potentiometer-t">Das Potentiometer als veränderbarer Widerstand</title>
+<style>
+ #bild-potentiometer .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-potentiometer .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-potentiometer .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-potentiometer .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-potentiometer .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-potentiometer .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-potentiometer .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-potentiometer .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-potentiometer .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="potentiometer-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="potentiometer-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="potentiometer-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="potentiometer-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="680" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Das Potentiometer als veränderbarer Widerstand</text>
+<text class="st" x="240" y="164">Schleifer links</text>
+<path d="M90 284V430H212" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M165 222V188H430V430H268" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="90" y="250" width="300" height="34" rx="6" fill="#3F4A5C" opacity="0.35" stroke="#0A2D56" stroke-width="2.4"/><rect x="92" y="252" width="71" height="30" rx="5" fill="#C46060" opacity="0.45"/>
+<path d="M165 222v24l-10 -10h20l-10 10" fill="none" stroke="#0A2D56" stroke-width="3" stroke-linejoin="round"/><text class="lb" x="179" y="220">Schleifer</text>
+<circle cx="240" cy="430" r="26" fill="#D99A3C" opacity="0.95" stroke="#0A2D56" stroke-width="2.6"/><path d="M272.0 430.0l19.3 0.0" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/><path d="M256.0 457.7l9.7 16.7" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/><path d="M224.0 457.7l-9.6 16.7" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/><path d="M208.0 430.0l-19.3 0.0" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/><path d="M224.0 402.3l-9.7 -16.7" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/><path d="M256.0 402.3l9.7 -16.7" stroke="#D99A3C" stroke-width="2.6" opacity="0.95"/>
+<text class="dm" x="240" y="498">kurzer Weg durch die Bahn</text>
+<text class="st" x="770" y="164">Schleifer rechts</text>
+<path d="M620 284V430H742" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M875 222V188H960V430H798" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="620" y="250" width="300" height="34" rx="6" fill="#3F4A5C" opacity="0.35" stroke="#0A2D56" stroke-width="2.4"/><rect x="622" y="252" width="251" height="30" rx="5" fill="#C46060" opacity="0.45"/>
+<path d="M875 222v24l-10 -10h20l-10 10" fill="none" stroke="#0A2D56" stroke-width="3" stroke-linejoin="round"/><text class="lb" x="889" y="220">Schleifer</text>
+<circle cx="770" cy="430" r="26" fill="#D99A3C" opacity="0.3" stroke="#0A2D56" stroke-width="2.6"/><path d="M802.0 430.0l10.2 0.0" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/><path d="M786.0 457.7l5.1 8.8" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/><path d="M754.0 457.7l-5.1 8.8" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/><path d="M738.0 430.0l-10.2 0.0" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/><path d="M754.0 402.3l-5.1 -8.8" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/><path d="M786.0 402.3l5.1 -8.8" stroke="#D99A3C" stroke-width="2.6" opacity="0.3"/>
+<text class="dm" x="770" y="498">langer Weg durch die Bahn</text>
+<text class="dm" x="240" y="536">wenig Widerstand, viel Strom, die Lampe leuchtet hell</text>
+<text class="dm" x="770" y="536">viel Widerstand, wenig Strom, die Lampe leuchtet schwach</text>
+<text class="dm" x="530" y="604">Der Schleifer teilt die Widerstandsbahn. Je länger der Weg des Stroms durch die Bahn, desto grösser der Widerstand.</text>
+<text class="dm" x="530" y="636">So lässt sich die Helligkeit stufenlos einstellen.</text>
+</svg>

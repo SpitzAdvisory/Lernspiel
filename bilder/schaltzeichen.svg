@@ -1,9 +1,9 @@
 <svg id="bild-schaltzeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="schaltzeichen-t">
 <title id="schaltzeichen-t">Die wichtigsten Schaltzeichen im Stromkreis</title>
 <style>
- #bild-schaltzeichen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-schaltzeichen .m{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-schaltzeichen .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-schaltzeichen .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-schaltzeichen .m{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-schaltzeichen .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-schaltzeichen .z{stroke:#0A2D56;stroke-width:2.5;fill:none}
  #bild-schaltzeichen .t{fill:#F2F6FA;stroke:#C8D3DE;stroke-width:2}
 </style>
@@ -15,7 +15,7 @@
  <rect class="t" x="40" y="74" width="190" height="112" rx="10"/>
  <path class="z" d="M70 124h26 M96 108v32 M114 100v48 M114 124h46"/>
  <text class="m" x="135" y="166">Spannungsquelle</text>
- <text class="s" x="135" y="182">Batterie</text>
+ <text class="s" x="135" y="189.5">Batterie</text>
 
  <rect class="t" x="250" y="74" width="190" height="112" rx="10"/>
  <circle class="z" cx="345" cy="124" r="20"/>

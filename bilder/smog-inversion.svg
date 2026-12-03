@@ -1,15 +1,15 @@
 <svg id="bild-smog-inversion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="smog-inversion-t">
 <title id="smog-inversion-t">Smog und Inversionslage</title>
 <style>
- #bild-smog-inversion .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-smog-inversion .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-smog-inversion .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-smog-inversion .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-smog-inversion .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-smog-inversion .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-smog-inversion .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-smog-inversion .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-smog-inversion .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-smog-inversion .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-smog-inversion .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-smog-inversion .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-smog-inversion .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-smog-inversion .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-smog-inversion .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-smog-inversion .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-smog-inversion .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-smog-inversion .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="smog-inversion-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -33,6 +33,6 @@
 <text class="lb" x="566" y="210">warme Luft wie ein Deckel</text>
 <path d="M652 326V270" stroke="#3F4A5C" stroke-width="2.6" fill="none" marker-end="url(#smog-inversion-pb)"/><circle cx="598" cy="282" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="635" cy="311" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="672" cy="340" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="601" cy="369" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="638" cy="302" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="675" cy="331" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="604" cy="360" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="641" cy="293" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="678" cy="322" r="5.4" fill="#3F4A5C" opacity="0.5"/><path d="M776 310V270" stroke="#3F4A5C" stroke-width="2.6" fill="none" marker-end="url(#smog-inversion-pb)"/><circle cx="722" cy="282" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="759" cy="311" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="796" cy="340" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="725" cy="369" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="762" cy="302" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="799" cy="331" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="728" cy="360" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="765" cy="293" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="802" cy="322" r="5.4" fill="#3F4A5C" opacity="0.5"/><path d="M886 326V270" stroke="#3F4A5C" stroke-width="2.6" fill="none" marker-end="url(#smog-inversion-pb)"/><circle cx="832" cy="282" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="869" cy="311" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="906" cy="340" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="835" cy="369" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="872" cy="302" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="909" cy="331" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="838" cy="360" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="875" cy="293" r="5.4" fill="#3F4A5C" opacity="0.5"/><circle cx="912" cy="322" r="5.4" fill="#3F4A5C" opacity="0.5"/>
 <text class="dm" x="290" y="500">Die warme Luft am Boden steigt auf und nimmt den Schmutz mit.</text>
-<text class="dm" x="770" y="500">Die kalte Luft am Boden bleibt liegen, mit ihr der Schmutz.</text>
+<text class="dm" x="770" y="523.3">Die kalte Luft am Boden bleibt liegen, mit ihr der Schmutz.</text>
 <text class="dm" x="530" y="556">Winter-Smog entsteht bei einer Inversionslage. Sommer-Smog ist Ozon, das aus Abgasen und Sonnenlicht entsteht.</text>
 </svg>

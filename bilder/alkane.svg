@@ -1,11 +1,11 @@
-<svg id="bild-alkane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 492" role="img" aria-labelledby="alkane-t">
+<svg id="bild-alkane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 533" role="img" aria-labelledby="alkane-t">
 <title id="alkane-t">Die ersten vier Alkane als Strukturformel</title>
 <style>
- #bild-alkane .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-alkane .m{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-alkane .f{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
- #bild-alkane .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-alkane .at{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-alkane .k{font:600 18.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-alkane .m{font:600 17px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-alkane .f{font:600 16px Montserrat,Helvetica,Arial,sans-serif;fill:#3D6A9A;text-anchor:middle}
+ #bild-alkane .s{font:14.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-alkane .at{font:600 18.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-alkane .bd{stroke:#0A2D56;stroke-width:2.2;fill:none}
 </style>
 <rect width="860" height="492" fill="#F7F9FC"/>
@@ -20,7 +20,7 @@
 </g>
 <text class="m" x="110" y="232">Methan</text>
 <text class="f" x="110" y="252">CH<tspan dy="4" font-size="0.72em">4</tspan></text>
-<text class="s" x="110" y="272">Erdgas</text>
+<text class="s" x="110" y="279.8">Erdgas</text>
 
 <!-- Ethan -->
 <g transform="translate(300,140)">
@@ -34,9 +34,7 @@
 
 <!-- Propan -->
 <g transform="translate(540,140)">
- <path class="bd" d="M-64 -10v-26 M-64 10v26 M-74 0h-26 M-54 0h44
-                     M0 -10v-26 M0 10v26 M10 0h44
-                     M64 -10v-26 M64 10v26 M74 0h26"/>
+ <path class="bd" d="M-64 -10v-26 M-64 10v26 M-74 0h-26 M-54 0h44&#10;                     M0 -10v-26 M0 10v26 M10 0h44&#10;                     M64 -10v-26 M64 10v26 M74 0h26"/>
  <text class="at" x="-64" y="6">C</text><text class="at" x="0" y="6">C</text><text class="at" x="64" y="6">C</text>
  <text class="at" x="-64" y="-40">H</text><text class="at" x="-64" y="54">H</text><text class="at" x="-108" y="6">H</text>
  <text class="at" x="0" y="-40">H</text><text class="at" x="0" y="54">H</text>
@@ -47,10 +45,7 @@
 
 <!-- Butan -->
 <g transform="translate(420,330)">
- <path class="bd" d="M-96 -10v-26 M-96 10v26 M-106 0h-26 M-86 0h44
-                     M-32 -10v-26 M-32 10v26 M-22 0h44
-                     M32 -10v-26 M32 10v26 M42 0h44
-                     M96 -10v-26 M96 10v26 M106 0h26"/>
+ <path class="bd" d="M-96 -10v-26 M-96 10v26 M-106 0h-26 M-86 0h44&#10;                     M-32 -10v-26 M-32 10v26 M-22 0h44&#10;                     M32 -10v-26 M32 10v26 M42 0h44&#10;                     M96 -10v-26 M96 10v26 M106 0h26"/>
  <text class="at" x="-96" y="6">C</text><text class="at" x="-32" y="6">C</text>
  <text class="at" x="32" y="6">C</text><text class="at" x="96" y="6">C</text>
  <text class="at" x="-96" y="-40">H</text><text class="at" x="-96" y="54">H</text><text class="at" x="-140" y="6">H</text>
@@ -58,9 +53,9 @@
  <text class="at" x="32" y="-40">H</text><text class="at" x="32" y="54">H</text>
  <text class="at" x="96" y="-40">H</text><text class="at" x="96" y="54">H</text><text class="at" x="140" y="6">H</text>
 </g>
-<text class="m" x="420" y="404">Butan</text>
-<text class="f" x="420" y="424">C<tspan dy="4" font-size="0.72em">4</tspan><tspan dy="-4">H</tspan><tspan dy="4" font-size="0.72em">10</tspan></text>
+<text class="m" x="420" y="412.8">Butan</text>
+<text class="f" x="420" y="439.5">C<tspan dy="4" font-size="0.72em">4</tspan><tspan dy="-4">H</tspan><tspan dy="4" font-size="0.72em">10</tspan></text>
 
-<text class="s" x="110" y="456" style="text-anchor:start">Jedes Kohlenstoff-Atom bildet vier Bindungen. Mit jedem weiteren C-Atom wächst die Kette um CH<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">.</tspan></text>
-<text class="s" x="110" y="474" style="text-anchor:start">Je länger die Kette, desto höher die Siedetemperatur: Methan ist gasförmig, Pentan schon flüssig.</text>
+<text class="s" x="110" y="467.2" style="text-anchor:start">Jedes Kohlenstoff-Atom bildet vier Bindungen. Mit jedem weiteren C-Atom wächst die Kette um CH<tspan dy="4" font-size="0.72em">2</tspan><tspan dy="-4">.</tspan></text>
+<text class="s" x="110" y="494.3" style="text-anchor:start"><tspan x="110">Je länger die Kette, desto höher die Siedetemperatur:</tspan><tspan x="110" dy="1.35em">Methan ist gasförmig, Pentan schon flüssig.</tspan></text>
 </svg>

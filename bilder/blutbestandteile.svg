@@ -1,15 +1,15 @@
 <svg id="bild-blutbestandteile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="blutbestandteile-t">
 <title id="blutbestandteile-t">Die Bestandteile des Bluts</title>
 <style>
- #bild-blutbestandteile .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blutbestandteile .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-blutbestandteile .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blutbestandteile .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-blutbestandteile .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-blutbestandteile .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-blutbestandteile .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-blutbestandteile .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-blutbestandteile .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutbestandteile .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutbestandteile .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutbestandteile .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutbestandteile .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutbestandteile .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-blutbestandteile .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-blutbestandteile .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-blutbestandteile .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-blutbestandteile .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="blutbestandteile-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -23,8 +23,8 @@
 <path d="M123 160h64v108h-64z" fill="#D99A3C" opacity="0.45"/>
 <path d="M123 268h64v142a32 32 0 0 1-64 0z" fill="#C46060" opacity="0.65"/>
 <path d="M123 268h64" stroke="#0A2D56" stroke-width="2"/>
-<text class="lb" x="208" y="216">Blutplasma</text><text class="de" x="208" y="234">rund 55 Prozent</text>
-<text class="lb" x="208" y="344">Blutzellen</text><text class="de" x="208" y="362">rund 45 Prozent</text>
+<text class="lb" x="208" y="216">Blutplasma</text><text class="de" x="208" y="239">rund 55 Prozent</text>
+<text class="lb" x="208" y="344">Blutzellen</text><text class="de" x="208" y="367">rund 45 Prozent</text>
 <text class="dm" x="155" y="454">Blut nach dem Zentrifugieren</text>
 <ellipse cx="520" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="520" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="554" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="554" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="588" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="588" cy="180" rx="7" ry="5" fill="#A34B4B"/>
 <text class="lb" x="670" y="176">Rote Blutkörperchen</text>

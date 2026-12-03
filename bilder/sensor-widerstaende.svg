@@ -1,0 +1,35 @@
+<svg id="bild-sensor-widerstaende" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="sensor-widerstaende-t">
+<title id="sensor-widerstaende-t">Fotowiderstand, Heissleiter und Kaltleiter</title>
+<style>
+ #bild-sensor-widerstaende .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-sensor-widerstaende .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-sensor-widerstaende .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-sensor-widerstaende .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-sensor-widerstaende .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-sensor-widerstaende .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-sensor-widerstaende .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-sensor-widerstaende .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-sensor-widerstaende .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="sensor-widerstaende-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="sensor-widerstaende-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="sensor-widerstaende-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="sensor-widerstaende-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1120" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Fotowiderstand, Heissleiter und Kaltleiter</text>
+<text class="st" x="190" y="150">Fotowiderstand</text>
+<rect x="146" y="168" width="88" height="48" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M146 192h-34M234 192h34" stroke="#0A2D56" stroke-width="2.6"/><path d="M176 138l10 20M200 138l-10 20" stroke="#D99A3C" stroke-width="2.6" marker-end="url(#sensor-widerstaende-pb)"/>
+<path d="M80 306V446H300" fill="none" stroke="#0A2D56" stroke-width="2.2"/><text class="dd" x="72" y="314">R</text><text class="lb" x="210" y="472">Helligkeit</text><path d="M88 316L93.0 331.3L98.0 338.3L103.0 343.9L108.0 348.7L113.0 353.0L118.0 356.9L123.0 360.5L128.0 363.9L133.0 367.1L138.0 370.1L143.0 373.0L148.0 375.8L153.0 378.5L158.0 381.1L163.0 383.6L168.0 386.1L173.0 388.5L178.0 390.8L183.0 393.0L188.0 395.2L193.0 397.4L198.0 399.5L203.0 401.6L208.0 403.6L213.0 405.6L218.0 407.5L223.0 409.4L228.0 411.3L233.0 413.2L238.0 415.0L243.0 416.8L248.0 418.6L253.0 420.4L258.0 422.1L263.0 423.8L268.0 425.5L273.0 427.1L278.0 428.8L283.0 430.4L288.0 432.0" fill="none" stroke="#3D6A9A" stroke-width="3.2"/>
+<text class="dm" x="190" y="516">Mehr Licht, weniger Widerstand.</text>
+<text class="st" x="550" y="150">Heissleiter</text>
+<rect x="506" y="168" width="88" height="48" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M506 192h-34M594 192h34" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="550" y="198">NTC</text>
+<path d="M440 306V446H660" fill="none" stroke="#0A2D56" stroke-width="2.2"/><text class="dd" x="432" y="314">R</text><text class="lb" x="570" y="472">Temperatur</text><path d="M448 316L453.0 331.3L458.0 338.3L463.0 343.9L468.0 348.7L473.0 353.0L478.0 356.9L483.0 360.5L488.0 363.9L493.0 367.1L498.0 370.1L503.0 373.0L508.0 375.8L513.0 378.5L518.0 381.1L523.0 383.6L528.0 386.1L533.0 388.5L538.0 390.8L543.0 393.0L548.0 395.2L553.0 397.4L558.0 399.5L563.0 401.6L568.0 403.6L573.0 405.6L578.0 407.5L583.0 409.4L588.0 411.3L593.0 413.2L598.0 415.0L603.0 416.8L608.0 418.6L613.0 420.4L618.0 422.1L623.0 423.8L628.0 425.5L633.0 427.1L638.0 428.8L643.0 430.4L648.0 432.0" fill="none" stroke="#3D6A9A" stroke-width="3.2"/>
+<text class="dm" x="550" y="516">Mehr Wärme, weniger Widerstand.</text>
+<text class="st" x="910" y="150">Kaltleiter</text>
+<rect x="866" y="168" width="88" height="48" rx="8" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M866 192h-34M954 192h34" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="910" y="198">PTC</text>
+<path d="M800 306V446H1020" fill="none" stroke="#0A2D56" stroke-width="2.2"/><text class="dd" x="792" y="314">R</text><text class="lb" x="930" y="472">Temperatur</text><path d="M808 432L813.0 431.8L818.0 431.5L823.0 430.9L828.0 430.2L833.0 429.3L838.0 428.2L843.0 427.0L848.0 425.6L853.0 424.1L858.0 422.4L863.0 420.6L868.0 418.7L873.0 416.7L878.0 414.5L883.0 412.2L888.0 409.7L893.0 407.1L898.0 404.4L903.0 401.6L908.0 398.7L913.0 395.6L918.0 392.5L923.0 389.2L928.0 385.7L933.0 382.2L938.0 378.6L943.0 374.8L948.0 371.0L953.0 367.0L958.0 362.9L963.0 358.7L968.0 354.4L973.0 350.0L978.0 345.4L983.0 340.8L988.0 336.0L993.0 331.2L998.0 326.2L1003.0 321.2L1008.0 316.0" fill="none" stroke="#3D6A9A" stroke-width="3.2"/>
+<text class="dm" x="910" y="516">Mehr Wärme, mehr Widerstand.</text>
+<text class="dm" x="560" y="592">Solche Bauteile sind Sensoren: sie wandeln Licht oder Wärme in einen elektrischen Wert um.</text>
+</svg>

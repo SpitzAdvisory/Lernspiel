@@ -1,0 +1,32 @@
+<svg id="bild-experimentierzyklus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" role="img" aria-labelledby="experimentierzyklus-t">
+<title id="experimentierzyklus-t">Die sieben Phasen des Experimentierzyklus</title>
+<style>
+ #bild-experimentierzyklus .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-experimentierzyklus .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-experimentierzyklus .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-experimentierzyklus .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-experimentierzyklus .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-experimentierzyklus .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-experimentierzyklus .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-experimentierzyklus .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-experimentierzyklus .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="experimentierzyklus-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="experimentierzyklus-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="experimentierzyklus-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="experimentierzyklus-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die sieben Phasen des Experimentierzyklus</text>
+<path d="M576.3 183.1A212 212 0 0 1 662.9 224.8" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M720.6 297.2A212 212 0 0 1 742.0 390.9" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M721.4 481.1A212 212 0 0 1 661.4 556.3" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M578.1 596.5A212 212 0 0 1 481.9 596.5" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M398.6 556.3A212 212 0 0 1 338.6 481.1" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M318.0 390.9A212 212 0 0 1 339.4 297.2" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/><path d="M397.1 224.8A212 212 0 0 1 483.7 183.1" fill="none" stroke="#3D6A9A" stroke-width="3" marker-end="url(#experimentierzyklus-pb)"/>
+<circle cx="530.0" cy="178.0" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="530.0" y="184.0">1</text><text class="lm" x="530.0" y="118.0">Frage stellen</text>
+<circle cx="695.7" cy="257.8" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="695.7" y="263.8">2</text><text class="lb" x="738.0" y="229.2">Vermutung aufstellen</text>
+<circle cx="736.7" cy="437.2" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="736.7" y="443.2">3</text><text class="lb" x="789.3" y="454.2">Experiment planen</text>
+<circle cx="622.0" cy="581.0" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="622.0" y="587.0">4</text><text class="lb" x="645.4" y="634.7">Experiment durchführen</text>
+<circle cx="438.0" cy="581.0" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="438.0" y="587.0">5</text><text class="le" x="414.6" y="634.7">Beobachten und messen</text>
+<circle cx="323.3" cy="437.2" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="323.3" y="443.2">6</text><text class="le" x="270.7" y="454.2">Ergebnis auswerten</text>
+<circle cx="364.3" cy="257.8" r="30" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lm" x="364.3" y="263.8">7</text><text class="le" x="322.0" y="229.2">Schluss ziehen</text>
+<circle cx="530" cy="390" r="92" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="2"/><text class="lm" x="530" y="384">So arbeitet</text><text class="lm" x="530" y="408">die Forschung</text>
+<text class="dm" x="530" y="672">Führt das Ergebnis zu einer neuen Frage, beginnt der Zyklus von vorn.</text>
+</svg>

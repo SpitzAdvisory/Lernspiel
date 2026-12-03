@@ -1,9 +1,9 @@
-<svg id="bild-verteilungsfehler" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 452" role="img" aria-labelledby="verteilungsfehler-t">
+<svg id="bild-verteilungsfehler" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 463" role="img" aria-labelledby="verteilungsfehler-t">
 <title id="verteilungsfehler-t">Verteilungsfehler bei der Meiose und die Folge Trisomie</title>
 <style>
- #bild-verteilungsfehler .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-verteilungsfehler .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-verteilungsfehler .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-verteilungsfehler .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verteilungsfehler .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-verteilungsfehler .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-verteilungsfehler .z{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5}
  #bild-verteilungsfehler .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#verteilungsfehler-sp)}
 </style>
@@ -36,7 +36,7 @@
  <g stroke="#6FA3D2" transform="translate(44,0)"><use href="#verteilungsfehler-c"/></g>
 </g>
 <text class="s" x="206" y="352">Jede Keimzelle erhält</text>
-<text class="s" x="206" y="370">ein Chromosom des Paares.</text>
+<text class="s" x="206" y="376.2">ein Chromosom des Paares.</text>
 
 <path d="M410 60v330" stroke="#C8D3DE" stroke-width="2" fill="none"/>
 
@@ -57,9 +57,9 @@
  <text class="m" x="44" y="6" style="fill:#C46060">leer</text>
 </g>
 <text class="s" x="614" y="352">Das Paar trennt sich nicht.</text>
-<text class="s" x="614" y="370">Eine Keimzelle hat beide,</text>
-<text class="s" x="614" y="388">die andere keines.</text>
+<text class="s" x="614" y="376.2">Eine Keimzelle hat beide,</text>
+<text class="s" x="614" y="400.4">die andere keines.</text>
 
-<text class="s" x="410" y="416">Verschmilzt die Keimzelle mit beiden Chromosomen mit einer normalen Keimzelle,</text>
-<text class="s" x="410" y="434">liegt dieses Chromosom im Kind dreifach vor. Beim Chromosom 21 heisst das Trisomie 21.</text>
+<text class="s" x="410" y="424.6">Verschmilzt die Keimzelle mit beiden Chromosomen mit einer normalen Keimzelle,</text>
+<text class="s" x="410" y="448.7">liegt dieses Chromosom im Kind dreifach vor. Beim Chromosom 21 heisst das Trisomie 21.</text>
 </svg>

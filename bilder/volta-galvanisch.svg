@@ -1,0 +1,41 @@
+<svg id="bild-volta-galvanisch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" role="img" aria-labelledby="volta-galvanisch-t">
+<title id="volta-galvanisch-t">Von der Volta-Säule zum galvanischen Element</title>
+<style>
+ #bild-volta-galvanisch .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-volta-galvanisch .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-volta-galvanisch .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-volta-galvanisch .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-volta-galvanisch .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-volta-galvanisch .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-volta-galvanisch .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-volta-galvanisch .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-volta-galvanisch .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="volta-galvanisch-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="volta-galvanisch-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="volta-galvanisch-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="volta-galvanisch-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="700" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Von der Volta-Säule zum galvanischen Element</text>
+<text class="st" x="270" y="124">Volta-Säule, 1800</text>
+<rect x="185" y="190" width="130" height="19" rx="3" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="212" width="130" height="19" rx="3" fill="#D99A3C" opacity="0.4" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="234" width="130" height="19" rx="3" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="256" width="130" height="19" rx="3" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="278" width="130" height="19" rx="3" fill="#D99A3C" opacity="0.4" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="300" width="130" height="19" rx="3" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="322" width="130" height="19" rx="3" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="344" width="130" height="19" rx="3" fill="#D99A3C" opacity="0.4" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="366" width="130" height="19" rx="3" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="388" width="130" height="19" rx="3" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="410" width="130" height="19" rx="3" fill="#D99A3C" opacity="0.4" stroke="#0A2D56" stroke-width="1.8"/><rect x="185" y="432" width="130" height="19" rx="3" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/>
+<path d="M319 199h26" stroke="#C8D3DE" stroke-width="1.4"/><text class="lb" x="349" y="203">Zink</text>
+<path d="M319 221h26" stroke="#C8D3DE" stroke-width="1.4"/><text class="lb" x="349" y="225">Tuch mit Salzwasser</text>
+<path d="M319 243h26" stroke="#C8D3DE" stroke-width="1.4"/><text class="lb" x="349" y="247">Kupfer</text>
+<path d="M185 196H120V540H228" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M315 448H380V540H272" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="250" cy="540" r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M235 525l30 30M265 525l-30 30" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="lm" x="250" y="588">Das Lämpchen leuchtet.</text>
+<text class="dm" x="270" y="624">Viele Elemente übereinander geben</text><text class="dm" x="270" y="648">zusammen eine brauchbare Spannung.</text>
+<text class="st" x="760" y="112">Galvanisches Element</text>
+<path d="M630 320v180h260V320" fill="none" stroke="#0A2D56" stroke-width="3"/><path d="M634 360h252v136h-252Z" fill="#4FB8B0" opacity="0.28"/>
+<rect x="686" y="266" width="26" height="170" fill="#3F4A5C" opacity="0.6" stroke="#0A2D56" stroke-width="2.2"/><rect x="808" y="266" width="26" height="170" fill="#C46060" opacity="0.55" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="lm" x="699" y="460">Zink</text><text class="lm" x="821" y="460">Kupfer</text>
+<text class="lm" x="760" y="412">Salzlösung</text>
+<path d="M699 266V200h122v66" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="760" cy="200" r="22" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M745 185l30 30M775 185l-30 30" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M699 224h40" stroke="#3A8F6C" stroke-width="2.6" marker-end="url(#volta-galvanisch-pg)"/><text class="lm" x="760" y="254" style="fill:#3A8F6C">Elektronenfluss</text>
+<text class="dm" x="760" y="520"><tspan x="760">Zwei verschiedene Metalle in einer</tspan><tspan x="760" dy="1.35em">Salzlösung ergeben eine Spannung.</tspan></text><text class="dm" x="760" y="565.6">Das Zink gibt Elektronen ab, am Kupfer kommen sie an.</text>
+<text class="dm" x="530" y="672">Volta stapelte dieses Element vielfach übereinander. So entstand die erste Batterie.</text>
+</svg>

@@ -1,10 +1,10 @@
 <svg id="bild-karyogramm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="karyogramm-t">
 <title id="karyogramm-t">Karyogramm und Vererbung des Geschlechts</title>
 <style>
- #bild-karyogramm .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-karyogramm .g{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-karyogramm .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-karyogramm .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-karyogramm .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-karyogramm .g{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-karyogramm .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-karyogramm .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-karyogramm .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#karyogramm-sp)}
 </style>
 <defs>
@@ -30,7 +30,7 @@
  <text class="g" x="40" y="8">XX</text>
 </g>
 <text class="m" x="180" y="146">Mutter</text>
-<text class="s" x="180" y="164">bildet nur Eizellen mit X</text>
+<text class="s" x="180" y="170.3">bildet nur Eizellen mit X</text>
 
 <text class="g" x="400" y="102">×</text>
 
@@ -41,7 +41,7 @@
  <text class="g" x="40" y="8">XY</text>
 </g>
 <text class="m" x="620" y="146">Vater</text>
-<text class="s" x="620" y="164">bildet Samenzellen mit X oder Y</text>
+<text class="s" x="620" y="170.3">bildet Samenzellen mit X oder Y</text>
 
 <path class="pf" d="M400 180v26"/>
 
@@ -63,6 +63,6 @@
 <text class="m" x="358" y="364">Mädchen</text>
 <text class="m" x="442" y="364">Bub</text>
 <text class="s" x="400" y="398">Die Eizelle trägt immer ein X. Die Samenzelle trägt ein X oder ein Y.</text>
-<text class="s" x="400" y="418">Die Samenzelle entscheidet darum über das Geschlecht des Kindes.</text>
+<text class="s" x="400" y="422.3">Die Samenzelle entscheidet darum über das Geschlecht des Kindes.</text>
 <text class="s" x="400" y="444">Mädchen und Bub sind gleich wahrscheinlich.</text>
 </svg>

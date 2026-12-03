@@ -1,10 +1,10 @@
 <svg id="bild-homologie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="homologie-t">
 <title id="homologie-t">Homologe Vordergliedmassen von Fledermaus, Pferd und Mensch</title>
 <style>
- #bild-homologie .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-homologie .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-homologie .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-homologie .leg{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-homologie .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-homologie .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-homologie .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-homologie .leg{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-homologie .ob{fill:#3D6A9A;stroke:#0A2D56;stroke-width:2}
  #bild-homologie .un{fill:#4FB8B0;stroke:#0A2D56;stroke-width:2}
  #bild-homologie .ha{fill:#D99A3C;stroke:#0A2D56;stroke-width:2}
@@ -24,11 +24,10 @@
  <path class="fin" d="M-4 42l-18 62"/>
  <path class="fin" d="M6 42l22 60"/>
  <path class="fin" d="M12 40l52 50"/>
- <path d="M-12 40l-54 52 44 12 50-2 36-12-52-50z" fill="#C46060" fill-opacity="0.22"
-       stroke="#C46060" stroke-width="2"/>
+ <path d="M-12 40l-54 52 44 12 50-2 36-12-52-50z" fill="#C46060" fill-opacity="0.22" stroke="#C46060" stroke-width="2"/>
 </g>
 <text class="m" x="150" y="306">Fledermaus</text>
-<text class="s" x="150" y="324">Flügel zum Fliegen</text>
+<text class="s" x="150" y="330.3">Flügel zum Fliegen</text>
 
 <!-- Pferd -->
 <g transform="translate(440,170)">
@@ -39,7 +38,7 @@
  <path d="M-12 94h24v14h-24z" fill="#8A6A4A" stroke="#0A2D56" stroke-width="2"/>
 </g>
 <text class="m" x="440" y="306">Pferd</text>
-<text class="s" x="440" y="324">Vorderbein zum Laufen</text>
+<text class="s" x="440" y="330.3">Vorderbein zum Laufen</text>
 
 <!-- Mensch -->
 <g transform="translate(700,170)">
@@ -53,7 +52,7 @@
  <path class="fin" d="M-13 31l-16 15"/>
 </g>
 <text class="m" x="700" y="306">Mensch</text>
-<text class="s" x="700" y="324">Arm zum Greifen</text>
+<text class="s" x="700" y="330.3">Arm zum Greifen</text>
 
 <rect x="60" y="344" width="760" height="62" rx="10" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="2"/>
 <rect x="88" y="358" width="16" height="10" fill="#3D6A9A"/><text class="leg" x="110" y="367">Oberarm</text>

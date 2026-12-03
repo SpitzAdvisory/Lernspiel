@@ -1,9 +1,9 @@
 <svg id="bild-kunststoff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="kunststoff-t">
 <title id="kunststoff-t">Vom Erdoel zum Kunststoff</title>
 <style>
- #bild-kunststoff .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-kunststoff .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-kunststoff .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kunststoff .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kunststoff .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kunststoff .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-kunststoff .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#kunststoff-sp)}
 </style>
 <defs><marker id="kunststoff-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
@@ -17,8 +17,8 @@
  <path d="M-14 12c0-10 5-18 11-24" stroke="#8A97A6" stroke-width="3.4" fill="none" stroke-linecap="round"/>
 </g>
 <text class="m" x="98" y="212">1 Rohöl</text>
-<text class="s" x="98" y="230">ein Gemisch aus</text>
-<text class="s" x="98" y="246">vielen Molekülen</text>
+<text class="s" x="98" y="236.3">ein Gemisch aus</text>
+<text class="s" x="98" y="259.8">vielen Molekülen</text>
 
 <!-- 2 Spalten -->
 <g transform="translate(290,142)">
@@ -26,8 +26,8 @@
  <path d="M-14 -22 L14 22 M-14 22 L14 -22" stroke="#C46060" stroke-width="4"/>
 </g>
 <text class="m" x="290" y="212">2 Spalten</text>
-<text class="s" x="290" y="230">Grosse Moleküle werden</text>
-<text class="s" x="290" y="246">in kleine zerlegt.</text>
+<text class="s" x="290" y="236.3">Grosse Moleküle werden</text>
+<text class="s" x="290" y="259.8">in kleine zerlegt.</text>
 
 <!-- 3 Bausteine -->
 <g transform="translate(482,142)">
@@ -36,8 +36,8 @@
  <rect x="26" y="-14" width="30" height="28" rx="5" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2"/>
 </g>
 <text class="m" x="482" y="212">3 Bausteine</text>
-<text class="s" x="482" y="230">Viele gleiche kleine</text>
-<text class="s" x="482" y="246">Moleküle entstehen.</text>
+<text class="s" x="482" y="236.3">Viele gleiche kleine</text>
+<text class="s" x="482" y="259.8">Moleküle entstehen.</text>
 
 <!-- 4 Kette -->
 <g transform="translate(700,142)">
@@ -50,14 +50,14 @@
  <path d="M-66 0h4 M-32 0h4 M2 0h4 M36 0h4 M70 0h4" stroke="#0A2D56" stroke-width="3"/>
 </g>
 <text class="m" x="700" y="212">4 Riesenmolekül</text>
-<text class="s" x="700" y="230">Die Bausteine hängen sich</text>
-<text class="s" x="700" y="246">zu langen Ketten aneinander.</text>
+<text class="s" x="700" y="236.3">Die Bausteine hängen sich</text>
+<text class="s" x="700" y="259.8">zu langen Ketten aneinander.</text>
 
 <path class="pf" d="M144 142h100"/>
 <path class="pf" d="M356 142h78"/>
 <path class="pf" d="M548 142h48"/>
 
 <text class="s" x="440" y="316">Ein Kunststoff-Molekül besteht aus Tausenden von Atomen.</text>
-<text class="s" x="440" y="334">Die Länge und der Bau der Ketten bestimmen, ob der Kunststoff hart, weich oder dehnbar ist.</text>
+<text class="s" x="440" y="339.5">Die Länge und der Bau der Ketten bestimmen, ob der Kunststoff hart, weich oder dehnbar ist.</text>
 <text class="s" x="440" y="360">Beispiele: PET für Flaschen, Polyethylen für Folien, Polystyrol für Verpackungen.</text>
 </svg>

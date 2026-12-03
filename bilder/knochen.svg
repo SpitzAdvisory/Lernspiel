@@ -2,16 +2,15 @@
 <title id="knochen-t">Ein Röhrenknochen im Längsschnitt</title>
 <style>
  #bild-knochen .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-knochen .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-knochen .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-knochen .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
+ #bild-knochen .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-knochen .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-knochen .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
 <rect width="620" height="440" fill="#F7F9FC"/>
 <text class="k" x="24" y="34">Oberschenkelknochen im Längsschnitt</text>
 
 <g transform="translate(130,66)">
  <!-- Aussenform -->
- <path d="M60 0c-30 0-52 16-52 40 0 16 10 26 22 32-10 8-14 18-14 30v120c0 12 4 22 14 30-12 6-22 16-22 32 0 24 22 40 52 40s52-16 52-40c0-16-10-26-22-32 10-8 14-18 14-30V102c0-12-4-22-14-30 12-6 22-16 22-32C112 16 90 0 60 0z"
-  fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
+ <path d="M60 0c-30 0-52 16-52 40 0 16 10 26 22 32-10 8-14 18-14 30v120c0 12 4 22 14 30-12 6-22 16-22 32 0 24 22 40 52 40s52-16 52-40c0-16-10-26-22-32 10-8 14-18 14-30V102c0-12-4-22-14-30 12-6 22-16 22-32C112 16 90 0 60 0z" fill="#DCE6F0" stroke="#0A2D56" stroke-width="2.5"/>
  <!-- Markhoehle -->
  <rect x="42" y="106" width="36" height="112" rx="10" fill="#F2E7D2" stroke="#0A2D56" stroke-width="2"/>
  <!-- Spongiosa: Gebaelk, auf den Gelenkkopf beschnitten -->
@@ -28,11 +27,11 @@
 </g>
 
 <path class="l" d="M246 80 L390 62"/><text class="b" x="394" y="66">Gelenkknorpel</text>
-<path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112">Schwammartiger Knochen</text>
-<text class="s" x="394" y="128">innen leicht, aussen fest</text>
+<path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112"><tspan x="394">Schwammartiger</tspan><tspan x="394" dy="1.35em">Knochen</tspan></text>
+<text class="s" x="394" y="162.4">innen leicht, aussen fest</text>
 <path class="l" d="M216 190 L390 186"/><text class="b" x="394" y="190">Knochenhaut</text>
-<text class="s" x="394" y="206">versorgt den Knochen</text>
+<text class="s" x="394" y="214.7">versorgt den Knochen</text>
 <path class="l" d="M200 252 L390 264"/><text class="b" x="394" y="268">Knochenmark</text>
-<text class="s" x="394" y="284">hier entsteht das Blut</text>
+<text class="s" x="394" y="292.7">hier entsteht das Blut</text>
 <path class="l" d="M246 348 L390 330"/><text class="b" x="394" y="334">Gelenkknorpel unten</text>
 </svg>

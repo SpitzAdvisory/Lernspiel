@@ -1,15 +1,15 @@
 <svg id="bild-trennverfahren" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="trennverfahren-t">
 <title id="trennverfahren-t">Einfache Trennverfahren im Überblick</title>
 <style>
- #bild-trennverfahren .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-trennverfahren .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-trennverfahren .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-trennverfahren .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-trennverfahren .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-trennverfahren .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-trennverfahren .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-trennverfahren .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-trennverfahren .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trennverfahren .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trennverfahren .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trennverfahren .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trennverfahren .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trennverfahren .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-trennverfahren .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-trennverfahren .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-trennverfahren .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-trennverfahren .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="trennverfahren-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -22,23 +22,23 @@
 <rect x="60" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
 <text class="st" x="140" y="82">Sedimentieren</text>
 <text class="dm" x="140" y="320">Das Schwere setzt</text>
-<text class="dm" x="140" y="338">sich unten ab.</text>
+<text class="dm" x="140" y="342.9">sich unten ab.</text>
 <rect x="260" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
 <text class="st" x="340" y="82">Dekantieren</text>
 <text class="dm" x="340" y="320">Die klare Flüssigkeit</text>
-<text class="dm" x="340" y="338">wird abgegossen.</text>
+<text class="dm" x="340" y="342.9">wird abgegossen.</text>
 <rect x="460" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
 <text class="st" x="540" y="82">Sieben</text>
 <text class="dm" x="540" y="320">Grobes bleibt</text>
-<text class="dm" x="540" y="338">im Sieb zurück.</text>
+<text class="dm" x="540" y="342.9">im Sieb zurück.</text>
 <rect x="660" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
 <text class="st" x="740" y="82">Filtrieren</text>
 <text class="dm" x="740" y="320">Festes bleibt im</text>
-<text class="dm" x="740" y="338">Filterpapier.</text>
+<text class="dm" x="740" y="342.9">Filterpapier.</text>
 <rect x="860" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
 <text class="st" x="940" y="82">Eindampfen</text>
-<text class="dm" x="940" y="320">Das Wasser verdampft,</text>
-<text class="dm" x="940" y="338">das Salz bleibt.</text>
+<text class="dm" x="940" y="320"><tspan x="940">Das Wasser</tspan><tspan x="940" dy="1.35em">verdampft,</tspan></text>
+<text class="dm" x="940" y="365.2">das Salz bleibt.</text>
 <path d="M90 136v110a10 10 0 0 0 10 10h80a10 10 0 0 0 10-10v-110" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M93 192h94v44a10 10 0 0 1-10 10h-74a10 10 0 0 1-10-10z" fill="#3D6A9A" opacity="0.25"/>
 <path d="M95 264h90a10 10 0 0 1-8 12h-74a10 10 0 0 1-8-12z" fill="#3F4A5C" opacity="0.55"/>
 <circle cx="106" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="118" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="130" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="142" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="154" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="166" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="178" cy="268" r="3.4" fill="#3F4A5C"/>

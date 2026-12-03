@@ -1,15 +1,15 @@
-<svg id="bild-aggregatzustaende" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" role="img" aria-labelledby="aggregatzustaende-t">
+<svg id="bild-aggregatzustaende" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 629" role="img" aria-labelledby="aggregatzustaende-t">
 <title id="aggregatzustaende-t">Die Aggregatzustände und ihre Änderungen</title>
 <style>
- #bild-aggregatzustaende .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-aggregatzustaende .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-aggregatzustaende .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-aggregatzustaende .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-aggregatzustaende .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-aggregatzustaende .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-aggregatzustaende .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-aggregatzustaende .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-aggregatzustaende .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-aggregatzustaende .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-aggregatzustaende .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-aggregatzustaende .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-aggregatzustaende .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-aggregatzustaende .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-aggregatzustaende .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-aggregatzustaende .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-aggregatzustaende .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-aggregatzustaende .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="aggregatzustaende-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -42,8 +42,8 @@
 <text class="lm" x="510" y="536">resublimieren</text>
 <rect x="876" y="236" width="128" height="148" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.6"/>
 <line x1="892" y1="268" x2="928" y2="268" stroke="#C46060" stroke-width="2.6" marker-end="url(#aggregatzustaende-pr)"/>
-<text class="de" x="892" y="292">Energie wird</text><text class="de" x="892" y="308">zugeführt</text>
+<text class="de" x="892" y="292">Energie wird</text><text class="de" x="892" y="315.4">zugeführt</text>
 <line x1="892" y1="334" x2="928" y2="334" stroke="#3D6A9A" stroke-width="2.6" marker-end="url(#aggregatzustaende-pb)"/>
-<text class="de" x="892" y="358">Energie wird</text><text class="de" x="892" y="374">abgegeben</text>
-<text class="dm" x="510" y="592">Beim Wechsel des Aggregatzustands bleibt der Stoff derselbe. Nur die Anordnung und die Bewegung der Teilchen ändern sich.</text>
+<text class="de" x="892" y="358">Energie wird</text><text class="de" x="892" y="381.4">abgegeben</text>
+<text class="dm" x="510" y="592"><tspan x="510">Beim Wechsel des Aggregatzustands bleibt der Stoff derselbe. Nur die Anordnung und die Bewegung der Teilchen</tspan><tspan x="510" dy="1.35em">ändern sich.</tspan></text>
 </svg>

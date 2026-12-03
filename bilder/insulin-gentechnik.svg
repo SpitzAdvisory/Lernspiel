@@ -1,9 +1,9 @@
-<svg id="bild-insulin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-labelledby="insulin-t">
+<svg id="bild-insulin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 411" role="img" aria-labelledby="insulin-t">
 <title id="insulin-t">Insulin aus gentechnisch veraenderten Bakterien</title>
 <style>
- #bild-insulin .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-insulin .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-insulin .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-insulin .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-insulin .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-insulin .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-insulin .pf{stroke:#D99A3C;stroke-width:3;fill:none;marker-end:url(#insulin-sp)}
 </style>
 <defs><marker id="insulin-sp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
@@ -17,10 +17,10 @@
  <circle cx="0" cy="0" r="26" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2"/>
  <rect x="-16" y="-5" width="32" height="10" rx="3" fill="#C46060" stroke="#0A2D56" stroke-width="1.5"/>
 </g>
-<text class="m" x="96" y="212">1 Menschliche Zelle</text>
-<text class="s" x="96" y="230">Das rot gezeichnete Gen</text>
-<text class="s" x="96" y="246">trägt den Bauplan</text>
-<text class="s" x="96" y="262">für Insulin.</text>
+<text class="m" x="96" y="212"><tspan x="96">1 Menschliche</tspan><tspan x="96" dy="1.35em">Zelle</tspan></text>
+<text class="s" x="96" y="261.4"><tspan x="96">Das rot</tspan><tspan x="96" dy="1.35em">gezeichnete Gen</tspan></text>
+<text class="s" x="96" y="327.3">trägt den Bauplan</text>
+<text class="s" x="96" y="304.2">für Insulin.</text>
 
 <!-- 2 Gen herausschneiden -->
 <g transform="translate(276,140)">
@@ -32,10 +32,10 @@
  <circle cx="15" cy="-62" r="7" fill="none" stroke="#3F4A5C" stroke-width="3.4"/>
  <circle cx="0" cy="-37" r="3.4" fill="#3F4A5C"/>
 </g>
-<text class="m" x="276" y="212">2 Gen ausschneiden</text>
+<text class="m" x="276" y="324.3">2 Gen ausschneiden</text>
 <text class="s" x="276" y="230">Bestimmte Enzyme</text>
-<text class="s" x="276" y="246">schneiden das Gen</text>
-<text class="s" x="276" y="262">aus der DNA heraus.</text>
+<text class="s" x="276" y="253.1">schneiden das Gen</text>
+<text class="s" x="276" y="276.1"><tspan x="276">aus der</tspan><tspan x="276" dy="1.35em">DNA heraus.</tspan></text>
 
 <!-- 3 Plasmid -->
 <g transform="translate(456,140)">
@@ -43,9 +43,9 @@
  <path d="M-14 -37a40 40 0 0 1 28 0" stroke="#C46060" stroke-width="7" fill="none"/>
 </g>
 <text class="m" x="456" y="212">3 Einbau ins Plasmid</text>
-<text class="s" x="456" y="230">Das Gen wird in den</text>
-<text class="s" x="456" y="246">Ring-DNA eines</text>
-<text class="s" x="456" y="262">Bakteriums eingesetzt.</text>
+<text class="s" x="456" y="235.8">Das Gen wird in den</text>
+<text class="s" x="456" y="258.9">Ring-DNA eines</text>
+<text class="s" x="456" y="281.9"><tspan x="456">Bakteriums</tspan><tspan x="456" dy="1.35em">eingesetzt.</tspan></text>
 
 <!-- 4 Bakterien vermehren -->
 <g transform="translate(646,140)">
@@ -56,16 +56,16 @@
  <circle cx="18" cy="2" r="6" fill="none" stroke="#C46060" stroke-width="2.5"/>
  <circle cx="-14" cy="26" r="6" fill="none" stroke="#C46060" stroke-width="2.5"/>
 </g>
-<text class="m" x="646" y="212">4 Bakterien vermehren sich</text>
+<text class="m" x="646" y="307.9">4 Bakterien vermehren sich</text>
 <text class="s" x="646" y="230">Jedes neue Bakterium</text>
-<text class="s" x="646" y="246">trägt das Gen und</text>
-<text class="s" x="646" y="262">stellt Insulin her.</text>
+<text class="s" x="646" y="253.1">trägt das Gen und</text>
+<text class="s" x="646" y="276.1">stellt Insulin her.</text>
 
 <path class="pf" d="M152 140h66"/>
 <path class="pf" d="M340 140h66"/>
 <path class="pf" d="M504 140h78"/>
 
-<text class="s" x="430" y="330">Das Insulin wird aus der Bakterienkultur gewonnen und gereinigt.</text>
-<text class="s" x="430" y="348">Menschen mit Diabetes spritzen es, um den Blutzucker zu regeln.</text>
-<text class="s" x="430" y="374">Früher stammte Insulin aus der Bauchspeicheldrüse von Schweinen und Rindern.</text>
+<text class="s" x="430" y="350.3">Das Insulin wird aus der Bakterienkultur gewonnen und gereinigt.</text>
+<text class="s" x="430" y="373.4">Menschen mit Diabetes spritzen es, um den Blutzucker zu regeln.</text>
+<text class="s" x="430" y="396.5">Früher stammte Insulin aus der Bauchspeicheldrüse von Schweinen und Rindern.</text>
 </svg>

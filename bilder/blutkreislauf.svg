@@ -2,11 +2,11 @@
 <title id="blutkreislauf-t">Der grosse und der kleine Blutkreislauf</title>
 <style>
  #bild-blutkreislauf .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
- #bild-blutkreislauf .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blutkreislauf .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-blutkreislauf .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-blutkreislauf .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutkreislauf .k{font:600 20.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutkreislauf .s{font:17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
  #bild-blutkreislauf .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
- #bild-blutkreislauf .t{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
+ #bild-blutkreislauf .t{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <defs>
  <marker id="blutkreislauf-pr" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="13" refX="13" refY="6.5" orient="auto">
   <path d="M0 0 L15 6.5 L0 13z" fill="#C46060"/></marker>
@@ -24,15 +24,15 @@
 <path class="l" d="M262 470 L312 462"/>
 
 <text class="s" x="40" y="206">In der Lunge nimmt das</text>
-<text class="s" x="40" y="224">Blut Sauerstoff auf.</text>
+<text class="s" x="40" y="230.5">Blut Sauerstoff auf.</text>
 <text class="s" x="40" y="504">Im Körper gibt das Blut</text>
-<text class="s" x="40" y="522">den Sauerstoff wieder ab.</text>
+<text class="s" x="40" y="528.5">den Sauerstoff wieder ab.</text>
 
 <text class="b" x="488" y="172">kleiner Kreislauf</text>
-<text class="s" x="488" y="190">Herz – Lunge – Herz</text>
+<text class="s" x="488" y="196.4">Herz – Lunge – Herz</text>
 <path class="l" d="M484 168 L430 160"/>
 <text class="b" x="488" y="424">grosser Kreislauf</text>
-<text class="s" x="488" y="442">Herz – Körper – Herz</text>
+<text class="s" x="488" y="448.5">Herz – Körper – Herz</text>
 <path class="l" d="M484 420 L410 400"/>
 
 <rect x="90" y="606" width="18" height="10" rx="2" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.4"/>

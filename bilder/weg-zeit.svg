@@ -1,13 +1,13 @@
-<svg id="bild-wegzeit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="wegzeit-t">
+<svg id="bild-wegzeit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 451" role="img" aria-labelledby="wegzeit-t">
 <title id="wegzeit-t">Weg-Zeit-Diagramm bei gleichfoermiger und beschleunigter Bewegung</title>
 <style>
- #bild-wegzeit .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-wegzeit .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-wegzeit .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-wegzeit .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wegzeit .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wegzeit .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-wegzeit .ax{stroke:#0A2D56;stroke-width:2.5;fill:none}
  #bild-wegzeit .gr{stroke:#C8D3DE;stroke-width:1.2;fill:none}
- #bild-wegzeit .t{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-wegzeit .te{font:11px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-wegzeit .t{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-wegzeit .te{font:16px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
  #bild-wegzeit .ku{stroke:#3D6A9A;stroke-width:4;fill:none}
  #bild-wegzeit .kb{stroke:#C46060;stroke-width:4;fill:none}
 </style>
@@ -16,8 +16,7 @@
 
 <!-- Diagramm 1 -->
 <g transform="translate(132,80)">
- <path class="gr" d="M0 36h260 M0 72h260 M0 108h260 M0 144h260
-                     M52 0v180 M104 0v180 M156 0v180 M208 0v180 M260 0v180"/>
+ <path class="gr" d="M0 36h260 M0 72h260 M0 108h260 M0 144h260&#10;                     M52 0v180 M104 0v180 M156 0v180 M208 0v180 M260 0v180"/>
  <path class="ax" d="M0 0v180h270"/>
  <path class="ku" d="M0 180 L260 0"/>
  <circle cx="52" cy="144" r="4" fill="#3D6A9A"/>
@@ -33,16 +32,15 @@
  <text class="t" x="104" y="200">2</text><text class="t" x="156" y="200">3</text>
  <text class="t" x="208" y="200">4</text><text class="t" x="260" y="200">5</text>
  <text class="t" x="130" y="220">Zeit in Sekunden</text>
- <text class="te" x="-8" y="-6">Weg in Metern</text>
+ <text class="te" x="-8" y="-6"><tspan x="-8">Weg in</tspan><tspan x="-8" dy="1.35em">Metern</tspan></text>
 </g>
 <text class="m" x="264" y="334">Gleichförmige Bewegung</text>
-<text class="s" x="264" y="352">In jeder Sekunde der gleiche Weg.</text>
-<text class="s" x="264" y="370">Der Graph ist eine Gerade.</text>
+<text class="s" x="264" y="357.3">In jeder Sekunde der gleiche Weg.</text>
+<text class="s" x="264" y="380.5">Der Graph ist eine Gerade.</text>
 
 <!-- Diagramm 2 -->
 <g transform="translate(560,80)">
- <path class="gr" d="M0 36h260 M0 72h260 M0 108h260 M0 144h260
-                     M52 0v180 M104 0v180 M156 0v180 M208 0v180 M260 0v180"/>
+ <path class="gr" d="M0 36h260 M0 72h260 M0 108h260 M0 144h260&#10;                     M52 0v180 M104 0v180 M156 0v180 M208 0v180 M260 0v180"/>
  <path class="ax" d="M0 0v180h270"/>
  <path class="kb" d="M0 180 Q130 180 260 0"/>
  <circle cx="52" cy="172.8" r="4" fill="#C46060"/>
@@ -61,8 +59,8 @@
  <text class="te" x="-8" y="-6">Weg in Metern</text>
 </g>
 <text class="m" x="692" y="334">Beschleunigte Bewegung</text>
-<text class="s" x="692" y="352">In jeder Sekunde ein längerer Weg.</text>
-<text class="s" x="692" y="370">Der Graph wird immer steiler.</text>
+<text class="s" x="692" y="357.3">In jeder Sekunde ein längerer Weg.</text>
+<text class="s" x="692" y="380.5">Der Graph wird immer steiler.</text>
 
-<text class="s" x="450" y="414">Die Geschwindigkeit ist der Weg geteilt durch die Zeit. Im Diagramm zeigt die Steigung, wie schnell etwas unterwegs ist.</text>
+<text class="s" x="450" y="414"><tspan x="450">Die Geschwindigkeit ist der Weg geteilt durch die Zeit. Im Diagramm zeigt die Steigung, wie schnell</tspan><tspan x="450" dy="1.35em">etwas unterwegs ist.</tspan></text>
 </svg>

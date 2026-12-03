@@ -1,15 +1,15 @@
 <svg id="bild-chromatografie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-labelledby="chromatografie-t">
 <title id="chromatografie-t">Papierchromatografie trennt ein Farbgemisch</title>
 <style>
- #bild-chromatografie .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-chromatografie .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-chromatografie .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-chromatografie .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-chromatografie .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
- #bild-chromatografie .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-chromatografie .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
- #bild-chromatografie .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
- #bild-chromatografie .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-chromatografie .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-chromatografie .st{font:600 19.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-chromatografie .lb{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-chromatografie .lm{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-chromatografie .le{font:600 17.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-chromatografie .de{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-chromatografie .dm{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-chromatografie .dd{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-chromatografie .mer{font:600 18px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
 </style>
 <defs>
  <marker id="chromatografie-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
@@ -37,6 +37,6 @@
 <text class="de" x="572" y="372">Startlinie</text>
 <ellipse cx="540" cy="330" rx="13" ry="7" fill="#C0392B"/><ellipse cx="540" cy="284" rx="13" ry="7" fill="#D99A3C"/><ellipse cx="540" cy="236" rx="13" ry="7" fill="#3D6A9A"/><ellipse cx="540" cy="192" rx="13" ry="7" fill="#3A8F6C"/>
 <path d="M490 356v-150" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#chromatografie-pi)"/>
-<text class="de" x="364" y="280">Das Wasser steigt</text><text class="de" x="364" y="296">im Papier auf.</text>
+<text class="de" x="364" y="280">Das Wasser steigt</text><text class="de" x="364" y="303.1">im Papier auf.</text>
 <text class="dm" x="430" y="520">Die Farbstoffe wandern verschieden weit. So zeigt sich, aus wie vielen Farbstoffen die Farbe besteht.</text>
 </svg>

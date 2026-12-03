@@ -1,9 +1,9 @@
 <svg id="bild-haut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-labelledby="haut-t">
 <title id="haut-t">Die Haut im Schnitt mit ihren drei Schichten</title>
 <style>
- #bild-haut .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-haut .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-haut .n{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-haut .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-haut .b{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-haut .n{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-haut .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
  #bild-haut .r{stroke:#0A2D56;stroke-width:2.5;fill:none}
 </style>
@@ -42,8 +42,8 @@
 
 <path class="l" d="M258 36 L452 36"/><text class="b" x="458" y="41">Haar</text>
 <path class="l" d="M354 150 L452 150"/><text class="b" x="458" y="155">Schweissdrüse</text>
-<path class="l" d="M316 290 L452 330"/><text class="b" x="458" y="335">Nerv mit Tastkörperchen</text>
+<path class="l" d="M316 290 L452 330"/><text class="b" x="458" y="335"><tspan x="458">Nerv mit</tspan><tspan x="458" dy="1.35em">Tastkörperchen</tspan></text>
 <path class="l" d="M410 300 L452 276"/><text class="b" x="458" y="281">Blutgefässe</text>
 
-<text class="b" x="24" y="380" style="font-weight:400;fill:#3F4A5C">Die Oberhaut schützt, die Lederhaut fühlt, die Unterhaut wärmt.</text>
+<text class="b" x="24" y="386.8" style="font-weight:400;fill:#3F4A5C">Die Oberhaut schützt, die Lederhaut fühlt, die Unterhaut wärmt.</text>
 </svg>

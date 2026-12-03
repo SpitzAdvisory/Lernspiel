@@ -1,9 +1,9 @@
-<svg id="bild-halfpipe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 466" role="img" aria-labelledby="halfpipe-t">
+<svg id="bild-halfpipe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 475" role="img" aria-labelledby="halfpipe-t">
 <title id="halfpipe-t">Umwandlung von Lageenergie und Bewegungsenergie in der Halfpipe</title>
 <style>
- #bild-halfpipe .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-halfpipe .m{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-halfpipe .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-halfpipe .k{font:600 22px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-halfpipe .m{font:600 19px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-halfpipe .s{font:16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
  #bild-halfpipe .lage{fill:#3D6A9A}
  #bild-halfpipe .bew{fill:#D99A3C}
 </style>
@@ -11,10 +11,8 @@
 <text class="k" x="24" y="32">Energieumwandlung in der Halfpipe</text>
 
 <!-- Rampe -->
-<path d="M90 134C90 314 250 334 430 334 610 334 770 314 770 134"
-      fill="none" stroke="#0A2D56" stroke-width="5"/>
-<path d="M90 134C90 314 250 334 430 334 610 334 770 314 770 134"
-      fill="none" stroke="#0A2D56" stroke-width="5"/>
+<path d="M90 134C90 314 250 334 430 334 610 334 770 314 770 134" fill="none" stroke="#0A2D56" stroke-width="5"/>
+<path d="M90 134C90 314 250 334 430 334 610 334 770 314 770 134" fill="none" stroke="#0A2D56" stroke-width="5"/>
 
 <!-- Positionen -->
 <circle cx="104" cy="152" r="13" fill="#C46060" stroke="#0A2D56" stroke-width="2.5"/>
@@ -47,6 +45,6 @@
 <rect x="88" y="402" width="16" height="14" fill="#3D6A9A"/>
 <text class="s" x="190" y="414" style="text-anchor:start">Lageenergie, gross bei grosser Höhe</text>
 <rect x="430" y="402" width="16" height="14" fill="#D99A3C"/>
-<text class="s" x="452" y="414" style="text-anchor:start">Bewegungsenergie, gross bei hohem Tempo</text>
-<text class="s" x="430" y="442">Die Summe bleibt gleich. Oben steht alles in der Lage, unten alles in der Bewegung.</text>
+<text class="s" x="452" y="437.1" style="text-anchor:start">Bewegungsenergie, gross bei hohem Tempo</text>
+<text class="s" x="430" y="460.1">Die Summe bleibt gleich. Oben steht alles in der Lage, unten alles in der Bewegung.</text>
 </svg>
