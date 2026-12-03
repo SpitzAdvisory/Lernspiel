@@ -17,6 +17,7 @@ Eingesetzt in:
 | Zeichnung | Verwendete Datei | Änderung |
 | --- | --- | --- |
 | herz.svg | heart-interior-1 | unverändert eingesetzt, eigene Beschriftung |
+| verdauungsorgane.svg | digestive-system-labeled | englische Beschriftung und Führungslinien entfernt, eigene Beschriftung |
 
 ## Mariana Ruiz Villarreal (LadyofHats)
 
