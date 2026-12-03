@@ -1,0 +1,45 @@
+<svg id="bild-dichte" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="dichte-t">
+<title id="dichte-t">Die Dichte: Masse geteilt durch Volumen</title>
+<style>
+ #bild-dichte .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dichte .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-dichte .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-dichte .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-dichte .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-dichte .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-dichte .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-dichte .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-dichte .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="dichte-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="dichte-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="dichte-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="dichte-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="980" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Dichte: Masse geteilt durch Volumen</text>
+<path d="M110 146h150v150h-150z" fill="#B4713C" opacity="0.30" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M110 146l36 -36h150l-36 36z" fill="#B4713C" opacity="0.50" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M260 146l36 -36v150l-36 36z" fill="#B4713C" opacity="0.40" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="st" x="203" y="94">Kupfer</text>
+<text class="lm" x="185" y="330">8,9 g/cm³</text>
+<path d="M400 146h150v150h-150z" fill="#3D6A9A" opacity="0.30" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M400 146l36 -36h150l-36 36z" fill="#3D6A9A" opacity="0.50" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M550 146l36 -36v150l-36 36z" fill="#3D6A9A" opacity="0.40" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="st" x="493" y="94">Wasser</text>
+<text class="lm" x="475" y="330">1,0 g/cm³</text>
+<path d="M690 146h150v150h-150z" fill="#9A7B4F" opacity="0.30" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M690 146l36 -36h150l-36 36z" fill="#9A7B4F" opacity="0.50" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M840 146l36 -36v150l-36 36z" fill="#9A7B4F" opacity="0.40" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="st" x="783" y="94">Holz</text>
+<text class="lm" x="765" y="330">kleiner als 1 g/cm³</text>
+<text class="dm" x="490" y="368">Alle drei Würfel haben dasselbe Volumen. Ihre Masse ist verschieden, weil die Stoffe verschiedene Dichten haben.</text>
+<rect x="300" y="408" width="380" height="96" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="st" x="490" y="438">Dichte = Masse geteilt durch Volumen</text>
+<text class="st" x="420" y="478" style="font-size:19px">ρ =</text>
+<text class="lm" x="492" y="470">m</text>
+<line x1="470" y1="476" x2="514" y2="476" stroke="#0A2D56" stroke-width="2"/>
+<text class="lm" x="492" y="492">V</text>
+<text class="dm" x="582" y="478">in g/cm³</text>
+</svg>

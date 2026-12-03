@@ -1,0 +1,50 @@
+<svg id="bild-destillierapparatur" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" role="img" aria-labelledby="destillierapparatur-t">
+<title id="destillierapparatur-t">Destillationsapparatur im Labor</title>
+<style>
+ #bild-destillierapparatur .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillierapparatur .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-destillierapparatur .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-destillierapparatur .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-destillierapparatur .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-destillierapparatur .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-destillierapparatur .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-destillierapparatur .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-destillierapparatur .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="destillierapparatur-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="destillierapparatur-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="destillierapparatur-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="destillierapparatur-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="980" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Destillationsapparatur im Labor</text>
+<circle cx="190" cy="330" r="74" fill="#3D6A9A" opacity="0.18" stroke="#0A2D56" stroke-width="2.8"/>
+<path d="M190 256V170h0" stroke="#0A2D56" stroke-width="2.8" fill="none"/>
+<path d="M168 256V176a22 22 0 0 1 44 0v80" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
+<path d="M124 350a66 66 0 0 0 132 0z" fill="#3D6A9A" opacity="0.35"/>
+<text class="lm" x="190" y="430">Kochsalzlösung</text>
+<rect x="183" y="120" width="14" height="70" rx="7" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
+<rect x="186.5" y="150" width="7" height="40" fill="#C46060"/>
+<text class="lb" x="206" y="134">Thermometer</text>
+<path d="M176 470h28v-40h-28z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
+<rect x="150" y="470" width="80" height="12" rx="4" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M176 428c-2-20 14-26 14-38c8 12 6 20 2 28c6-8 10-14 10-24c12 18 8 28 2 34z" fill="#D99A3C"/>
+<text class="lm" x="190" y="504">Gasbrenner</text>
+<g transform="rotate(16 400 230)">
+ <rect x="256" y="212" width="300" height="36" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.8"/>
+ <rect x="276" y="196" width="260" height="68" rx="12" fill="#4FB8B0" opacity="0.16" stroke="#0A2D56" stroke-width="2.4"/>
+</g>
+<text class="lb" x="404" y="212">Kühler</text>
+<path d="M196 160c60-14 110 10 150 54" stroke="#C46060" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pr)" stroke-dasharray="9 6"/>
+<text class="lb" x="230" y="196" style="fill:#C46060">Weg des Dampfs</text>
+<path d="M604 330h-34" stroke="#4FB8B0" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pb)"/>
+<text class="lb" x="612" y="334">Kühlwasser ein</text>
+<path d="M330 128h-36" stroke="#4FB8B0" stroke-width="2.8" fill="none" marker-end="url(#destillierapparatur-pb)"/>
+<text class="lb" x="338" y="132">Kühlwasser aus</text>
+<path d="M560 300l40 44" stroke="#0A2D56" stroke-width="2.6" fill="none"/>
+<path d="M598 352h96v86a14 14 0 0 1-14 14h-68a14 14 0 0 1-14-14z" fill="none" stroke="#0A2D56" stroke-width="2.8"/>
+<path d="M601 404h90v34a14 14 0 0 1-14 14h-62a14 14 0 0 1-14-14z" fill="#3D6A9A" opacity="0.25"/>
+<text class="lm" x="646" y="482">destilliertes Wasser</text>
+<text class="dm" x="490" y="556">Das Wasser verdampft, kühlt im Kühler ab und wird wieder flüssig. Das Salz bleibt im Kolben zurück.</text>
+</svg>

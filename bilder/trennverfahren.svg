@@ -1,0 +1,63 @@
+<svg id="bild-trennverfahren" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="trennverfahren-t">
+<title id="trennverfahren-t">Einfache Trennverfahren im Überblick</title>
+<style>
+ #bild-trennverfahren .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trennverfahren .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trennverfahren .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trennverfahren .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trennverfahren .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-trennverfahren .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-trennverfahren .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-trennverfahren .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-trennverfahren .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="trennverfahren-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="trennverfahren-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="trennverfahren-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="trennverfahren-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1040" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Einfache Trennverfahren im Überblick</text>
+<rect x="60" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="140" y="82">Sedimentieren</text>
+<text class="dm" x="140" y="320">Das Schwere setzt</text>
+<text class="dm" x="140" y="338">sich unten ab.</text>
+<rect x="260" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="340" y="82">Dekantieren</text>
+<text class="dm" x="340" y="320">Die klare Flüssigkeit</text>
+<text class="dm" x="340" y="338">wird abgegossen.</text>
+<rect x="460" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="540" y="82">Sieben</text>
+<text class="dm" x="540" y="320">Grobes bleibt</text>
+<text class="dm" x="540" y="338">im Sieb zurück.</text>
+<rect x="660" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="740" y="82">Filtrieren</text>
+<text class="dm" x="740" y="320">Festes bleibt im</text>
+<text class="dm" x="740" y="338">Filterpapier.</text>
+<rect x="860" y="96" width="160" height="200" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="st" x="940" y="82">Eindampfen</text>
+<text class="dm" x="940" y="320">Das Wasser verdampft,</text>
+<text class="dm" x="940" y="338">das Salz bleibt.</text>
+<path d="M90 136v110a10 10 0 0 0 10 10h80a10 10 0 0 0 10-10v-110" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M93 192h94v44a10 10 0 0 1-10 10h-74a10 10 0 0 1-10-10z" fill="#3D6A9A" opacity="0.25"/>
+<path d="M95 264h90a10 10 0 0 1-8 12h-74a10 10 0 0 1-8-12z" fill="#3F4A5C" opacity="0.55"/>
+<circle cx="106" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="118" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="130" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="142" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="154" cy="268" r="3.4" fill="#3F4A5C"/><circle cx="166" cy="272" r="3.4" fill="#3F4A5C"/><circle cx="178" cy="268" r="3.4" fill="#3F4A5C"/>
+<g transform="rotate(-32 326 196)"><path d="M276 136v96a10 10 0 0 0 10 10h66a10 10 0 0 0 10-10v-96" fill="none" stroke="#0A2D56" stroke-width="2.6"/><path d="M279 182h80v50a10 10 0 0 1-10 10h-60a10 10 0 0 1-10-10z" fill="#3D6A9A" opacity="0.25"/></g>
+<path d="M372 180C388 206 388 222 382 246" stroke="#3D6A9A" stroke-width="4" fill="none"/>
+<path d="M348 244v34a10 10 0 0 0 10 10h40a10 10 0 0 0 10-10v-34" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M351 260h54v18a10 10 0 0 1-10 10h-34a10 10 0 0 1-10-10z" fill="#3D6A9A" opacity="0.25"/>
+<path d="M486 166h108l-16 36h-76z" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<line x1="498" y1="166" x2="495" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="510" y1="166" x2="507" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="522" y1="166" x2="519" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="534" y1="166" x2="531" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="546" y1="166" x2="543" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="558" y1="166" x2="555" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="570" y1="166" x2="567" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="582" y1="166" x2="579" y2="202" stroke="#9FBBD0" stroke-width="1.4"/><line x1="490" y1="184" x2="590" y2="184" stroke="#9FBBD0" stroke-width="1.4"/>
+<circle cx="510" cy="158" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.4"/><circle cx="526" cy="158" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.4"/><circle cx="542" cy="158" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.4"/><circle cx="558" cy="158" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.4"/><circle cx="574" cy="158" r="6" fill="#D99A3C" stroke="#0A2D56" stroke-width="1.4"/><circle cx="506" cy="224" r="2.6" fill="#3F4A5C"/><circle cx="515" cy="231" r="2.6" fill="#3F4A5C"/><circle cx="524" cy="238" r="2.6" fill="#3F4A5C"/><circle cx="533" cy="224" r="2.6" fill="#3F4A5C"/><circle cx="542" cy="231" r="2.6" fill="#3F4A5C"/><circle cx="551" cy="238" r="2.6" fill="#3F4A5C"/><circle cx="560" cy="224" r="2.6" fill="#3F4A5C"/><circle cx="569" cy="231" r="2.6" fill="#3F4A5C"/><circle cx="578" cy="238" r="2.6" fill="#3F4A5C"/><path d="M500 240v44a10 10 0 0 0 10 10h60a10 10 0 0 0 10-10v-44" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M690 162h100l-50 62z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M704 170h72l-36 44z" fill="#C8D3DE" opacity="0.5"/>
+<circle cx="724" cy="180" r="3" fill="#3F4A5C"/><circle cx="731" cy="186" r="3" fill="#3F4A5C"/><circle cx="738" cy="180" r="3" fill="#3F4A5C"/><circle cx="745" cy="186" r="3" fill="#3F4A5C"/><circle cx="752" cy="180" r="3" fill="#3F4A5C"/><circle cx="759" cy="186" r="3" fill="#3F4A5C"/><path d="M740 224v18" stroke="#3D6A9A" stroke-width="3"/>
+<path d="M706 242v40a10 10 0 0 0 10 10h48a10 10 0 0 0 10-10v-40" fill="none" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M709 262h62v16a10 10 0 0 1-10 10h-42a10 10 0 0 1-10-10z" fill="#3D6A9A" opacity="0.25"/>
+<path d="M890 176a50 22 0 0 0 100 0z" fill="#3D6A9A" opacity="0.25" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M918 158c0-10 10-12 10-22M940 156c0-10 10-12 10-22M962 158c0-10 10-12 10-22" stroke="#9FBBD0" stroke-width="2.4" fill="none"/>
+<path d="M910 232c-2-18 10-24 10-34c6 10 4 16 2 22c4-6 8-10 8-18c10 14 6 22 2 30z" fill="#D99A3C"/>
+<path d="M940 232c-2-18 10-24 10-34c6 10 4 16 2 22c4-6 8-10 8-18c10 14 6 22 2 30z" fill="#D99A3C"/>
+<rect x="910" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="918" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="926" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="934" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="942" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="950" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="958" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="966" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/><rect x="974" y="170" width="5" height="5" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1"/>
+<text class="dm" x="520" y="392">Jedes Verfahren nutzt einen Unterschied zwischen den Bestandteilen: die Dichte, die Korngrösse oder die Siedetemperatur.</text>
+</svg>

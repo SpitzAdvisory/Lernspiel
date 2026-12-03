@@ -1,0 +1,55 @@
+<svg id="bild-temperatur-zeit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" role="img" aria-labelledby="temperatur-zeit-t">
+<title id="temperatur-zeit-t">Temperatur-Zeit-Diagramm von Wasser beim Erwärmen</title>
+<style>
+ #bild-temperatur-zeit .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-temperatur-zeit .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-temperatur-zeit .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-temperatur-zeit .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-temperatur-zeit .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-temperatur-zeit .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-temperatur-zeit .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-temperatur-zeit .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-temperatur-zeit .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="temperatur-zeit-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="temperatur-zeit-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="temperatur-zeit-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="temperatur-zeit-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="940" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Temperatur-Zeit-Diagramm von Wasser beim Erwärmen</text>
+<line x1="100" y1="480.0" x2="840" y2="480.0" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="484.0">-20</text>
+<line x1="100" y1="424.3" x2="840" y2="424.3" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="dd" x="88" y="428.3">0</text>
+<line x1="100" y1="368.6" x2="840" y2="368.6" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="372.6">20</text>
+<line x1="100" y1="312.9" x2="840" y2="312.9" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="316.9">40</text>
+<line x1="100" y1="257.1" x2="840" y2="257.1" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="261.1">60</text>
+<line x1="100" y1="201.4" x2="840" y2="201.4" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="205.4">80</text>
+<line x1="100" y1="145.7" x2="840" y2="145.7" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="dd" x="88" y="149.7">100</text>
+<line x1="100" y1="90.0" x2="840" y2="90.0" stroke="#C8D3DE" stroke-width="1"/>
+<text class="dd" x="88" y="94.0">120</text>
+<line x1="100" y1="74" x2="100" y2="480" stroke="#0A2D56" stroke-width="2.4"/>
+<line x1="100" y1="480" x2="860" y2="480" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lb" x="44" y="62">Temperatur in °C</text>
+<text class="le" x="860" y="506">Zeit</text>
+<path d="M100 480.0L200 424.3L340 424.3L470 145.7L700 145.7L800 90.0" stroke="#C46060" stroke-width="3" fill="none"/>
+<rect x="200" y="419.3" width="140" height="10" rx="5" fill="#3D6A9A" opacity="0.18"/>
+<rect x="470" y="140.7" width="230" height="10" rx="5" fill="#3D6A9A" opacity="0.18"/>
+<text class="lm" x="270" y="362.3">Schmelzen</text>
+<text class="dm" x="270" y="382.3">Eis und Wasser</text>
+<text class="dm" x="270" y="400.3">nebeneinander, 0 °C</text>
+<text class="lm" x="585" y="127.7">Sieden</text>
+<text class="dm" x="585" y="185.7">Wasser und Dampf</text>
+<text class="dm" x="585" y="203.7">nebeneinander, 100 °C</text>
+<text class="dm" x="146" y="374.1">Eis</text>
+<text class="dm" x="408" y="271.0">Wasser</text>
+<text class="dm" x="790" y="125.6">Dampf</text>
+<text class="dm" x="470" y="530">Während ein Stoff seinen Zustand wechselt, steigt die Temperatur nicht. Die zugeführte Energie löst die Teilchen voneinander.</text>
+</svg>

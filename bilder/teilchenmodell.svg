@@ -1,0 +1,50 @@
+<svg id="bild-teilchenmodell" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 520" role="img" aria-labelledby="teilchenmodell-t">
+<title id="teilchenmodell-t">Fest, flüssig und gasförmig im Teilchenmodell</title>
+<style>
+ #bild-teilchenmodell .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-teilchenmodell .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-teilchenmodell .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-teilchenmodell .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-teilchenmodell .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-teilchenmodell .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-teilchenmodell .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-teilchenmodell .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-teilchenmodell .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="teilchenmodell-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="teilchenmodell-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="teilchenmodell-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="teilchenmodell-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1020" height="520" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Fest, flüssig und gasförmig im Teilchenmodell</text>
+<rect x="260" y="96" width="180" height="150" rx="8" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<text class="st" x="350" y="80">fest</text>
+<rect x="510" y="96" width="180" height="150" rx="8" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<text class="st" x="600" y="80">flüssig</text>
+<rect x="760" y="96" width="180" height="150" rx="8" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<text class="st" x="850" y="80">gasförmig</text>
+<circle cx="286.0" cy="118.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="318.0" cy="118.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="350.0" cy="118.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="382.0" cy="118.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="118.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="286.0" cy="145.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="318.0" cy="145.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="350.0" cy="145.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="382.0" cy="145.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="145.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="286.0" cy="172.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="318.0" cy="172.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="350.0" cy="172.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="382.0" cy="172.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="172.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="286.0" cy="199.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="318.0" cy="199.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="350.0" cy="199.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="382.0" cy="199.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="199.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="286.0" cy="226.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="318.0" cy="226.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="350.0" cy="226.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="382.0" cy="226.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="226.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="635.8" cy="175.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="646.1" cy="125.3" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="663.6" cy="162.3" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="559.6" cy="177.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="568.5" cy="137.6" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="622.9" cy="196.8" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="609.4" cy="135.8" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="648.2" cy="206.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="570.6" cy="216.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="585.5" cy="172.6" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="534.4" cy="148.1" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="597.7" cy="217.1" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="612.3" cy="157.8" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="540.5" cy="194.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="546.5" cy="219.3" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="642.3" cy="147.8" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="667.0" cy="195.1" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="588.8" cy="196.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="540.9" cy="127.0" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><circle cx="589.5" cy="147.7" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M867.7 133.7l-2.6 15.8" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="869.5" cy="122.7" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M825.0 155.3l-2.9 15.7" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="827.0" cy="144.3" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M911.5 157.8l15.7 -3.2" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="900.5" cy="160.1" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M792.2 161.1l1.4 -15.9" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="791.2" cy="172.3" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M868.4 178.5l15.7 -3.0" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="857.4" cy="180.5" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M804.8 209.4l-5.5 -15.0" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="808.6" cy="219.9" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M877.2 211.1l-11.1 -11.5" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="885.0" cy="219.2" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/><path d="M807.8 194.7l12.4 -10.2" stroke="#9FBBD0" stroke-width="2" fill="none"/><circle cx="799.1" cy="201.8" r="9" fill="#4FB8B0" stroke="#2E7357" stroke-width="1.2"/>
+<line x1="40" y1="282" x2="960" y2="282" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="le" x="240" y="308">Bewegung der Teilchen</text>
+<text class="dm" x="350" y="308">schwingen am Platz</text>
+<text class="dm" x="600" y="308">gleiten aneinander</text>
+<text class="dm" x="850" y="308">fliegen frei umher</text>
+<line x1="40" y1="322" x2="960" y2="322" stroke="#C8D3DE" stroke-width="1"/>
+<text class="le" x="240" y="346">Abstand</text>
+<text class="dm" x="350" y="346">sehr klein</text>
+<text class="dm" x="600" y="346">klein</text>
+<text class="dm" x="850" y="346">gross</text>
+<line x1="40" y1="360" x2="960" y2="360" stroke="#C8D3DE" stroke-width="1"/>
+<text class="le" x="240" y="384">Ordnung</text>
+<text class="dm" x="350" y="384">regelmässig</text>
+<text class="dm" x="600" y="384">unregelmässig</text>
+<text class="dm" x="850" y="384">keine</text>
+<line x1="40" y1="398" x2="960" y2="398" stroke="#C8D3DE" stroke-width="1"/>
+<text class="le" x="240" y="422">Anziehung</text>
+<text class="dm" x="350" y="422">sehr stark</text>
+<text class="dm" x="600" y="422">stark</text>
+<text class="dm" x="850" y="422">sehr schwach</text>
+<text class="dm" x="510" y="490">Je mehr Energie die Teilchen haben, desto schwächer wirkt die Anziehung zwischen ihnen.</text>
+</svg>

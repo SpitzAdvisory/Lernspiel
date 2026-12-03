@@ -1,0 +1,39 @@
+<svg id="bild-loeslichkeit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="loeslichkeit-t">
+<title id="loeslichkeit-t">Löslichkeit von Stoffen in Wasser bei 20 °C</title>
+<style>
+ #bild-loeslichkeit .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-loeslichkeit .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-loeslichkeit .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-loeslichkeit .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-loeslichkeit .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-loeslichkeit .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-loeslichkeit .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-loeslichkeit .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-loeslichkeit .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="loeslichkeit-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="loeslichkeit-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="loeslichkeit-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="loeslichkeit-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="900" height="540" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Löslichkeit von Stoffen in Wasser bei 20 °C</text>
+<text class="le" x="154" y="136">Zucker</text>
+<rect x="170" y="110" width="591.6" height="40" rx="5" fill="#D99A3C" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="lb" x="775.6" y="136">204 g</text>
+<text class="le" x="154" y="214">Kochsalz</text>
+<rect x="170" y="188" width="104.4" height="40" rx="5" fill="#4FB8B0" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="lb" x="288.4" y="214">36 g</text>
+<text class="le" x="154" y="292">Olivenöl</text>
+<rect x="170" y="266" width="150" height="40" rx="5" fill="none" stroke="#C8D3DE" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text class="de" x="334" y="292">löst sich nicht in Wasser</text>
+<line x1="170" y1="344" x2="808.0" y2="344" stroke="#0A2D56" stroke-width="2"/>
+<line x1="170.0" y1="344" x2="170.0" y2="352" stroke="#0A2D56" stroke-width="2"/><text class="dm" x="170.0" y="370">0</text>
+<line x1="315.0" y1="344" x2="315.0" y2="352" stroke="#0A2D56" stroke-width="2"/><text class="dm" x="315.0" y="370">50</text>
+<line x1="460.0" y1="344" x2="460.0" y2="352" stroke="#0A2D56" stroke-width="2"/><text class="dm" x="460.0" y="370">100</text>
+<line x1="605.0" y1="344" x2="605.0" y2="352" stroke="#0A2D56" stroke-width="2"/><text class="dm" x="605.0" y="370">150</text>
+<line x1="750.0" y1="344" x2="750.0" y2="352" stroke="#0A2D56" stroke-width="2"/><text class="dm" x="750.0" y="370">200</text>
+<text class="lb" x="170" y="400">Gramm, die sich in 100 ml Wasser lösen</text>
+<text class="dm" x="450" y="444">Zucker löst sich weit besser als Kochsalz. Die Löslichkeit ist eine messbare Eigenschaft eines Stoffs.</text>
+</svg>
