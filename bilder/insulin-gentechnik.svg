@@ -26,12 +26,11 @@
 <g transform="translate(276,140)">
  <path d="M-54 0h40 M14 0h40" stroke="#0A2D56" stroke-width="4"/>
  <rect x="-16" y="-9" width="32" height="18" rx="4" fill="#C46060" stroke="#0A2D56" stroke-width="2"/>
- <path d="M-26 -30 L-16 -12 M-26 30 L-16 12" stroke="#3F4A5C" stroke-width="3"/>
- <path d="M26 -30 L16 -12 M26 30 L16 12" stroke="#3F4A5C" stroke-width="3"/>
- <circle cx="-30" cy="-34" r="6" fill="none" stroke="#3F4A5C" stroke-width="3"/>
- <circle cx="-30" cy="34" r="6" fill="none" stroke="#3F4A5C" stroke-width="3"/>
- <circle cx="30" cy="-34" r="6" fill="none" stroke="#3F4A5C" stroke-width="3"/>
- <circle cx="30" cy="34" r="6" fill="none" stroke="#3F4A5C" stroke-width="3"/>
+ <path d="M-13 -58L7 -16" stroke="#3F4A5C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <path d="M13 -58L-7 -16" stroke="#3F4A5C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <circle cx="-15" cy="-62" r="7" fill="none" stroke="#3F4A5C" stroke-width="3.4"/>
+ <circle cx="15" cy="-62" r="7" fill="none" stroke="#3F4A5C" stroke-width="3.4"/>
+ <circle cx="0" cy="-37" r="3.4" fill="#3F4A5C"/>
 </g>
 <text class="m" x="276" y="212">2 Gen ausschneiden</text>
 <text class="s" x="276" y="230">Bestimmte Enzyme</text>

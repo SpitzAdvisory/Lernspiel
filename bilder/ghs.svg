@@ -1,58 +1,30 @@
-<svg id="bild-ghs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" role="img" aria-labelledby="ghs-t">
+<svg id="bild-ghs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 612" role="img" aria-labelledby="ghs-t">
 <title id="ghs-t">Die neun GHS-Gefahrensymbole mit ihren Bedeutungen</title>
 <style>
- #bild-ghs .i{fill:#0A2D56}
  #bild-ghs .b{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
- #bild-ghs .c{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
-<rect width="640" height="540" fill="#F7F9FC"/>
+ #bild-ghs .c{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-ghs .s{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}</style>
+<rect width="640" height="612" fill="#F7F9FC"/>
 <text class="c" x="24" y="32">Gefahrensymbole nach GHS</text>
 <defs><g id="ghs-raute"><rect x="-38" y="-38" width="76" height="76" transform="rotate(45)" fill="#FFFFFF" stroke="#C46060" stroke-width="7"/></g></defs>
-
-<!-- Reihe 1 -->
-<g transform="translate(100,124)"><use href="#ghs-raute"/>
- <path class="i" d="M-6 18c-10-6-12-18-6-28 1 7 5 10 7 11-3-10 1-20 9-25-2 9 2 13 6 19 3 5 4 11 1 16-3 6-10 9-17 7z"/></g>
-<text class="b" x="100" y="192">entzündbar</text>
-<g transform="translate(250,124)"><use href="#ghs-raute"/>
- <path class="i" d="M-20 20 L20 20 L0 -6z"/><circle class="i" cx="0" cy="-16" r="6"/>
- <path d="M-22 -12 L-10 -2 M22 -12 L10 -2" stroke="#0A2D56" stroke-width="3" fill="none"/></g>
-<text class="b" x="250" y="192">brandfördernd</text>
-<g transform="translate(400,124)"><use href="#ghs-raute"/>
- <circle class="i" cx="0" cy="6" r="10"/>
- <path class="i" d="M0 -22 L4 -8 L-4 -8z"/><path class="i" d="M-20 -8 L-7 -2 L-11 -8z"/><path class="i" d="M20 -8 L7 -2 L11 -8z"/></g>
-<text class="b" x="400" y="192">explosiv</text>
-<g transform="translate(550,124)"><use href="#ghs-raute"/>
- <rect class="i" x="-15" y="-12" width="12" height="28" rx="2"/>
- <rect class="i" x="3" y="-12" width="12" height="28" rx="2"/>
- <circle class="i" cx="-9" cy="-18" r="4"/><circle class="i" cx="9" cy="-18" r="4"/></g>
-<text class="b" x="550" y="192">unter Druck</text>
-
-<!-- Reihe 2 -->
-<g transform="translate(100,304)"><use href="#ghs-raute"/>
- <path class="i" d="M-16 -26c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z"/>
- <path class="i" d="M14 -26c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z"/>
- <path class="i" d="M-26 -2 L-6 -2 L-12 10 L-26 10z"/>
- <path class="i" d="M2 4c6-4 12-4 18 0l6 6H2z"/>
- <rect class="i" x="-28" y="14" width="56" height="5"/></g>
-<text class="b" x="100" y="372">ätzend</text>
-<g transform="translate(250,304)"><use href="#ghs-raute"/>
- <circle class="i" cx="0" cy="-12" r="9"/>
- <path class="i" d="M-14 0 L14 0 L10 20 L-10 20z"/>
- <path d="M-15 -26 L15 2" stroke="#FFFFFF" stroke-width="4" fill="none"/></g>
-<text class="b" x="250" y="372">giftig</text>
-<g transform="translate(400,304)"><use href="#ghs-raute"/>
- <text x="0" y="15" style="font:700 44px Montserrat,Arial;fill:#0A2D56;text-anchor:middle">!</text></g>
-<text class="b" x="400" y="372">Achtung</text>
-<g transform="translate(550,304)"><use href="#ghs-raute"/>
- <circle class="i" cx="0" cy="-10" r="8"/>
- <path class="i" d="M-13 0 L13 0 L9 20 L-9 20z"/>
- <path d="M-20 -4 L-13 4 M20 -4 L13 4" stroke="#0A2D56" stroke-width="3" fill="none"/></g>
-<text class="b" x="550" y="372">gesundheits-</text>
-<text class="b" x="550" y="388">schädigend</text>
-
-<!-- Reihe 3 -->
-<g transform="translate(325,468)"><use href="#ghs-raute"/>
- <path d="M-24 12c9-6 16-6 24 0 8-6 15-6 24 0" stroke="#0A2D56" stroke-width="5" fill="none"/>
- <path class="i" d="M-4 -20c6-6 14-4 16 4 2 8-6 14-12 10z"/>
- <path class="i" d="M-18 -16 L-10 -4 L-20 -2z"/></g>
-<text class="b" x="325" y="528">umweltgefährdend</text>
+<g transform="translate(100,128)"><use href="#ghs-raute"/><g transform="translate(0,-2) scale(1)"><path fill="#0A2D56" d="M0 20C-13 15-15 1-8 -8C-7 -2-4 0-2 1C-7 -10 0 -21 9 -27C6 -16 12 -12 16 -6C20 1 17 14 8 19C6 20 3 20 0 20z"/></g><path d="M-23 25H23" stroke="#0A2D56" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<text class="b" x="100" y="204">entzündbar</text>
+<g transform="translate(250,128)"><use href="#ghs-raute"/><g transform="translate(0,-14) scale(0.62)"><path fill="#0A2D56" d="M0 20C-13 15-15 1-8 -8C-7 -2-4 0-2 1C-7 -10 0 -21 9 -27C6 -16 12 -12 16 -6C20 1 17 14 8 19C6 20 3 20 0 20z"/></g><circle cx="0" cy="11" r="12" fill="none" stroke="#0A2D56" stroke-width="5"/><path d="M-23 27H23" stroke="#0A2D56" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<text class="b" x="250" y="204">brandfördernd</text>
+<g transform="translate(400,128)"><use href="#ghs-raute"/><circle cx="-3" cy="12" r="12" fill="#0A2D56"/><path d="M-3 0 L-1 -10 L-6 -10z" fill="#0A2D56"/><path d="M-3 2 L-20 -14 L-14.4 -7.1z" fill="#0A2D56"/><path d="M-3 2 L-8 -22 L-5.8 -12.8z" fill="#0A2D56"/><path d="M-3 2 L6 -22 L4.3 -12.8z" fill="#0A2D56"/><path d="M-3 2 L17 -13 L12.2 -6.4z" fill="#0A2D56"/><path d="M-3 2 L22 -1 L15.8 2.3z" fill="#0A2D56"/><rect x="13" y="12" width="7" height="7" transform="rotate(20 16 15)" fill="#0A2D56"/><rect x="-24" y="8" width="6" height="6" transform="rotate(-25 -21 11)" fill="#0A2D56"/></g>
+<text class="b" x="400" y="204">explosiv</text>
+<g transform="translate(550,128)"><use href="#ghs-raute"/><path fill="#0A2D56" d="M-12 -4c0-8 4-12 5-16h14c1 4 5 8 5 16v24c0 4-3 7-7 7h-10c-4 0-7-3-7-7z"/><rect x="-6" y="-26" width="12" height="7" rx="2" fill="#0A2D56"/><rect x="-10" y="-30" width="20" height="5" rx="2.5" fill="#0A2D56"/></g>
+<text class="b" x="550" y="204">unter Druck</text>
+<g transform="translate(100,308)"><use href="#ghs-raute"/><g transform="rotate(-30 -15 -14)"><rect x="-21" y="-26" width="11" height="23" rx="2" fill="#0A2D56"/><rect x="-23" y="-29" width="15" height="5" rx="2" fill="#0A2D56"/></g><g transform="rotate(30 15 -14)"><rect x="10" y="-26" width="11" height="23" rx="2" fill="#0A2D56"/><rect x="8" y="-29" width="15" height="5" rx="2" fill="#0A2D56"/></g><path d="M-14 -3l-3 8 M14 -3l3 8" stroke="#0A2D56" stroke-width="3.2" stroke-linecap="round" fill="none"/><path fill="#0A2D56" d="M-30 12h7l2-5 3 6 3-6 2 5h6v8h-23z"/><path fill="#0A2D56" d="M30 11h-9l-2-5-3 6-3-6-2 5h-4c-4 0-7 2-7 5s3 5 7 5h23z"/><rect x="-31" y="24" width="62" height="5" rx="2.5" fill="#0A2D56"/></g>
+<text class="b" x="100" y="384">ätzend</text>
+<g transform="translate(250,308)"><use href="#ghs-raute"/><path d="M-24 26L24 8" stroke="#0A2D56" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="-22.5" cy="29.9" r="5" fill="#0A2D56"/><circle cx="-25.5" cy="22.1" r="5" fill="#0A2D56"/><circle cx="25.5" cy="11.9" r="5" fill="#0A2D56"/><circle cx="22.5" cy="4.1" r="5" fill="#0A2D56"/><path d="M-24 8L24 26" stroke="#0A2D56" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="-25.5" cy="11.9" r="5" fill="#0A2D56"/><circle cx="-22.5" cy="4.1" r="5" fill="#0A2D56"/><circle cx="22.5" cy="29.9" r="5" fill="#0A2D56"/><circle cx="25.5" cy="22.1" r="5" fill="#0A2D56"/><path fill="#0A2D56" d="M0 -26C12 -26 21 -17 21 -6C21 0 18 6 13 9L13 15C13 18 11 20 8 20L-8 20C-11 20 -13 18 -13 15L-13 9C-18 6 -21 0 -21 -6C-21 -17 -12 -26 0 -26z"/><circle cx="-8" cy="-8" r="5" fill="#FFFFFF"/><circle cx="8" cy="-8" r="5" fill="#FFFFFF"/><path d="M0 0l-3.5 7h7z" fill="#FFFFFF"/><path d="M-7 13v7 M-2.4 13v7 M2.4 13v7 M7 13v7" stroke="#FFFFFF" stroke-width="2.4" fill="none"/></g>
+<text class="b" x="250" y="384">giftig</text>
+<g transform="translate(400,308)"><use href="#ghs-raute"/><path fill="#0A2D56" d="M-5 -26h10l-2.2 31h-5.6z"/><circle cx="0" cy="17" r="5.4" fill="#0A2D56"/></g>
+<text class="b" x="400" y="384">Achtung</text>
+<g transform="translate(550,308)"><use href="#ghs-raute"/><circle cx="0" cy="-19" r="8" fill="#0A2D56"/><path fill="#0A2D56" d="M-17 -6c0-4 7-7 17-7s17 3 17 7v24c0 3-2 5-5 5h-24c-3 0-5-2-5-5z"/><path fill="#FFFFFF" d="M0 -2 L3.4 6 L12 6 L5.4 11 L8 20 L0 14.6 L-8 20 L-5.4 11 L-12 6 L-3.4 6z"/></g>
+<text class="b" x="550" y="384">gesundheits-</text>
+<text class="b" x="550" y="400">schädigend</text>
+<g transform="translate(325,470)"><use href="#ghs-raute"/><path d="M-26 10c7-6 12-6 19 0 7 6 12 6 19 0" stroke="#0A2D56" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-26 20c7-6 12-6 19 0 7 6 12 6 19 0" stroke="#0A2D56" stroke-width="4.5" fill="none" stroke-linecap="round"/><path fill="#0A2D56" d="M22 -8c-6-7-16-9-23-4-5 4-5 11 0 15 7 5 17 3 23-4l5 7v-21z"/><circle cx="4" cy="-4" r="2" fill="#FFFFFF"/><path d="M-17 2v-16" stroke="#0A2D56" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-17 -12l-7-7 M-17 -8l7-8 M-17 -16l-5-7 M-17 -18l6-6" stroke="#0A2D56" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<text class="b" x="325" y="546">umweltgefährdend</text>
+<text class="s" x="320" y="592">Die Zeichen stehen auf jeder Flasche im Labor. Sie gelten weltweit und sind überall gleich.</text>
 </svg>

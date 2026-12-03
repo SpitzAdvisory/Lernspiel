@@ -27,8 +27,8 @@
 
 <text class="st" x="260" y="80">Offene Apparatur</text>
 <g transform="translate(260,368)"><use href="#massenerhaltung-kerze"/></g>
-<g transform="translate(260,400)"><use href="#massenerhaltung-waage"/></g>
-<text class="an" x="260" y="414" fill="#C46060">Masse nimmt ab</text>
+<g transform="translate(260,400)"><use href="#massenerhaltung-waage"/><g transform="translate(0,0)"><path d="M-72 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-54 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-36 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-18 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M0 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M18 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M36 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M54 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M72 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-76 20H76" stroke="#6E7F8C" stroke-width="1.6" fill="none"/><path d="M0 24l-5 7h10z" fill="#0A2D56"/><path d="M-36 2v17" stroke="#C46060" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-36" cy="2" r="3.4" fill="#C46060"/></g></g>
+<text class="an" x="260" y="466" fill="#C46060">Masse nimmt ab</text>
 <g stroke="#6E7F8C" stroke-width="2" fill="none">
  <path d="M278 244c14-10 6-24 20-34c14-10 6-24 20-34" marker-end="url(#massenerhaltung-gr)"/>
  <path d="M242 244c-14-10-6-24-20-34c-14-10-6-24-20-34" marker-end="url(#massenerhaltung-gr)"/>
@@ -42,8 +42,8 @@
 <path d="M730 136c-46 0-70 34-70 74v158h140V210c0-40-24-74-70-74z" fill="#DCF0F5" opacity="0.6" stroke="#3D6A9A" stroke-width="2.6"/>
 <path d="M714 136h32v-16h-32z" fill="#EFF4F9" stroke="#3D6A9A" stroke-width="2.2"/>
 <g transform="translate(730,368)"><use href="#massenerhaltung-kerze"/></g>
-<g transform="translate(730,400)"><use href="#massenerhaltung-waage"/></g>
-<text class="an" x="730" y="414" fill="#3A8F6C">Masse bleibt gleich</text>
+<g transform="translate(730,400)"><use href="#massenerhaltung-waage"/><g transform="translate(0,0)"><path d="M-72 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-54 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-36 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-18 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M0 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M18 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M36 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M54 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M72 14v6" stroke="#9AA7B4" stroke-width="1.6" fill="none"/><path d="M-76 20H76" stroke="#6E7F8C" stroke-width="1.6" fill="none"/><path d="M0 24l-5 7h10z" fill="#0A2D56"/><path d="M0 2v17" stroke="#3A8F6C" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="2" r="3.4" fill="#3A8F6C"/></g></g>
+<text class="an" x="730" y="466" fill="#3A8F6C">Masse bleibt gleich</text>
 <g stroke="#6E7F8C" stroke-width="2" fill="none">
  <path d="M756 250c20 10 26 30 16 48" marker-end="url(#massenerhaltung-gr)"/>
  <path d="M704 250c-20 10-26 30-16 48" marker-end="url(#massenerhaltung-gr)"/>

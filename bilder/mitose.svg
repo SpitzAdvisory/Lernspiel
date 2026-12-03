@@ -65,7 +65,7 @@
 
 <!-- 4 Anaphase -->
 <g transform="translate(666,150)">
- <ellipse class="z" cx="0" cy="0" rx="66" ry="52"/>
+ <path class="z" d="M-66 0C-66 -29 -51 -52 -30 -52C-14 -52 -8 -40 0 -40C8 -40 14 -52 30 -52C51 -52 66 -29 66 0C66 29 51 52 30 52C14 52 8 40 0 40C-8 40 -14 52 -30 52C-51 52 -66 29 -66 0z"/>
  <path class="f" d="M-56 0h112"/>
  <g stroke="#3D6A9A" transform="translate(-40,-14)"><use href="#mitose-ec"/></g>
  <g stroke="#3D6A9A" transform="translate(-26,-14)"><use href="#mitose-ec"/></g>

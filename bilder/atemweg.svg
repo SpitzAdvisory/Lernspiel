@@ -22,7 +22,7 @@
  <path class="u" fill="none" d="M134 252 L96 292"/><path class="u" fill="none" d="M146 252 L186 292"/>
  <!-- Lungenfluegel -->
  <path class="u" d="M96 288c-36 10-54 56-48 110 4 36 22 54 46 50 18-3 26-22 26-48V300c0-10-10-15-24-12z"/>
- <path class="u" d="M186 288c36 10 54 56 48 110-4 36-22 54-46 50-18-3-26-22-26-48V300c0-10 10-15 24-12z"/>
+ <path class="u" d="M186 288c36 10 54 56 48 110-4 36-22 54-46 50-18-3-26-22-26-48V300c0-10 10-15 24-12z"/><path d="M96 300v34 M96 334l-22 26 M96 334l18 30 M74 360l-12 20 M74 360l8 22 M114 364l14 20 M114 364l-4 24" fill="none" stroke="#9FBBD0" stroke-width="4" stroke-linecap="round"/><path d="M186 300v34 M186 334l22 26 M186 334l-18 30 M208 360l12 20 M208 360l-8 22 M168 364l-14 20 M168 364l4 24" fill="none" stroke="#9FBBD0" stroke-width="4" stroke-linecap="round"/>
 </g>
 
 <path class="l" d="M118 86 L30 70"/><text class="b" x="4" y="66">Nase</text>

@@ -7,6 +7,7 @@
  #bild-gasbrenner .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-gasbrenner .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
  #bild-gasbrenner .s{font:13px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}</style>
+<defs><marker id="gasbrenner-luft" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9z" fill="#3D6A9A"/></marker></defs>
 <rect width="620" height="400" fill="#F7F9FC"/>
 
 <!-- Brenner -->
@@ -15,7 +16,10 @@
  <path class="u" d="M86 352c0-12 14-18 44-18s44 6 44 18"/>
  <rect class="u" x="118" y="214" width="24" height="124" rx="4"/>
  <rect class="m" x="112" y="236" width="36" height="26" rx="5"/>
- <circle class="u" cx="130" cy="249" r="5"/>
+ <rect x="114" y="241" width="9" height="16" rx="2" fill="#F7F9FC" stroke="#0A2D56" stroke-width="1.4"/>
+ <rect x="137" y="241" width="9" height="16" rx="2" fill="#F7F9FC" stroke="#0A2D56" stroke-width="1.4"/>
+ <path d="M88 249h18" stroke="#3D6A9A" stroke-width="2.6" fill="none" stroke-linecap="round" marker-end="url(#gasbrenner-luft)"/>
+ <path d="M172 249h-18" stroke="#3D6A9A" stroke-width="2.6" fill="none" stroke-linecap="round" marker-end="url(#gasbrenner-luft)"/>
  <rect class="u" x="122" y="196" width="16" height="20" rx="3"/>
  <!-- Gasschlauchstutzen -->
  <path class="u" d="M138 326 L200 326 L200 338 L138 338z"/>
@@ -34,6 +38,7 @@
  <path class="u" d="M86 352c0-12 14-18 44-18s44 6 44 18"/>
  <rect class="u" x="118" y="214" width="24" height="124" rx="4"/>
  <rect class="m" x="112" y="236" width="36" height="26" rx="5"/>
+ <path d="M114 243h32 M114 255h32" stroke="#2E8B84" stroke-width="2" fill="none"/>
  <rect class="u" x="122" y="196" width="16" height="20" rx="3"/>
  <circle class="m" cx="130" cy="312" r="11"/>
  <path d="M130 196c-12-22-4-42 0-52 4 10 12 30 0 52z" fill="#D99A3C"/>

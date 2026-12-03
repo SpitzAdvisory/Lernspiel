@@ -1,48 +1,42 @@
-<svg id="bild-blutkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 540" role="img" aria-labelledby="blutkreislauf-t">
+<svg id="bild-blutkreislauf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 650" role="img" aria-labelledby="blutkreislauf-t">
 <title id="blutkreislauf-t">Der grosse und der kleine Blutkreislauf</title>
 <style>
  #bild-blutkreislauf .u{fill:#DCE6F0;stroke:#0A2D56;stroke-width:2.5;stroke-linejoin:round}
- #bild-blutkreislauf .rot{stroke:#C46060;stroke-width:6;fill:none;stroke-linecap:round}
- #bild-blutkreislauf .blau{stroke:#3D6A9A;stroke-width:6;fill:none;stroke-linecap:round}
  #bild-blutkreislauf .b{font:600 13px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
- #bild-blutkreislauf .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutkreislauf .k{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
  #bild-blutkreislauf .s{font:12px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
- #bild-blutkreislauf .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}</style>
-<rect width="620" height="540" fill="#F7F9FC"/>
+ #bild-blutkreislauf .l{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+ #bild-blutkreislauf .t{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}</style>
 <defs>
- <marker id="blutkreislauf-pr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-  <path d="M0 0 L7 3.5 L0 7z" fill="#C46060"/></marker>
- <marker id="blutkreislauf-pb" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-  <path d="M0 0 L7 3.5 L0 7z" fill="#3D6A9A"/></marker>
+ <marker id="blutkreislauf-pr" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="13" refX="13" refY="6.5" orient="auto">
+  <path d="M0 0 L15 6.5 L0 13z" fill="#C46060"/></marker>
+ <marker id="blutkreislauf-pb" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="13" refX="13" refY="6.5" orient="auto">
+  <path d="M0 0 L15 6.5 L0 13z" fill="#3D6A9A"/></marker>
 </defs>
+<rect width="780" height="650" fill="#F7F9FC"/>
+<text class="t" x="24" y="32">Der grosse und der kleine Blutkreislauf</text>
+<g transform="translate(52,30)"><path d="M290 34v46" stroke="#0A2D56" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M290 76l-26 20 M290 76l26 20" stroke="#0A2D56" stroke-width="7" fill="none" stroke-linecap="round"/><path class="u" d="M268 92c6 0 10 5 10 12v44c0 12-8 20-20 20h-22c-14 0-22-10-20-24l8-36c2-10 8-16 18-16z"/><path class="u" d="M312 92c-6 0-10 5-10 12v44c0 12 8 20 20 20h22c14 0 22-10 20-24l-8-36c-2-10-8-16-18-16z"/><path d="M262 104v48 M254 118l-12 6 M254 134l-12 6" stroke="#9FBBD0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M318 104v48 M326 118l12 6 M326 134l12 6" stroke="#9FBBD0" stroke-width="3" fill="none" stroke-linecap="round"/><defs><clipPath id="blutkreislauf-h"><path d="M248 206C248 190 260 180 274 184C282 186 287 191 290 196C293 191 298 185 306 183C320 180 332 192 332 208C332 226 326 248 314 266C306 278 296 288 290 294C284 288 274 278 266 266C254 248 248 224 248 206z"/></clipPath></defs><g clip-path="url(#blutkreislauf-h)"><rect x="240" y="170" width="50" height="140" fill="#5A80A8"/><rect x="290" y="170" width="52" height="140" fill="#C46060"/></g><path d="M248 206C248 190 260 180 274 184C282 186 287 191 290 196C293 191 298 185 306 183C320 180 332 192 332 208C332 226 326 248 314 266C306 278 296 288 290 294C284 288 274 278 266 266C254 248 248 224 248 206z" fill="none" stroke="#0A2D56" stroke-width="2.8"/><path d="M290 190v100" stroke="#0A2D56" stroke-width="2.4" fill="none"/><circle class="u" cx="290" cy="392" r="19"/><path class="u" d="M272 414h36c9 0 14 6 14 14v42c0 7-5 12-12 12h-40c-7 0-12-5-12-12v-42c0-8 5-14 14-14z"/><path class="u" d="M268 418l-20 8c-5 2-7 7-5 12l10 26c2 5 7 6 11 4 4-2 5-6 3-10l-7-20 12-6z"/><path class="u" d="M312 418l20 8c5 2 7 7 5 12l-10 26c-2 5-7 6-11 4-4-2-5-6-3-10l7-20-12-6z"/><path class="u" d="M274 482h12v48c0 4-3 7-7 7s-7-3-7-7z"/><path class="u" d="M294 482h12v48c0 4-3 7-7 7s-7-3-7-7z"/><path d="M262 208C240 182 232 162 240 140" stroke="#3D6A9A" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#blutkreislauf-pb)"/><path d="M344 142C352 166 342 188 320 206" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#blutkreislauf-pr)"/><path d="M318 296C342 322 348 346 336 372" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#blutkreislauf-pr)"/><path d="M244 372C232 346 238 322 262 296" stroke="#3D6A9A" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#blutkreislauf-pb)"/></g>
+<text class="k" x="256" y="176" style="text-anchor:end">Lunge</text>
+<path class="l" d="M262 172 L300 166"/>
+<text class="k" x="256" y="300" style="text-anchor:end">Herz</text>
+<path class="l" d="M262 296 L298 290"/>
+<text class="k" x="256" y="474" style="text-anchor:end">Körper</text>
+<path class="l" d="M262 470 L312 462"/>
 
-<!-- Lunge oben -->
-<ellipse class="u" cx="200" cy="90" rx="46" ry="34"/>
-<ellipse class="u" cx="330" cy="90" rx="46" ry="34"/>
-<text class="k" x="236" y="48">Lunge</text>
+<text class="s" x="40" y="206">In der Lunge nimmt das</text>
+<text class="s" x="40" y="224">Blut Sauerstoff auf.</text>
+<text class="s" x="40" y="504">Im Körper gibt das Blut</text>
+<text class="s" x="40" y="522">den Sauerstoff wieder ab.</text>
 
-<!-- Herz Mitte -->
-<path class="u" d="M226 210c-22 0-36 16-36 38 0 38 32 70 75 94 43-24 75-56 75-94 0-22-14-38-36-38-14 0-24 7-29 16-5-9-15-16-29-16z"/>
-<text class="k" x="236" y="274">Herz</text>
+<text class="b" x="488" y="172">kleiner Kreislauf</text>
+<text class="s" x="488" y="190">Herz – Lunge – Herz</text>
+<path class="l" d="M484 168 L430 160"/>
+<text class="b" x="488" y="424">grosser Kreislauf</text>
+<text class="s" x="488" y="442">Herz – Körper – Herz</text>
+<path class="l" d="M484 420 L410 400"/>
 
-<!-- Koerper unten -->
-<rect class="u" x="190" y="420" width="156" height="66" rx="14"/>
-<text class="k" x="214" y="460">Körper</text>
-
-<!-- kleiner Kreislauf: Herz -> Lunge -> Herz -->
-<path class="blau" marker-end="url(#blutkreislauf-pb)" d="M238 212 C 210 180 196 150 198 126"/>
-<path class="rot"  marker-end="url(#blutkreislauf-pr)" d="M334 128 C 338 158 326 186 300 210"/>
-<!-- grosser Kreislauf: Herz -> Koerper -> Herz -->
-<path class="rot"  marker-end="url(#blutkreislauf-pr)" d="M300 346 C 330 380 336 400 332 418"/>
-<path class="blau" marker-end="url(#blutkreislauf-pb)" d="M204 418 C 200 398 210 376 238 346"/>
-
-<text class="b" x="398" y="130">kleiner Kreislauf</text>
-<text class="s" x="398" y="148">Herz – Lunge – Herz</text>
-<path class="l" d="M394 126 L350 110"/>
-<text class="b" x="398" y="392">grosser Kreislauf</text>
-<text class="s" x="398" y="410">Herz – Körper – Herz</text>
-<path class="l" d="M394 388 L348 380"/>
-
-<rect x="30" y="500" width="18" height="9" fill="#3D6A9A"/><text class="s" x="56" y="509">sauerstoffarmes Blut</text>
-<rect x="250" y="500" width="18" height="9" fill="#C46060"/><text class="s" x="276" y="509">sauerstoffreiches Blut</text>
+<rect x="90" y="606" width="18" height="10" rx="2" fill="#3D6A9A" stroke="#0A2D56" stroke-width="1.4"/>
+<text class="s" x="116" y="615">sauerstoffarmes Blut</text>
+<rect x="340" y="606" width="18" height="10" rx="2" fill="#C46060" stroke="#0A2D56" stroke-width="1.4"/>
+<text class="s" x="366" y="615">sauerstoffreiches Blut</text>
 </svg>

@@ -34,12 +34,12 @@
 
 <text class="st" x="220" y="450">Gelöste Salze je Liter</text>
 <g>
- <path d="M126 480h64l-8 72h-48z" fill="#BFD6E6" stroke="#0A2D56" stroke-width="2"/>
- <text class="gr" x="158" y="524" style="fill:#0A2D56">35 g</text>
- <text class="dm" x="158" y="574">Meerwasser</text>
- <path d="M254 480h64l-8 72h-48z" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2"/>
- <text class="gr" x="286" y="524" style="fill:#0A2D56">1 g</text>
- <text class="dm" x="286" y="574">Süsswasser</text>
+ <path d="M126 480h64l-8 72h-48z" fill="#BFD6E6" stroke="#0A2D56" stroke-width="2"/><circle cx="149.5" cy="498.4" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="165.2" cy="494.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="159.7" cy="510.5" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="136.8" cy="518.4" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="135.8" cy="514.3" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="137.4" cy="495.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="154.4" cy="536.3" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="139.9" cy="502.5" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="164.1" cy="543.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="161.7" cy="512.2" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="180.9" cy="492.6" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="175.2" cy="506.2" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="140.9" cy="496.6" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="148.8" cy="535.7" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="142.7" cy="522.6" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="164.7" cy="510.9" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="160.3" cy="493.5" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="136.9" cy="501.5" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="166.7" cy="513.9" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="149.1" cy="522.8" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="155.8" cy="506.8" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="172.1" cy="529.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="145.7" cy="522.2" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="159.2" cy="539.0" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="169.0" cy="506.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="181.0" cy="496.6" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="154.1" cy="532.4" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="141.3" cy="517.4" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="135.9" cy="527.4" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="170.7" cy="522.1" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="176.0" cy="507.6" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="167.4" cy="523.3" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="161.8" cy="515.5" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="174.3" cy="542.9" r="2.1" fill="#0A2D56" opacity="0.8"/><circle cx="156.8" cy="527.2" r="2.1" fill="#0A2D56" opacity="0.8"/>
+ <text class="gr" x="158" y="578" style="fill:#0A2D56">35 g</text>
+ <text class="dm" x="158" y="598">Meerwasser</text>
+ <path d="M254 480h64l-8 72h-48z" fill="#DCF0F5" stroke="#0A2D56" stroke-width="2"/><circle cx="286" cy="536" r="2.1" fill="#0A2D56" opacity="0.8"/>
+ <text class="gr" x="286" y="578" style="fill:#0A2D56">1 g</text>
+ <text class="dm" x="286" y="598">Süsswasser</text>
 </g>
 
 <rect x="560" y="516" width="456" height="78" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>

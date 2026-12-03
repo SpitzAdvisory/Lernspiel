@@ -13,11 +13,11 @@
 <rect class="t" x="40" y="56" width="256" height="212" rx="10"/>
 <text class="m" x="168" y="84">Kohlenhydrate</text>
 <g transform="translate(168,140)">
- <circle cx="-54" cy="0" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <circle cx="-26" cy="0" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <circle cx="2" cy="0" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <circle cx="30" cy="0" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
- <circle cx="58" cy="0" r="13" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M-42.7 6.5L-54.0 13.0L-65.3 6.5L-65.3 -6.5L-54.0 -13.0L-42.7 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M-14.7 6.5L-26.0 13.0L-37.3 6.5L-37.3 -6.5L-26.0 -13.0L-14.7 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M13.3 6.5L2.0 13.0L-9.3 6.5L-9.3 -6.5L2.0 -13.0L13.3 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M41.3 6.5L30.0 13.0L18.7 6.5L18.7 -6.5L30.0 -13.0L41.3 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
+ <path d="M69.3 6.5L58.0 13.0L46.7 6.5L46.7 -6.5L58.0 -13.0L69.3 -6.5z" fill="#D99A3C" stroke="#0A2D56" stroke-width="2"/>
  <path d="M-41 0h2 M-13 0h2 M15 0h2 M43 0h2" stroke="#0A2D56" stroke-width="3"/>
 </g>
 <text class="s" x="168" y="184">Grundbaustein: Einfachzucker</text>
