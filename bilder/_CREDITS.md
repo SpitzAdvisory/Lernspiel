@@ -27,6 +27,7 @@ Eingesetzt in:
 | skelettmuskel.svg | muscle-tendon | englische Beschriftung und Führungslinien entfernt, Ausschnitt bis zur Muskelfaser, eigene Beschriftung |
 | niere.svg | kidney-1 (zweimal, einmal gespiegelt), bladder | unverändert eingesetzt, Harnleiter und Schema des Nierenkörperchens eigene Zeichnung |
 | auge.svg | eye-crosssection | unverändert eingesetzt, eigene Beschriftung |
+| blutbestandteile.svg | erythrocyte, lymphocytes-1 | unverändert eingesetzt, Röhrchen und Blutplättchen eigene Zeichnung |
 
 ## Mariana Ruiz Villarreal (LadyofHats)
 
