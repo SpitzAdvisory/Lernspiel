@@ -1,0 +1,85 @@
+<svg id="bild-nervenzelle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="nervenzelle-t">
+<title id="nervenzelle-t">Die Nervenzelle und die beiden Teile des Nervensystems</title>
+<style>
+ #bild-nervenzelle .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nervenzelle .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nervenzelle .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-nervenzelle .lr{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-nervenzelle .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-nervenzelle .dr{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-nervenzelle .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-nervenzelle .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nervenzelle .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-nervenzelle .fuehr{stroke:#3F4A5C;stroke-width:1.2;fill:none}
+</style>
+<defs><marker id="nervenzelle-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker></defs>
+<rect width="1040" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Nervenzelle leitet Informationen als elektrische Impulse</text>
+
+<text class="st" x="320" y="78">Bau einer Nervenzelle</text>
+<g stroke="#3D6A9A" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M150 250l-54-40 M96 210l-24-18 M96 210l-28 4"/>
+ <path d="M152 232l-38-56 M114 176l-10-28 M114 176l-26-10"/>
+ <path d="M154 272l-44 50 M110 322l-26 18 M110 322l-4 28"/>
+ <path d="M166 288l-16 62 M150 350l-22 18 M150 350l6 26"/>
+</g>
+<path d="M176 212c26-6 44 10 44 34c0 26-18 42-44 38c-24-4-38-18-38-38c0-20 14-30 38-34z" fill="#CDE8F0" stroke="#0A2D56" stroke-width="2.4"/>
+<circle cx="178" cy="250" r="15" fill="#3D6A9A"/>
+<path d="M220 250h300" stroke="#0A2D56" stroke-width="5" fill="none"/>
+<g fill="#DCF0F5" stroke="#0A2D56" stroke-width="2">
+ <ellipse cx="262" cy="250" rx="26" ry="12"/><ellipse cx="322" cy="250" rx="26" ry="12"/>
+ <ellipse cx="382" cy="250" rx="26" ry="12"/><ellipse cx="442" cy="250" rx="26" ry="12"/>
+</g>
+<g stroke="#0A2D56" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M520 250l32-20 M520 250l32 0 M520 250l32 20"/>
+</g>
+<g fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.6">
+ <circle cx="556" cy="230" r="7"/><circle cx="556" cy="250" r="7"/><circle cx="556" cy="270" r="7"/>
+</g>
+<path d="M240 196h280" stroke="#C46060" stroke-width="2.6" fill="none" marker-end="url(#nervenzelle-r)"/>
+<text class="lm" x="380" y="186" style="fill:#C46060">der Impuls läuft in eine Richtung</text>
+
+<path class="fuehr" d="M96 350V382h76"/>
+<text class="lb" x="180" y="378">Kurze Zellfortsätze</text>
+<text class="de" x="180" y="394">empfangen die Information</text>
+<path class="fuehr" d="M196 210V158"/>
+<text class="lm" x="215" y="150">Zellkörper mit Zellkern</text>
+<path class="fuehr" d="M382 262V312"/>
+<text class="lm" x="382" y="330">Ein langer Zellfortsatz</text>
+<text class="dm" x="382" y="346">leitet die Information weiter</text>
+<path class="fuehr" d="M556 282V352"/>
+<text class="lm" x="556" y="370">Übergang zur nächsten Zelle</text>
+<text class="dm" x="320" y="430">Der Impuls ist elektrisch und läuft schnell: bis zu 100 Meter in der Sekunde.</text>
+
+<line x1="640" y1="60" x2="640" y2="470" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="st" x="840" y="78">Die beiden Teile des Nervensystems</text>
+<g fill="#EFF4F9" stroke="#6E7F8C" stroke-width="2">
+ <circle cx="840" cy="146" r="30"/>
+ <path d="M814 184h52l16 92h-18l-6 90h-36l-6-90h-18z"/>
+ <path d="M814 192l-40 76 M866 192l40 76" fill="none" stroke-width="7" stroke-linecap="round"/>
+ <path d="M826 366l-10 92 M854 366l10 92" fill="none" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g stroke="#D99A3C" stroke-width="7" fill="none" stroke-linecap="round">
+ <path d="M840 352V178"/>
+</g>
+<circle cx="840" cy="146" r="21" fill="#D99A3C"/>
+<g stroke="#3D6A9A" stroke-width="2.4" fill="none" stroke-linecap="round">
+ <path d="M840 202C826 196 818 196 812 204L776 272"/>
+ <path d="M840 202C854 196 862 196 868 204L904 272"/>
+ <path d="M840 348C832 356 828 362 826 372L816 452"/>
+ <path d="M840 348C848 356 852 362 854 372L864 452"/>
+ <path d="M840 240h-22 M840 266h22 M840 292h-20"/>
+</g>
+<circle cx="880" cy="118" r="7" fill="#D99A3C"/><text class="de" x="894" y="122">Gehirn</text>
+<circle cx="762" cy="330" r="7" fill="#D99A3C"/><text class="dr" x="752" y="334">Rückenmark</text>
+<circle cx="762" cy="366" r="7" fill="#3D6A9A"/><text class="dr" x="752" y="370">Nerven im Körper</text>
+<text class="lm" x="840" y="500">Gelb: Zentralnervensystem (ZNS)</text>
+<text class="dm" x="840" y="518">Gehirn und Rückenmark</text>
+<text class="lm" x="840" y="542">Blau: peripheres Nervensystem (PNS)</text>
+<text class="dm" x="840" y="560">verbindet das ZNS mit den Organen</text>
+
+<rect x="56" y="482" width="536" height="78" rx="12" fill="#EDF3F8" stroke="#3D6A9A" stroke-width="1.8"/>
+<text class="mer" x="324" y="510">Sinneszellen wandeln einen Reiz in elektrische Impulse um.</text>
+<text class="mer" x="324" y="532">Nervenzellen leiten diese Impulse weiter.</text>
+<text class="mer" x="324" y="554">Jede Sinneszelle spricht nur auf einen bestimmten Reiz an.</text>
+</svg>
