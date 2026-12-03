@@ -1,0 +1,32 @@
+<svg id="bild-luft-zusammensetzung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 520" role="img" aria-labelledby="luft-zusammensetzung-t">
+<title id="luft-zusammensetzung-t">Zusammensetzung der Luft</title>
+<style>
+ #bild-luft-zusammensetzung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-luft-zusammensetzung .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-luft-zusammensetzung .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-luft-zusammensetzung .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-luft-zusammensetzung .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-luft-zusammensetzung .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-luft-zusammensetzung .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-luft-zusammensetzung .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-luft-zusammensetzung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="luft-zusammensetzung-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="luft-zusammensetzung-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="luft-zusammensetzung-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="luft-zusammensetzung-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1020" height="520" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Zusammensetzung der Luft</text>
+<rect x="70.0" y="150" width="687.1" height="74" fill="#3D6A9A" opacity="0.55" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="413.6" y="184">Stickstoff N₂</text><text class="dm" x="413.6" y="206">78,08 %</text><rect x="757.1" y="150" width="184.4" height="74" fill="#4FB8B0" opacity="0.55" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="849.3" y="184">Sauerstoff O₂</text><text class="dm" x="849.3" y="206">20,95 %</text><rect x="941.5" y="150" width="8.5" height="74" fill="#D99A3C" opacity="0.55" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M941.5 224L620 300M950 224L950 300" stroke="#C8D3DE" stroke-width="1.6" fill="none"/>
+<rect x="620" y="300" width="330" height="66" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<rect x="620.0" y="300" width="316.4" height="66" fill="#D99A3C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/><rect x="936.4" y="300" width="13.6" height="66" fill="#3F4A5C" opacity="0.55" stroke="#0A2D56" stroke-width="1.8"/>
+<text class="lm" x="770" y="340">Edelgase 0,93 %</text>
+<path d="M944.0 380v-12" stroke="#0A2D56" stroke-width="1.6" marker-end="url(#luft-zusammensetzung-pi)"/>
+<text class="le" x="952" y="400">Kohlenstoffdioxid 0,04 %</text>
+<text class="lb" x="70" y="340">Der Rest: knapp ein Prozent</text>
+<text class="dm" x="510" y="440">Alle Gase der Luft sind farblos, geruchlos und geschmacklos.</text>
+<text class="dm" x="510" y="466">Die Angaben sind Volumenanteile in trockener Luft.</text>
+</svg>

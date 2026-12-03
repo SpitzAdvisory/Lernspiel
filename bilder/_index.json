@@ -1,22 +1,169 @@
 {
- "1 Arbeiten und Forschen in Natur und Technik": ["gasbrenner","ghs"],
- "2 Unser Körper": ["skelett","wirbelsaeule","knochen","gelenke","muskel","herz","blutkreislauf","atemweg","haut","gelenk-aufbau","skelettmuskel","hand-fuss-skelett","atemmechanik","blutbestandteile","venenklappen","wirbel-aufbau"],
- "3 Stoffe und ihre Eigenschaften": ["aggregatzustaende","teilchenmodell","temperatur-zeit","loeslichkeit","ph-skala","dichte"],
- "4 Stoffgemische und Trennverfahren": ["gemische","trennverfahren","destillierapparatur","chromatografie"],
- "5 Elektrische Phänomene": ["stromkreis","schaltzeichen","wassermodell","messgeraete","ohm","serieschaltung","parallelschaltung","elektromagnet","elektromotor","kurzschluss","leiter-nichtleiter"],
- "6 Wasser": ["wasserkreislauf","klaeranlage","wasservorrat","dampfdruck","trinkwasser"],
- "7 Lebensraum Gewässer": ["oekosystem-see","nahrungsnetz-see","mikroskop","bachreinigung"],
- "8 Wachstum von Pflanzen": ["zellen","diffusion-osmose","fotosynthese","blattquerschnitt"],
- "9 Atombau und Periodensystem": ["kern-huelle","atome-im-modell","element-verbindung","isotope","periodensystem"],
- "10 Chemische Reaktionen": ["energieberg","massenerhaltung","reaktionsgleichung","kalk-kreislauf"],
- "12 Gesundheit und Krankheit": ["virus","abwehrsystem","impfung","antibiotika"],
- "13 Kräfte und Bewegung": ["verformung","weg-zeit","masse-gewichtskraft","kraftpfeile","flaschenzug"],
- "14 Ernährung und Verdauung": ["verdauungsorgane","naehrstoffe","enzym"],
- "15 Nervensystem, Akustik und Optik": ["nervenzelle","reiz-reaktion","ohr","schallausbreitung","linsen","auge","sehfehler"],
- "16 Vernetzte Lebensräume": ["schalenmodell","ionenbildung","ionengitter","naehrstoffkreislauf","bodenprofil"],
- "17 Energieformen und Energieumwandlungen": ["energieformen","halfpipe","wirkungsgrad","turbine-generator","pumpspeicher"],
- "18 Natürliche Ressourcen": ["atombindung","destillation","alkane","co2-kreislauf","treibhauseffekt","saurer-regen","erdoel-kunststoff","metall-recycling"],
- "19 Evolution": ["fossil","stammbaum","homologie","selektion","artbildung"],
- "20 Elektrisch steuern und regeln": ["bimetall","relais","transistor","regelkreis"],
- "21 Genetik und Gentechnik": ["zelle-dna","dna-aufbau","chromosom","mitose","meiose","mendel1","mendel2","rueckkreuzung","karyogramm","verteilungsfehler","genmutation","insulin-gentechnik"]
+ "1 Arbeiten und Forschen in Natur und Technik": [
+  "gasbrenner",
+  "ghs"
+ ],
+ "2 Unser Körper": [
+  "skelett",
+  "wirbelsaeule",
+  "knochen",
+  "gelenke",
+  "muskel",
+  "herz",
+  "blutkreislauf",
+  "atemweg",
+  "haut",
+  "gelenk-aufbau",
+  "skelettmuskel",
+  "hand-fuss-skelett",
+  "atemmechanik",
+  "blutbestandteile",
+  "venenklappen",
+  "wirbel-aufbau"
+ ],
+ "3 Stoffe und ihre Eigenschaften": [
+  "aggregatzustaende",
+  "teilchenmodell",
+  "temperatur-zeit",
+  "loeslichkeit",
+  "ph-skala",
+  "dichte"
+ ],
+ "4 Stoffgemische und Trennverfahren": [
+  "gemische",
+  "trennverfahren",
+  "destillierapparatur",
+  "chromatografie"
+ ],
+ "5 Elektrische Phänomene": [
+  "stromkreis",
+  "schaltzeichen",
+  "wassermodell",
+  "messgeraete",
+  "ohm",
+  "serieschaltung",
+  "parallelschaltung",
+  "elektromagnet",
+  "elektromotor",
+  "kurzschluss",
+  "leiter-nichtleiter"
+ ],
+ "6 Wasser": [
+  "wasserkreislauf",
+  "klaeranlage",
+  "wasservorrat",
+  "dampfdruck",
+  "trinkwasser"
+ ],
+ "7 Lebensraum Gewässer": [
+  "oekosystem-see",
+  "nahrungsnetz-see",
+  "mikroskop",
+  "bachreinigung"
+ ],
+ "8 Wachstum von Pflanzen": [
+  "zellen",
+  "diffusion-osmose",
+  "fotosynthese",
+  "blattquerschnitt"
+ ],
+ "9 Atombau und Periodensystem": [
+  "kern-huelle",
+  "atome-im-modell",
+  "element-verbindung",
+  "isotope",
+  "periodensystem"
+ ],
+ "10 Chemische Reaktionen": [
+  "energieberg",
+  "massenerhaltung",
+  "reaktionsgleichung",
+  "kalk-kreislauf",
+  "wertigkeiten"
+ ],
+ "12 Gesundheit und Krankheit": [
+  "virus",
+  "abwehrsystem",
+  "impfung",
+  "antibiotika",
+  "bakterium"
+ ],
+ "13 Kräfte und Bewegung": [
+  "verformung",
+  "weg-zeit",
+  "masse-gewichtskraft",
+  "kraftpfeile",
+  "flaschenzug"
+ ],
+ "14 Ernährung und Verdauung": [
+  "verdauungsorgane",
+  "naehrstoffe",
+  "enzym"
+ ],
+ "15 Nervensystem, Akustik und Optik": [
+  "nervenzelle",
+  "reiz-reaktion",
+  "ohr",
+  "schallausbreitung",
+  "linsen",
+  "auge",
+  "sehfehler"
+ ],
+ "16 Vernetzte Lebensräume": [
+  "schalenmodell",
+  "ionenbildung",
+  "ionengitter",
+  "naehrstoffkreislauf",
+  "bodenprofil"
+ ],
+ "17 Energieformen und Energieumwandlungen": [
+  "energieformen",
+  "halfpipe",
+  "wirkungsgrad",
+  "turbine-generator",
+  "pumpspeicher"
+ ],
+ "18 Natürliche Ressourcen": [
+  "atombindung",
+  "destillation",
+  "alkane",
+  "co2-kreislauf",
+  "treibhauseffekt",
+  "saurer-regen",
+  "erdoel-kunststoff",
+  "metall-recycling",
+  "luft-zusammensetzung",
+  "strukturformeln",
+  "polymerisation",
+  "kunststoff-gruppen",
+  "hochofen",
+  "smog-inversion"
+ ],
+ "19 Evolution": [
+  "fossil",
+  "stammbaum",
+  "homologie",
+  "selektion",
+  "artbildung"
+ ],
+ "20 Elektrisch steuern und regeln": [
+  "bimetall",
+  "relais",
+  "transistor",
+  "regelkreis"
+ ],
+ "21 Genetik und Gentechnik": [
+  "zelle-dna",
+  "dna-aufbau",
+  "chromosom",
+  "mitose",
+  "meiose",
+  "mendel1",
+  "mendel2",
+  "rueckkreuzung",
+  "karyogramm",
+  "verteilungsfehler",
+  "genmutation",
+  "insulin-gentechnik"
+ ]
 }

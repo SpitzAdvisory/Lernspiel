@@ -1,0 +1,45 @@
+<svg id="bild-hochofen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 740" role="img" aria-labelledby="hochofen-t">
+<title id="hochofen-t">Hochofen: aus Eisenerz wird Eisen</title>
+<style>
+ #bild-hochofen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hochofen .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hochofen .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hochofen .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hochofen .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-hochofen .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-hochofen .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-hochofen .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-hochofen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="hochofen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="hochofen-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="hochofen-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="hochofen-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="740" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Hochofen: aus Eisenerz wird Eisen</text>
+<path d="M324 150 L476 150 L476 206 L542 404 L542 452 L486 560 L486 610 L314 610 L314 560 L258 452 L258 404 L324 206 Z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M323.7 228H476.3" stroke="#D99A3C" stroke-width="7" opacity="0.45"/><path d="M313.0 260H487.0" stroke="#3F4A5C" stroke-width="7" opacity="0.45"/><path d="M302.3 292H497.7" stroke="#D99A3C" stroke-width="7" opacity="0.45"/><path d="M291.7 324H508.3" stroke="#3F4A5C" stroke-width="7" opacity="0.45"/><path d="M281.0 356H519.0" stroke="#D99A3C" stroke-width="7" opacity="0.45"/><path d="M270.3 388H529.7" stroke="#3F4A5C" stroke-width="7" opacity="0.45"/><path d="M265.0 420H535.0" stroke="#D99A3C" stroke-width="7" opacity="0.45"/>
+<path d="M314 610H486V560H314Z" fill="#C46060" opacity="0.5"/>
+<path d="M314 566H486" stroke="#D99A3C" stroke-width="6" opacity="0.85"/>
+<path d="M324 150v-34h152v34" fill="none" stroke="#0A2D56" stroke-width="3"/>
+<path d="M400 62v42" stroke="#3A8F6C" stroke-width="3.2" marker-end="url(#hochofen-pg)"/>
+<text class="lm" x="400" y="52">Eisenerz, Koks und Kalk</text>
+<path d="M476 130h44v-52" fill="none" stroke="#3F4A5C" stroke-width="2.6" marker-end="url(#hochofen-pb)"/>
+<text class="lb" x="528" y="76">Gichtgas</text>
+<path d="M190 532H310" stroke="#C46060" stroke-width="3.2" marker-end="url(#hochofen-pr)"/><rect x="306" y="524" width="14" height="16" fill="#0A2D56"/><path d="M610 532H490" stroke="#C46060" stroke-width="3.2" marker-end="url(#hochofen-pr)"/><rect x="480" y="524" width="14" height="16" fill="#0A2D56"/>
+<text class="le" x="184" y="524">Heissluft</text>
+<text class="lb" x="616" y="524">Heissluft</text>
+<path d="M486 598h66" stroke="#C46060" stroke-width="3.2" marker-end="url(#hochofen-pr)"/>
+<text class="lb" x="558" y="602">Roheisen</text>
+<path d="M314 568h-66" stroke="#D99A3C" stroke-width="3.2" marker-end="url(#hochofen-pb)"/>
+<text class="le" x="242" y="572">Schlacke</text>
+<text class="de" x="596" y="236">oben: das Gas trocknet und erwärmt den Möller</text>
+<text class="de" x="596" y="330">Mitte: Kohlenstoffmonoxid entreisst dem Erz den Sauerstoff</text>
+<text class="de" x="596" y="430">unten: über 1500 Grad, das Eisen schmilzt</text>
+<path d="M590 231H490.3" stroke="#C8D3DE" stroke-width="1.6"/><path d="M590 325H521.7" stroke="#C8D3DE" stroke-width="1.6"/><path d="M590 425H548.0" stroke="#C8D3DE" stroke-width="1.6"/>
+<rect x="120" y="648" width="820" height="44" rx="8" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="1.8"/>
+<text class="lm" x="530" y="676">Eisenoxid + Kohlenstoffmonoxid &#8594; Eisen + Kohlenstoffdioxid</text>
+<text class="dm" x="530" y="722">Der Koks liefert den Kohlenstoff. Der Kalk bindet das Gestein zu Schlacke.</text>
+</svg>

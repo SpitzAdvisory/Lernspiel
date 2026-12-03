@@ -1,0 +1,37 @@
+<svg id="bild-strukturformeln" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" role="img" aria-labelledby="strukturformeln-t">
+<title id="strukturformeln-t">Strukturformeln: so sind Moleküle gebaut</title>
+<style>
+ #bild-strukturformeln .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-strukturformeln .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-strukturformeln .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-strukturformeln .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-strukturformeln .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-strukturformeln .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-strukturformeln .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-strukturformeln .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-strukturformeln .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="strukturformeln-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="strukturformeln-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="strukturformeln-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="strukturformeln-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1040" height="540" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Strukturformeln: so sind Moleküle gebaut</text>
+<text class="st" x="160" y="150">Chlorwasserstoff</text>
+<text class="lm" x="160" y="178">HCl</text>
+<path d="M120 290L200 290" stroke="#0A2D56" stroke-width="2.6"/><circle cx="120" cy="290" r="19" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="120" y="295">H</text><circle cx="200" cy="290" r="22" fill="#E8F3EF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="200" y="295">Cl</text>
+<text class="st" x="420" y="150">Methan</text>
+<text class="lm" x="420" y="178">CH₄</text>
+<path d="M420 290L420 230" stroke="#0A2D56" stroke-width="2.6"/><path d="M420 290L420 350" stroke="#0A2D56" stroke-width="2.6"/><path d="M420 290L364 290" stroke="#0A2D56" stroke-width="2.6"/><path d="M420 290L476 290" stroke="#0A2D56" stroke-width="2.6"/><circle cx="420" cy="290" r="22" fill="#F0E6DA" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="420" y="295">C</text><circle cx="420" cy="230" r="19" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="420" y="235">H</text><circle cx="420" cy="350" r="19" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="420" y="355">H</text><circle cx="364" cy="290" r="19" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="364" y="295">H</text><circle cx="476" cy="290" r="19" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="476" y="295">H</text>
+<text class="st" x="700" y="150">Kohlenstoffdioxid</text>
+<text class="lm" x="700" y="178">CO₂</text>
+<path d="M636 286L678 286" stroke="#0A2D56" stroke-width="2.6"/><path d="M636 294L678 294" stroke="#0A2D56" stroke-width="2.6"/><path d="M722 286L764 286" stroke="#0A2D56" stroke-width="2.6"/><path d="M722 294L764 294" stroke="#0A2D56" stroke-width="2.6"/><circle cx="700" cy="290" r="22" fill="#F0E6DA" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="700" y="295">C</text><circle cx="620" cy="290" r="21" fill="#F6E2E2" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="620" y="295">O</text><circle cx="780" cy="290" r="21" fill="#F6E2E2" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="780" y="295">O</text>
+<text class="st" x="930" y="150">Ethen</text>
+<text class="lm" x="930" y="178">C₂H₄</text>
+<path d="M906 286L954 286" stroke="#0A2D56" stroke-width="2.6"/><path d="M906 294L954 294" stroke="#0A2D56" stroke-width="2.6"/><path d="M906 290L872 246" stroke="#0A2D56" stroke-width="2.6"/><path d="M906 290L872 334" stroke="#0A2D56" stroke-width="2.6"/><path d="M954 290L988 246" stroke="#0A2D56" stroke-width="2.6"/><path d="M954 290L988 334" stroke="#0A2D56" stroke-width="2.6"/><circle cx="906" cy="290" r="20" fill="#F0E6DA" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="906" y="295">C</text><circle cx="954" cy="290" r="20" fill="#F0E6DA" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="954" y="295">C</text><circle cx="872" cy="246" r="16" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="872" y="251">H</text><circle cx="872" cy="334" r="16" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="872" y="339">H</text><circle cx="988" cy="246" r="16" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="988" y="251">H</text><circle cx="988" cy="334" r="16" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><text class="lm" x="988" y="339">H</text>
+<text class="dm" x="520" y="430">Ein Strich steht für ein gemeinsames Elektronenpaar. Zwei Striche bedeuten eine Doppelbindung.</text>
+<text class="dm" x="520" y="458">Jedes Atom umgibt sich mit so vielen Bindungen, bis seine Aussenschale voll ist.</text>
+<text class="dm" x="520" y="492">Wasserstoff bildet eine Bindung, Sauerstoff zwei, Stickstoff drei, Kohlenstoff vier.</text>
+</svg>

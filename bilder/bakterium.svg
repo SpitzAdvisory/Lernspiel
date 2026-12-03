@@ -1,0 +1,41 @@
+<svg id="bild-bakterium" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="bakterium-t">
+<title id="bakterium-t">Aufbau eines Bakteriums</title>
+<style>
+ #bild-bakterium .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bakterium .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bakterium .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bakterium .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bakterium .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-bakterium .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bakterium .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bakterium .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-bakterium .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="bakterium-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="bakterium-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="bakterium-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="bakterium-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Aufbau eines Bakteriums</text>
+<path d="M720 272q 40 -26 72 0q 32 26 64 0q 32 -26 64 0" fill="none" stroke="#3F4A5C" stroke-width="3.4"/>
+<path d="M310.6 373.7l-16.6 20.0" stroke="#3F4A5C" stroke-width="2.2"/><path d="M263.2 346.2l-21.5 14.6" stroke="#3F4A5C" stroke-width="2.2"/><path d="M232.2 312.8l-24.7 8.0" stroke="#3F4A5C" stroke-width="2.2"/><path d="M220.1 276.1l-26.0 0.8" stroke="#3F4A5C" stroke-width="2.2"/><path d="M227.9 239.2l-25.2 -6.5" stroke="#3F4A5C" stroke-width="2.2"/><path d="M254.8 204.8l-22.4 -13.2" stroke="#3F4A5C" stroke-width="2.2"/><path d="M298.9 175.8l-17.8 -19.0" stroke="#3F4A5C" stroke-width="2.2"/>
+<rect x="220" y="140" width="500" height="264" rx="132" fill="#EAF2F8" stroke="#0A2D56" stroke-width="4"/>
+<rect x="231" y="151" width="478" height="242" rx="121" fill="#FFFFFF" stroke="#4FB8B0" stroke-width="3"/>
+<path d="M398 266C388 210 450 186 500 202C552 218 566 278 536 318C508 356 444 352 414 318C400 302 400 286 398 266Z" fill="none" stroke="#3D6A9A" stroke-width="4.4"/>
+<ellipse cx="606" cy="330" rx="30" ry="19" fill="none" stroke="#3A8F6C" stroke-width="3.4"/>
+<circle cx="302.0" cy="216.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="330.0" cy="302.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="366.0" cy="346.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="440.0" cy="358.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="514.0" cy="190.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="588.0" cy="218.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="640.0" cy="278.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="284.0" cy="316.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="540.0" cy="352.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/><circle cx="414.0" cy="176.0" r="6" fill="#D99A3C" stroke="#2E7357" stroke-width="1.2"/>
+<path d="M222 190L196 128" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="222" cy="190" r="3.4" fill="#3F4A5C"/><text class="le" x="190" y="133">Zellwand</text>
+<path d="M233 222L196 170" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="233" cy="222" r="3.4" fill="#3F4A5C"/><text class="le" x="190" y="175">Zellmembran</text>
+<path d="M460 228L400 112" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="460" cy="228" r="3.4" fill="#3F4A5C"/><text class="le" x="394" y="117">Ring-DNA mit dem Erbgut</text>
+<path d="M606 330L740 436" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="606" cy="330" r="3.4" fill="#3F4A5C"/><text class="lb" x="746" y="441">Plasmid: ein kleiner Extra-Ring</text>
+<path d="M514 186L760 112" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="514" cy="186" r="3.4" fill="#3F4A5C"/><text class="lb" x="766" y="117">Ribosomen: hier entstehen Eiweisse</text>
+<path d="M856 272L1010 452" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="856" cy="272" r="3.4" fill="#3F4A5C"/><text class="le" x="1004" y="457">Geissel für die Fortbewegung</text>
+<path d="M198 334L236 452" stroke="#3F4A5C" stroke-width="1.6"/><circle cx="198" cy="334" r="3.4" fill="#3F4A5C"/><text class="le" x="230" y="457">Pili zum Anheften</text>
+<text class="dm" x="530" y="520">Ein Bakterium hat keinen Zellkern. Sein Erbgut liegt frei als Ring im Zytoplasma.</text>
+<path d="M70 548H990" stroke="#C8D3DE" stroke-width="1.8"/>
+<circle cx="200" cy="586" r="15" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lb" x="228" y="591">Kokken</text>
+<rect x="430" y="572" width="54" height="28" rx="14" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/><text class="lb" x="496" y="591">Stäbchen</text>
+<path d="M720 586q 14 -18 28 0q 14 18 28 0q 14 -18 28 0" fill="none" stroke="#0A2D56" stroke-width="3.4"/><text class="lb" x="816" y="591">Schrauben</text>
+</svg>

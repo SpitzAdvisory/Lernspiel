@@ -117,5 +117,13 @@
  "elektromotor": 116,
  "kurzschluss": 117,
  "leiter-nichtleiter": 118,
- "trinkwasser": 119
+ "trinkwasser": 119,
+ "wertigkeiten": 120,
+ "bakterium": 121,
+ "luft-zusammensetzung": 122,
+ "strukturformeln": 123,
+ "polymerisation": 124,
+ "kunststoff-gruppen": 125,
+ "hochofen": 126,
+ "smog-inversion": 127
 }
