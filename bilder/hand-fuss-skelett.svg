@@ -1,0 +1,58 @@
+<svg id="bild-hand-fuss-skelett" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 790" role="img" aria-labelledby="hand-fuss-skelett-t">
+<title id="hand-fuss-skelett-t">Das Skelett von Hand und Fuss</title>
+<style>
+ #bild-hand-fuss-skelett .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hand-fuss-skelett .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hand-fuss-skelett .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-hand-fuss-skelett .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-hand-fuss-skelett .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-hand-fuss-skelett .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-hand-fuss-skelett .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-hand-fuss-skelett .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-hand-fuss-skelett .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="hand-fuss-skelett-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="hand-fuss-skelett-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="hand-fuss-skelett-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="hand-fuss-skelett-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1080" height="790" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Das Skelett von Hand und Fuss</text>
+<text class="st" x="300" y="104">Handskelett</text>
+<path d="M244 600h112v56h-112z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.4"/>
+<path d="M246 576m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M282 576m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M318 576m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M354 576m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M262 546m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M298 546m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M334 546m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M370 546m-17 0a17 12 0 1 0 34 0a17 12 0 1 0-34 0" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/>
+<path d="M251 518h22v-96h-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M252 416h20v-52h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M253 359h18v-40h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M254 314h16v-30h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M289 518h22v-104h-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M290 408h20v-58h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M291 345h18v-44h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M292 296h16v-32h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M327 518h22v-100h-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M328 412h20v-54h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M329 353h18v-40h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M330 308h16v-30h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M365 518h22v-88h-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M366 424h20v-44h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M367 375h18v-32h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M368 338h16v-26h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/>
+<g transform="rotate(-38 236 530)"><path d="M225 530h22v-70h-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M226 454h20v-48h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M227 400h18v-34h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/></g>
+<path d="M258 250L172 250" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="164" y="254">Finger</text>
+<path d="M250 430L172 418" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="164" y="422">Mittelhand</text>
+<path d="M238 534L172 520" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="164" y="524">Handwurzel</text>
+<path d="M248 628L172 620" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="164" y="624">Unterarm</text>
+<text class="le" x="172" y="716">Daumen</text>
+<path d="M180 712L296 764" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="st" x="790" y="104">Fuss-Skelett</text>
+<path d="M746 200a44 50 0 0 1 88 0z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M740 200h100v58h-100z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<line x1="765" y1="200" x2="765" y2="258" stroke="#A89878" stroke-width="1.6"/><line x1="790" y1="200" x2="790" y2="258" stroke="#A89878" stroke-width="1.6"/><line x1="815" y1="200" x2="815" y2="258" stroke="#A89878" stroke-width="1.6"/>
+<path d="M736 262h20v96h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M737 374h18v36h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M760 262h20v104h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M761 374h18v34h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M762 413h16v26h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M784 262h20v100h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M785 374h18v32h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M786 411h16v24h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M806 262h20v92h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M807 374h18v30h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M808 409h16v22h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M826 262h20v80h-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M827 374h18v26h-18z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/><path d="M828 405h16v18h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2"/>
+<path d="M856 178L940 178" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="948" y="182">Fersenbein</text>
+<path d="M856 230L940 230" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="948" y="234">Fusswurzel</text>
+<path d="M856 320L940 320" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="948" y="324">Mittelfuss</text>
+<path d="M856 422L940 422" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="948" y="426">Zehen</text>
+<line x1="90" y1="672" x2="990" y2="672" stroke="#C8D3DE" stroke-width="1.6"/>
+<text class="lm" x="300" y="702">Normalfuss</text>
+<path d="M200 742h200" stroke="#3F4A5C" stroke-width="3"/>
+<path d="M216 742C238 702 356 702 384 742" fill="none" stroke="#A89878" stroke-width="8" stroke-linecap="round"/>
+<text class="lm" x="790" y="702">Senkfuss</text>
+<path d="M690 742h200" stroke="#3F4A5C" stroke-width="3"/>
+<path d="M706 742C728 730 846 730 874 742" fill="none" stroke="#C46060" stroke-width="8" stroke-linecap="round"/>
+<text class="dm" x="540" y="778">Hand und Fuss sind ähnlich gebaut: eine Wurzel, Mittelknochen und Glieder. Das Gewölbe des Normalfusses federt, beim Senkfuss ist es abgesenkt.</text>
+</svg>

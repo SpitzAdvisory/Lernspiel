@@ -49,7 +49,6 @@ E = Ergänzung.
 - K Aufbau eines Skelettmuskels
 - K Handskelett und Fuss-Skelett, Normalfuss und Senkfuss
 - K Brustatmung und Bauchatmung
-- K Lungenbläschen mit Kapillaren
 - K Blutbestandteile und ihre Aufgaben
 - K Venenklappen
 - K Wirbel von oben und von der Seite, Bandscheibenvorfall
@@ -194,4 +193,4 @@ Vollständig. Keine Lücke.
 
 ## Summe
 
-Kern 70, Ergänzung 36, dazu die 5 offenen Bilder aus Bereich 11.
+Kern 69, Ergänzung 36, dazu die 5 offenen Bilder aus Bereich 11.

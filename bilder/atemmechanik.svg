@@ -1,0 +1,44 @@
+<svg id="bild-atemmechanik" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="atemmechanik-t">
+<title id="atemmechanik-t">Brustatmung und Bauchatmung</title>
+<style>
+ #bild-atemmechanik .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-atemmechanik .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-atemmechanik .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-atemmechanik .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-atemmechanik .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-atemmechanik .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-atemmechanik .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-atemmechanik .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-atemmechanik .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="atemmechanik-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="atemmechanik-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="atemmechanik-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="atemmechanik-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1000" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Brustatmung und Bauchatmung</text>
+<text class="st" x="210" y="100">Brustatmung</text>
+<path d="M140 150c0-30 26-44 70-44s70 14 70 44v210c0 26-20 40-70 40s-70-14-70-40z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M272 150v248" stroke="#A89878" stroke-width="7"/>
+<path d="M270 180C210 164 168 176 154 192" fill="none" stroke="#A89878" stroke-width="5"/><path d="M270 180C210 174 168 186 154 202" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/><path d="M270 214C210 198 168 210 154 226" fill="none" stroke="#A89878" stroke-width="5"/><path d="M270 214C210 208 168 220 154 236" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/><path d="M270 248C210 232 168 244 154 260" fill="none" stroke="#A89878" stroke-width="5"/><path d="M270 248C210 242 168 254 154 270" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/><path d="M270 282C210 266 168 278 154 294" fill="none" stroke="#A89878" stroke-width="5"/><path d="M270 282C210 276 168 288 154 304" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/><path d="M270 316C210 300 168 312 154 328" fill="none" stroke="#A89878" stroke-width="5"/><path d="M270 316C210 310 168 322 154 338" fill="none" stroke="#C8D3DE" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M148 346Q210 392 272 346" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M200 180c-34 6-44 60-38 110c4 30 30 36 38 14z" fill="#3D6A9A" opacity="0.28"/><path d="M216 180c34 6 44 60 38 110c-4 30-30 36-38 14z" fill="#3D6A9A" opacity="0.28"/>
+<text class="st" x="700" y="100">Bauchatmung</text>
+<path d="M630 150c0-30 26-44 70-44s70 14 70 44v210c0 26-20 40-70 40s-70-14-70-40z" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M762 150v248" stroke="#A89878" stroke-width="7"/>
+<path d="M760 180C700 174 658 186 644 202" fill="none" stroke="#A89878" stroke-width="5"/><path d="M760 214C700 208 658 220 644 236" fill="none" stroke="#A89878" stroke-width="5"/><path d="M760 248C700 242 658 254 644 270" fill="none" stroke="#A89878" stroke-width="5"/><path d="M760 282C700 276 658 288 644 304" fill="none" stroke="#A89878" stroke-width="5"/><path d="M760 316C700 310 658 322 644 338" fill="none" stroke="#A89878" stroke-width="5"/>
+<path d="M638 372h124" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M638 346Q700 392 762 346" stroke="#C8D3DE" stroke-width="3" fill="none" stroke-dasharray="5 4"/>
+<path d="M690 180c-34 6-44 60-38 110c4 30 30 36 38 14z" fill="#3D6A9A" opacity="0.28"/><path d="M706 180c34 6 44 60 38 110c-4 30-30 36-38 14z" fill="#3D6A9A" opacity="0.28"/>
+<path d="M132 206l-26-26" stroke="#0A2D56" stroke-width="2.6" fill="none" marker-end="url(#atemmechanik-pi)"/>
+<text class="lm" x="210" y="462">Die Rippen heben sich.</text>
+<path d="M700 404v-26" stroke="#0A2D56" stroke-width="2.6" fill="none" marker-end="url(#atemmechanik-pi)"/>
+<text class="lm" x="700" y="432">Das Zwerchfell wird flach.</text>
+<text class="lm" x="700" y="462">Der Bauch wölbt sich vor.</text>
+<text class="lm" x="210" y="432">Der Brustkorb wird weiter.</text>
+<text class="dm" x="500" y="492">Beim Einatmen wird der Raum im Brustkorb grösser, und Luft strömt nach. Beim Ausatmen wird er kleiner.</text>
+<text class="dm" x="500" y="516">Grau gestrichelt: die Lage beim Ausatmen.</text>
+<text class="dm" x="500" y="556">Meist laufen beide Bewegungen zusammen ab.</text>
+</svg>

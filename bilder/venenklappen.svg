@@ -1,0 +1,48 @@
+<svg id="bild-venenklappen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" role="img" aria-labelledby="venenklappen-t">
+<title id="venenklappen-t">Venenklappen machen die Venen zu Einbahnstrassen</title>
+<style>
+ #bild-venenklappen .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-venenklappen .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-venenklappen .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-venenklappen .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-venenklappen .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-venenklappen .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-venenklappen .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-venenklappen .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-venenklappen .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="venenklappen-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="venenklappen-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="venenklappen-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="venenklappen-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="940" height="580" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Venenklappen machen die Venen zu Einbahnstrassen</text>
+<text class="st" x="200" y="110">Klappe offen</text>
+<path d="M130 140v300M270 140v300" stroke="#0A2D56" stroke-width="2.8" fill="none"/>
+<rect x="133" y="140" width="134" height="300" fill="#3D6A9A" opacity="0.18"/>
+<path d="M133 330c22-26 30-54 30-84M267 330c-22-26-30-54-30-84" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M200 400v-120" stroke="#3D6A9A" stroke-width="4" fill="none" marker-end="url(#venenklappen-pb)"/>
+<text class="dm" x="200" y="470">Das Blut fliesst</text><text class="dm" x="200" y="488">zum Herzen.</text>
+<text class="dm" x="200" y="520">&#160;</text>
+<text class="st" x="490" y="110">Klappe geschlossen</text>
+<path d="M420 140v300M560 140v300" stroke="#0A2D56" stroke-width="2.8" fill="none"/>
+<rect x="423" y="140" width="134" height="300" fill="#3D6A9A" opacity="0.18"/>
+<path d="M423 300Q458 346 490 350Q522 346 557 300" fill="#C46060" opacity="0.22"/>
+<path d="M423 300Q458 346 490 350M557 300Q522 346 490 350" stroke="#C46060" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M490 196v84" stroke="#3D6A9A" stroke-width="4" fill="none" marker-end="url(#venenklappen-pb)"/>
+<path d="M448 300h84" stroke="#C46060" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<text class="dm" x="490" y="470">Das Blut kann nicht</text><text class="dm" x="490" y="488">zurückfliessen.</text>
+<text class="dm" x="490" y="520">&#160;</text>
+<text class="st" x="790" y="110">Muskelpumpe</text>
+<path d="M760 140v300M820 140v300" stroke="#0A2D56" stroke-width="2.8" fill="none"/>
+<rect x="763" y="140" width="54" height="300" fill="#3D6A9A" opacity="0.18"/>
+<path d="M700 200c-26 40-26 100 0 140c18-32 18-108 0-140z" fill="#C96A6A" opacity="0.8" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M880 200c26 40 26 100 0 140c-18-32-18-108 0-140z" fill="#C96A6A" opacity="0.8" stroke="#0A2D56" stroke-width="2.2"/>
+<path d="M716 270h30" stroke="#0A2D56" stroke-width="2.4" marker-end="url(#venenklappen-pi)"/>
+<path d="M864 270h-30" stroke="#0A2D56" stroke-width="2.4" marker-end="url(#venenklappen-pi)"/>
+<path d="M790 420v-240" stroke="#3D6A9A" stroke-width="4" fill="none" marker-end="url(#venenklappen-pb)"/>
+<text class="dm" x="790" y="470">Der Muskel drückt</text><text class="dm" x="790" y="488">die Vene zusammen.</text>
+<text class="dm" x="470" y="548">In den Beinen fliesst das Blut gegen die Schwerkraft nach oben. Die Klappen und die Muskeln halten es in Bewegung.</text>
+</svg>

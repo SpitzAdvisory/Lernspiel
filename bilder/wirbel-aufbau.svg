@@ -1,0 +1,51 @@
+<svg id="bild-wirbel-aufbau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="wirbel-aufbau-t">
+<title id="wirbel-aufbau-t">Ein Wirbel von oben und von der Seite</title>
+<style>
+ #bild-wirbel-aufbau .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirbel-aufbau .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wirbel-aufbau .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-wirbel-aufbau .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-wirbel-aufbau .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-wirbel-aufbau .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-wirbel-aufbau .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-wirbel-aufbau .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-wirbel-aufbau .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="wirbel-aufbau-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="wirbel-aufbau-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="wirbel-aufbau-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="wirbel-aufbau-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Ein Wirbel von oben und von der Seite</text>
+<text class="st" x="290" y="104">von oben</text>
+<path d="M200 230a90 56 0 0 1 180 0a90 46 0 0 1-180 0z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M224 268c-14 34 6 70 66 70s80-36 66-70c-18 16-48 20-66 20s-48-4-66-20z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M252 282c-10 26 6 48 38 48s48-22 38-48z" fill="#FFFFFF" stroke="#A89878" stroke-width="2.4"/>
+<path d="M282 338h16v48h-16z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.4"/>
+<path d="M224 290l-44 22l10 18l44-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.4"/><path d="M356 290l44 22l-10 18l-44-22z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.4"/>
+<path d="M290 210L460 166" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="468" y="170">Wirbelkörper trägt das Gewicht</text>
+<path d="M290 300L460 296" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="468" y="300">Wirbelloch: hier liegt das Rückenmark</text>
+<path d="M290 380L460 392" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="468" y="396">Dornfortsatz</text>
+<path d="M190 318L140 352" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="132" y="356">Querfortsatz</text>
+<text class="st" x="760" y="104">von der Seite</text>
+<path d="M700 170h92v64h-92z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M700 234h92v22h-92z" fill="#4FB8B0" opacity="0.55" stroke="#0A2D56" stroke-width="2"/>
+<path d="M700 256h92v64h-92z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M700 320h92v22h-92z" fill="#4FB8B0" opacity="0.55" stroke="#0A2D56" stroke-width="2"/>
+<path d="M700 342h92v64h-92z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.6"/>
+<path d="M792 186h56v22h-56z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M792 272h56v22h-56z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/><path d="M792 358h56v22h-56z" fill="#E8E2D6" stroke="#A89878" stroke-width="2.2"/>
+<path d="M690 186v220" stroke="#C8D3DE" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M856 198L900 160" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lm" x="880" y="150">Dornfortsatz</text>
+<path d="M746 245L640 245" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="632" y="249">Bandscheibe</text>
+<path d="M700 290L640 320" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="632" y="324">Wirbelkörper</text>
+<text class="dm" x="500" y="500">Die Wirbellöcher bilden zusammen den Kanal für das Rückenmark. Die Bandscheiben liegen als Polster dazwischen.</text>
+</svg>

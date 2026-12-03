@@ -1,0 +1,40 @@
+<svg id="bild-blutbestandteile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="blutbestandteile-t">
+<title id="blutbestandteile-t">Die Bestandteile des Bluts</title>
+<style>
+ #bild-blutbestandteile .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutbestandteile .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutbestandteile .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-blutbestandteile .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-blutbestandteile .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-blutbestandteile .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-blutbestandteile .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-blutbestandteile .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-blutbestandteile .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="blutbestandteile-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="blutbestandteile-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="blutbestandteile-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="blutbestandteile-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1000" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Bestandteile des Bluts</text>
+<path d="M120 110h70v300a35 35 0 0 1-70 0z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.8"/>
+<path d="M123 160h64v108h-64z" fill="#D99A3C" opacity="0.45"/>
+<path d="M123 268h64v142a32 32 0 0 1-64 0z" fill="#C46060" opacity="0.65"/>
+<path d="M123 268h64" stroke="#0A2D56" stroke-width="2"/>
+<text class="lb" x="208" y="216">Blutplasma</text><text class="de" x="208" y="234">rund 55 Prozent</text>
+<text class="lb" x="208" y="344">Blutzellen</text><text class="de" x="208" y="362">rund 45 Prozent</text>
+<text class="dm" x="155" y="454">Blut nach dem Zentrifugieren</text>
+<ellipse cx="520" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="520" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="554" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="554" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="588" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="588" cy="180" rx="7" ry="5" fill="#A34B4B"/>
+<text class="lb" x="670" y="176">Rote Blutkörperchen</text>
+<text class="de" x="670" y="196">transportieren den Sauerstoff</text>
+<circle cx="520" cy="300" r="19" fill="#E6EDF5" stroke="#0A2D56" stroke-width="2"/><path d="M511 296a9 9 0 0 1 18 0a9 9 0 0 1-9 9a8 8 0 0 1-9-9z" fill="#3D6A9A"/><circle cx="564" cy="300" r="19" fill="#E6EDF5" stroke="#0A2D56" stroke-width="2"/><circle cx="560" cy="297" r="8" fill="#3D6A9A"/><circle cx="570" cy="305" r="6" fill="#3D6A9A"/>
+<text class="lb" x="670" y="296">Weisse Blutkörperchen</text>
+<text class="de" x="670" y="316">bekämpfen Krankheitserreger</text>
+<ellipse cx="520" cy="420" rx="9" ry="6" fill="#3F4A5C" transform="rotate(0 520 420)"/><ellipse cx="546" cy="425" rx="9" ry="6" fill="#3F4A5C" transform="rotate(24 546 420)"/><ellipse cx="572" cy="420" rx="9" ry="6" fill="#3F4A5C" transform="rotate(48 572 420)"/><ellipse cx="598" cy="425" rx="9" ry="6" fill="#3F4A5C" transform="rotate(72 598 420)"/>
+<text class="lb" x="670" y="416">Blutplättchen</text>
+<text class="de" x="670" y="436">lassen das Blut gerinnen</text>
+<text class="dm" x="500" y="528">Das Plasma ist fast nur Wasser mit gelösten Stoffen. Die Zellen schwimmen darin.</text>
+<text class="dm" x="500" y="552">Die Anteile sind Richtwerte.</text>
+</svg>
