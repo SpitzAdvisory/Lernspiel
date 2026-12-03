@@ -2229,7 +2229,10 @@ const SPIEL_BEREICH={
  'ds6-deutsch':'de','ds7-deutsch':'de','ds8-deutsch':'de','ds9-deutsch':'de',
  'ow-english':'en','ow2-english':'en','ow3-english':'en',
  'fr-laute':'fr','fr-vocab':'fr','fr-gram':'fr','sprechen':'fr',
- 'disdonc-7':'fr','disdonc-8':'fr','disdonc-9':'fr','fr-pruefung':'fr'};
+ 'disdonc-7':'fr','disdonc-8':'fr','disdonc-9':'fr','fr-pruefung':'fr',
+ /* Aus der Ablage: die Geografie von Johannes. Beide Dateien nennen
+    science als Gebiet, gehoeren aber zu Raum und Zeit. */
+ 'g72erde':'rz','g72beide':'rz'};
 const SPIEL_ART={
  'lmvz-math1':'lehrmittel','lmvz-math2':'lehrmittel','lmvz-math3':'lehrmittel',
  'nt-prisma':'lehrmittel','lmvz-conn3':'lehrmittel','lmvz-conn4':'lehrmittel',
@@ -2237,16 +2240,21 @@ const SPIEL_ART={
  'ds8-deutsch':'lehrmittel','ds9-deutsch':'lehrmittel',
  'ow-english':'lehrmittel','ow2-english':'lehrmittel','ow3-english':'lehrmittel',
  'disdonc-7':'lehrmittel','disdonc-8':'lehrmittel','disdonc-9':'lehrmittel',
- 'fr-pruefung':'pruefung'};
-/* Ein Spiel darf seine Einordnung selbst mitbringen; sonst entscheidet
-   die Tabelle, und zuletzt die Herkunft: aus Fotos gebaute Spiele
-   sammeln sich unter Eigene Spiele. */
+ 'fr-pruefung':'pruefung',
+ 'g72erde':'pruefung','g72beide':'klasse'};
+/* Ein Spiel darf seine Einordnung selbst mitbringen. Sonst entscheidet
+   die Tabelle, danach das Gebiet, das in der Spieldatei steht:
+   Geografie und Geschichte gehoeren zu Raum und Zeit. Erst wenn beides
+   schweigt, sammelt sich ein Spiel unter Eigene Spiele. */
+const GEBIET_BEREICH={math:'math',nt:'nt',science:'nt',it:'it',
+ geo:'rz',geografie:'rz',hist:'rz',geschichte:'rz',
+ de:'de',en:'en',fr:'fr'};
 function bereichVon(g){
  if(!g)return 'other';
  if(g.bereich)return g.bereich;
  if(SPIEL_BEREICH[g.id])return SPIEL_BEREICH[g.id];
- if(!g.builtin)return 'eigen';
- return {math:'math',nt:'nt',it:'it',geo:'rz',hist:'rz'}[g.subject]||'other';}
+ return GEBIET_BEREICH[g.subject]||GEBIET_BEREICH[g.kind]
+  ||(g.builtin?'other':'eigen');}
 function artVon(g){return(g&&(g.art||SPIEL_ART[g.id]))||'lp21';}
 function nurEinzeln(g){return !!ART_SOLO[artVon(g)];}
 function isUnlocked(p,g,d){const u=st(p.id).unlocks[g.id];return d==='easy'||!!p.unlockAll||!!(u&&u[d]);}
