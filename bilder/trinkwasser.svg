@@ -1,0 +1,56 @@
+<svg id="bild-trinkwasser" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="trinkwasser-t">
+<title id="trinkwasser-t">Vom Grundwasser und vom See zum Trinkwasser</title>
+<style>
+ #bild-trinkwasser .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trinkwasser .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trinkwasser .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-trinkwasser .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-trinkwasser .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-trinkwasser .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-trinkwasser .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-trinkwasser .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-trinkwasser .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="trinkwasser-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="trinkwasser-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="trinkwasser-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="trinkwasser-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Vom Grundwasser und vom See zum Trinkwasser</text>
+<path d="M60 300h420v180H60z" fill="#3F4A5C" opacity="0.28"/>
+<path d="M60 300h420" stroke="#3F4A5C" stroke-width="2.4"/>
+<path d="M60 392h420v88H60z" fill="#3D6A9A" opacity="0.22"/>
+<text class="lb" x="76" y="440">Grundwasser</text>
+<text class="de" x="76" y="332">Boden und Kies filtern.</text>
+<rect x="250" y="236" width="40" height="230" rx="6" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M258 236v-26h24v26" fill="none" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M270 440V196" stroke="#3D6A9A" stroke-width="5" marker-end="url(#trinkwasser-pb)"/>
+<text class="le" x="238" y="258">Brunnen</text>
+<path d="M520 300h180v120a30 30 0 0 1-30 30h-120a30 30 0 0 1-30-30z" fill="#3D6A9A" opacity="0.22" stroke="#3D6A9A" stroke-width="2.4"/>
+<text class="lm" x="610" y="286">See</text>
+<path d="M560 360H340V196" stroke="#3D6A9A" stroke-width="5" fill="none" marker-end="url(#trinkwasser-pb)"/>
+<rect x="216" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="300" y="142">Filter</text>
+<text class="dm" x="300" y="162">Sand und Kies halten</text>
+<text class="dm" x="300" y="178">Schwebstoffe zurück</text>
+<rect x="436" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="520" y="142">Aktivkohle</text>
+<text class="dm" x="520" y="162">bindet gelöste Stoffe</text>
+<text class="dm" x="520" y="178">und Gerüche</text>
+<rect x="656" y="110" width="168" height="80" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="740" y="142">Ozon oder UV</text>
+<text class="dm" x="740" y="162">tötet Keime ab</text>
+<path d="M384 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
+<path d="M604 150h50" stroke="#0A2D56" stroke-width="2.6" marker-end="url(#trinkwasser-pi)"/>
+<path d="M824 150h60v40" stroke="#0A2D56" stroke-width="2.6" fill="none" marker-end="url(#trinkwasser-pi)"/>
+<path d="M840 210h120v70H840z" fill="#3D6A9A" opacity="0.28" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="900" y="252">Reservoir</text>
+<path d="M900 280v126H868" stroke="#3D6A9A" stroke-width="5" fill="none" marker-end="url(#trinkwasser-pb)"/>
+<path d="M740 320h120v90H740z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M728 320l72-44l72 44z" fill="#C46060" opacity="0.45" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="800" y="440">Haushalt</text>
+<text class="dm" x="530" y="556">Trinkwasser stammt aus Grundwasser, Quellen und Seen. Es wird gefiltert, gereinigt und geprüft, bevor es ins Netz gelangt.</text>
+<text class="dm" x="530" y="580">Grundwasser ist oft schon so sauber, dass wenige Schritte genügen.</text>
+</svg>

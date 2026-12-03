@@ -1,0 +1,45 @@
+<svg id="bild-elektromotor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" role="img" aria-labelledby="elektromotor-t">
+<title id="elektromotor-t">Der Elektromotor</title>
+<style>
+ #bild-elektromotor .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-elektromotor .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-elektromotor .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-elektromotor .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-elektromotor .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-elektromotor .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-elektromotor .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-elektromotor .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-elektromotor .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="elektromotor-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="elektromotor-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="elektromotor-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="elektromotor-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1020" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der Elektromotor</text>
+<rect x="150" y="190" width="90" height="200" rx="8" fill="#3D6A9A" opacity="0.30" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="195" y="300" style="font-size:24px">N</text>
+<rect x="640" y="190" width="90" height="200" rx="8" fill="#C46060" opacity="0.30" stroke="#0A2D56" stroke-width="2.4"/>
+<text class="lm" x="685" y="300" style="font-size:24px">S</text>
+<text class="lm" x="195" y="166">Dauermagnet</text><text class="lm" x="685" y="166">Dauermagnet</text>
+<path d="M244 216h392" stroke="#3D6A9A" stroke-width="1.6" opacity="0.5" marker-end="url(#elektromotor-pb)"/><path d="M244 258h392" stroke="#3D6A9A" stroke-width="1.6" opacity="0.5" marker-end="url(#elektromotor-pb)"/><path d="M244 300h392" stroke="#3D6A9A" stroke-width="1.6" opacity="0.5" marker-end="url(#elektromotor-pb)"/><path d="M244 342h392" stroke="#3D6A9A" stroke-width="1.6" opacity="0.5" marker-end="url(#elektromotor-pb)"/><path d="M244 384h392" stroke="#3D6A9A" stroke-width="1.6" opacity="0.5" marker-end="url(#elektromotor-pb)"/>
+<g transform="rotate(-18 440 290)"><rect x="366" y="222" width="148" height="136" rx="10" fill="none" stroke="#C98A4B" stroke-width="8"/></g>
+<text class="le" x="330" y="206">drehbare Spule</text>
+<path d="M338 202L392 240" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<path d="M440 290h150" stroke="#3F4A5C" stroke-width="6"/>
+<text class="lb" x="598" y="294">Achse</text>
+<circle cx="440" cy="290" r="9" fill="#3F4A5C"/>
+<path d="M440 420a46 46 0 0 1 0-92z" fill="#C98A4B" stroke="#0A2D56" stroke-width="2"/>
+<path d="M440 420a46 46 0 0 0 0-92z" fill="#B57A3E" stroke="#0A2D56" stroke-width="2"/>
+<text class="lm" x="440" y="452">Kommutator</text>
+<text class="dm" x="440" y="470">kehrt die Stromrichtung um</text>
+<path d="M372 374h26M482 374h26" stroke="#3F4A5C" stroke-width="7" stroke-linecap="round"/>
+<path d="M372 374h-90v126h420V374h-90" fill="none" stroke="#0A2D56" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="460" y="486" width="40" height="28" fill="#F7F9FC"/><path d="M476 482v36" stroke="#0A2D56" stroke-width="3.4"/><path d="M490 490v20" stroke="#0A2D56" stroke-width="3.4"/>
+<text class="lm" x="480" y="540">Spannungsquelle</text>
+<path d="M440 170a120 120 0 0 1 104 60" fill="none" stroke="#3A8F6C" stroke-width="3" marker-end="url(#elektromotor-pg)"/>
+<text class="lb" x="560" y="176" style="fill:#3A8F6C">Drehung</text>
+<text class="dm" x="510" y="582">Die stromdurchflossene Spule wird im Magnetfeld gedreht. Der Kommutator kehrt den Strom bei jeder halben Umdrehung um, darum dreht sie weiter.</text>
+</svg>

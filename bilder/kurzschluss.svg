@@ -1,0 +1,37 @@
+<svg id="bild-kurzschluss" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="kurzschluss-t">
+<title id="kurzschluss-t">Der Kurzschluss</title>
+<style>
+ #bild-kurzschluss .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kurzschluss .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kurzschluss .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-kurzschluss .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-kurzschluss .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-kurzschluss .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-kurzschluss .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-kurzschluss .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-kurzschluss .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="kurzschluss-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="kurzschluss-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="kurzschluss-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="kurzschluss-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Der Kurzschluss</text>
+<path d="M140 180h660v220H140z" fill="none" stroke="#0A2D56" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="280" y="166" width="40" height="28" fill="#F7F9FC"/><path d="M296 162v36" stroke="#0A2D56" stroke-width="3.4"/><path d="M310 170v20" stroke="#0A2D56" stroke-width="3.4"/>
+<text class="lm" x="300" y="146">Spannungsquelle</text>
+<rect x="440" y="384" width="48" height="34" fill="#F7F9FC"/><circle cx="464" cy="400" r="20" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/><path d="M449.8 385.8l28.4 28.4M478.2 385.8l-28.4 28.4" stroke="#0A2D56" stroke-width="2.2"/>
+<text class="lm" x="464" y="452">Lampe</text>
+<path d="M300 180v220" stroke="#C46060" stroke-width="5"/>
+<circle cx="300" cy="180" r="4.4" fill="#0A2D56"/><circle cx="300" cy="400" r="4.4" fill="#0A2D56"/>
+<text class="lb" x="318" y="300" style="fill:#C46060">Draht ohne Widerstand</text>
+<text class="de" x="318" y="320">Der Strom nimmt den kurzen Weg.</text>
+<path d="M196 180h18" stroke="#C46060" stroke-width="5" marker-end="url(#kurzschluss-pr)"/><path d="M226 180h18" stroke="#C46060" stroke-width="5" marker-end="url(#kurzschluss-pr)"/><path d="M256 180h18" stroke="#C46060" stroke-width="5" marker-end="url(#kurzschluss-pr)"/>
+<text class="le" x="186" y="152" style="fill:#C46060">sehr grosser Strom</text>
+<path d="M300 236c-10-14 6-22 6-32c6 10 4 16 2 22c4-6 6-8 6-14c8 12 4 20 0 24z" fill="#D99A3C"/>
+<text class="de" x="330" y="222">Der Draht wird heiss.</text>
+<text class="dm" x="500" y="500">Ohne Widerstand im Kreis fliesst ein sehr grosser Strom. Leitungen erhitzen sich, und es kann brennen.</text>
+<text class="dm" x="500" y="524">Eine Sicherung unterbricht den Kreis, bevor das geschieht.</text>
+</svg>

@@ -110,5 +110,12 @@
  "atemmechanik": 109,
  "blutbestandteile": 110,
  "venenklappen": 111,
- "wirbel-aufbau": 112
+ "wirbel-aufbau": 112,
+ "serieschaltung": 113,
+ "parallelschaltung": 114,
+ "elektromagnet": 115,
+ "elektromotor": 116,
+ "kurzschluss": 117,
+ "leiter-nichtleiter": 118,
+ "trinkwasser": 119
 }
