@@ -1495,30 +1495,50 @@ T.fr.math_title="Mathématiques (Lehrplan 21)";
 T.de.lp21note="Themen nach Lehrplan 21. Der Lehrplan legt Ziele pro Zyklus fest; die Zuteilung zu den einzelnen Schuljahren ist eine Annäherung.";
 T.en.lp21note="Topics follow Lehrplan 21 (Switzerland). The curriculum sets goals per cycle; the split into single school years is an approximation.";
 T.fr.lp21note="Thèmes selon le Lehrplan 21 (Suisse). Le plan d’études fixe des objectifs par cycle ; la répartition par année est une approximation.";
-T.de.subj_math="Mathematik";
-T.en.subj_math="Mathematics";
-T.fr.subj_math="Mathématiques";
-T.de.subj_lang="Sprachen und Wörter";
-T.en.subj_lang="Languages and vocabulary";
-T.fr.subj_lang="Langues et vocabulaire";
-T.de.subj_geo="Geografie";
-T.en.subj_geo="Geography";
-T.fr.subj_geo="Géographie";
-T.de.subj_hist="Geschichte";
-T.en.subj_hist="History";
-T.fr.subj_hist="Histoire";
-T.de.subj_nt="Natur und Technik";
-T.en.subj_nt="Science and technology";
-T.fr.subj_nt="Sciences et technique";
 T.de.nt_title="Natur und Technik (Prisma)";
 T.en.nt_title="Science and technology (Prisma)";
 T.fr.nt_title="Sciences et technique (Prisma)";
-T.de.subj_it="Informatik";
-T.en.subj_it="IT skills";
-T.fr.subj_it="Informatique";
-T.de.subj_other="Weitere";
-T.en.subj_other="Other";
-T.fr.subj_other="Autres";
+/* Die Fachrichtungen auf der obersten Ebene der Spielliste. */
+T.de.bereich_math="Mathematik";
+T.en.bereich_math="Mathematics";
+T.fr.bereich_math="Mathématiques";
+T.de.bereich_nt="Natur und Technik";
+T.en.bereich_nt="Science and technology";
+T.fr.bereich_nt="Sciences et technique";
+T.de.bereich_it="Informatik und Kommunikation";
+T.en.bereich_it="Computing and communication";
+T.fr.bereich_it="Informatique et communication";
+T.de.bereich_rz="Raum und Zeit";
+T.en.bereich_rz="Space and time";
+T.fr.bereich_rz="Espace et temps";
+T.de.bereich_de="Deutsch";
+T.en.bereich_de="German";
+T.fr.bereich_de="Allemand";
+T.de.bereich_en="Englisch";
+T.en.bereich_en="English";
+T.fr.bereich_en="Anglais";
+T.de.bereich_fr="Französisch";
+T.en.bereich_fr="French";
+T.fr.bereich_fr="Français";
+T.de.bereich_eigen="Eigene Spiele";
+T.en.bereich_eigen="Own games";
+T.fr.bereich_eigen="Jeux personnels";
+T.de.bereich_other="Weitere";
+T.en.bereich_other="Other";
+T.fr.bereich_other="Autres";
+/* Die vier Unterpunkte innerhalb einer Fachrichtung. */
+T.de.art_lp21="Lehrplan 21";
+T.en.art_lp21="Lehrplan 21";
+T.fr.art_lp21="Lehrplan 21";
+T.de.art_lehrmittel="Offizielle Lehrmittel";
+T.en.art_lehrmittel="Official teaching materials";
+T.fr.art_lehrmittel="Moyens d’enseignement officiels";
+T.de.art_klasse="Klassenspezifische Lehrmittel";
+T.en.art_klasse="Class teaching materials";
+T.fr.art_klasse="Moyens d’enseignement de la classe";
+T.de.art_pruefung="Individuelle Prüfungsvorbereitung";
+T.en.art_pruefung="Individual exam preparation";
+T.fr.art_pruefung="Préparation individuelle à l’épreuve";
 T.de.k_geo="Geografie";
 T.en.k_geo="Geography";
 T.fr.k_geo="Géographie";
@@ -2041,7 +2061,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V148';
+const APPVER='V149';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2171,14 +2191,64 @@ async function viewGames(p){
     h('div',{class:'small muted'},t('adventStand',{a:(()=>{let c=0;for(let n=1;n<=ADVENT_TUEREN;n++)if(adventGeschafft(p,n))c++;return c;})(),b:ADVENT_TUEREN}))),
    h('span',{'aria-hidden':'true'},'\u203A')):null,
   h('h3',{},t('chooseGame')),
-  SUBJ_ORDER.map(sj=>{const gs=S.games.filter(g=>subjOf(g)===sj);if(!gs.length)return null;
-   return h('section',{},h('h3',{},t('subj_'+sj)),h('div',{class:'list'},gs.map(g=>{const pct=masteryPct(g,m);
-   return h('button',{class:'item',onclick:()=>viewRunSetup(p,g)},h('div',{class:'grow'},h('b',{},g.title),
-    h('div',{class:'small muted'},(g.gen?t('topicsN',{n:gameUnits(g).length}):t('questions',{n:g.items.length}))+' · '+t('mastered',{p:pct})),h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+pct+'%'}))),h('span',{'aria-hidden':'true'},'›'));})));})));
+  BEREICH_ORDER.map(b=>{const gb=S.games.filter(g=>bereichVon(g)===b);if(!gb.length)return null;
+   if(OHNE_ART[b])return h('section',{},h('h3',{},t('bereich_'+b)),
+    h('div',{class:'list'},gb.map(g=>spielZeile(p,g,m))));
+   return h('section',{},h('h3',{},t('bereich_'+b)),
+    ART_ORDER.map(a=>{const gs=gb.filter(g=>artVon(g)===a);if(!gs.length)return null;
+     return h('div',{},h('div',{class:'small muted',style:'margin:10px 0 4px'},t('art_'+a)),
+      h('div',{class:'list'},gs.map(g=>spielZeile(p,g,m))));}));})));
 }
+/* Eine Zeile der Spielliste: Titel, Umfang, Beherrschung. */
+function spielZeile(p,g,m){const pct=masteryPct(g,m);
+ return h('button',{class:'item',onclick:()=>viewRunSetup(p,g)},
+  h('div',{class:'grow'},h('b',{},g.title),
+   h('div',{class:'small muted'},(g.gen?t('topicsN',{n:gameUnits(g).length}):t('questions',{n:g.items.length}))+' · '+t('mastered',{p:pct})),
+   h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+pct+'%'}))),
+  h('span',{'aria-hidden':'true'},'\u203A'));}
 function masteryPct(g,m){const gm=m[g.id]||{};const u=gameUnits(g);if(!u.length)return 0;return Math.round(u.filter(i=>gm[i]&&gm[i].box>=3).length/u.length*100);}
-const SUBJ_ORDER=['math','lang','nt','geo','hist','it','other'];
-function subjOf(g){return g.subject||{vocab:'lang',geo:'geo',hist:'hist',math:'math',it:'it'}[g.kind]||'other';}
+/* Zwei Achsen statt einer wachsenden Liste: oben die Fachrichtung,
+   darunter die Art des Lehrmittels. Deutsch, Englisch und Franzoesisch
+   stehen selbst auf der obersten Ebene, damit jedes Spiel zwei Schritte
+   entfernt bleibt und nicht drei. Raum und Zeit ist vorgesehen und heute
+   leer; ein leerer Ast erscheint nicht. */
+const BEREICH_ORDER=['math','nt','it','rz','de','en','fr','eigen','other'];
+const ART_ORDER=['lp21','lehrmittel','klasse','pruefung'];
+/* Eigene Spiele und Weitere kennen die vier Unterpunkte nicht; dort
+   steht die Liste ohne Zwischentitel. */
+const OHNE_ART={eigen:true,other:true};
+/* Klassenspezifische Lehrmittel und die Pruefungsvorbereitung gelten
+   fuer ein einzelnes Kind. Im Duell stehen sie nicht zur Wahl. */
+const ART_SOLO={klasse:true,pruefung:true};
+const SPIEL_BEREICH={
+ 'math-lp21':'math','geo-kongruenz':'math',
+ 'lmvz-math1':'math','lmvz-math2':'math','lmvz-math3':'math',
+ 'nt-prisma':'nt',
+ 'it-lp21':'it','lmvz-conn3':'it','lmvz-conn4':'it',
+ 'de-primar':'de','de-verben':'de',
+ 'ds6-deutsch':'de','ds7-deutsch':'de','ds8-deutsch':'de','ds9-deutsch':'de',
+ 'ow-english':'en','ow2-english':'en','ow3-english':'en',
+ 'fr-laute':'fr','fr-vocab':'fr','fr-gram':'fr','sprechen':'fr',
+ 'disdonc-7':'fr','disdonc-8':'fr','disdonc-9':'fr','fr-pruefung':'fr'};
+const SPIEL_ART={
+ 'lmvz-math1':'lehrmittel','lmvz-math2':'lehrmittel','lmvz-math3':'lehrmittel',
+ 'nt-prisma':'lehrmittel','lmvz-conn3':'lehrmittel','lmvz-conn4':'lehrmittel',
+ 'ds6-deutsch':'lehrmittel','ds7-deutsch':'lehrmittel',
+ 'ds8-deutsch':'lehrmittel','ds9-deutsch':'lehrmittel',
+ 'ow-english':'lehrmittel','ow2-english':'lehrmittel','ow3-english':'lehrmittel',
+ 'disdonc-7':'lehrmittel','disdonc-8':'lehrmittel','disdonc-9':'lehrmittel',
+ 'fr-pruefung':'pruefung'};
+/* Ein Spiel darf seine Einordnung selbst mitbringen; sonst entscheidet
+   die Tabelle, und zuletzt die Herkunft: aus Fotos gebaute Spiele
+   sammeln sich unter Eigene Spiele. */
+function bereichVon(g){
+ if(!g)return 'other';
+ if(g.bereich)return g.bereich;
+ if(SPIEL_BEREICH[g.id])return SPIEL_BEREICH[g.id];
+ if(!g.builtin)return 'eigen';
+ return {math:'math',nt:'nt',it:'it',geo:'rz',hist:'rz'}[g.subject]||'other';}
+function artVon(g){return(g&&(g.art||SPIEL_ART[g.id]))||'lp21';}
+function nurEinzeln(g){return !!ART_SOLO[artVon(g)];}
 function isUnlocked(p,g,d){const u=st(p.id).unlocks[g.id];return d==='easy'||!!p.unlockAll||!!(u&&u[d]);}
 
 /* Die letzte Wahl eines Spielers steht schon im Lauf-Protokoll: Spielart,
@@ -2315,7 +2385,8 @@ function viewRunSetup(p,g,prev){
     Sinn: es gibt keine Frage, die schneller beantwortet waere, und keinen
     Zug, den ein Zweiter uebernehmen koennte. */
  const modes=g.gespraech?['sprechen']
-  :(g.gen?['learn']:[]).concat(['classic','timed','survival','duel'])
+  :(g.gen?['learn']:[]).concat(['classic','timed','survival'])
+   .concat(nurEinzeln(g)?[]:['duel'])
    .concat(hoerbarDa()?['hoeren']:[]);
  if(!modes.includes(sel.mode))sel.mode=modes[0]||'classic';
  /* Eine Tabelle statt vier Bloecke: jede Zeile eine Einstellung, jede
