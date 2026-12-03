@@ -24,7 +24,7 @@
 <path d="M123 268h64v142a32 32 0 0 1-64 0z" fill="#C46060" opacity="0.65"/>
 <path d="M123 268h64" stroke="#0A2D56" stroke-width="2"/>
 <text class="lb" x="208" y="216">Blutplasma</text><text class="de" x="208" y="239">rund 55 Prozent</text>
-<text class="lb" x="208" y="344">Blutzellen</text><text class="de" x="208" y="367">rund 45 Prozent</text>
+<text class="lb" x="208" y="344">Blutkörperchen</text><text class="de" x="208" y="367">rund 45 Prozent</text>
 <text class="dm" x="155" y="454">Blut nach dem Zentrifugieren</text>
 <ellipse cx="520" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="520" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="554" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="554" cy="180" rx="7" ry="5" fill="#A34B4B"/><ellipse cx="588" cy="180" rx="17" ry="13" fill="#C46060"/><ellipse cx="588" cy="180" rx="7" ry="5" fill="#A34B4B"/>
 <text class="lb" x="670" y="176">Rote Blutkörperchen</text>
@@ -35,6 +35,6 @@
 <ellipse cx="520" cy="420" rx="9" ry="6" fill="#3F4A5C" transform="rotate(0 520 420)"/><ellipse cx="546" cy="425" rx="9" ry="6" fill="#3F4A5C" transform="rotate(24 546 420)"/><ellipse cx="572" cy="420" rx="9" ry="6" fill="#3F4A5C" transform="rotate(48 572 420)"/><ellipse cx="598" cy="425" rx="9" ry="6" fill="#3F4A5C" transform="rotate(72 598 420)"/>
 <text class="lb" x="670" y="416">Blutplättchen</text>
 <text class="de" x="670" y="436">lassen das Blut gerinnen</text>
-<text class="dm" x="500" y="528">Das Plasma ist fast nur Wasser mit gelösten Stoffen. Die Zellen schwimmen darin.</text>
+<text class="dm" x="500" y="528">Das Plasma ist fast nur Wasser mit gelösten Stoffen. Die Blutkörperchen schwimmen darin.</text>
 <text class="dm" x="500" y="552">Die Anteile sind Richtwerte.</text>
 </svg>

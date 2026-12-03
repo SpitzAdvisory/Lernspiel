@@ -28,10 +28,10 @@
 <text class="s" x="40" y="504">Im Körper gibt das Blut</text>
 <text class="s" x="40" y="528.5">den Sauerstoff wieder ab.</text>
 
-<text class="b" x="488" y="172">kleiner Kreislauf</text>
+<text class="b" x="488" y="172">Lungenkreislauf</text>
 <text class="s" x="488" y="196.4">Herz – Lunge – Herz</text>
 <path class="l" d="M484 168 L430 160"/>
-<text class="b" x="488" y="424">grosser Kreislauf</text>
+<text class="b" x="488" y="424">Körperkreislauf</text>
 <text class="s" x="488" y="448.5">Herz – Körper – Herz</text>
 <path class="l" d="M484 420 L410 400"/>
 

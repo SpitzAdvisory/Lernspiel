@@ -27,11 +27,11 @@
 </g>
 
 <path class="l" d="M246 80 L390 62"/><text class="b" x="394" y="66">Gelenkknorpel</text>
-<path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112"><tspan x="394">Schwammartiger</tspan><tspan x="394" dy="1.35em">Knochen</tspan></text>
-<text class="s" x="394" y="162.4">innen leicht, aussen fest</text>
+<path class="l" d="M246 112 L390 108"/><text class="b" x="394" y="112">Knochenbälkchen</text>
+<text class="s" x="394" y="136.7">stabil und doch leicht</text>
 <path class="l" d="M216 190 L390 186"/><text class="b" x="394" y="190">Knochenhaut</text>
 <text class="s" x="394" y="214.7">versorgt den Knochen</text>
 <path class="l" d="M200 252 L390 264"/><text class="b" x="394" y="268">Knochenmark</text>
 <text class="s" x="394" y="292.7">hier entsteht das Blut</text>
-<path class="l" d="M246 348 L390 330"/><text class="b" x="394" y="334">Gelenkknorpel unten</text>
+<path class="l" d="M226 258 L390 330"/><text class="b" x="394" y="334">Knochensubstanz</text><text class="s" x="394" y="358.7">macht ihn fest</text>
 </svg>

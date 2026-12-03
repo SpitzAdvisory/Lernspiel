@@ -36,14 +36,14 @@
 <text class="de" x="632" y="235.4">glatt, federt Stösse ab</text>
 <path d="M400 306L620 300" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="632" y="304">Gelenkspalt</text>
-<text class="de" x="632" y="327.4">mit Gelenkflüssigkeit</text>
+<text class="de" x="632" y="327.4">mit Gelenkschmiere</text>
 <path d="M498 330L620 392" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="lb" x="632" y="396">Gelenkkapsel</text>
 <text class="de" x="632" y="419.4">hält das Gelenk zusammen</text>
 <path d="M290 330L250 392" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
-<text class="le" x="238" y="396">Band</text>
+<text class="le" x="238" y="230">Gelenkpfanne</text><path d="M246 226L340 236" stroke="#0A2D56" stroke-width="1.6" fill="none"/><text class="le" x="238" y="300">Gelenkkopf</text><path d="M246 296L330 302" stroke="#0A2D56" stroke-width="1.6" fill="none"/><text class="le" x="238" y="396">Band</text>
 <text class="dd" x="238" y="419.4">führt die Bewegung</text>
 <path d="M360 470L250 480" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
 <text class="le" x="238" y="484">Knochen</text>
-<text class="dm" x="470" y="562"><tspan x="470">Der Knorpel lässt die Knochen gleiten, die Flüssigkeit schmiert, die Kapsel und die Bänder halten das Gelenk</tspan><tspan x="470" dy="1.35em">zusammen.</tspan></text>
+<text class="dm" x="470" y="562"><tspan x="470">Der Knorpel lässt die Knochen gleiten, die Gelenkschmiere schmiert.</tspan><tspan x="470" dy="1.35em">Kapsel und Bänder halten das Gelenk zusammen.</tspan></text>
 </svg>

@@ -18,6 +18,13 @@ Eingesetzt in:
 | --- | --- | --- |
 | herz.svg | heart-interior-1 | unverändert eingesetzt, eigene Beschriftung |
 | verdauungsorgane.svg | digestive-system-labeled | englische Beschriftung und Führungslinien entfernt, eigene Beschriftung |
+| haut.svg | skin | englische Beschriftung entfernt, eigene Beschriftung |
+| magen.svg | stomach-labeled, stomach-wall | englische Beschriftung und Führungslinien entfernt, eigene Beschriftung |
+| duenndarm-zotten.svg | intestinal-villi | englische Beschriftung und Führungslinien entfernt, eigene Beschriftung |
+| atemmechanik.svg | breathing-inspiration, breathing-expiration | englische Beschriftung entfernt, eigene Beschriftung |
+| atemweg.svg | upper-respiartory-tract, trachea-bronchi | englische Beschriftung und Führungslinien entfernt, eigene Beschriftung; Lungenbläschen als eigene Zeichnung |
+| venenklappen.svg | vene-valve-open, vene-valve-closed | unverändert eingesetzt, eigene Beschriftung |
+| skelettmuskel.svg | muscle-tendon | englische Beschriftung und Führungslinien entfernt, Ausschnitt bis zur Muskelfaser, eigene Beschriftung |
 
 ## Mariana Ruiz Villarreal (LadyofHats)
 
@@ -36,4 +43,8 @@ Lizenz: Creative Commons Attribution 4.0 (CC BY 4.0)
 Quelle: https://togotv.dbcls.jp
 Bezogen über: Bioicons
 
-Eingesetzt in: noch keine Zeichnung.
+Eingesetzt in:
+
+| Zeichnung | Verwendete Datei | Änderung |
+| --- | --- | --- |
+| hand-fuss-skelett.svg | Anterior view of bones of right hand, Dorsal view of bones of right foot | unverändert eingesetzt, eigene Beschriftung |

@@ -47,25 +47,26 @@
 <text class="z" x="160" y="292">12 Brustwirbel</text><path class="l" d="M166 288 L208 288"/>
 <text class="z" x="160" y="454">5 Lendenwirbel</text><path class="l" d="M166 450 L198 450"/>
 <text class="z" x="160" y="532">Kreuzbein</text><path class="l" d="M166 528 L196 528"/>
+<text class="z" x="160" y="556">Steissbein</text><path class="l" d="M166 552 L216 552"/>
 
 <!-- Bandscheibe gesund -->
 <g transform="translate(330,70)">
  <text class="k" x="0" y="0">Bandscheibe im Schnitt</text>
  <ellipse class="u" cx="96" cy="58" rx="62" ry="28"/>
  <ellipse class="d" cx="96" cy="58" rx="26" ry="14"/>
- <path class="l" d="M44 44 L12 108"/><text class="b" x="0" y="124">Faserring</text>
- <path class="l" d="M110 50 L158 108"/><text class="b" x="122" y="124">Gallertkern</text>
+ <path class="l" d="M44 44 L12 108"/><text class="b" x="0" y="124">Bandscheibe</text>
+ <path class="l" d="M110 50 L158 108"/><text class="b" x="122" y="124">Gelkissen</text>
 </g>
 
 <!-- Bandscheibenvorfall -->
 <g transform="translate(330,300)">
- <text class="k" x="0" y="0">Vorfall: der Kern tritt aus</text>
+ <text class="k" x="0" y="0">Bandscheibenvorfall</text>
  <ellipse class="u" cx="96" cy="58" rx="62" ry="28"/>
  <ellipse class="d" cx="86" cy="58" rx="24" ry="13"/>
  <path class="d" d="M152 58c14 0 22 9 22 9s-12 7-24 3z"/>
  <path class="warn" d="M174 8v34c0 9 9 8 9 16s-9 7-9 16v34" stroke-width="4" stroke-linecap="round"/>
  <text class="b" x="190" y="20" style="fill:#C46060">Nerv</text>
- <text class="b" x="0" y="124">Der Kern drückt auf den Nerv.</text>
+ <text class="b" x="0" y="124">Es drückt auf den Nerv.</text>
  <text class="b" x="0" y="149.9">Das tut weh und kann lähmen.</text>
 </g>
 </g>
