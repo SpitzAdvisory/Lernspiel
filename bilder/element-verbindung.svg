@@ -1,0 +1,40 @@
+<svg id="bild-element-verbindung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-labelledby="element-verbindung-t">
+<title id="element-verbindung-t">Elemente und Verbindungen im Teilchenmodell</title>
+<style>
+ #bild-element-verbindung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-element-verbindung .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-element-verbindung .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-element-verbindung .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-element-verbindung .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-element-verbindung .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-element-verbindung .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-element-verbindung .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-element-verbindung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="element-verbindung-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="element-verbindung-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="element-verbindung-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="element-verbindung-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="980" height="520" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Elemente und Verbindungen im Teilchenmodell</text>
+<text class="st" x="200" y="96">Element</text>
+<rect x="70" y="116" width="260" height="190" rx="10" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<line x1="130" y1="176" x2="160" y2="176" stroke="#0A2D56" stroke-width="3"/><circle cx="130" cy="176" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="160" cy="176" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><line x1="250" y1="186" x2="280" y2="186" stroke="#0A2D56" stroke-width="3"/><circle cx="250" cy="186" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="280" cy="186" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><line x1="160" y1="266" x2="190" y2="266" stroke="#0A2D56" stroke-width="3"/><circle cx="160" cy="266" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="190" cy="266" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><line x1="270" y1="276" x2="300" y2="276" stroke="#0A2D56" stroke-width="3"/><circle cx="270" cy="276" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="300" cy="276" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/>
+<text class="dm" x="200" y="334">Alle Teilchen sind gleich.</text>
+<text class="lm" x="200" y="358">Beispiel: Sauerstoff O₂</text>
+<text class="st" x="490" y="96">Element</text>
+<rect x="360" y="116" width="260" height="190" rx="10" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<line x1="420" y1="176" x2="444" y2="176" stroke="#0A2D56" stroke-width="3"/><circle cx="420" cy="176" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="444" cy="176" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="540" y1="186" x2="564" y2="186" stroke="#0A2D56" stroke-width="3"/><circle cx="540" cy="186" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="564" cy="186" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="450" y1="266" x2="474" y2="266" stroke="#0A2D56" stroke-width="3"/><circle cx="450" cy="266" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="474" cy="266" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="560" y1="276" x2="584" y2="276" stroke="#0A2D56" stroke-width="3"/><circle cx="560" cy="276" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="584" cy="276" r="11" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/>
+<text class="dm" x="490" y="334">Alle Teilchen sind gleich.</text>
+<text class="lm" x="490" y="358">Beispiel: Wasserstoff H₂</text>
+<text class="st" x="780" y="96">Verbindung</text>
+<rect x="650" y="116" width="260" height="190" rx="10" fill="#EAF2F8" stroke="#0A2D56" stroke-width="2.6"/>
+<line x1="710" y1="176" x2="692" y2="160" stroke="#0A2D56" stroke-width="3"/><line x1="710" y1="176" x2="728" y2="160" stroke="#0A2D56" stroke-width="3"/><circle cx="710" cy="176" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="692" cy="160" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="728" cy="160" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="830" y1="186" x2="812" y2="170" stroke="#0A2D56" stroke-width="3"/><line x1="830" y1="186" x2="848" y2="170" stroke="#0A2D56" stroke-width="3"/><circle cx="830" cy="186" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="812" cy="170" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="848" cy="170" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="740" y1="266" x2="722" y2="250" stroke="#0A2D56" stroke-width="3"/><line x1="740" y1="266" x2="758" y2="250" stroke="#0A2D56" stroke-width="3"/><circle cx="740" cy="266" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="722" cy="250" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="758" cy="250" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><line x1="850" y1="276" x2="832" y2="260" stroke="#0A2D56" stroke-width="3"/><line x1="850" y1="276" x2="868" y2="260" stroke="#0A2D56" stroke-width="3"/><circle cx="850" cy="276" r="15" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><circle cx="832" cy="260" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><circle cx="868" cy="260" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/>
+<text class="dm" x="780" y="334">Zwei Sorten sind verbunden.</text>
+<text class="lm" x="780" y="358">Beispiel: Wasser H₂O</text>
+<circle cx="360" cy="414" r="13" fill="#C46060" stroke="#0A2D56" stroke-width="1.6"/><text class="lb" x="382" y="419">Sauerstoff-Atom</text>
+<circle cx="560" cy="414" r="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="1.8"/><text class="lb" x="580" y="419">Wasserstoff-Atom</text>
+<text class="dm" x="490" y="468">Ein Element besteht aus einer einzigen Atomsorte. Eine Verbindung besteht aus mindestens zwei Atomsorten.</text>
+</svg>

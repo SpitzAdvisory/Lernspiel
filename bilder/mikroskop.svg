@@ -1,0 +1,60 @@
+<svg id="bild-mikroskop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" role="img" aria-labelledby="mikroskop-t">
+<title id="mikroskop-t">Aufbau eines Mikroskops</title>
+<style>
+ #bild-mikroskop .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-mikroskop .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mikroskop .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-mikroskop .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-mikroskop .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-mikroskop .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-mikroskop .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-mikroskop .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-mikroskop .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="mikroskop-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="mikroskop-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="mikroskop-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="mikroskop-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="860" height="640" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Aufbau eines Mikroskops</text>
+<path d="M250 566h200a12 12 0 0 0 12-12v-16H238v16a12 12 0 0 0 12 12z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M408 538V214a16 16 0 0 1 16-16h18" fill="none" stroke="#0A2D56" stroke-width="12" stroke-linecap="round"/>
+<rect x="286" y="118" width="54" height="150" rx="10" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="292" y="84" width="42" height="40" rx="8" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M340 150h74" stroke="#0A2D56" stroke-width="10" stroke-linecap="round"/>
+<path d="M274 268h78a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10h-78a10 10 0 0 1-10-10v-16a10 10 0 0 1 10-10z" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M277 304h18l-3 32h-12z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><path d="M304 304h18l-3 44h-12z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/><path d="M331 304h18l-3 26h-12z" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
+<rect x="236" y="368" width="176" height="14" rx="4" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<rect x="286" y="356" width="72" height="12" rx="2" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2"/>
+<circle cx="322" cy="375" r="7" fill="#F7F9FC" stroke="#0A2D56" stroke-width="1.6"/>
+<rect x="292" y="396" width="60" height="16" rx="4" fill="#FFFFFF" stroke="#0A2D56" stroke-width="2.2"/>
+<circle cx="322" cy="458" r="26" fill="#D99A3C" opacity="0.55" stroke="#0A2D56" stroke-width="2.4"/>
+<path d="M322 432l-20 -18" stroke="#D99A3C" stroke-width="2.4"/><path d="M322 432l-10 -18" stroke="#D99A3C" stroke-width="2.4"/><path d="M322 432l0 -18" stroke="#D99A3C" stroke-width="2.4"/><path d="M322 432l10 -18" stroke="#D99A3C" stroke-width="2.4"/><path d="M322 432l20 -18" stroke="#D99A3C" stroke-width="2.4"/>
+<circle cx="432" cy="330" r="22" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<circle cx="432" cy="380" r="13" fill="#C8D3DE" stroke="#0A2D56" stroke-width="2.6"/>
+<path d="M292 100L196 100" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="104">Okular</text>
+<path d="M286 180L196 180" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="184">Tubus</text>
+<path d="M264 286L196 286" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="290">Objektivrevolver</text>
+<path d="M286 326L196 340" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="344">Objektive</text>
+<path d="M236 374L196 404" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="408">Objekttisch</text>
+<path d="M292 404L196 452" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="456">Blende</text>
+<path d="M296 470L196 506" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="le" x="188" y="510">Lichtquelle</text>
+<path d="M454 330L560 300" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="568" y="304">Grobtrieb</text>
+<path d="M445 380L560 356" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="568" y="360">Feintrieb</text>
+<path d="M414 470L560 470" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="568" y="474">Stativ</text>
+<path d="M448 546L560 560" stroke="#0A2D56" stroke-width="1.6" fill="none"/>
+<text class="lb" x="568" y="564">Fuss</text>
+<text class="dm" x="430" y="612">Das Objektiv vergrössert das Bild, das Okular vergrössert es ein zweites Mal. Beide Zahlen multipliziert ergeben die Vergrösserung.</text>
+</svg>

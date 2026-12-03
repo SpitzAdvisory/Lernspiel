@@ -1,0 +1,45 @@
+<svg id="bild-atome-im-modell" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" role="img" aria-labelledby="atome-im-modell-t">
+<title id="atome-im-modell-t">Aufbau einzelner Atome im Schalenmodell</title>
+<style>
+ #bild-atome-im-modell .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-atome-im-modell .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-atome-im-modell .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-atome-im-modell .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-atome-im-modell .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-atome-im-modell .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-atome-im-modell .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-atome-im-modell .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-atome-im-modell .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="atome-im-modell-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="atome-im-modell-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="atome-im-modell-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="atome-im-modell-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1020" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Aufbau einzelner Atome im Schalenmodell</text>
+<text class="st" x="110" y="100">Wasserstoff</text>
+<text class="dm" x="110" y="120">H, 1 Proton</text>
+<circle cx="110" cy="250" r="34" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="110.0" cy="216.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="110" cy="250" r="18" fill="#C46060" opacity="0.85" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="110" y="255" style="fill:#FFFFFF">1</text>
+<text class="dm" x="110" y="400">1</text>
+<text class="st" x="300" y="100">Helium</text>
+<text class="dm" x="300" y="120">He, 2 Protonen</text>
+<circle cx="300" cy="250" r="34" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="300.0" cy="216.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="300.0" cy="284.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="300" cy="250" r="18" fill="#C46060" opacity="0.85" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="300" y="255" style="fill:#FFFFFF">2</text>
+<text class="dm" x="300" y="400">2</text>
+<text class="st" x="490" y="100">Kohlenstoff</text>
+<text class="dm" x="490" y="120">C, 6 Protonen</text>
+<circle cx="490" cy="250" r="34" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="490.0" cy="216.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="490.0" cy="284.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="490" cy="250" r="60" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="490.0" cy="190.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="550.0" cy="250.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="490.0" cy="310.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="430.0" cy="250.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="490" cy="250" r="18" fill="#C46060" opacity="0.85" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="490" y="255" style="fill:#FFFFFF">6</text>
+<text class="dm" x="490" y="400">2 | 4</text>
+<text class="st" x="680" y="100">Sauerstoff</text>
+<text class="dm" x="680" y="120">O, 8 Protonen</text>
+<circle cx="680" cy="250" r="34" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="680.0" cy="216.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="680.0" cy="284.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="680" cy="250" r="60" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="680.0" cy="190.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="732.0" cy="220.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="732.0" cy="280.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="680.0" cy="310.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="628.0" cy="280.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="628.0" cy="220.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="680" cy="250" r="18" fill="#C46060" opacity="0.85" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="680" y="255" style="fill:#FFFFFF">8</text>
+<text class="dm" x="680" y="400">2 | 6</text>
+<text class="st" x="870" y="100">Natrium</text>
+<text class="dm" x="870" y="120">Na, 11 Protonen</text>
+<circle cx="870" cy="250" r="34" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="870.0" cy="216.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="870.0" cy="284.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="870" cy="250" r="60" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="870.0" cy="190.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="912.4" cy="207.6" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="930.0" cy="250.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="912.4" cy="292.4" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="870.0" cy="310.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="827.6" cy="292.4" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="810.0" cy="250.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="827.6" cy="207.6" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="870" cy="250" r="86" fill="none" stroke="#C8D3DE" stroke-width="1.6"/><circle cx="870.0" cy="164.0" r="5.4" fill="#4FB8B0" stroke="#0A2D56" stroke-width="1.2"/><circle cx="870" cy="250" r="18" fill="#C46060" opacity="0.85" stroke="#0A2D56" stroke-width="1.8"/><text class="lm" x="870" y="255" style="fill:#FFFFFF">11</text>
+<text class="dm" x="870" y="400">2 | 8 | 1</text>
+<text class="lm" x="510" y="440">Elektronen je Schale, von innen nach aussen</text>
+<text class="dm" x="510" y="486">Die innerste Schale fasst 2 Elektronen, die zweite und die dritte je 8. Die Zahl im Kern ist die Protonenzahl.</text>
+<text class="dm" x="510" y="508">Die Elektronen der äussersten Schale bestimmen, wie ein Atom reagiert.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg id="bild-bachreinigung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" role="img" aria-labelledby="bachreinigung-t">
+<title id="bachreinigung-t">Die Selbstreinigung eines Bachs</title>
+<style>
+ #bild-bachreinigung .k{font:600 15px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bachreinigung .st{font:600 13.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bachreinigung .lb{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-bachreinigung .lm{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-bachreinigung .le{font:600 12px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-bachreinigung .de{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-bachreinigung .dm{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-bachreinigung .dd{font:11.5px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:end}
+ #bild-bachreinigung .mer{font:600 12.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+</style>
+<defs>
+ <marker id="bachreinigung-pi" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+ <marker id="bachreinigung-pr" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+ <marker id="bachreinigung-pb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3D6A9A"/></marker>
+ <marker id="bachreinigung-pg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3A8F6C"/></marker>
+</defs>
+<rect width="1040" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="32">Die Selbstreinigung eines Bachs</text>
+<rect x="80" y="150" width="900" height="90" fill="#3D6A9A" opacity="0.18"/>
+<path d="M80 150H980M80 240H980" stroke="#3D6A9A" stroke-width="2.4"/>
+<path d="M940 195h34" stroke="#3D6A9A" stroke-width="3" marker-end="url(#bachreinigung-pb)"/>
+<text class="lb" x="80" y="134">Fliessrichtung</text>
+<path d="M176 126h40" stroke="#0A2D56" stroke-width="2.4" marker-end="url(#bachreinigung-pi)"/>
+<path d="M250 72v58" stroke="#3F4A5C" stroke-width="12" stroke-linecap="round"/>
+<path d="M250 130v26" stroke="#3F4A5C" stroke-width="4"/>
+<text class="lb" x="268" y="96">Abwasser gelangt in den Bach</text>
+<path d="M250 150h130l-40 90h-90z" fill="#3F4A5C" opacity="0.40"/>
+<circle cx="252" cy="156" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="289" cy="185" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="326" cy="214" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="363" cy="165" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="260" cy="194" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="297" cy="223" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="334" cy="174" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="371" cy="203" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="268" cy="232" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="305" cy="183" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="342" cy="212" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="379" cy="163" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="276" cy="192" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="313" cy="221" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="350" cy="172" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="387" cy="201" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="284" cy="230" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="321" cy="181" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="358" cy="210" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="255" cy="161" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="292" cy="190" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="329" cy="219" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="366" cy="170" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="263" cy="199" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="300" cy="228" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="337" cy="179" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="374" cy="208" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="271" cy="159" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="308" cy="188" r="2.6" fill="#3F4A5C" opacity="0.8"/><circle cx="345" cy="217" r="2.6" fill="#3F4A5C" opacity="0.8"/>
+<path d="M80 256v10M250 256v10M80 261H250" stroke="#0A2D56" stroke-width="1.8" fill="none"/><text class="dm" x="165" y="284">sauber</text>
+<path d="M250 256v10M420 256v10M250 261H420" stroke="#0A2D56" stroke-width="1.8" fill="none"/><text class="dm" x="335" y="284">stark verschmutzt</text>
+<path d="M420 256v10M650 256v10M420 261H650" stroke="#0A2D56" stroke-width="1.8" fill="none"/><text class="dm" x="535" y="284">Abbau durch Bakterien</text>
+<path d="M650 256v10M820 256v10M650 261H820" stroke="#0A2D56" stroke-width="1.8" fill="none"/><text class="dm" x="735" y="284">Erholung</text>
+<path d="M820 256v10M980 256v10M820 261H980" stroke="#0A2D56" stroke-width="1.8" fill="none"/><text class="dm" x="900" y="284">wieder sauber</text>
+<line x1="80" y1="470" x2="980" y2="470" stroke="#0A2D56" stroke-width="2"/>
+<line x1="80" y1="470" x2="80" y2="314" stroke="#0A2D56" stroke-width="2"/>
+<text class="lb" x="80" y="304">Sauerstoff im Wasser</text>
+<path d="M80 330L250 330C330 330 340 456 430 456C560 456 600 350 700 338C800 330 880 330 980 330" stroke="#3D6A9A" stroke-width="3" fill="none"/>
+<text class="dm" x="430" y="496">Die Bakterien brauchen Sauerstoff, um die Abwasserstoffe abzubauen.</text>
+<g transform="translate(98,534)">
+ <path d="M-14 0h34" stroke="#3F4A5C" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="22" cy="0" r="5.5" fill="#3F4A5C"/>
+ <path d="M-14 0l-12-6M-14 0l-12 6" stroke="#3F4A5C" stroke-width="2.2" fill="none"/>
+ <path d="M-6 -3l-5-9M4 -3l-2-10M14 -3l3-10M-6 3l-5 9M4 3l-2 10M14 3l3 10" stroke="#3F4A5C" stroke-width="2" fill="none"/>
+</g>
+<text class="lb" x="138" y="528">Steinfliegenlarve</text><text class="de" x="138" y="546">nur in sauberem Wasser</text>
+<g transform="translate(488,534)">
+ <path d="M-16 6c8-14 16 10 24-4c6-10 12 4 18-6" stroke="#C46060" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<text class="lb" x="528" y="528">Schlammröhrenwurm</text><text class="de" x="528" y="546">auch bei wenig Sauerstoff</text>
+<text class="dm" x="520" y="588">Ein Bach kann eine begrenzte Menge Abwasser selbst abbauen. Zu viel Abwasser überfordert ihn.</text>
+</svg>

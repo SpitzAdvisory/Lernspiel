@@ -8,7 +8,7 @@
 const fs=require('fs'),path=require('path');
 const D=__dirname;
 const W=/^(Warum|Wenn|Was|Wer|Wo|Wie|Wann|Welche[rsnm]?|Worum|Weshalb|Wem|Wen|Wobei|Womit|Wodurch|Woraus|Wofür|Why|When|What|Who|Where|How|Which|Whom|Whose)\b/;
-const ERLAUBT=new Set(['true','value','neue','neuen','neuer','neues','blaue','blauen','graue','grauen',
+const ERLAUBT=new Set(['true','value','destruent','destruenten','konstituenten','neue','neuen','neuer','neues','blaue','blauen','graue','grauen',
  'zuerst','zuerkannt','duell','duett','poet','poesie','aerosol','israel','michael','raphael','samuel','manuel']);
 /* Woerter auf -uell (aktuell, individuell, visuell) sind keine Behelfsschreibung. */
 const ERLAUBT_ENDE=['uell','uelle','uellen','uelles','ueller','uerst'];
