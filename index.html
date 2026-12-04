@@ -2061,7 +2061,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V150';
+const APPVER='V151';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -14104,6 +14104,18 @@ function ntAnmelden(kapitel){
      }else if(x.type==='spot'){
       it={type:'spot',prompt:x.prompt,spot:Object.assign({},x.spot),answer:x.begriff||''};
       loesung=x.begriff||'';
+     }else if(x.type==='order'){
+      /* Eine Reihenfolge traegt ihre Loesung in der Reihe selbst und
+         hat kein Antwortfeld; ohne diesen Zweig landete sie bei den
+         Einsetzaufgaben und war nicht loesbar. */
+      it={type:'order',prompt:x.prompt,order:(x.order||[]).slice()};
+      loesung=(x.order||[]).join(' \u2192 ');
+     }else if(x.type==='multi'){
+      const richtig=new Set(x.correct||[]);
+      const opts=shuffle((x.options||[]).slice());
+      it={type:'multi',prompt:x.prompt,options:opts,
+          correct:opts.map((v,i)=>richtig.has(v)?i:-1).filter(i=>i>=0)};
+      loesung=opts.filter(v=>richtig.has(v)).join(', ');
      }else{
       it={type:'input',prompt:x.prompt,answer:x.answer,accept:[x.answer]};loesung=x.answer;}
      if(x.image)it.image=Object.assign({},x.image);
