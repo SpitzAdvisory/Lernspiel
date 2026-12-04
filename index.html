@@ -3553,7 +3553,7 @@ spiel('geister',
   let geisterNr=0;
   let ersterDa=false;
   droneAn();
-  const geister=[],fledermaeuse=[];
+  const geister=[],fledermaeuse=[],deko=[];
   for(let i=0;i<4;i++)fledermaeuse.push({x:Math.random(),y:0.1+Math.random()*0.3,v:0.02+Math.random()*0.05});
   F.zug=(x,y)=>{lx=x;ly=y;};
   F.tipp=(x,y)=>{lx=x;ly=y;};
@@ -3570,10 +3570,17 @@ spiel('geister',
    const c=F.c, laterne=F.h-34;
    c.clearRect(0,0,F.w,F.h);
    c.fillStyle='#120A1E';c.fillRect(0,0,F.w,F.h);
-   /* Mond und Fledermaeuse im Hintergrund */
+   /* Mond und Fledermaeuse im Hintergrund. Jede helle Stelle wird in
+      deko vermerkt: tests/geister.js misst die Gestalt gegen den
+      Hintergrund und darf dafuer keinen Mond, keine Fledermaus und
+      keinen Kuerbisschein erwischen. */
+   deko.length=0;
    emoji(c,'🌙',F.w-38,34,30);
+   deko.push({x:F.w-38,y:34,r:20});
    for(const b of fledermaeuse){b.x+=b.v*F.dt/60;if(b.x>1.1)b.x=-0.1;
-    emoji(c,'🦇',b.x*F.w,b.y*F.h+Math.sin(jetzt/300+b.y*9)*8,22);}
+    const by=b.y*F.h+Math.sin(jetzt/300+b.y*9)*8;
+    emoji(c,'🦇',b.x*F.w,by,22);
+    deko.push({x:b.x*F.w,y:by,r:16});}
    /* Kuerbisse als Linie, die zu halten ist */
    for(let i=0;i<3;i++){
     const kx=F.w*(i+1)/4;
@@ -3582,7 +3589,8 @@ spiel('geister',
     gl.addColorStop(0,'rgba(255,150,40,'+flacker+')');
     gl.addColorStop(1,'rgba(255,150,40,0)');
     c.fillStyle=gl;c.beginPath();c.arc(kx,laterne,54,0,Math.PI*2);c.fill();
-    emoji(c,'🎃',kx,laterne,38);}
+    emoji(c,'🎃',kx,laterne,38);
+    deko.push({x:kx,y:laterne,r:54});}
    /* Geister */
    if(!ersterDa){ersterDa=true;neu();}
    /* Dichter als zuvor: auf Stufe 1 alle 840 statt 1170 Millisekunden, und
@@ -3646,7 +3654,8 @@ spiel('geister',
    if(boss&&bossHp<=0){droneAus();F.ende();o.fertig(true,geloest);return;}
    if(herz<=0||rest<=0){droneAus();F.ende();o.fertig(false,geloest);return;}};
   F.zustand=()=>({geloest,noetig,herz,boss:!!boss,bossHp,bossVoll,
-   geister:geister.map(g=>({nr:g.nr,x:g.x,zx:(g.zx==null?g.x:g.zx),y:g.y,licht:g.licht})),sicht,halten,licht:{x:lx,y:ly}});
+   geister:geister.map(g=>({nr:g.nr,x:g.x,zx:(g.zx==null?g.x:g.zx),y:g.y,licht:g.licht})),
+   deko:deko.map(d=>({x:d.x,y:d.y,r:d.r})),sicht,halten,licht:{x:lx,y:ly}});
   return F;},
  {von:'10-01',bis:'11-02'});
 /* ---------- 8. Chlaussack ----------

@@ -76,7 +76,14 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
       Am 2.12.2026 ergab das 0.78. Verglichen wird ueber die bestaendige
       Nummer; der Platz im Feld verschiebt sich, sobald ein Geist geht. */
    const z=F.zustand();
-   const weg=(x,y)=>z.geister.every(q=>Math.hypot((q.zx==null?q.x:q.zx)-x,q.y-y)>40)&&!imLicht(z,x,y);
+   /* Mond, Fledermaeuse und Kuerbisschein leuchten ebenfalls. Am
+      4.12.2026 fiel die Pruefung auf dem Bauserver mit 2.07 aus und
+      lokal in zwei von 26 Laeufen mit 1.92: der Ring um eine Gestalt
+      lag auf einer dieser Stellen, und der Grund war hell. Das Spiel
+      meldet sie jetzt in deko. */
+   const imDeko=(z2,x,y)=>(z2.deko||[]).some(d=>Math.hypot(d.x-x,d.y-y)<=d.r+10);
+   const weg=(x,y)=>z.geister.every(q=>Math.hypot((q.zx==null?q.x:q.zx)-x,q.y-y)>40)
+    &&!imLicht(z,x,y)&&!imDeko(z,x,y);
    for(const g of z.geister){
     const nr=g.nr;
     /* Gemessen wird an der gezeichneten Lage. Die Gestalt schwankt um
