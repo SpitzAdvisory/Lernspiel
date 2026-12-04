@@ -6,8 +6,12 @@
  * laesst.
  *
  * Rueckweg, zwei Moeglichkeiten:
- *   git revert <Commit der Entfernung>
- *   git checkout V149-vor-Editor-Entfernung -- index.html
+ *   git revert 5f4a993
+ *   git checkout 698fcec -- index.html
+ * 698fcec ist der letzte Stand mit Editor, 5f4a993 die Entfernung.
+ * Ein Tag dazu gibt es nicht: der Vermittler dieser Umgebung laesst
+ * weder einen Tag-Push noch einen Schreibzugriff ueber die GitHub-API
+ * durch, und der Linux-Teil des PCs haelt keine Schreibrechte.
  * Von Hand: die drei Bloecke unten an ihre alten Stellen in index.html
  * setzen und in adminGames die vier Knoepfe wieder anhaengen (siehe
  * unten). Die Texte in T sind nie entfernt worden; sie stehen noch da.
