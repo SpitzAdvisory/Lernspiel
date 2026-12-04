@@ -17,3 +17,6 @@ ow3_roh.txt
 
 # Der Klartext der NT-Kapitel gehoert nicht ins offene Repository.
 nt/kapitel-*.json
+
+# Spielprotokolle der Kinder gehoeren nicht ins offene Repository.
+_logbuendel*.json
