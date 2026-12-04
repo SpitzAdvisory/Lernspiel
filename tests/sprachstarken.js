@@ -22,7 +22,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Die Freischaltung ruft es',/ds7Anmelden\(await ds7Entschluesseln\(sch\)\)/.test(roh));
  pruef('mtopic kennt die Themen',/DS7T\.find\(x=>x\.id===id\)/.test(roh));
  pruef('Die drei Spiele stehen in der Liste',
-  (roh.match(/DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,/g)||[]).length===2);
+  (roh.match(/DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,/g)||[]).length===2);
  pruef('Der Titel steht in drei Sprachen',
   [6,7,8,9].every(j=>['de','en','fr'].every(l=>roh.indexOf('T.'+l+'.ds'+j+'_title=')>=0)));
  pruef('Die verschlüsselte Datei liegt bereit',fs.existsSync(path.join(W,'sprachstarken.enc')));

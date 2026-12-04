@@ -1139,6 +1139,9 @@ T.de.dep_title="Deutsch (Lehrplan 21)";T.en.dep_title="German (Lehrplan 21)";T.f
 T.de.de_title="Deutsch: Verben im Fokus";
 T.en.de_title="German: verbs in focus";
 T.fr.de_title="Allemand : le verbe";
+T.de.dpr_title="Verben: Prüfungsvorbereitung";
+T.en.dpr_title="Verbs: exam practice";
+T.fr.dpr_title="Le verbe : préparation à l’épreuve";
 T.de.de_note="Die Theoriekapitel folgen dem Dossier «Verben im Fokus». Die Stammformen stammen aus der Verbenliste Teil 1 und Teil 2 und reichen von «backen» bis «zwingen».";
 T.en.de_note="The theory chapters follow the «Verben im Fokus» dossier. The principal parts come from parts 1 and 2 of the verb list and run from «backen» to «zwingen».";
 T.fr.de_note="Les chapitres suivent le dossier « Verben im Fokus ». Les formes de base proviennent des parties 1 et 2 de la liste, de « backen » à « zwingen ».";
@@ -2016,7 +2019,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2061,7 +2064,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V155';
+const APPVER='V156';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2141,7 +2144,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -2225,7 +2228,7 @@ const SPIEL_BEREICH={
  'lmvz-math1':'math','lmvz-math2':'math','lmvz-math3':'math',
  'nt-prisma':'nt',
  'it-lp21':'it','lmvz-conn3':'it','lmvz-conn4':'it',
- 'de-primar':'de','de-verben':'de',
+ 'de-primar':'de','de-verben':'de','de-pruefung':'de',
  'ds6-deutsch':'de','ds7-deutsch':'de','ds8-deutsch':'de','ds9-deutsch':'de',
  'ow-english':'en','ow2-english':'en','ow3-english':'en',
  'fr-laute':'fr','fr-vocab':'fr','fr-gram':'fr','sprechen':'fr',
@@ -2240,7 +2243,7 @@ const SPIEL_ART={
  'ds8-deutsch':'lehrmittel','ds9-deutsch':'lehrmittel',
  'ow-english':'lehrmittel','ow2-english':'lehrmittel','ow3-english':'lehrmittel',
  'disdonc-7':'lehrmittel','disdonc-8':'lehrmittel','disdonc-9':'lehrmittel',
- 'fr-pruefung':'pruefung',
+ 'fr-pruefung':'pruefung','de-pruefung':'pruefung',
  'g72erde':'pruefung','g72beide':'klasse'};
 /* Ein Spiel darf seine Einordnung selbst mitbringen. Sonst entscheidet
    die Tabelle, danach das Gebiet, das in der Spieldatei steht:
@@ -2345,6 +2348,9 @@ const ANLEITUNG={
  'de-verben':['Deutsche Verben. Die Formen bilden und die Zeiten auseinanderhalten, von der Gegenwart bis zum Plusquamperfekt.',
   'German verbs. Build the forms and tell the tenses apart, from the present to the past perfect.',
   'Verbes allemands. Former les formes et distinguer les temps, du présent au plus-que-parfait.'],
+ 'de-pruefung':['Training für die Deutschprüfung zu den Verben. Modalverben und ihr Umstand, das Perfekt mit Ersatzinfinitiv, Hilfsverb gegen Vollverb, die Partizipien, die verbalen Teile und die Zeitformen bis Futur II.',
+  'Training for the German test on verbs. Modal verbs and their circumstance, the perfect with a second infinitive, auxiliary against full verb, the participles, the verbal parts and the tenses up to future II.',
+  'Entraînement pour l’épreuve d’allemand sur le verbe : les modaux, le parfait, auxiliaire ou verbe plein, les participes, les parties verbales et les temps.'],
  'ow-english':['Englisch aus Open World. Wortschatz, unregelmässige Verben und Zahlwörter aus dem Buch.',
   'English from Open World. Vocabulary, irregular verbs and numerals from the book.',
   'Anglais d’Open World. Vocabulaire, verbes irréguliers et numéraux du livre.'],
@@ -2500,7 +2506,7 @@ function notizBlock(hinweis,quellen){
 
 function topicChooser(p,g,sel,re){
  const gm=st(p.id).mastery[g.id]||{};const all=genTopics(g);const multiYear=new Set(all.map(x=>x.y)).size>1;const custom=!!g.gen.topics&&!multiYear;
- const isIT=g.gen.pool==='it';const isFR=g.id==='fr-vocab'||g.id==='fr-gram'||g.id==='fr-pruefung';const isDE=g.id==='de-verben';const isOW=g.id==='ow-english';
+ const isIT=g.gen.pool==='it';const isFR=g.id==='fr-vocab'||g.id==='fr-gram'||g.id==='fr-pruefung';const isDE=g.id==='de-verben'||g.id==='de-pruefung';const isOW=g.id==='ow-english';
  const yearsWith=new Set((g.gen.topics?g.gen.topics.map(mtopic).filter(Boolean):(isIT?ITT:MT)).map(x=>x.y));
  const AP=isIT?'itarea_':isFR?'frarea_':'area_';
  const shown=custom?all:all.filter(x=>x.y===sel.year);
@@ -17604,7 +17610,7 @@ const PRU_GAME={id:'fr-pruefung',builtin:true,subject:'lang',kind:'lang',items:[
 Object.defineProperty(PRU_GAME,'title',{get:()=>t('pru_title'),enumerable:true});
 
 const MATH_ARITH={id:'arith',y:0,a:1,n:['Freies Rechnen','Free arithmetic','Calcul libre'],c:['Rechnen mit den Zahlen und Rechenarten, die für dieses Spiel eingestellt sind.','Calculating with the numbers and operations set for this game.','Calculer avec les nombres et les opérations choisis pour ce jeu.'],terms:['sum','difference','product','quotient'],g:genArith};
-function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
+function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPR!=='undefined'?DPR.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
 function genItem(tp,lv,o){let it;for(let k=0;k<6;k++){try{it=tp.g(lv,o||{});break;}catch(e){console.warn(tp.id,e);}}if(!it)return null;
  it.id=tp.id;it.topic=tp.id;it.difficulty=lv;it.gen=true;return it;}
 /* ---------- glossary ---------- */
@@ -18732,6 +18738,194 @@ Object.defineProperty(DEP_GAME,'title',{get:()=>t('dep_title'),enumerable:true})
 
 const DE_GAME={id:'de-verben',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DET.map(x=>x.id)}};
 Object.defineProperty(DE_GAME,'title',{get:()=>t('de_title'),enumerable:true});
+
+/* ================= Deutsch: Verben, Pruefungsvorbereitung =================
+   Sechs Themen aus der Uebungsreihe Teil A und Teil B. Die Fachbegriffe
+   stammen aus dem Dossier, die Beispielsaetze sind eigene. Zu jedem
+   Eintrag stehen die falschen Antworten fest: bei den Umstaenden der
+   Modalverben liegen mehrere Begriffe nahe beieinander, und eine
+   zufaellig gezogene Ablenkung waere manchmal ebenso richtig. */
+const DPR=[];
+function dprtopic(id,n,c,terms,g){DPR.push({id,y:7,a:2,n,c,terms,g,de:true});}
+const dprPick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- 1 Modalverben: der Umstand ---------- */
+const DPRUM=[
+ ['Ich kann das Lied auswendig singen.','Fähigkeit',['Erlaubnis','Vermutung','Wunsch']],
+ ['Mit zwölf Jahren kann man schon ein Velo flicken.','Fähigkeit',['Erlaubnis','Absicht','Notwendigkeit']],
+ ['Heute Abend kann es noch regnen.','Möglichkeit',['Fähigkeit','Erlaubnis','Aufforderung']],
+ ['Schüler können gratis ins Museum.','Erlaubnis',['Fähigkeit','Absicht','Notwendigkeit']],
+ ['Ich darf am Samstag länger aufbleiben.','Erlaubnis',['Fähigkeit','Wunsch','Lust']],
+ ['Auf dem Pausenplatz darf niemand parkieren.','Verbot',['Erlaubnis','Möglichkeit','Vermutung']],
+ ['Der Zug dürfte gleich einfahren.','Vermutung',['Erlaubnis','Absicht','Notwendigkeit']],
+ ['Sie mag jetzt vierzehn Jahre alt sein.','Vermutung',['Wunsch','Lust','Fähigkeit']],
+ ['Wir wollen morgen auf den Säntis steigen.','Absicht',['Vermutung','Erlaubnis','Verbot']],
+ ['Er will den Torhüter persönlich kennen.','Behauptung',['Absicht','Wunsch','Fähigkeit']],
+ ['Du sollst nicht lügen.','Aufforderung',['Vermutung','Möglichkeit','Fähigkeit']],
+ ['Richten Sie ihm aus, er solle sofort anrufen.','Aufforderung',['Behauptung','Wunsch','Verbot']],
+ ['Ich muss zuerst die Aufgaben machen.','Notwendigkeit',['Wunsch','Lust','Erlaubnis']],
+ ['Ich möchte das Stück noch einmal hören.','Wunsch',['Notwendigkeit','Verbot','Behauptung']],
+ ['Ich mag heute nicht aufräumen.','Lust',['Fähigkeit','Erlaubnis','Verbot']]];
+dprtopic('dpr-umstand',
+ ['Modalverben: der Umstand','Modal verbs: the circumstance','Verbes de modalité : la circonstance'],
+ ['Sechs Modalverben sind es: können, mögen, sollen, wollen, dürfen, müssen. Jedes nennt einen Umstand des Geschehens. Dasselbe Verb trägt je nach Satz einen anderen Umstand: «Ich kann schwimmen» meint eine Fähigkeit, «Es kann regnen» eine Möglichkeit.',
+  'There are six modal verbs. Each names a circumstance of the event, and the same verb carries a different one from sentence to sentence.',
+  'Six verbes de modalité. Chacun nomme une circonstance, et le même verbe en porte une autre selon la phrase.'],
+ ['Modalverb','Fähigkeit','Erlaubnis','Vermutung','Absicht'],
+ lv=>{const w=dprPick(DPRUM);
+  const it=choiceItem(D('Welchen Umstand drückt das Modalverb aus?','Which circumstance does the modal verb express?','Quelle circonstance le verbe de modalité exprime-t-il ?'),
+   w[1],lv>=3?w[2]:w[2].slice(0,2));
+  it.satz=w[0];
+  return steps(it,[D('Frag nach dem Sinn: geht es um Können, Dürfen, Wollen, Müssen oder um eine blosse Annahme?','Ask about the sense: ability, permission, intention, necessity, or a mere assumption?','Demande le sens : pouvoir, permission, volonté, nécessité ou simple supposition ?'),
+   w[0]+' → '+w[1]]);});
+
+/* ---------- 2 Modalverben im Perfekt: der Ersatzinfinitiv ---------- */
+const DPRER=[
+ ['Er kann nicht kommen.','Er hat nicht kommen können.','Er hat nicht kommen gekonnt.'],
+ ['Wir wollen zahlen.','Wir haben zahlen wollen.','Wir haben zahlen gewollt.'],
+ ['Sie mag nicht reden.','Sie hat nicht reden mögen.','Sie hat nicht reden gemocht.'],
+ ['Er darf nicht bleiben.','Er hat nicht bleiben dürfen.','Er hat nicht bleiben gedurft.'],
+ ['Sie müssen aussteigen.','Sie haben aussteigen müssen.','Sie haben aussteigen gemusst.'],
+ ['Ich sehe es kommen.','Ich habe es kommen sehen.','Ich habe es kommen gesehen.'],
+ ['Ich höre ihn spielen.','Ich habe ihn spielen hören.','Ich habe ihn spielen gehört.'],
+ ['Sie lässt das Buch liegen.','Sie hat das Buch liegen lassen.','Sie hat das Buch liegen gelassen.'],
+ ['Er heisst mich kommen.','Er hat mich kommen heissen.','Er hat mich kommen geheissen.'],
+ ['Das wollte ich nicht.','Das habe ich nicht gewollt.','Das habe ich nicht wollen.'],
+ ['Süssigkeiten mag ich immer.','Süssigkeiten habe ich immer gemocht.','Süssigkeiten habe ich immer mögen.']];
+dprtopic('dpr-ersatz',
+ ['Modalverben im Perfekt','Modal verbs in the perfect','Verbes de modalité au parfait'],
+ ['Steht beim Modalverb ein Infinitiv, dann bildet das Perfekt keinen Partizip, sondern einen zweiten Infinitiv: «Er hat nicht kommen können». Dasselbe gilt für sehen, hören, lassen und heissen. Steht kein Infinitiv dabei, ist das Modalverb ein Vollverb und bekommt seinen Partizip: «Das habe ich nicht gewollt».',
+  'With an infinitive beside it, the modal verb forms the perfect with a second infinitive, not a participle. Without one it is a full verb and takes its participle.',
+  'Avec un infinitif à côté, le verbe de modalité forme le parfait avec un second infinitif. Sans infinitif, il est verbe plein et prend son participe.'],
+ ['Ersatzinfinitiv','Perfekt','Modalverb','Vollverb'],
+ lv=>{const w=dprPick(DPRER);
+  const hinweis=[D('Steht neben dem Modalverb ein Infinitiv? Dann heisst das Perfekt nicht «gekonnt», sondern «können».','Is there an infinitive beside the modal verb? Then the perfect takes a second infinitive.','Y a-t-il un infinitif à côté ? Alors le parfait prend un second infinitif.'),
+   w[0]+' → '+w[1]];
+  if(lv>=2){const it={type:'input',tippen:true,
+    prompt:D('Setze den Satz ins Perfekt.','Put the sentence into the perfect.','Mets la phrase au parfait.'),
+    answer:w[1],accept:[w[1].replace(/\.$/,'')]};
+   it.satz=w[0];
+   return steps(it,hinweis);}
+  const it=choiceItem(D('Wie heisst der Satz im Perfekt?','How does the sentence read in the perfect?','Comment la phrase se dit-elle au parfait ?'),w[1],[w[2]]);
+  it.satz=w[0];
+  return steps(it,hinweis);});
+
+/* ---------- 3 Hilfsverb, Modalverb, Vollverb ---------- */
+const DPRART=[
+ ['Wir sind im Verkehrshaus gewesen.','sind','Hilfsverb'],
+ ['Wir hatten uns köstlich amüsiert.','hatten','Hilfsverb'],
+ ['Sie wird die Ferien in Dänemark verbringen.','wird','Hilfsverb'],
+ ['Die beiden Häuser wurden zerstört.','wurden','Hilfsverb'],
+ ['Meine Nachbarin ist Engländerin.','ist','Vollverb'],
+ ['Der Junge hatte grosse Angst.','hatte','Vollverb'],
+ ['Die beiden werden Politiker.','werden','Vollverb'],
+ ['Ich lese gerne Krimis.','lese','Vollverb'],
+ ['Wir dürfen den Computer benützen.','dürfen','Modalverb'],
+ ['Du musst jetzt gehen.','musst','Modalverb'],
+ ['Das Kind kann schon schwimmen.','kann','Modalverb'],
+ ['Sie kann gut Italienisch.','kann','Vollverb'],
+ ['Ich mag keinen Rosenkohl.','mag','Vollverb']];
+dprtopic('dpr-verbart',
+ ['Hilfsverb, Modalverb, Vollverb','Auxiliary, modal, full verb','Auxiliaire, modal, verbe plein'],
+ ['Hilfsverben sind sein, haben und werden; mit ihnen baut man die zusammengesetzten Zeiten und das Passiv. Modalverben sind können, mögen, sollen, wollen, dürfen, müssen; sie stehen bei einem Infinitiv. Alle übrigen sind Vollverben. Stehen sein, haben, werden ohne Partizip und ohne Infinitiv, sind auch sie Vollverben, und dasselbe gilt für ein Modalverb ohne Infinitiv.',
+  'The auxiliaries are sein, haben and werden; the modals are können, mögen, sollen, wollen, dürfen, müssen. Everything else is a full verb, and so are the auxiliaries and modals when they stand alone.',
+  'Les auxiliaires sont sein, haben, werden ; les modaux, können, mögen, sollen, wollen, dürfen, müssen. Tout le reste est verbe plein, de même que ces verbes employés seuls.'],
+ ['Hilfsverb','Modalverb','Vollverb'],
+ lv=>{const w=dprPick(DPRART);
+  const alle=['Hilfsverb','Modalverb','Vollverb'];
+  const it=choiceItem(D('Was ist «'+w[1]+'» in diesem Satz?','What is «'+w[1]+'» in this sentence?','Qu’est-ce que «'+w[1]+'» dans cette phrase ?'),
+   w[2],alle.filter(x=>x!==w[2]));
+  it.satz=w[0];
+  return steps(it,[D('Schau, ob ein Partizip oder ein Infinitiv dazugehört. Ohne beides steht das Verb für sich allein.','Look for a participle or an infinitive. Without either, the verb stands on its own.','Cherche un participe ou un infinitif. Sans l’un ni l’autre, le verbe est seul.'),
+   '«'+w[1]+'» → '+w[2]]);});
+
+/* ---------- 4 Personalform, Infinitiv, Partizip 1 und 2 ---------- */
+const DPRFORM=[
+ ['Hoffentlich werden morgen alle mitfahren.','mitfahren','Infinitiv'],
+ ['Die Fähre wird in zehn Minuten ablegen.','ablegen','Infinitiv'],
+ ['Man musste den Weg sperren.','sperren','Infinitiv'],
+ ['Jubelnd verlässt die Mannschaft den Platz.','Jubelnd','Partizip 1'],
+ ['Im Zug nach Genf sitzend, liest sie die Zeitung.','sitzend','Partizip 1'],
+ ['Lachend lief das Kind über die Wiese.','Lachend','Partizip 1'],
+ ['Das hatte uns niemand gesagt.','gesagt','Partizip 2'],
+ ['Eben ist das Schiff eingelaufen.','eingelaufen','Partizip 2'],
+ ['Rüebli hat er noch nie gemocht.','gemocht','Partizip 2'],
+ ['Willst du mit uns nach Chur fahren?','Willst','Personalform'],
+ ['Wir haben die Prüfung bestanden.','haben','Personalform'],
+ ['Sie arbeitet in der Bibliothek.','arbeitet','Personalform']];
+dprtopic('dpr-formen',
+ ['Personalform, Infinitiv, Partizip','Finite form, infinitive, participle','Forme personnelle, infinitif, participe'],
+ ['Die Personalform richtet sich nach der Person: ich gehe, du gehst. Der Infinitiv endet auf -en und nennt keine Person. Das Partizip 1 endet auf -end und beschreibt etwas, das gerade geschieht. Das Partizip 2 beginnt meist mit ge- und gehört zum Perfekt und zum Passiv.',
+  'The finite form follows the person. The infinitive ends in -en. Participle 1 ends in -end, participle 2 usually starts with ge-.',
+  'La forme personnelle suit la personne. L’infinitif finit en -en, le participe 1 en -end, le participe 2 commence souvent par ge-.'],
+ ['Personalform','Infinitiv','Partizip 1','Partizip 2'],
+ lv=>{const w=dprPick(DPRFORM);
+  const alle=['Personalform','Infinitiv','Partizip 1','Partizip 2'];
+  const it=choiceItem(D('Welche Form ist «'+w[1]+'»?','Which form is «'+w[1]+'»?','Quelle forme est «'+w[1]+'» ?'),
+   w[2],alle.filter(x=>x!==w[2]));
+  it.satz=w[0];
+  return steps(it,[D('Setze das Wort in einen Satz mit «ich» und «du». Ändert es sich mit? Dann ist es die Personalform.','Put the word into a sentence with ich and du. Does it change? Then it is the finite form.','Mets le mot dans une phrase avec ich et du. Change-t-il ? Alors c’est la forme personnelle.'),
+   '«'+w[1]+'» → '+w[2]]);});
+
+/* ---------- 5 Die verbalen Teile ---------- */
+const DPRTEIL=[
+ ['Sie arbeitet in der Bibliothek.','Personalform'],
+ ['Lest den Text genau!','Personalform'],
+ ['Hast du den Brief gelesen?','Personalform + Partizip 2'],
+ ['Die Tür wurde geöffnet.','Personalform + Partizip 2'],
+ ['Wir sind gestern angekommen.','Personalform + Partizip 2'],
+ ['Du wirst das Haus schon finden.','Personalform + Infinitiv'],
+ ['Man muss die Fenster schliessen.','Personalform + Infinitiv'],
+ ['Er winkte ihr zu.','Personalform + Verbzusatz'],
+ ['Sie wird alles verstanden haben.','Personalform + Partizip 2 + Infinitiv'],
+ ['Er wird auch gefragt worden sein.','Personalform + Partizip 2 + Partizip 2 + Infinitiv']];
+dprtopic('dpr-verbalteile',
+ ['Die verbalen Teile','The verbal parts','Les parties verbales'],
+ ['Die verbalen Teile sind die Personalform und die übrigen verbalen Teile: Infinitiv, Partizip 2 und Verbzusatz. Die Personalform steht in jedem Satz, alles Weitere kommt dazu. Im Imperativ steht die Personalform allein.',
+  'The verbal parts are the finite form plus the rest: infinitive, participle 2 and separable part. The finite form is always there.',
+  'Les parties verbales : la forme personnelle et le reste, infinitif, participe 2 et particule. La forme personnelle est toujours là.'],
+ ['verbale Teile','Personalform','Verbzusatz','Prädikat'],
+ lv=>{const w=dprPick(DPRTEIL);
+  const alle=['Personalform','Personalform + Partizip 2','Personalform + Infinitiv',
+   'Personalform + Verbzusatz','Personalform + Partizip 2 + Infinitiv',
+   'Personalform + Partizip 2 + Partizip 2 + Infinitiv'];
+  const it=choiceItem(D('Aus welchen verbalen Teilen besteht der Satz?','Which verbal parts make up the sentence?','De quelles parties verbales la phrase est-elle faite ?'),
+   w[1],shuffle(alle.filter(x=>x!==w[1])).slice(0,lv>=3?3:2));
+  it.satz=w[0];
+  return steps(it,[D('Suche zuerst die Personalform. Zähle danach, was an Verben sonst noch im Satz steht.','Find the finite form first, then count the other verb forms.','Trouve d’abord la forme personnelle, puis compte les autres formes verbales.'),
+   w[0]+' → '+w[1]]);});
+
+/* ---------- 6 Zeitform bestimmen, mit Passiv ---------- */
+const DPRZEIT=[
+ ['Gestern sperrte die Polizei die Brücke.','Präteritum',['Perfekt','Präsens','Plusquamperfekt']],
+ ['Es war einmal ein kleines Dorf in der Wüste.','Präteritum',['Perfekt','Plusquamperfekt','Präsens']],
+ ['Man muss die Klasse informieren.','Präsens',['Futur I','Präteritum','Perfekt']],
+ ['Der Reiter ist am Morgen angekommen.','Perfekt',['Präteritum','Plusquamperfekt','Präsens']],
+ ['Sie hatten die Warnung des Bergführers nicht gehört.','Plusquamperfekt',['Perfekt','Präteritum','Futur II']],
+ ['Die Blinden hatten davon erzählen hören.','Plusquamperfekt',['Perfekt','Präteritum','Futur II']],
+ ['Morgen werden wir den Sieg feiern.','Futur I',['Präsens','Futur II','Perfekt']],
+ ['Werden wir die Erlaubnis erhalten?','Futur I',['Präsens','Futur II','Präteritum']],
+ ['Es wird ein gewaltiger Berg gewesen sein.','Futur II',['Futur I','Perfekt','Plusquamperfekt']],
+ ['Sie werden den Brief gelesen haben.','Futur II',['Futur I','Perfekt','Präsens']],
+ ['Der Bericht wird gerade geschrieben.','Präsens (Passiv)',['Futur I','Perfekt (Passiv)','Präteritum (Passiv)']],
+ ['Das Tor wurde im letzten Moment geschossen.','Präteritum (Passiv)',['Präsens (Passiv)','Perfekt (Passiv)','Plusquamperfekt (Passiv)']],
+ ['Sie waren von einer heftigen Lust befallen worden.','Plusquamperfekt (Passiv)',['Präteritum (Passiv)','Perfekt (Passiv)','Futur II']]];
+dprtopic('dpr-zeit',
+ ['Zeitform bestimmen','Name the tense','Déterminer le temps'],
+ ['Sechs Zeitformen gibt es: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I und Futur II. Im Passiv kommt zu jeder Zeitform eine Form von werden dazu, in der Vergangenheit mit einem «worden» am Schluss. Die Personalform sagt, welche Zeitform vorliegt.',
+  'Six tenses. In the passive a form of werden is added, with worden at the end in the past. The finite form tells you the tense.',
+  'Six temps. Au passif s’ajoute une forme de werden, avec worden à la fin au passé. La forme personnelle indique le temps.'],
+ ['Tempus','Futur II','Passiv','Plusquamperfekt'],
+ lv=>{const w=dprPick(DPRZEIT);
+  const it=choiceItem(D('In welcher Zeitform steht der Satz?','Which tense is the sentence in?','À quel temps est la phrase ?'),
+   w[1],lv>=2?w[2]:w[2].slice(0,2));
+  it.satz=w[0];
+  return steps(it,[D('Sieh die Personalform an: «hatte» zeigt aufs Plusquamperfekt, «wird» mit Infinitiv aufs Futur I, «wird» mit Partizip und haben oder sein aufs Futur II.','Look at the finite form: hatte points to the past perfect, wird plus infinitive to future I, wird plus participle plus haben or sein to future II.','Regarde la forme personnelle : hatte indique le plus-que-parfait, wird plus infinitif le futur I.'),
+   D('Steht eine Form von werden bei einem Partizip 2, dann ist der Satz im Passiv.','A form of werden beside a participle 2 means the passive.','Une forme de werden avec un participe 2 : passif.'),
+   w[0]+' → '+w[1]]);});
+
+const DPR_GAME={id:'de-pruefung',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DPR.map(x=>x.id)}};
+Object.defineProperty(DPR_GAME,'title',{get:()=>t('dpr_title'),enumerable:true});
 
 
 /* ================= Englisch: Open World 1 =================
