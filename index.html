@@ -2064,7 +2064,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V158';
+const APPVER='V159';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -6055,7 +6055,8 @@ function renderQuestion(R,Q){
   const inp=h('input',{type:'text',class:'answerbox',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false','aria-label':t('hint_input')});
   const go=()=>{const v=inp.value.trim();if(!v)return;
    const vk=ohneSchlusszeichen(v);
-   const ok=[it.answer].concat(it.accept||[]).some(a=>String(a).trim()===v||ohneSchlusszeichen(String(a)).trim()===vk||(it.fr&&normFr(a)===normFr(v))||(it.fr&&normFr(ohneSchlusszeichen(a))===normFr(vk))||(/^[\d\s'.,\/+−-]+$/.test(String(a))&&sameNum(parseAns(a),parseAns(v))));
+   const va=normApo(v), vka=normApo(vk);
+   const ok=[it.answer].concat(it.accept||[]).some(a=>normApo(String(a).trim())===va||normApo(ohneSchlusszeichen(String(a)).trim())===vka||(it.fr&&normFr(a)===normFr(v))||(it.fr&&normFr(ohneSchlusszeichen(a))===normFr(vk))||(/^[\d\s'.,\/+−-]+$/.test(String(a))&&sameNum(parseAns(a),parseAns(v))));
    submit(v,ok,()=>{inp.style.borderColor=ok?'var(--green)':'var(--red)';});};
   const tast=tastatur(inp,go);
   const umschalter=h('button',{class:'btn ghost small',type:'button'},'');
@@ -13656,13 +13657,22 @@ function accentRow(inp){return h('div',{class:'keypad accents'},ACC.map(c=>h('bu
  onmousedown:ev=>ev.preventDefault(),onclick:()=>{const s=inp.selectionStart==null?inp.value.length:inp.selectionStart;
   inp.value=inp.value.slice(0,s)+c+inp.value.slice(inp.selectionEnd==null?s:inp.selectionEnd);
   const p=s+c.length;inp.focus();try{inp.setSelectionRange(p,p);}catch(_){}}},c)));}
-function normFr(s){return String(s).toLowerCase().replace(/[’']/g,'’').replace(/\s+/g,' ').trim();}
+function normFr(s){return normApo(String(s)).toLowerCase().replace(/'/g,'’').replace(/\s+/g,' ').trim();}
 /* Ein Satz aus dem Wortschatz des Verlags traegt seinen Punkt mit: «J'ouvre
    la porte.» Ein Kind, das den Satz richtig schreibt und den Punkt weglaesst,
    hat die Sprache getroffen und nicht die Zeichensetzung verfehlt. Verglichen
    wird darum ohne das Zeichen am Schluss. Besteht die erwartete Antwort nur
    aus solchen Zeichen, bleibt sie unangetastet. */
 function ohneSchlusszeichen(s){const k=String(s).replace(/[\s.!?\u2026]+$/,'');return k||String(s);}
+/* Auf dem iPad ersetzt iOS beim Tippen den geraden Apostroph durch den
+   typografischen. Johannes schrieb «That's rubbish!», gespeichert steht
+   dieselbe Antwort mit dem geraden Zeichen, und auf dem Schirm sehen
+   beide gleich aus. Der Vergleich sah einen Unterschied und zaehlte die
+   richtige Antwort als falsch. Vor jedem Vergleich werden darum alle
+   Apostrophformen auf eine gebracht. Im Franzoesischen galt das schon,
+   dort aber als einzige Sprache. */
+const APOSTROPHE=/[\u2018\u2019\u02BC\u02B9\u00B4\u0060']/g;
+function normApo(s){return String(s).replace(APOSTROPHE,"'");}
 function frAccept(e){const w=frWord(e);const out=[w,e[0]];
  if(e[3]&&e[3]!=='pl'&&e[3]!=='mv'&&e[3]!=='fv')out.push(indefOf(e[3])+' '+e[0]);
  return [...new Set(out)];}

@@ -18,7 +18,10 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 (async()=>{
  const roh=fs.readFileSync(path.join(W,'index.html'),'utf8');
  pruef('Die App kennt den Helfer',/function ohneSchlusszeichen\(/.test(roh));
- pruef('Der Vergleich benutzt ihn',/ohneSchlusszeichen\(String\(a\)\)\.trim\(\)===vk/.test(roh));
+ /* Seit V159 liegt die Apostroph-Angleichung um den Vergleich herum,
+    darum steht zwischen Helfer und Vergleich moeglicherweise normApo. */
+ pruef('Der Vergleich benutzt ihn',
+  /ohneSchlusszeichen\(String\(a\)\)\.trim\(\)\)?===vka?\b/.test(roh));
 
  const srv=http.createServer((q,r)=>{
   let inhalt=null;
