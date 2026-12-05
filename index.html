@@ -2064,7 +2064,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V156';
+const APPVER='V157';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3304,11 +3304,17 @@ spiel('turm',
    const unten=turm.length?turm[turm.length-1]:{x:(F.w-150)/2,b:150};
    const links=Math.max(akt.x,unten.x),rechts=Math.min(akt.x+akt.b,unten.x+unten.b);
    const ueber=rechts-links;
+   /* Vor dem Abbruch noch einmal zeichnen. Der Ausgang faellt hier im
+      Tipp, nicht im Takt; ohne diesen Strich bleibt das zuletzt
+      gezeichnete Bild stehen, und das stammt von vor dem Tipp. Johannes
+      sah «11 / 12  2 / 3» und ein beendetes Spiel. Einen Klotz erzeugt
+      der Takt dabei nicht: dafuer muesste fehler unter drei und gesetzt
+      unter dem Ziel liegen. */
    if(ueber<16){fehler++;akt=null;FX.knall();
-    if(fehler>=3){F.ende();o.fertig(false,gesetzt);return;}
+    if(fehler>=3){F.takt();F.ende();o.fertig(false,gesetzt);return;}
     setTimeout(start,250);return;}
    turm.push({x:links,b:ueber});gesetzt++;akt=null;FX.huepf();
-   if(gesetzt>=ziel){F.ende();o.fertig(true,gesetzt);return;}
+   if(gesetzt>=ziel){F.takt();F.ende();o.fertig(true,gesetzt);return;}
    setTimeout(start,120);};
   F.takt=()=>{
    const c=F.c;c.clearRect(0,0,F.w,F.h);
