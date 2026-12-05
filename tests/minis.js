@@ -96,12 +96,19 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   const echt=Math.random;Math.random=()=>i/topf.length;
   nextQuestion(R);Math.random=echt;
   const txt=[...document.querySelectorAll('main p')].map(p=>p.textContent).join(' | ');
-  return {txt,gewaehlt:i>=0?topf[i].id:'(keins)',
-   z1:topf[i].ziel(1).n,z3:topf[i].ziel(3).n};});
+  /* Die ganze Zielzeile statt der blossen Ziffer: eine Suche nach der
+     Zahl der Stufe 3 schlug an, sobald dieselbe Ziffer anderswo stand. */
+  const g=topf[i], z1=g.ziel(1), z3=g.ziel(3);
+  const satz=(z)=>t(z.art==='kloetze'?'spielZielKloetze':z.art==='leben'?'spielZielLeben'
+    :z.art==='tore'?'spielZielTore':'spielZielTreffer',{n:z.n});
+  return {txt,gewaehlt:i>=0?g.id:'(keins)',
+   z1:z1.n,z3:z3.n,satz1:satz(z1),satz3:satz(z3)};});
  pruef('Der Prüfstand trifft das gemeinte Spiel',koppel.gewaehlt==='geister',koppel.gewaehlt);
+ pruef('Die Stufen unterscheiden sich ueberhaupt',koppel.z1!==koppel.z3,
+  koppel.z1+' gegen '+koppel.z3);
  pruef('Stufe 1 trotz Lernniveau «schwer» und Niveau 3',
-  koppel.txt.indexOf(String(koppel.z1))>=0&&koppel.txt.indexOf(String(koppel.z3))<0,
-  koppel.txt.slice(0,60)+'  (Stufe1='+koppel.z1+', Stufe3='+koppel.z3+')');
+  koppel.txt.indexOf(koppel.satz1)>=0&&koppel.txt.indexOf(koppel.satz3)<0,
+  '«'+koppel.satz1+'» erwartet, «'+koppel.satz3+'» nicht');
 
  /* ---------- Sieg und Niederlage im echten Durchgang ----------
     Seit V110 traegt jedes Spiel seine eigene Stufe, darum wird hier das

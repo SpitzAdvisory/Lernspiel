@@ -2064,7 +2064,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V157';
+const APPVER='V158';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3537,10 +3537,15 @@ spiel('geister',
  ['Es ist stockdunkel. Dein Finger ist die Laterne - halte die Geister im Licht, bis sie sich auflösen. Lass keinen an die Kürbisse heran. Ganz am Schluss kommt der Geisterfürst.',
   'It is pitch dark. Your finger is the lantern - hold the ghosts in the light until they dissolve. Let none reach the pumpkins. The ghost lord comes last.',
   'Il fait nuit noire. Ton doigt est la lanterne : garde les fantômes dans la lumière jusqu’à ce qu’ils se dissolvent. N’en laisse aucun atteindre les citrouilles. Le seigneur des fantômes arrive à la fin.'],
- st=>({n:[6,10,14,18,22][st-1],art:'leben',zeit:75}),
+ st=>({n:[6,8,10,12,14][st-1],art:'leben',zeit:75}),
  (platz,o)=>{
   const st=o.stufe||1;
-  const noetig=o.ziel||[6,10,14,18,22][st-1], dauer=o.dauer||75000;
+  /* Die noetige Zahl stieg frueher von 6 auf 22, waehrend der
+     Lichtkreis von 150 auf 70 Pixel schrumpfte und die Haltezeit sich
+     mehr als verdoppelte. Gemessen erreichte selbst ein fehlerfreier
+     Lauf den Fuersten auf Stufe 5 nie. Jetzt waechst die Zahl in
+     Zweierschritten. */
+  const noetig=o.ziel||[6,8,10,12,14][st-1], dauer=o.dauer||75000;
   const F=spielFeld(platz,{hoehe:400});
   const sicht=[150,118,92,80,70][st-1];    /* Lichtkreis: enger mit der Stufe */
   const halten=[500,700,900,1050,1200][st-1];
@@ -3637,7 +3642,12 @@ spiel('geister',
      c.beginPath();c.arc(g.x+schwanken,g.y,26,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,g.licht/halten));c.stroke();}
    }
    /* Geisterfuerst */
-   if(!boss&&geloest>=noetig){boss={x:F.w/2,y:70,v:0.05+st*0.03,licht:0};bossHp=bossVoll;}
+   /* Beim Erscheinen verschlingt der Fuerst, was noch unterwegs ist.
+      Sonst muesste das Licht zugleich ihn halten und die Kuerbisse
+      decken; auf Stufe 3 waren alle drei Herzen weg, bevor er ein
+      Leben verloren hatte. Der Schluss ist ein Zweikampf. */
+   if(!boss&&geloest>=noetig){boss={x:F.w/2,y:70,v:0.05+st*0.03,licht:0};bossHp=bossVoll;
+    geister.length=0;puls=jetzt+500;FX.schreck();}
    if(boss){
     boss.x+=boss.v*F.dt;
     if(boss.x<70||boss.x>F.w-70)boss.v*=-1;
@@ -3665,7 +3675,10 @@ spiel('geister',
    if(herz<=1&&jetzt>naechsterSchlag){naechsterSchlag=jetzt+(herz<=0?9e9:1100);FX.herzschlag();}
    if(boss&&bossHp<=0){droneAus();F.ende();o.fertig(true,geloest);return;}
    if(herz<=0||rest<=0){droneAus();F.ende();o.fertig(false,geloest);return;}};
+  /* Die Lage des Fuersten gehoert in den Zustand, sonst kann eine
+     Pruefung den Zweikampf nicht nachspielen. */
   F.zustand=()=>({geloest,noetig,herz,boss:!!boss,bossHp,bossVoll,
+   fuerst:boss?{x:boss.x,y:boss.y,licht:boss.licht}:null,
    geister:geister.map(g=>({nr:g.nr,x:g.x,zx:(g.zx==null?g.x:g.zx),y:g.y,licht:g.licht})),
    deko:deko.map(d=>({x:d.x,y:d.y,r:d.r})),sicht,halten,licht:{x:lx,y:ly}});
   return F;},
