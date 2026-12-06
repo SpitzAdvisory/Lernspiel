@@ -1,0 +1,131 @@
+# -*- coding: utf-8 -*-
+"""Die verbalen Teile.
+
+Jeder Eintrag: (Satz, Kombination der verbalen Teile).
+Zugelassen sind die sechs Kombinationen des Uebungsblattes; andere
+Muster, etwa das Perfekt im Passiv, bleiben aussen vor, damit die
+Auswahlliste der App unveraendert gilt.
+"""
+
+KOMBINATIONEN = [
+    'Personalform',
+    'Personalform + Partizip 2',
+    'Personalform + Infinitiv',
+    'Personalform + Verbzusatz',
+    'Personalform + Partizip 2 + Infinitiv',
+    'Personalform + Partizip 2 + Partizip 2 + Infinitiv',
+]
+
+VERBALTEILE = [
+    # ---------- Personalform allein ----------
+    ('Sie arbeitet in der Bibliothek.', 'Personalform'),
+    ('Lest den Text genau!', 'Personalform'),
+    ('Der Hund bellt im Garten.', 'Personalform'),
+    ('Ich lese gerne Krimis.', 'Personalform'),
+    ('Gestern sperrte die Polizei die Brücke.', 'Personalform'),
+    ('Die Sonne scheint über dem See.', 'Personalform'),
+    ('Vergesst die Bücher nicht!', 'Personalform'),
+    ('Das Wasser steigt rasch.', 'Personalform'),
+    ('Er zeichnet jeden Abend.', 'Personalform'),
+    ('Wir wandern über den Grat.', 'Personalform'),
+    ('Die Katze schläft auf dem Sofa.', 'Personalform'),
+    ('Öffne bitte das Fenster!', 'Personalform'),
+    ('Sie antwortete sofort.', 'Personalform'),
+    ('Der Lehrer erklärte die Aufgabe.', 'Personalform'),
+    ('Ihr bringt die Stühle zurück.', 'Personalform'),
+    ('Das Gewitter zieht über das Tal.', 'Personalform'),
+    ('Mein Onkel wird Bauer.', 'Personalform'),
+    ('Der Kaffee ist noch heiss.', 'Personalform'),
+    ('Wir hatten Glück mit dem Wetter.', 'Personalform'),
+    ('Sie singt im Chor.', 'Personalform'),
+
+    # ---------- Personalform + Partizip 2 ----------
+    ('Hast du den Brief gelesen?', 'Personalform + Partizip 2'),
+    ('Die Tür wurde geöffnet.', 'Personalform + Partizip 2'),
+    ('Wir sind gestern angekommen.', 'Personalform + Partizip 2'),
+    ('Er hat den Schlüssel verloren.', 'Personalform + Partizip 2'),
+    ('Das hatte uns niemand gesagt.', 'Personalform + Partizip 2'),
+    ('Die Fenster wurden neu gestrichen.', 'Personalform + Partizip 2'),
+    ('Ich bin über die Wurzel gestolpert.', 'Personalform + Partizip 2'),
+    ('Sie hat den Zug knapp erreicht.', 'Personalform + Partizip 2'),
+    ('Du hattest den Termin vergessen.', 'Personalform + Partizip 2'),
+    ('Der Keller wurde überschwemmt.', 'Personalform + Partizip 2'),
+    ('Wir haben lange auf dich gewartet.', 'Personalform + Partizip 2'),
+    ('Die Prüfung wurde verschoben.', 'Personalform + Partizip 2'),
+    ('Ihr habt uns sehr geholfen.', 'Personalform + Partizip 2'),
+    ('Die Kinder waren schon eingeschlafen.', 'Personalform + Partizip 2'),
+    ('Der Brief ist nie angekommen.', 'Personalform + Partizip 2'),
+    ('Sie ist im Rheintal aufgewachsen.', 'Personalform + Partizip 2'),
+    ('Ich hatte das Buch längst gelesen.', 'Personalform + Partizip 2'),
+    ('Die Strasse wird im Sommer saniert.', 'Personalform + Partizip 2'),
+    ('Er hatte die Warnung überhört.', 'Personalform + Partizip 2'),
+    ('Wir waren am Morgen aufgebrochen.', 'Personalform + Partizip 2'),
+    ('Das Paket ist heute eingetroffen.', 'Personalform + Partizip 2'),
+    ('Du hast die Aufgabe gut gelöst.', 'Personalform + Partizip 2'),
+
+    # ---------- Personalform + Infinitiv ----------
+    ('Du wirst das Haus schon finden.', 'Personalform + Infinitiv'),
+    ('Man muss die Fenster schliessen.', 'Personalform + Infinitiv'),
+    ('Wir werden den Termin einhalten.', 'Personalform + Infinitiv'),
+    ('Sie will den Brief selber schreiben.', 'Personalform + Infinitiv'),
+    ('Ich möchte dich etwas fragen.', 'Personalform + Infinitiv'),
+    ('Er wird das Haus verkaufen.', 'Personalform + Infinitiv'),
+    ('Die Klasse darf das Museum besuchen.', 'Personalform + Infinitiv'),
+    ('Du musst die Rechnung bezahlen.', 'Personalform + Infinitiv'),
+    ('Wir dürfen am Feuer sitzen.', 'Personalform + Infinitiv'),
+    ('Sie möchte später Tierärztin werden.', 'Personalform + Infinitiv'),
+    ('Ich muss den Umweg nehmen.', 'Personalform + Infinitiv'),
+    ('Du kannst dich darauf verlassen.', 'Personalform + Infinitiv'),
+    ('Das Kind will die Schnur lösen.', 'Personalform + Infinitiv'),
+    ('Wir wollen den Schuppen abreissen.', 'Personalform + Infinitiv'),
+    ('Sie muss den Brief neu schreiben.', 'Personalform + Infinitiv'),
+    ('Er kann die Schrift kaum lesen.', 'Personalform + Infinitiv'),
+    ('Ihr sollt die Stühle wegräumen.', 'Personalform + Infinitiv'),
+    ('Niemand mag den Anfang machen.', 'Personalform + Infinitiv'),
+    ('Die Gemeinde wird den Platz erneuern.', 'Personalform + Infinitiv'),
+    ('Ich werde dir alles erklären.', 'Personalform + Infinitiv'),
+    ('Sie können den Saal mieten.', 'Personalform + Infinitiv'),
+    ('Er soll die Zahlen prüfen.', 'Personalform + Infinitiv'),
+
+    # ---------- Personalform + Verbzusatz ----------
+    ('Er winkte ihr zu.', 'Personalform + Verbzusatz'),
+    ('Sie nickte ihm freundlich zu.', 'Personalform + Verbzusatz'),
+    ('Der Zug fährt pünktlich ab.', 'Personalform + Verbzusatz'),
+    ('Wir steigen in Winterthur um.', 'Personalform + Verbzusatz'),
+    ('Das Licht geht um zehn aus.', 'Personalform + Verbzusatz'),
+    ('Sie hört in der Pause zu.', 'Personalform + Verbzusatz'),
+    ('Ich rufe dich morgen an.', 'Personalform + Verbzusatz'),
+    ('Der Bus hält vor der Schule an.', 'Personalform + Verbzusatz'),
+    ('Er räumt sein Zimmer auf.', 'Personalform + Verbzusatz'),
+    ('Wir brechen am Morgen auf.', 'Personalform + Verbzusatz'),
+    ('Die Sonne ging hinter dem Grat unter.', 'Personalform + Verbzusatz'),
+    ('Sie schaute kurz vorbei.', 'Personalform + Verbzusatz'),
+    ('Die Klasse fing mit dem Singen an.', 'Personalform + Verbzusatz'),
+    ('Er schloss die Werkstatt ab.', 'Personalform + Verbzusatz'),
+    ('Wir laden dich herzlich ein.', 'Personalform + Verbzusatz'),
+    ('Der Schnee setzte am Abend ein.', 'Personalform + Verbzusatz'),
+    ('Sie zog den Mantel an.', 'Personalform + Verbzusatz'),
+    ('Ich hole dich um sieben ab.', 'Personalform + Verbzusatz'),
+
+    # ---------- Personalform + Partizip 2 + Infinitiv ----------
+    ('Sie wird alles verstanden haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Er wird den Brief gelesen haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Sie werden den Zug verpasst haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Das wird ein Irrtum gewesen sein.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Ihr werdet den Weg gefunden haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Er wird längst abgereist sein.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Sie wird die Prüfung bestanden haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Wir werden uns geirrt haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Das Paket wird angekommen sein.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Du wirst es vergessen haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Er wird alles vergessen haben.', 'Personalform + Partizip 2 + Infinitiv'),
+    ('Sie wird den Schlüssel verloren haben.', 'Personalform + Partizip 2 + Infinitiv'),
+
+    # ---------- Personalform + Partizip 2 + Partizip 2 + Infinitiv ----------
+    ('Er wird auch gefragt worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+    ('Sie wird auch eingeladen worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+    ('Das Haus wird längst verkauft worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+    ('Der Brief wird abgeschickt worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+    ('Die Strasse wird gesperrt worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+    ('Er wird gewarnt worden sein.', 'Personalform + Partizip 2 + Partizip 2 + Infinitiv'),
+]
