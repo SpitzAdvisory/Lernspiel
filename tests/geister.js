@@ -18,7 +18,10 @@
    Massgeblich ist der Mittelwert ueber die Zeit. */
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
-const D='/tmp/claude-0/wtest';
+/* Eigener Ordner: der Sammellauf bedient sich aus /tmp/claude-0/wtest,
+   und wer dort waehrend des Laufs hineinschreibt, kann einer anderen
+   Pruefdatei eine halb geschriebene Seite unterschieben. */
+const D='/tmp/claude-0/geistertest';
 /* Diese Datei bediente bisher nur, was in D schon lag. Allein gestartet
    prueft sie dann eine alte Fassung: am 2.12.2026 mass sie darum jede
    Stufe mit genau einem Geist, weil die Nummern der Geister in der
@@ -58,7 +61,18 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
    F.zug(-9999,-9999);
    const cv=platz.querySelector('canvas');
    await new Promise(r=>setTimeout(r,1500));
-   const c=cv.getContext('2d');
+   /* Gemessen wird auf einem Abzug, nicht auf der laufenden Flaeche.
+      Ein Durchgang liest rund hundert Bildstellen aus; auf dem
+      Bauserver dauert das lange genug, dass die Geister dabei
+      weiterziehen. Der Ring um eine Gestalt lag dann auf derselben
+      Gestalt an ihrem neuen Ort, und der Grund war so hell wie sie
+      selbst: am 6.12.2026 ergab das 1.21 neben 6.1, 12.38 und 12.41,
+      waehrend derselbe Stand lokal dreimal durchlief. Der Abzug wird
+      im selben Arbeitsschritt wie der Stand genommen, also ohne
+      Zwischenbild, und Lage und Bildpunkte gehoeren damit zusammen. */
+   const abzug=document.createElement('canvas');
+   abzug.width=cv.width;abzug.height=cv.height;
+   const c=abzug.getContext('2d',{willReadFrequently:true});
    /* Der Schein misst 32, die Gestalt rund 22: 40 deckt beide. Hoeher
       angesetzt bleiben zu wenige freie Ringpunkte uebrig, und die Probe
       faellt aus. Der Lichtkreis bleibt ebenfalls draussen. */
@@ -69,13 +83,13 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
    const dpr=cv.width/cv.getBoundingClientRect().width;
    /* Ein Punkt gilt als Hintergrund, wenn kein Geist naeher als 40 liegt. */
    const proben=[];
-   /* Ein Stand je Zeitpunkt, und nach jeder Messung die Gegenprobe. Das
-      Auslesen der Bildpunkte dauert, und das Spiel laeuft weiter: ein
-      Geist, der sich dabei aufloest oder das Feld verlaesst, lieferte
-      sonst einen Fleck leeren Hintergrund und ein Verhaeltnis unter 1.
-      Am 2.12.2026 ergab das 0.78. Verglichen wird ueber die bestaendige
-      Nummer; der Platz im Feld verschiebt sich, sobald ein Geist geht. */
+   /* Stand und Abzug gehoeren zusammen und werden darum ohne Pause
+      hintereinander genommen. Verglichen wird ueber die bestaendige
+      Nummer des Geistes; der Platz im Feld verschiebt sich, sobald ein
+      Geist geht. */
    const z=F.zustand();
+   c.clearRect(0,0,abzug.width,abzug.height);
+   c.drawImage(cv,0,0);
    /* Mond, Fledermaeuse und Kuerbisschein leuchten ebenfalls. Am
       4.12.2026 fiel die Pruefung auf dem Bauserver mit 2.07 aus und
       lokal in zwei von 26 Laeufen mit 1.92: der Ring um eine Gestalt
@@ -111,13 +125,24 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
      let sum=0,n=0;for(let i=0;i<bd.length;i+=4){sum+=lum(bd,i);n++;}
      ring.push(sum/(n||1));}
     if(ring.length<6)continue;
-    /* Gegenprobe: steht der Geist noch, und noch am selben Ort? */
-    const jetzt=F.zustand().geister.find(x=>x.nr===nr);
-    if(!jetzt||Math.hypot(jetzt.x-g.x,jetzt.y-g.y)>25)continue;
+    /* Die Gegenprobe auf den spaeteren Stand entfaellt: auf dem Abzug
+       steht der Geist, wo ihn der Stand nennt, und ein Geist, der
+       inzwischen gegangen ist, aendert am gemessenen Bild nichts. */
     ring.sort((x,y)=>x-y);
     const hg=ring[Math.floor(ring.length/2)];   /* Median, gegen Ausreisser */
+    /* Beim naechsten Ausfall soll ablesbar sein, woran es lag: wo die
+       Gestalt stand, wie hell sie und ihr Grund waren, und was an
+       Licht in der Naehe lag. Ein Geist, der eine ganze Messreihe
+       lang neben einer hellen Stelle steht, sieht sonst aus wie eine
+       blasse Gestalt. */
+    const nah=(liste,fx,fy)=>{let d=null;for(const q of liste||[]){
+      const e=Math.hypot(fx(q)-zx,fy(q)-g.y);if(d===null||e<d)d=e;}
+     return d===null?null:Math.round(d);};
     proben.push({gi:nr,hell:+hell.toFixed(3),grund:+hg.toFixed(3),
-     v:+((hell+0.05)/(hg+0.05)).toFixed(2)});}
+     v:+((hell+0.05)/(hg+0.05)).toFixed(2),
+     x:Math.round(zx),y:Math.round(g.y),ringpunkte:ring.length,
+     zumGeist:nah(z.geister.filter(q=>q.nr!==nr),q=>(q.zx==null?q.x:q.zx),q=>q.y),
+     zumDeko:nah(z.deko,q=>q.x,q=>q.y)});}
    reihen.push(proben);
    }
    F.ende&&F.ende();platz.remove();
@@ -135,16 +160,29 @@ const PROBEN=7;      /* so viele Zeitpunkte je Stufe */
    for(const gi of nummern){
     const w=reihen.map(x=>{const p=x.find(y=>y.gi===gi);return p&&p.v;})
      .filter(v=>typeof v==='number');
-    if(w.length)jeGeist.push({lage:median(w),tiefst:Math.min.apply(null,w),n:w.length});}
+    if(w.length)jeGeist.push({gi,lage:median(w),tiefst:Math.min.apply(null,w),n:w.length});}
+   /* Der schlechteste Geist mit seinen Einzelwerten, fuer den Fall,
+      dass die Stufe durchfaellt. */
+   let schwach=null;
+   if(jeGeist.length){
+    const g0=jeGeist.reduce((a,b)=>a.lage<=b.lage?a:b);
+    schwach={nr:g0.gi,lage:g0.lage,
+     einzeln:reihen.map(x=>{const p=x.find(y=>y.gi===g0.gi);
+      return p?{v:p.v,hell:p.hell,grund:p.grund,x:p.x,y:p.y,
+       ring:p.ringpunkte,zumGeist:p.zumGeist,zumDeko:p.zumDeko}:null;}).filter(Boolean)};}
    out.push({stufe:st,gemessen:jeGeist.length,
     schlechtestes:jeGeist.length?Math.min.apply(null,jeGeist.map(g=>g.lage)):null,
     tiefstes:jeGeist.length?Math.min.apply(null,jeGeist.map(g=>g.tiefst)):null,
+    schwach,
     proben:jeGeist.map(g=>({v:g.lage,tief:g.tiefst}))});}
   return out;},[MINDEST,PROBEN]);
 
  for(const x of r){
   pruef('Stufe '+x.stufe+': mindestens ein Geist gemessen',x.gemessen>0,x.gemessen);
   if(!x.gemessen)continue;
+  if(x.schlechtestes<MINDEST&&x.schwach)
+   console.log('   Stufe '+x.stufe+', Geist '+x.schwach.nr+': '+
+    JSON.stringify(x.schwach.einzeln));
   pruef('Stufe '+x.stufe+': jeder Geist hebt sich mit '+MINDEST+':1 ab',
    x.schlechtestes>=MINDEST,
    'schlechtestes '+x.schlechtestes+' | '+x.proben.map(p=>p.v).join(', '));
