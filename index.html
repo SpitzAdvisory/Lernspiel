@@ -2064,7 +2064,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V160';
+const APPVER='V161';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -13744,6 +13744,21 @@ function ddDe(d){const l=ddDeList(d);const h=ddHinweis(d);return (l[0]||'')+(h?'
 function ddDeAll(d){const h=ddHinweis(d);return ddDeList(d).join(' / ')+(h?' ('+h+')':'');}
 function ddBare(d){const m=DDART.exec(d[0]);return m?d[0].slice(m[0].length).trim():d[0];}
 function ddArt(d){const m=DDART.exec(d[0]);return m?m[1]:'';}
+/* Woerter, die der Wortschatz mit beiden Artikeln fuehrt. Gezaehlt wird
+   ueber den ganzen Wortschatz, nicht nur ueber die eine Einheit: ein
+   Wort, das in Band 8 beide Formen hat, hat sie auch in Band 9.
+   Berechnet wird einmal, nach dem Anmelden des Wortschatzes. */
+let DDBEIDE=null;
+function ddBeide(){
+ if(DDBEIDE)return DDBEIDE;
+ const g={};
+ for(const eintrag of DDV)for(const d of (eintrag[5]||[])){
+  const m=DDART.exec(d[0]);if(!m)continue;
+  const a=m[1];if(a!=='le'&&a!=='la'&&a!=='un'&&a!=='une')continue;
+  const bare=d[0].slice(m[0].length).trim();
+  (g[bare]||(g[bare]={}))[(a==='le'||a==='un')?'m':'f']=1;}
+ DDBEIDE=new Set(Object.keys(g).filter(w=>g[w].m&&g[w].f));
+ return DDBEIDE;}
 function ddAccept(d){return [...new Set([d[0],ddBare(d)])];}
 function ddSay(fr){return String(fr).replace(/\bqc\b/g,'quelque chose').replace(/\bqn\b/g,'quelqu’un').replace(/…/g,'').replace(/\s+/g,' ').trim();}
 
@@ -13809,8 +13824,28 @@ function ddArticle(tp){
  while(!art(d)&&guard++<8)d=ddOne(tp);
  if(!art(d))return ddChoice(tp,true);
  const a=ddArt(d);const def=a==='le'||a==='la';
+ const bare=ddBare(d);
+ /* Woerter mit beiden Artikeln bekommen eine eigene Frage. Johannes
+    bekam am 10.12.2026 «Welcher Artikel gehoert zu «meme»?» und
+    antwortete «le»; die Einheit fuehrt «le meme» und «la meme»
+    nebeneinander, seine Antwort war richtig, und die App zog ihm fuenf
+    Punkte ab. Dasselbe traf sieben weitere Eintraege, bei denen eine
+    Form fuer beide Geschlechter steht: le prof und la prof, un ado und
+    une ado. Gefragt wird dort jetzt nach beiden Artikeln. */
+ if(ddBeide().has(bare)){
+  const beideA=def?'le und la':'un und une';
+  const richtig=X(beideA,def?'le and la':'un and une',def?'le et la':'un et une');
+  const nurM=X('nur '+(def?'le':'un'),'only '+(def?'le':'un'),'seulement '+(def?'le':'un'));
+  const nurF=X('nur '+(def?'la':'une'),'only '+(def?'la':'une'),'seulement '+(def?'la':'une'));
+  const itB=choiceItem(X('Welche Artikel gehören zu ','Which articles go with ','Quels articles vont avec ')+'«'+bare+'»?',richtig,[nurM,nurF]);
+  itB.sound=ddFr(d);
+  itB.sprich=ddFr(d);itB.sprichAccept=ddAccept(d);
+  return steps(itB,[X('Dieses Wort kann männlich oder weiblich sein.','This word can be masculine or feminine.','Ce mot peut être masculin ou féminin.'),
+   (def?'le ':'un ')+bare+' / '+(def?'la ':'une ')+bare+' – '
+   +X('beide Artikel möglich','both articles possible','les deux articles possibles')
+   +' ('+ddDeAll(d)+')']);}
  const wrong=def?(a==='le'?['la']:['le']):(a==='un'?['une']:['un']);
- const it=choiceItem(X('Welcher Artikel gehört zu ','Which article goes with ','Quel article va avec ')+'«'+ddBare(d)+'»?',a,wrong);
+ const it=choiceItem(X('Welcher Artikel gehört zu ','Which article goes with ','Quel article va avec ')+'«'+bare+'»?',a,wrong);
  it.sound=ddFr(d);
  it.sprich=ddFr(d);it.sprichAccept=ddAccept(d);
  const gender=(a==='le'||a==='un')?X('männlich','masculine','masculin'):X('weiblich','feminine','féminin');
@@ -13858,7 +13893,7 @@ function ddSpeak(tp,mode){
 function ddvAnmelden(liste){
  if(!Array.isArray(liste)||!liste.length)return 0;
  if(DDV.length)return 0;                 /* zweimal anmelden doppelt die Themen */
- DDV=liste;
+ DDV=liste;DDBEIDE=null;
  liste.forEach(([id,vol,labDe,labFr,gram,ws])=>{
  const band='dis donc! '+vol;
  const n=ws.length;
