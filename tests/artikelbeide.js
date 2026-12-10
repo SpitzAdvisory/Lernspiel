@@ -41,11 +41,31 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
      Prüflauf auf Englisch. */
   S.lang='de';
   const ERWARTET=['ado','adulte','adversaire','arbitre','colocataire','même','prof','prof de maths'];
+  /* Wörter ohne Artikelfrage, von Hand entschieden. */
+  const OHNE=['meilleur','meilleure','même','peu de'];
 
-  /* 1 Die Liste selbst. */
+  /* 1 Die Listen selbst. */
   const beide=[...ddBeide()].sort();
   p('Die acht Wörter mit beiden Artikeln sind erkannt',
     JSON.stringify(beide)===JSON.stringify(ERWARTET),JSON.stringify(beide));
+  p('Die Ausnahmeliste steht wie entschieden',
+    JSON.stringify([...DDOHNEARTIKEL].sort())===JSON.stringify(OHNE),
+    JSON.stringify([...DDOHNEARTIKEL].sort()));
+
+  /* 2 Jedes Wort, das der Wortschatz mit und ohne Artikel führt,
+     braucht eine Entscheidung von Hand: entweder es steht in der
+     Ausnahmeliste, oder es ist hier als echtes Hauptwort vermerkt.
+     Wächst der Wortschatz, fällt ein neues solches Wort hier auf. */
+  const HAUPTWORT=['surprise'];
+  const mitArt={},ohneArt={};
+  for(const eintrag of DDV)for(const d of eintrag[5]){
+   const m=DDART.exec(d[0]);
+   if(m&&'le la un une'.split(' ').indexOf(m[1])>=0)mitArt[d[0].slice(m[0].length).trim()]=1;
+   else if(!m)ohneArt[d[0].trim()]=1;}
+  const doppelt=Object.keys(mitArt).filter(w=>ohneArt[w]).sort();
+  const unentschieden=doppelt.filter(w=>!DDOHNEARTIKEL.has(w)&&HAUPTWORT.indexOf(w)<0);
+  p('Jedes Wort mit und ohne Artikel ist entschieden',unentschieden.length===0,
+    unentschieden.join(', ')||JSON.stringify(doppelt));
 
   /* 2 Jeder Eintrag im ganzen Wortschatz, einzeln gefragt. Ein Thema
      mit genau einem Wort zwingt die Ziehung auf diesen Eintrag. */
@@ -55,6 +75,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    const art=ddArt(d);
    if(art!=='le'&&art!=='la'&&art!=='un'&&art!=='une')continue;
    const bare=ddBare(d);
+   /* Ein Wort der Ausnahmeliste bekommt keine Artikelfrage; die
+      Ziehung weicht dort auf eine Übersetzungsaufgabe aus. */
+   if(DDOHNEARTIKEL.has(bare)){
+    const aus=ddArticle({id:eintrag[0],w:[d],fr:true,dd:true});
+    const ai=aus&&aus.item?aus.item:aus;
+    if(ai&&/Artikel/.test(ai.prompt||''))schlecht.push('Artikelfrage trotz Ausnahme: '+d[0]);
+    continue;}
    const auf=ddArticle({id:eintrag[0],w:[d],fr:true,dd:true});
    const it=auf&&auf.item?auf.item:auf;
    if(!it||it.type!=='single'){schlecht.push('keine Auswahlaufgabe: '+d[0]);continue;}
@@ -84,10 +111,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    const art=ddArt(d);
    if(art!=='le'&&art!=='la'&&art!=='un'&&art!=='une')continue;
    const bare=ddBare(d);
-   /* «même» steht auch ohne Artikel im Wortschatz, als «sogar». Ein
-      solcher Eintrag führt zu keiner Artikelfrage und gehört hier
-      nicht hinein. */
-   if(!ddBeide().has(bare))continue;
+   if(!ddBeide().has(bare)||DDOHNEARTIKEL.has(bare))continue;
    const auf=ddArticle({id:eintrag[0],w:[d],fr:true,dd:true});
    const loesung=(auf.steps&&auf.steps.length?auf.steps[auf.steps.length-1]:'')+'';
    const def=art==='le'||art==='la';
@@ -96,15 +120,24 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    if(/\bune? \w/.test(soll)!==!def)probe.push('Artikelart vertauscht bei '+d[0]);}
   p('Die Lösung zeigt beide Formen',probe.length===0,probe.slice(0,3).join(' ; '));
 
-  /* 4 «même» im Einzelfall, der den Fehler gemeldet hat. */
+  /* 4 Der Einzelfall, der den Fehler gemeldet hat. «même» ist kein
+     Hauptwort: es bekommt gar keine Artikelfrage mehr. */
   let meme=null;
   for(const eintrag of DDV)for(const d of eintrag[5])
    if(d[0]==='le même'&&!meme)meme=ddArticle({id:eintrag[0],w:[d],fr:true,dd:true});
   const mi=meme&&(meme.item||meme);
-  p('«même» fragt nach beiden Artikeln',!!(mi&&/Welche Artikel/.test(mi.prompt)&&text(mi)==='le und la'),
-    mi?mi.prompt+' → '+text(mi):'nicht gefunden');
-  p('«le» allein gilt bei «même» nicht mehr als einzige Lösung',
-    !!(mi&&mi.options.indexOf('le')<0),mi?mi.options.join(' | '):'');
+  p('«même» bekommt keine Artikelfrage',!!(mi&&!/Artikel/.test(mi.prompt)),
+    mi?mi.prompt.replace(/\n/g,' '):'nicht gefunden');
+
+  /* 5 Ein Hauptwort mit beiden Artikeln wird weiterhin so gefragt. */
+  let prof=null;
+  for(const eintrag of DDV)for(const d of eintrag[5])
+   if(d[0]==='la prof'&&!prof)prof=ddArticle({id:eintrag[0],w:[d],fr:true,dd:true});
+  const pi=prof&&(prof.item||prof);
+  p('«prof» fragt nach beiden Artikeln',!!(pi&&/Welche Artikel/.test(pi.prompt)&&text(pi)==='le und la'),
+    pi?pi.prompt+' → '+text(pi):'nicht gefunden');
+  p('«la» allein gilt bei «prof» nicht als einzige Lösung',
+    !!(pi&&pi.options.indexOf('la')<0),pi?pi.options.join(' | '):'');
   return a;
  });
  for(const [ok,nm,x] of r)pruef(nm,ok,x);

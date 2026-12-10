@@ -13759,6 +13759,22 @@ function ddBeide(){
   (g[bare]||(g[bare]={}))[(a==='le'||a==='un')?'m':'f']=1;}
  DDBEIDE=new Set(Object.keys(g).filter(w=>g[w].m&&g[w].f));
  return DDBEIDE;}
+/* Woerter, die ueberhaupt keine Artikelfrage vertragen, weil sie keine
+   Hauptwoerter sind. Der Wortschatz fuehrt sie zusaetzlich ohne
+   Artikel, und dort steht ihre eigentliche Wortart:
+
+     meme       «sogar», daneben «le meme / la meme» als Pronomen
+     meilleur   «besser», daneben «le meilleur» als Steigerung
+     meilleure  dasselbe in der weiblichen Form
+     peu de     «wenig», daneben «un peu de» als Mengenangabe
+
+   «surprise» steht ebenfalls doppelt, «ueberrascht» und «la surprise».
+   Dort ist der Eintrag mit Artikel ein echtes Hauptwort, und die Frage
+   nach dem Artikel bleibt richtig; das Wort gehoert darum nicht in
+   diese Liste. Entschieden wird je Wort von Hand, nicht nach einer
+   Regel: die Wortart steht im Wortschatz nicht. Die Pruefdatei
+   artikelbeide.js meldet jedes neue Wort, das beide Formen hat. */
+const DDOHNEARTIKEL=new Set(['même','meilleur','meilleure','peu de']);
 function ddAccept(d){return [...new Set([d[0],ddBare(d)])];}
 function ddSay(fr){return String(fr).replace(/\bqc\b/g,'quelque chose').replace(/\bqn\b/g,'quelqu’un').replace(/…/g,'').replace(/\s+/g,' ').trim();}
 
@@ -13818,7 +13834,8 @@ function ddListen(tp){
   ddFr(d)+' = '+ddDeAll(d)]);}
 
 function ddArticle(tp){
- const art=d=>{const a=ddArt(d);return a==='le'||a==='la'||a==='un'||a==='une';};
+ const art=d=>{const a=ddArt(d);
+  return (a==='le'||a==='la'||a==='un'||a==='une')&&!DDOHNEARTIKEL.has(ddBare(d));};
  if(!ddSlice(tp).some(art))return ddChoice(tp,true);
  let d=ddOne(tp),guard=0;
  while(!art(d)&&guard++<8)d=ddOne(tp);
@@ -13829,9 +13846,10 @@ function ddArticle(tp){
     bekam am 10.12.2026 «Welcher Artikel gehoert zu «meme»?» und
     antwortete «le»; die Einheit fuehrt «le meme» und «la meme»
     nebeneinander, seine Antwort war richtig, und die App zog ihm fuenf
-    Punkte ab. Dasselbe traf sieben weitere Eintraege, bei denen eine
-    Form fuer beide Geschlechter steht: le prof und la prof, un ado und
-    une ado. Gefragt wird dort jetzt nach beiden Artikeln. */
+    Punkte ab. Sieben Eintraege haben eine Form fuer beide
+    Geschlechter: le prof und la prof, un ado und une ado. Gefragt wird
+    dort jetzt nach beiden Artikeln. «meme» selbst faellt ganz aus der
+    Artikelfrage, siehe DDOHNEARTIKEL. */
  if(ddBeide().has(bare)){
   const beideA=def?'le und la':'un und une';
   const richtig=X(beideA,def?'le and la':'un and une',def?'le et la':'un et une');
