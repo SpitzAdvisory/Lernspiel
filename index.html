@@ -1879,8 +1879,8 @@ async function copyAll(a,b){for(const f of['config.json','profiles.json']){const
  if(a.readBlob&&b.writeBlob)for(const n of await a.list('games')){const g=await a.read('games/'+n);
   for(const it of(g&&g.items)||[])if(it.image&&it.image.path){const bl=await a.readBlob(it.image.path);if(bl)await b.writeBlob(it.image.path,bl);}}}
 
-async function loadAll(){await anlaesseLaden();S.cfg=await S.store.read('config.json');S.profiles=withTest(await S.store.read('profiles.json'));S.games=await loadGames();S.logMap={};await syncLogs();}
-async function refreshData(){S.profiles=withTest(await S.store.read('profiles.json'));S.games=await loadGames();await syncLogs();}
+async function loadAll(){await anlaesseLaden();S.cfg=await S.store.read('config.json');S.profiles=withTest(await S.store.read('profiles.json'));profilStandSetzen(S.profiles);S.games=await loadGames();S.logMap={};await syncLogs();}
+async function refreshData(){S.profiles=withTest(await S.store.read('profiles.json'));profilStandSetzen(S.profiles);S.games=await loadGames();await syncLogs();}
 async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;await fn(items[k]);}}));}
 function uniqLogs(){const seen=new Set();return Object.values(S.logMap||{}).filter(l=>l&&l.id&&!seen.has(l.id)&&seen.add(l.id));}
 async function syncLogs(){
@@ -2045,7 +2045,46 @@ function sammelMappen(spiele){
 const TEST_PLAYER={id:'test',avatar:'🧪',unlockAll:true,pen:true,builtin:true};
 Object.defineProperty(TEST_PLAYER,'name',{get:()=>t('testPlayer'),enumerable:true});
 function withTest(list){return (list||[]).filter(p=>p.id!=='test').concat([TEST_PLAYER]);}
-async function saveProfiles(){await S.store.write('profiles.json',S.profiles.filter(p=>!p.builtin));}
+/* ---------- Spielerliste zusammenfuehren ----------
+   Alle Spieler stehen in einer Datei, und jedes Geraet schrieb bisher
+   die ganze Liste aus seinem Gedaechtnis zurueck. Am 12.12.2026 war
+   Ariana seit einem Tag in der Datei; Felix spielte den Drachen, seine
+   App speicherte ihre drei Spieler, und Ariana war weg. Dasselbe trifft
+   die Kinder untereinander: zwei iPads gleichzeitig offen, und der
+   Fortschritt des einen ueberschreibt den des anderen.
+
+   Vor jedem Schreiben wird die Datei darum neu gelesen und Spieler fuer
+   Spieler zusammengefuehrt. Entscheidend ist, was dieses Geraet selbst
+   geaendert hat: davon stammt der eigene Stand, von allen uebrigen der
+   Stand aus der Datei. Verglichen wird gegen den Abzug vom letzten
+   Lesen oder Schreiben.
+
+   Was hier geloescht wurde, bleibt geloescht: ohne PROFIL_WEG brachte
+   die Zusammenfuehrung den eben entfernten Spieler zurueck. */
+let PROFIL_STAND={};
+const PROFIL_WEG=new Set();
+function profilStandSetzen(liste){
+ PROFIL_STAND={};
+ for(const p of liste||[])if(p&&p.id&&!p.builtin)PROFIL_STAND[p.id]=JSON.stringify(p);}
+async function saveProfiles(){
+ const meine=S.profiles.filter(p=>!p.builtin);
+ let datei=null;
+ try{datei=await S.store.read('profiles.json');}catch(_){datei=null;}
+ let raus=meine;
+ if(Array.isArray(datei)){
+  const mein={};for(const p of meine)if(p&&p.id)mein[p.id]=p;
+  const gesehen=new Set();
+  raus=[];
+  for(const p of datei){
+   if(!p||!p.id||p.id==='test')continue;
+   if(PROFIL_WEG.has(p.id))continue;
+   gesehen.add(p.id);
+   const m=mein[p.id];
+   if(!m){raus.push(p);continue;}
+   raus.push(PROFIL_STAND[p.id]!==JSON.stringify(m)?m:p);}
+  for(const p of meine)if(p&&p.id&&!gesehen.has(p.id))raus.push(p);}
+ await S.store.write('profiles.json',raus);
+ profilStandSetzen(raus);}
 async function saveGame(g){g.updatedAt=new Date().toISOString();await S.store.write('games/'+g.id+'.json',g);S.games=await loadGames();}
 
 /* ================= boot ================= */
@@ -2064,7 +2103,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V161';
+const APPVER='V162';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -19888,7 +19927,10 @@ function adminPlayers(body){
      +(p.unlockAll?' · 🔓':'')+(penOn(p)?' · 🖊':''))),
    p.builtin?h('span',{class:'tag'},t('builtinPlayer')):h('button',{class:'btn ghost small',onclick:()=>editPlayer(p)},t('edit')),
    p.builtin?h('button',{class:'btn ghost small',onclick:()=>resetTest()},t('resetProgress'))
-    :h('button',{class:'btn danger small',onclick:async()=>{if(!confirm(t('confirmDelPlayer',{name:p.name})))return;S.profiles=S.profiles.filter(x=>x.id!==p.id);
+    :h('button',{class:'btn danger small',onclick:async()=>{if(!confirm(t('confirmDelPlayer',{name:p.name})))return;
+    /* Erst vormerken, dann entfernen: die Zusammenfuehrung in
+       saveProfiles() holte den Spieler sonst aus der Datei zurueck. */
+    PROFIL_WEG.add(p.id);S.profiles=S.profiles.filter(x=>x.id!==p.id);
     await saveProfiles();computeState();viewAdmin('players');}},t('del'))))));
 }
 async function resetTest(){if(!confirm(t('confirmResetTest')))return;
