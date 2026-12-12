@@ -3,7 +3,14 @@
    Runde verwerfen. */
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
-const D='/tmp/claude-0/wtest';
+/* Eigener Ordner, und die Seite wird hier selbst hingelegt. Bis zum
+   12.12.2026 bediente sich diese Datei aus dem geteilten
+   /tmp/claude-0/wtest und prüfte damit die Seite des letzten
+   Sammellaufs: eine Änderung am Band lief grün durch, ohne je geladen
+   worden zu sein. */
+const D='/tmp/claude-0/bandtest';
+fs.mkdirSync(D,{recursive:true});
+fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
@@ -41,10 +48,18 @@ async function mitAntwort(b,antwort,was){
  pruef('Band hat einen Ladeknopf',!!a.r&&a.r.knopf);
  pruef('Band laesst sich wegtippen',!!a.r&&a.r.zu);
 
- /* 3. Freier Text geht vor. */
+ /* 3. Text und neue Fassung stehen nebeneinander. Vor dem 12.12.2026
+    gewann der Text, und der Ladeknopf blieb aus; weil jede Lieferung
+    einen Text trug, hat seit Wochen kein Gerät zum Laden
+    aufgefordert. */
  a=await mitAntwort(b,{fassung:'V999',stand:'3',text:{de:'Znacht in zehn Minuten.',en:'Dinner in ten minutes.'}},lies);
  pruef('Freier Text wird gezeigt',!!a.r&&/zehn Minuten|ten minutes/.test(a.r.txt),a.r&&a.r.txt);
- pruef('Beim Text kein Ladeknopf',!!a.r&&!a.r.knopf);
+ pruef('Neben dem Text steht der Ladeknopf',!!a.r&&a.r.knopf,a.r&&a.r.txt);
+ pruef('Neben dem Text steht die Fassung',!!a.r&&/V999/.test(a.r.txt),a.r&&a.r.txt);
+
+ /* 3b. Derselbe Text bei gleicher Fassung: kein Ladeknopf. */
+ a=await mitAntwort(b,{fassung:APPVER_PLATZ(),stand:'3b',text:{de:'Znacht in zehn Minuten.',en:'Dinner in ten minutes.'}},lies);
+ pruef('Ohne neue Fassung kein Ladeknopf',!!a.r&&!a.r.knopf,a.r&&a.r.txt);
 
  /* 4. Keine Datei erreichbar: kein Band, kein Fehler. */
  a=await mitAntwort(b,null,lies);
@@ -65,18 +80,67 @@ async function mitAntwort(b,antwort,was){
  pruef('Mitten im Durchgang kein Band',a.r&&a.r.waehrend===false,JSON.stringify(a.r));
  pruef('Nach dem Durchgang kommt es nach',a.r&&a.r.danach===true,JSON.stringify(a.r));
 
- /* 6. Einmal weggetippt, bleibt es weg. */
- a=await mitAntwort(b,{fassung:'V999',stand:'6',text:{de:''}},()=>{
+ /* 6. Ein Text, einmal weggetippt, bleibt weg. */
+ a=await mitAntwort(b,{fassung:APPVER_PLATZ(),stand:'6',text:{de:'Znacht.',en:'Dinner.'}},()=>{
   const zu=document.querySelector('.band .bandZu');
   if(zu)zu.click();
   const nachKlick=!!document.querySelector('.band');
-  NACHRICHT_OFFEN={art:'fassung',fassung:'V999',schluessel:'v:V999'};
+  const gemerkt=localStorage.getItem('spitz.band');
   nachrichtZeigen();
-  return {nachKlick,wieder:!!document.querySelector('.band'),
-   gemerkt:localStorage.getItem('spitz.band')};});
+  return {nachKlick,wieder:!!document.querySelector('.band'),gemerkt};});
  pruef('Wegtippen entfernt das Band',a.r&&a.r.nachKlick===false,JSON.stringify(a.r));
- pruef('Dieselbe Fassung meldet sich nicht erneut',a.r&&a.r.wieder===false,JSON.stringify(a.r));
- pruef('Die Entscheidung wird gemerkt',a.r&&a.r.gemerkt==='v:V999',a.r&&a.r.gemerkt);
+ pruef('Derselbe Text meldet sich nicht erneut',a.r&&a.r.wieder===false,JSON.stringify(a.r));
+ pruef('Die Entscheidung wird gemerkt',a.r&&/^t:/.test(a.r.gemerkt||''),a.r&&a.r.gemerkt);
+
+ /* 6b. Eine neue Fassung dagegen kommt wieder. Ein einziges Tippen
+    darf ein Gerät nicht dauerhaft auf der alten Fassung halten; genau
+    daran ist die Auslieferung vom 12.12.2026 gescheitert. */
+ a=await mitAntwort(b,{fassung:'V999',stand:'6b',text:{de:''}},()=>{
+  const zu=document.querySelector('.band .bandZu');
+  if(zu)zu.click();
+  const nachKlick=!!document.querySelector('.band');
+  const gemerkt=localStorage.getItem('spitz.band');
+  NACHRICHT_OFFEN={txt:'',fassung:'V999',schluessel:'v:V999|'};
+  nachrichtZeigen();
+  return {nachKlick,wieder:!!document.querySelector('.band'),gemerkt};});
+ pruef('Wegtippen entfernt auch das Fassungsband',a.r&&a.r.nachKlick===false,JSON.stringify(a.r));
+ pruef('Die neue Fassung meldet sich wieder',a.r&&a.r.wieder===true,JSON.stringify(a.r));
+ pruef('Ein Fassungsband wird nicht als erledigt gemerkt',
+  a.r&&!/^v:/.test(a.r.gemerkt||''),a.r&&a.r.gemerkt);
+
+ /* 8. Das Band laedt von selbst, sobald die Frist abgelaufen ist. */
+ a=await mitAntwort(b,{fassung:'V999',stand:'8',text:{de:''}},async()=>{
+  document.querySelectorAll('.band').forEach(e=>e.remove());
+  let ziel=null;
+  bandLadeJetzt=u=>{ziel=u;};          /* nicht wirklich neu laden */
+  BAND_FRIST=2;
+  NACHRICHT_OFFEN={txt:'',fassung:'V999',schluessel:'v:V999|'};
+  nachrichtZeigen();
+  const sofort=ziel;
+  await new Promise(r=>setTimeout(r,3500));
+  return {sofort,ziel,weg:!document.querySelector('.band')===false};});
+ pruef('Vor Ablauf wird nicht geladen',a.r&&a.r.sofort===null,JSON.stringify(a.r));
+ pruef('Nach Ablauf laedt es von selbst',a.r&&a.r.ziel==='V999',JSON.stringify(a.r));
+
+ /* 9. Waehrend eines Durchgangs laeuft die Frist nicht ab. */
+ a=await mitAntwort(b,{fassung:'V999',stand:'9',text:{de:''}},async()=>{
+  document.querySelectorAll('.band').forEach(e=>e.remove());
+  let ziel=null;
+  bandLadeJetzt=u=>{ziel=u;};
+  BAND_FRIST=2;
+  S.run={ended:false};
+  NACHRICHT_OFFEN={txt:'',fassung:'V999',schluessel:'v:V999|'};
+  nachrichtZeigen();                    /* kein Band waehrend des Spiels */
+  S.run=null;
+  nachrichtZeigen();                    /* jetzt kommt es */
+  S.run={ended:false};                  /* und das Spiel geht weiter */
+  await new Promise(r=>setTimeout(r,3500));
+  const waehrend=ziel;
+  S.run=null;
+  await new Promise(r=>setTimeout(r,3000));
+  return {waehrend,danach:ziel};});
+ pruef('Im Durchgang laedt nichts von selbst',a.r&&a.r.waehrend===null,JSON.stringify(a.r));
+ pruef('Nach dem Durchgang laedt es nach',a.r&&a.r.danach==='V999',JSON.stringify(a.r));
 
  /* 7. Die ausgelieferte Datei passt zur ausgelieferten Fassung. */
  const roh=fs.readFileSync(path.join(__dirname,'..','nachricht.json'),'utf8');

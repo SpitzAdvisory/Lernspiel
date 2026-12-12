@@ -1211,6 +1211,10 @@ T.fr.penMode="Mode stylo (Apple Pencil)";
 T.de.penNote="Eingeschaltet zeigt jede Frage ein Notizblatt zum Rechnen und Zeichnen und vergrössert die Eingabefelder für die Handschrift. Ausschalten, wenn ohne Stift gespielt wird.";
 T.en.penNote="When on, every question shows a scratch pad for working out and the input fields are enlarged for handwriting. Switch it off when playing without a pen.";
 T.fr.penNote="Activé, chaque question affiche un brouillon et agrandit les champs de saisie pour l’écriture. À désactiver si l’on joue sans stylet.";
+/* Das Band laedt von selbst */
+T.de.bandGleich='(lädt in {n} s)';
+T.en.bandGleich='(loading in {n} s)';
+T.fr.bandGleich='(chargement dans {n} s)';
 /* Spielersperre */
 Object.assign(T.de,{codeTitel:'Code für {name}',codeTitelNeu:'Profil sperren',codeNeu:'Neuer Code',
  codeAlt:'Jetziger Code',codeVier:'{n} Ziffern, bitte.',codeFalsch:'Der Code stimmt nicht.',
@@ -1810,15 +1814,28 @@ async function nachrichtHolen(){
   if(!r.ok)return;
   const d=await r.json();
   const txt=d&&d.text?(d.text[S.lang]||d.text.de||''):'';
-  if(txt&&txt.trim()){
-   NACHRICHT_OFFEN={art:'text',txt:txt.trim(),schluessel:'t:'+(d.stand||txt)};
-  }else if(d&&d.fassung&&fassungNeuer(d.fassung,APPVER)){
-   NACHRICHT_OFFEN={art:'fassung',fassung:d.fassung,schluessel:'v:'+d.fassung};
+  /* Text und Fassung schliessen sich nicht mehr aus. Bis zum
+     12.12.2026 gewann der Text, und der Ladeknopf blieb aus: jede
+     Lieferung trug einen Text, also hat seit Wochen kein Geraet zum
+     Laden aufgefordert, und auf Felix' iPad lief eine alte Fassung
+     weiter, die beim Speichern die Spielerliste beschnitt. */
+  const neuer=!!(d&&d.fassung&&fassungNeuer(d.fassung,APPVER));
+  if((txt&&txt.trim())||neuer){
+   NACHRICHT_OFFEN={txt:(txt||'').trim(),fassung:neuer?d.fassung:null,
+    schluessel:(neuer?'v:'+d.fassung+'|':'')+(txt&&txt.trim()?'t:'+(d.stand||txt):'')};
   }
   nachrichtZeigen();
  }catch(_){ /* kein Netz, kein Band - still bleiben */ }
  finally{NACHRICHT_LAEUFT=false;}
 }
+/* Die Frist bis zum Laden von selbst. Lang genug, um den Knopf zu
+   drucken oder wegzutippen, kurz genug, dass ein Geraet nicht
+   tagelang auf einer alten Fassung bleibt. */
+let BAND_FRIST=10;
+let BAND_UHR=null;
+function bandLadeJetzt(fassung){
+ const b=location.href.split('?')[0].split('#')[0];
+ location.replace(b+'?v='+encodeURIComponent(fassung));}
 function nachrichtZeigen(){
  const n=NACHRICHT_OFFEN;
  if(!n||document.querySelector('.band'))return;
@@ -1826,15 +1843,38 @@ function nachrichtZeigen(){
  /* Nicht mitten im Spiel. */
  if(S.run&&!S.run.ended)return;
  const platzWeg=()=>document.documentElement.style.setProperty('--bandh','0px');
- const zu=()=>{nachrichtMerken(n.schluessel);NACHRICHT_OFFEN=null;el.remove();platzWeg();};
- const kinder=[h('span',{class:'bandIco','aria-hidden':'true'},n.art==='fassung'?'✨':'💬'),
-  h('span',{class:'bandTxt'},n.art==='fassung'?t('bandNeu',{v:n.fassung}):n.txt)];
- if(n.art==='fassung')kinder.push(h('button',{class:'bandBtn',type:'button',onclick:()=>{
-  nachrichtMerken(n.schluessel);
-  const b=location.href.split('?')[0].split('#')[0];
-  location.replace(b+'?v='+encodeURIComponent(n.fassung));}},t('bandLaden')));
+ const halt=()=>{if(BAND_UHR){clearInterval(BAND_UHR);BAND_UHR=null;}};
+ /* Das Wegtippen merkt sich nur ein Geraet, das schon die neue Fassung
+    hat. Sonst verschwaende ein einziges Tippen die Aufforderung fuer
+    immer, und genau das soll nicht mehr vorkommen. */
+ const zu=()=>{halt();if(!n.fassung)nachrichtMerken(n.schluessel);
+  NACHRICHT_OFFEN=null;el.remove();platzWeg();};
+ const txt=h('span',{class:'bandTxt'});
+ const kinder=[h('span',{class:'bandIco','aria-hidden':'true'},n.fassung?'✨':'💬')
+  ,txt];
+ if(n.fassung)kinder.push(h('button',{class:'bandBtn',type:'button',onclick:()=>{
+  halt();nachrichtMerken(n.schluessel);bandLadeJetzt(n.fassung);}},t('bandLaden')));
  kinder.push(h('button',{class:'bandZu',type:'button','aria-label':t('bandZu'),onclick:zu},'×'));
  const el=h('div',{class:'band',role:'status','aria-live':'polite'},kinder);
+ /* Laedt von selbst, sobald nichts dazwischensteht: kein Spiel, kein
+    offener Dialog, und die Seite ist sichtbar. Steht etwas im Weg,
+    laeuft die Frist weiter und wird erst eingeloest, wenn der Weg
+    frei ist. */
+ let rest=BAND_FRIST;
+ const schreib=()=>{
+  const neu=n.fassung?t('bandNeu',{v:n.fassung}):'';
+  const zahl=n.fassung?' '+t('bandGleich',{n:rest}):'';
+  txt.textContent=(n.txt?n.txt+(neu?' · ':''):'')+neu+zahl;};
+ schreib();
+ if(n.fassung){
+  halt();
+  BAND_UHR=setInterval(()=>{
+   const frei=!(S.run&&!S.run.ended)&&!document.querySelector('dialog[open]')
+    &&document.visibilityState==='visible';
+   if(!frei)return;
+   rest--;
+   if(rest<=0){halt();nachrichtMerken(n.schluessel);return bandLadeJetzt(n.fassung);}
+   schreib();},1000);}
  document.body.append(el);
  const platzSetzen=()=>document.documentElement.style.setProperty(
    '--bandh',(el.isConnected?el.offsetHeight:0)+'px');
@@ -2204,7 +2244,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V163';
+const APPVER='V164';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
