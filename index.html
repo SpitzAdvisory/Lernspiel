@@ -1211,6 +1211,28 @@ T.fr.penMode="Mode stylo (Apple Pencil)";
 T.de.penNote="Eingeschaltet zeigt jede Frage ein Notizblatt zum Rechnen und Zeichnen und vergrössert die Eingabefelder für die Handschrift. Ausschalten, wenn ohne Stift gespielt wird.";
 T.en.penNote="When on, every question shows a scratch pad for working out and the input fields are enlarged for handwriting. Switch it off when playing without a pen.";
 T.fr.penNote="Activé, chaque question affiche un brouillon et agrandit les champs de saisie pour l’écriture. À désactiver si l’on joue sans stylet.";
+/* Spielersperre */
+Object.assign(T.de,{codeTitel:'Code für {name}',codeTitelNeu:'Profil sperren',codeNeu:'Neuer Code',
+ codeAlt:'Jetziger Code',codeVier:'{n} Ziffern, bitte.',codeFalsch:'Der Code stimmt nicht.',
+ codeWarte:'Noch {n} Sekunden warten.',
+ codeHinweis:'Vier Ziffern. Die Verwaltung kann die Sperre jederzeit aufheben.',
+ codeGesetztMeldung:'Code gespeichert.',codeWeg:'Die Sperre ist aufgehoben.',
+ codeSetzenBtn:'Profil sperren',codeAendernBtn:'Code ändern',codeAufhebenBtn:'Sperre aufheben',
+ codeAufhebenFrage:'Sperre von {name} aufheben?'});
+Object.assign(T.en,{codeTitel:'Code for {name}',codeTitelNeu:'Lock profile',codeNeu:'New code',
+ codeAlt:'Current code',codeVier:'{n} digits, please.',codeFalsch:'That code is wrong.',
+ codeWarte:'Wait another {n} seconds.',
+ codeHinweis:'Four digits. The admin can lift the lock at any time.',
+ codeGesetztMeldung:'Code saved.',codeWeg:'The lock is lifted.',
+ codeSetzenBtn:'Lock profile',codeAendernBtn:'Change code',codeAufhebenBtn:'Lift lock',
+ codeAufhebenFrage:'Lift the lock on {name}?'});
+Object.assign(T.fr,{codeTitel:'Code de {name}',codeTitelNeu:'Verrouiller le profil',codeNeu:'Nouveau code',
+ codeAlt:'Code actuel',codeVier:'{n} chiffres, s’il vous plaît.',codeFalsch:'Le code est faux.',
+ codeWarte:'Encore {n} secondes à attendre.',
+ codeHinweis:'Quatre chiffres. L’administration peut lever le verrou à tout moment.',
+ codeGesetztMeldung:'Code enregistré.',codeWeg:'Le verrou est levé.',
+ codeSetzenBtn:'Verrouiller le profil',codeAendernBtn:'Changer le code',codeAufhebenBtn:'Lever le verrou',
+ codeAufhebenFrage:'Lever le verrou de {name} ?'});
 T.de.birthday="Geburtstag";T.en.birthday="Date of birth";T.fr.birthday="Date de naissance";
 T.de.birthNote="Das Alter bestimmt, auf welcher Stufe die Minispiele beginnen, und setzt eine Untergrenze, unter die sie nicht zurückfallen. Nach oben entscheidet das Können, nicht das Alter. Ohne Geburtstag beginnt jeder bei Stufe 1.";
 T.en.birthNote="The age sets the level at which the minigames start and a floor they do not fall below. Above that, ability decides, not age. Without a date of birth everyone starts at level 1.";
@@ -1828,6 +1850,85 @@ function nachrichtStarten(){
 }
 function toast(msg,err){const el=h('div',{class:'toast'+(err?' err':''),role:'status'},msg);document.body.append(el);setTimeout(()=>el.remove(),err?6000:2600);}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+/* ---------- Spielersperre ----------
+   Ein Kind kann sein Profil mit vier Ziffern schliessen, damit die
+   Geschwister nicht hineingehen. Gespeichert wird der Code nie im
+   Klartext, sondern als SHA-256 ueber Salz und Ziffern, wie das
+   Verwalterwort in config.json.
+
+   Die Sperre haelt ein Geschwister ab, nicht jemanden mit dem
+   Dropbox-Ordner: vier Ziffern lassen sich gegen den Abdruck in
+   Sekunden durchprobieren. Dagegen hilft nur eine verschluesselte
+   Datei, und das ist eine andere Arbeit.
+
+   Nach drei Fehlversuchen folgt eine Pause von zehn Sekunden, mehr
+   nicht. Ein Kind darf nicht dauerhaft vor seinen eigenen Aufgaben
+   stehen; der Verwalter hebt die Sperre ohnehin jederzeit auf. */
+const CODE_LAENGE=4;
+const CODE_PAUSE=10000;
+const CODE_VERSUCHE={};
+function codeGesetzt(p){return !!(p&&p.code&&p.code.hash&&p.code.salt);}
+async function codeStimmt(p,eingabe){
+ if(!codeGesetzt(p))return true;
+ return await sha(p.code.salt+String(eingabe))===p.code.hash;}
+async function codeSetzen(p,eingabe){
+ const salt=[...crypto.getRandomValues(new Uint8Array(8))]
+  .map(x=>x.toString(16).padStart(2,'0')).join('');
+ p.code={salt,hash:await sha(salt+String(eingabe))};}
+/* Fragt vier Ziffern ab. Gibt die Eingabe zurueck oder null beim
+   Abbrechen; das Feld bleibt verdeckt und oeffnet auf dem iPad den
+   Ziffernblock. */
+function codeFragen(titel,hinweis){
+ return new Promise(res=>{
+  const dlg=$('#dlg');
+  const inp=h('input',{type:'password',inputmode:'numeric',autocomplete:'off',
+   maxlength:String(CODE_LAENGE),id:'pc'});
+  const warn=h('p',{class:'small',style:'color:var(--red)'});
+  let fertig=false;
+  const schliesse=w=>{if(fertig)return;fertig=true;try{dlg.close();}catch(_){}res(w);};
+  const nimm=()=>{const v=inp.value.trim();
+   if(!new RegExp('^\\d{'+CODE_LAENGE+'}$').test(v)){warn.textContent=t('codeVier',{n:CODE_LAENGE});return inp.focus();}
+   schliesse(v);};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();nimm();}});
+  dlg.replaceChildren(h('div',{class:'stack'},h('h2',{},titel),
+   hinweis?h('p',{class:'small muted'},hinweis):null,inp,warn,
+   h('div',{class:'row'},h('button',{class:'btn',onclick:nimm},t('save')),
+    h('button',{class:'btn ghost',onclick:()=>schliesse(null)},t('cancel')))));
+  dlg.addEventListener('close',()=>schliesse(null),{once:true});
+  dlg.showModal();inp.focus();});}
+/* Der Weg ins Profil. Ohne Code geht es wie bisher weiter. */
+async function profilOeffnen(p){
+ if(!codeGesetzt(p))return viewGames(p);
+ const v=CODE_VERSUCHE[p.id];
+ if(v&&v.bis>Date.now())
+  return toast(t('codeWarte',{n:Math.ceil((v.bis-Date.now())/1000)}),true);
+ const ein=await codeFragen(t('codeTitel',{name:p.name}));
+ if(ein===null)return;
+ if(await codeStimmt(p,ein)){delete CODE_VERSUCHE[p.id];return viewGames(p);}
+ const n=((v&&v.n)||0)+1;
+ if(n>=3){CODE_VERSUCHE[p.id]={n:0,bis:Date.now()+CODE_PAUSE};
+  return toast(t('codeWarte',{n:Math.round(CODE_PAUSE/1000)}),true);}
+ CODE_VERSUCHE[p.id]={n,bis:0};
+ toast(t('codeFalsch'),true);}
+/* Setzen und Aendern durch das Kind selbst: der alte Code zuerst. */
+async function codeAendern(p,fertig){
+ if(codeGesetzt(p)){
+  const alt=await codeFragen(t('codeAlt'));
+  if(alt===null)return;
+  if(!await codeStimmt(p,alt))return toast(t('codeFalsch'),true);}
+ const neu=await codeFragen(codeGesetzt(p)?t('codeNeu'):t('codeTitelNeu'),t('codeHinweis'));
+ if(neu===null)return;
+ await codeSetzen(p,neu);
+ try{await saveProfiles();}catch(e){return toast(t('err',{e:e.message}),true);}
+ toast(t('codeGesetztMeldung'));if(fertig)fertig();}
+async function codeAufheben(p,fragen,fertig){
+ if(fragen){
+  const alt=await codeFragen(t('codeAlt'));
+  if(alt===null)return;
+  if(!await codeStimmt(p,alt))return toast(t('codeFalsch'),true);}
+ delete p.code;delete CODE_VERSUCHE[p.id];
+ try{await saveProfiles();}catch(e){return toast(t('err',{e:e.message}),true);}
+ toast(t('codeWeg'));if(fertig)fertig();}
 function levelOf(xp){return Math.floor(Math.sqrt((xp||0)/50))+1;}
 function xpFor(level){return 50*(level-1)*(level-1);}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.onEnter&&!(e.target&&e.target.tagName==='TEXTAREA')){const f=S.onEnter;e.preventDefault();f();}});
@@ -2103,7 +2204,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V162';
+const APPVER='V163';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2159,8 +2260,10 @@ function viewHome(noRefresh){
  const extra=PLAY_ONLY?h('button',{class:'btn ghost small',title:t('sync'),'aria-label':t('sync'),onclick:()=>{S.lastRefresh=0;viewHome();}},'↻'):null;
  zeigeSeite(topbar(t('appTitle'),{rerender:re,extra}),
   h('main',{class:'page'},h('h2',{class:'hand'},t('whoPlays')),
-   S.profiles.length?h('div',{class:'players'},S.profiles.map(p=>h('button',{class:'player',onclick:()=>viewGames(p)},
-     h('div',{class:'av','aria-hidden':'true'},p.avatar),h('div',{class:'nm'},p.name),h('div',{class:'muted small'},t('level',{n:levelOf(st(p.id).xp)})))))
+   S.profiles.length?h('div',{class:'players'},S.profiles.map(p=>h('button',{class:'player',onclick:()=>profilOeffnen(p)},
+     h('div',{class:'av','aria-hidden':'true'},p.avatar),
+     h('div',{class:'nm'},p.name+(codeGesetzt(p)?' \u{1F512}':'')),
+     h('div',{class:'muted small'},t('level',{n:levelOf(st(p.id).xp)})))))
    :h('p',{class:'muted'},PLAY_ONLY?t('noPlayersPlay'):t('noPlayers')),
    h('p',{class:'small muted',id:'syncstatus',style:'margin-top:16px'}),
    /* Das Trennen der Dropbox-Verbindung gehoert nicht auf die Seite, auf
@@ -2226,6 +2329,13 @@ async function viewGames(p){
     h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+Math.round((s.xp-lo)/(hi-lo)*100)+'%'})),
     h('div',{class:'small muted'},t('xpToNext',{n:hi-s.xp,m:lv+1})))),
   s.badges.length?h('div',{class:'stickers'},s.badges.map(badgeSticker)):null,
+  /* Die Sperre steht beim Kind selbst, nicht in der Verwaltung: es
+     setzt den Code und hebt ihn auch wieder auf. */
+  h('div',{class:'row'},
+   h('button',{class:'btn ghost small',onclick:()=>codeAendern(p,()=>viewGames(p))},
+    (codeGesetzt(p)?'\u{1F512} ':'')+t(codeGesetzt(p)?'codeAendernBtn':'codeSetzenBtn')),
+   codeGesetzt(p)?h('button',{class:'btn ghost small',onclick:()=>codeAufheben(p,true,()=>viewGames(p))},
+    t('codeAufhebenBtn')):null),
   /* Der Kalender steht nur im Dezember da und nur bis zum 24. */
   adventZeit()?h('button',{class:'item',onclick:()=>adventSchirm(p,()=>viewGames(p))},
    h('span',{style:'font-size:1.6rem'},'\u{1F384}'),
@@ -19924,8 +20034,14 @@ function adminPlayers(body){
   h('div',{class:'list'},S.profiles.map(p=>h('div',{class:'item'},h('span',{style:'font-size:2rem'},p.avatar),
    h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'small muted'},t('level',{n:levelOf(st(p.id).xp)})+' · '+st(p.id).xp+' '+t('points')+' · '+st(p.id).badges.length+' 🏅'
      +(alterJahre(p)!==null?' · '+t('yearsOld',{n:alterJahre(p)})+' · '+t('gameLevel',{n:spielStufenSpanne(p)}):'')
-     +(p.unlockAll?' · 🔓':'')+(penOn(p)?' · 🖊':''))),
+     +(p.unlockAll?' · 🔓':'')+(penOn(p)?' · 🖊':'')+(codeGesetzt(p)?' · 🔒':''))),
    p.builtin?h('span',{class:'tag'},t('builtinPlayer')):h('button',{class:'btn ghost small',onclick:()=>editPlayer(p)},t('edit')),
+   /* Der Verwalter kommt immer hinein: hier faellt die Sperre ohne den
+      Code des Kindes, denn dieser Bereich steht schon hinter dem
+      Verwalterwort. */
+   (!p.builtin&&codeGesetzt(p))?h('button',{class:'btn ghost small',onclick:async()=>{
+    if(!confirm(t('codeAufhebenFrage',{name:p.name})))return;
+    await codeAufheben(p,false,()=>{computeState();viewAdmin('players');});}},t('codeAufhebenBtn')):null,
    p.builtin?h('button',{class:'btn ghost small',onclick:()=>resetTest()},t('resetProgress'))
     :h('button',{class:'btn danger small',onclick:async()=>{if(!confirm(t('confirmDelPlayer',{name:p.name})))return;
     /* Erst vormerken, dann entfernen: die Zusammenfuehrung in
