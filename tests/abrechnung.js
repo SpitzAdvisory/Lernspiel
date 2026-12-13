@@ -94,8 +94,10 @@ gleich('Oktober leer',a.summeMuenzen>=0,true);
 const txt=text(abrechnen(ordner,null,jetzt));
 ok('Name im Text',/Valentin/.test(txt));
 ok('Franken im Text',/CHF 40\.00/.test(txt));
-ok('Kurs im Text',/1000 Muenzen = CHF 1\.00/.test(txt));
+ok('Kurs im Text',/1000 Münzen = CHF 1\.00/.test(txt));
 ok('kein scharfes s',txt.indexOf('ß')<0);
+ok('Umlaute im Text',/Münzkasse/.test(txt));
+ok('kein ae/oe/ue im Text',!/Muenzen|Uebungstag/.test(txt));
 
 fs.rmSync(ordner,{recursive:true,force:true});
 console.log(schlecht?(schlecht+' von '+n+' Pruefungen fehlgeschlagen'):(n+' Pruefungen, alles bestanden'));

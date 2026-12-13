@@ -122,19 +122,21 @@ function abrechnen(ordner, mKey, jetzt) {
            summeMuenzen: kinder.reduce((a, x) => a + x.faellig, 0) };
 }
 
+/* Der Text geht an die Eltern. Er traegt darum Umlaute, nicht ae/oe/ue. */
 function text(a) {
   const z = [];
-  z.push('Abrechnung Muenzkasse, Monat ' + a.monat);
-  z.push('Kurs: ' + MUENZ_PRO_FRANKEN + ' Muenzen = CHF 1.00');
+  z.push('Abrechnung Münzkasse, Monat ' + a.monat);
+  z.push('Kurs: ' + MUENZ_PRO_FRANKEN + ' Münzen = CHF 1.00');
   z.push('');
   for (const k of a.kinder) {
     z.push(k.name + ' (' + k.alter + ' Jahre)');
-    z.push('  Auszahlung: ' + chf(k.faellig) + ' (' + k.faellig + ' Muenzen)');
-    z.push('  Im Monat verdient: ' + k.imMonat + ' Muenzen an ' + k.tage + ' Uebungstagen');
+    z.push('  Auszahlung: ' + chf(k.faellig) + ' (' + k.faellig + ' Münzen)');
+    z.push('  Im Monat verdient: ' + k.imMonat + ' Münzen an ' + k.tage
+      + (k.tage === 1 ? ' Übungstag' : ' Übungstagen'));
     z.push('  Monatsgrenze: ' + chf(k.grenzeMonatMuenzen)
       + ' (' + k.grenzeWocheFr + ' Franken pro Woche)');
-    if (k.ueberhang > 0) z.push('  Bleibt stehen: ' + k.ueberhang + ' Muenzen');
-    if (k.betrug > 0) z.push('  Auffaellige Durchgaenge: ' + k.betrug);
+    if (k.ueberhang > 0) z.push('  Bleibt stehen: ' + k.ueberhang + ' Münzen');
+    if (k.betrug > 0) z.push('  Auffällige Durchgänge: ' + k.betrug);
     if (k.schonAbgerechnet) z.push('  Dieser Monat ist bereits abgerechnet.');
     if (k.noten.length) {
       z.push('  Noten im Monat (Schnitt ' + k.notenSchnitt + '):');
