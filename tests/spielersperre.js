@@ -87,7 +87,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 
   /* 7 Die Verwaltung hebt ohne den Code auf. */
   const speicher=[];const alterStore=S.store,alteProfile=S.profiles;
-  S.store={async read(){return speicher.slice();},async write(n,v){speicher.length=0;speicher.push(...JSON.parse(JSON.stringify(v)));}};
+  /* Seit V165 schreibt saveProfiles auch den Spiegel; der Speicher
+     muss die Dateien darum auseinanderhalten. */
+  let spiegel=null;
+  S.store={async read(n){if(n==='profiles_spiegel.json'){if(!spiegel)throw new Error('keine Datei');return JSON.parse(JSON.stringify(spiegel));}return speicher.slice();},
+   async write(n,v){if(n==='profiles_spiegel.json'){spiegel=JSON.parse(JSON.stringify(v));return;}
+    speicher.length=0;speicher.push(...JSON.parse(JSON.stringify(v)));}};
   const kind2={id:'x5',name:'Felix'};await codeSetzen(kind2,'4321');
   S.profiles=[kind2];profilStandSetzen(S.profiles);
   await codeAufheben(kind2,false,null);

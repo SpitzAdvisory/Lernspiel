@@ -91,8 +91,11 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   profilStandSetzen(S.profiles);
   S.store.lesefehler=true;
   await saveProfiles();
+  /* Seit V165 schreibt ein Speichervorgang zwei Dateien, die Liste und
+     den Spiegel; gezählt wird deshalb nicht mehr die Zahl der
+     Schreibvorgänge, sondern das Ergebnis. */
   p('Ohne lesbare Datei wird trotzdem gespeichert',
-    S.store.schreibt===1&&hol('Felix').stufe===2,
+    S.store.schreibt>=1&&hol('Felix').stufe===2,
     'schreibt '+S.store.schreibt);
 
   /* 7 Der Abzug wird nach dem Schreiben nachgeführt: ein zweites
@@ -104,6 +107,63 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   S.store.datei[0].stufe=7;
   await saveProfiles();
   p('Ein Speichern ohne eigene Änderung ändert nichts',hol('Felix').stufe===7,hol('Felix').stufe);
+
+  /* 8 Der Spiegel: was eine alte Instanz aus profiles.json streicht,
+     kommt beim nächsten Lesen zurück. */
+  const bau2=(datei,spiegel)=>{const s={datei:tief(datei),spiegel:spiegel?tief(spiegel):null,
+   async read(n){if(n==='profiles.json')return tief(s.datei);
+    if(n==='profiles_spiegel.json'){if(!s.spiegel)throw new Error('keine Datei');return tief(s.spiegel);}
+    return null;},
+   async write(n,v){if(n==='profiles.json')s.datei=tief(v);
+    else if(n==='profiles_spiegel.json')s.spiegel=tief(v);}};return s;};
+
+  S.store=bau2([spieler('a','Felix'),spieler('b','Valentin'),spieler('c','Ariana')],null);
+  S.profiles=[spieler('a','Felix'),spieler('b','Valentin'),spieler('c','Ariana')];
+  profilStandSetzen(S.profiles);
+  await saveProfiles();
+  p('Der Spiegel wird beim Speichern geschrieben',
+    !!S.store.spiegel&&S.store.spiegel.spieler.length===3,
+    S.store.spiegel?S.store.spiegel.spieler.map(x=>x.name).join(','):'keiner');
+  /* Eine alte Instanz schreibt ihre zwei Spieler über die Datei. */
+  S.store.datei=[spieler('a','Felix'),spieler('b','Valentin')];
+  const geholt=await profileLesen();
+  p('Die gestrichene Spielerin kommt zurück',
+    geholt.map(x=>x.name).sort().join(',')==='Ariana,Felix,Valentin',
+    geholt.map(x=>x.name).join(','));
+  p('Die Datei wird gleich wieder in Ordnung gebracht',
+    S.store.datei.length===3,S.store.datei.map(x=>x.name).join(','));
+
+  /* 9 Ein gelöschter Spieler kommt nicht aus dem Spiegel zurück. */
+  S.store=bau2([spieler('a','Felix'),spieler('b','Valentin')],
+   {stand:'x',fassung:'V165',spieler:[spieler('a','Felix'),spieler('b','Valentin')],geloescht:{}});
+  S.profiles=[spieler('a','Felix'),spieler('b','Valentin')];
+  profilStandSetzen(S.profiles);
+  PROFIL_WEG.add('b');S.profiles=S.profiles.filter(x=>x.id!=='b');
+  await saveProfiles();
+  p('Der Grabstein steht im Spiegel',!!(S.store.spiegel.geloescht||{}).b,
+    JSON.stringify(S.store.spiegel.geloescht));
+  const nachLoeschen=await profileLesen();
+  p('Der gelöschte Spieler bleibt weg',nachLoeschen.map(x=>x.name).join(',')==='Felix',
+    nachLoeschen.map(x=>x.name).join(','));
+  /* Selbst wenn eine alte Instanz ihn wieder in die Datei schreibt. */
+  S.store.datei=[spieler('a','Felix'),spieler('b','Valentin')];
+  const nochmal=await profileLesen();
+  p('Auch aus einer alten Datei kommt er nicht zurück',
+    nochmal.map(x=>x.name).join(',')==='Felix',nochmal.map(x=>x.name).join(','));
+  PROFIL_WEG.delete('b');
+
+  /* 10 Ohne Spiegel verhält sich alles wie bisher: gelesen, geändert,
+     gespeichert, und der Spiegel entsteht dabei. */
+  S.store=bau2([spieler('a','Felix',{stufe:1})],null);
+  S.profiles=await profileLesen();
+  profilStandSetzen(S.profiles);
+  S.profiles[0].stufe=3;
+  await saveProfiles();
+  p('Ohne vorhandenen Spiegel wird trotzdem gespeichert',
+    S.store.datei.length===1&&S.store.datei[0].stufe===3,JSON.stringify(S.store.datei));
+  p('Der Spiegel entsteht beim ersten Speichern',
+    !!S.store.spiegel&&S.store.spiegel.spieler[0].stufe===3,
+    JSON.stringify(S.store.spiegel&&S.store.spiegel.spieler));
 
   S.profiles=alteProfile;S.store=alterStore;
   return a;

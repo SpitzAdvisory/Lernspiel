@@ -2020,8 +2020,8 @@ async function copyAll(a,b){for(const f of['config.json','profiles.json']){const
  if(a.readBlob&&b.writeBlob)for(const n of await a.list('games')){const g=await a.read('games/'+n);
   for(const it of(g&&g.items)||[])if(it.image&&it.image.path){const bl=await a.readBlob(it.image.path);if(bl)await b.writeBlob(it.image.path,bl);}}}
 
-async function loadAll(){await anlaesseLaden();S.cfg=await S.store.read('config.json');S.profiles=withTest(await S.store.read('profiles.json'));profilStandSetzen(S.profiles);S.games=await loadGames();S.logMap={};await syncLogs();}
-async function refreshData(){S.profiles=withTest(await S.store.read('profiles.json'));profilStandSetzen(S.profiles);S.games=await loadGames();await syncLogs();}
+async function loadAll(){await anlaesseLaden();S.cfg=await S.store.read('config.json');S.profiles=withTest(await profileLesen());profilStandSetzen(S.profiles);S.games=await loadGames();S.logMap={};await syncLogs();}
+async function refreshData(){S.profiles=withTest(await profileLesen());profilStandSetzen(S.profiles);S.games=await loadGames();await syncLogs();}
 async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;await fn(items[k]);}}));}
 function uniqLogs(){const seen=new Set();return Object.values(S.logMap||{}).filter(l=>l&&l.id&&!seen.has(l.id)&&seen.add(l.id));}
 async function syncLogs(){
@@ -2207,24 +2207,66 @@ const PROFIL_WEG=new Set();
 function profilStandSetzen(liste){
  PROFIL_STAND={};
  for(const p of liste||[])if(p&&p.id&&!p.builtin)PROFIL_STAND[p.id]=JSON.stringify(p);}
+/* ---------- Der Spiegel der Spielerliste ----------
+   Eine Instanz, die vor einer Lieferung geoeffnet wurde, traegt die
+   alte Fassung bis zum Schluss. Johannes' Sitzung lief vom 12.12.2026
+   17:33 bis zum 13.12. 07:59, die Lieferung von V164 fiel um 18:24
+   mitten hinein; der letzte Speichervorgang schrieb die drei alten
+   Spieler zurueck und loeschte Ariana zum vierten Mal. Ein Band
+   erreicht ein Geraet mitten in der Sitzung nicht.
+
+   profiles_spiegel.json schreibt nur diese Fassung und spaetere. Beim
+   Lesen gilt die Vereinigung aus Datei und Spiegel: was eine alte
+   Instanz aus profiles.json streicht, steht im Spiegel und kommt
+   zurueck. Ein vom Verwalter geloeschter Spieler bleibt geloescht, er
+   steht als Grabstein im Spiegel. */
+const SPIEGEL='profiles_spiegel.json';
+async function spiegelLesen(){
+ try{const s=await S.store.read(SPIEGEL);
+  return (s&&typeof s==='object')?s:null;}catch(_){return null;}}
+function profileVereinen(datei,spiegel){
+ const weg=(spiegel&&spiegel.geloescht)||{};
+ const raus=[],gesehen=new Set();
+ for(const p of (Array.isArray(datei)?datei:[])){
+  if(!p||!p.id||p.id==='test'||weg[p.id]||gesehen.has(p.id))continue;
+  gesehen.add(p.id);raus.push(p);}
+ for(const p of ((spiegel&&spiegel.spieler)||[])){
+  if(!p||!p.id||p.id==='test'||weg[p.id]||gesehen.has(p.id))continue;
+  gesehen.add(p.id);raus.push(p);}
+ return raus;}
+async function profileLesen(){
+ const datei=await S.store.read('profiles.json');
+ const spiegel=await spiegelLesen();
+ const liste=profileVereinen(datei,spiegel);
+ /* Fehlt in profiles.json jemand, den der Spiegel kennt, wird die
+    Datei gleich wieder in Ordnung gebracht. Sonst stuende die
+    Wiederherstellung erst beim naechsten Speichern an. */
+ if(Array.isArray(datei)&&liste.length>datei.filter(p=>p&&p.id&&p.id!=='test').length)
+  try{await S.store.write('profiles.json',liste);}catch(_){}
+ return liste;}
 async function saveProfiles(){
  const meine=S.profiles.filter(p=>!p.builtin);
  let datei=null;
  try{datei=await S.store.read('profiles.json');}catch(_){datei=null;}
+ const spiegel=await spiegelLesen();
+ const weg=Object.assign({},(spiegel&&spiegel.geloescht)||{});
+ for(const id of PROFIL_WEG)if(!weg[id])weg[id]=new Date().toISOString();
  let raus=meine;
- if(Array.isArray(datei)){
+ if(Array.isArray(datei)||spiegel){
   const mein={};for(const p of meine)if(p&&p.id)mein[p.id]=p;
   const gesehen=new Set();
   raus=[];
-  for(const p of datei){
-   if(!p||!p.id||p.id==='test')continue;
-   if(PROFIL_WEG.has(p.id))continue;
+  for(const p of profileVereinen(datei,spiegel)){
+   if(weg[p.id])continue;
    gesehen.add(p.id);
    const m=mein[p.id];
    if(!m){raus.push(p);continue;}
    raus.push(PROFIL_STAND[p.id]!==JSON.stringify(m)?m:p);}
-  for(const p of meine)if(p&&p.id&&!gesehen.has(p.id))raus.push(p);}
+  for(const p of meine)if(p&&p.id&&!gesehen.has(p.id)&&!weg[p.id])raus.push(p);}
  await S.store.write('profiles.json',raus);
+ /* Der Spiegel darf das Speichern nie verhindern. */
+ try{await S.store.write(SPIEGEL,{stand:new Date().toISOString(),fassung:APPVER,
+  spieler:raus,geloescht:weg});}catch(_){}
  profilStandSetzen(raus);}
 async function saveGame(g){g.updatedAt=new Date().toISOString();await S.store.write('games/'+g.id+'.json',g);S.games=await loadGames();}
 
@@ -2244,7 +2286,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V164';
+const APPVER='V165';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -7068,7 +7110,10 @@ async function finishRun(R,aborted){
   return{p,i,answered:a.length,correct:c,acc:a.length?c/a.length:0,score:R.score[i],gold:(R.gold&&R.gold[i])||0,best:R.best[i],newBadges:[],unlocked:[],levelBefore:lv,levelAfter:lv};});
  let winner=null,draw=false;if(R.mode==='duel'){if(R.score[0]===R.score[1])draw=true;else winner=R.score[0]>R.score[1]?0:1;}
  const ended=new Date();
- const log={id:R.id,version:3,device:PLAY_ONLY?'web':'desktop',game:{id:R.game.id,title:R.game.title},mode:R.mode,difficulty:R.diff,adaptive:R.adaptive,rechenart:R.rechenart,aborted:!!aborted,
+ /* app haelt fest, welche Fassung den Eintrag geschrieben hat. Am
+    13.12.2026 liess sich nur ueber die Sitzungszeiten erschliessen,
+    dass eine alte Instanz die Spielerliste beschnitten hatte. */
+ const log={id:R.id,version:3,app:APPVER,device:PLAY_ONLY?'web':'desktop',game:{id:R.game.id,title:R.game.title},mode:R.mode,difficulty:R.diff,adaptive:R.adaptive,rechenart:R.rechenart,aborted:!!aborted,
   topics:R.topics||null,topicNames:(R.topics||[]).map(id=>{const tp=mtopic(id);return tp?tName(tp):id;}),years:[...new Set((R.topics||[]).map(id=>{const tp=mtopic(id);return tp?tp.y:null;}).filter(y=>y))].sort((a,b)=>a-b),
   target:isFinite(R.target)?R.target:null,hintsUsed:R.answers.reduce((a,x)=>a+(x.hints||0),0),durationSec:Math.round((ended-R.started)/1000),
   started:R.started.toISOString(),ended:ended.toISOString(),
