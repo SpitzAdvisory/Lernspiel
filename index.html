@@ -162,10 +162,16 @@ input[type=text],input[type=password],input[type=number],select,textarea{width:1
 textarea{min-height:90px}
 label.f{display:block;font-weight:700;margin-bottom:4px}
 .answerbox{font-size:1.3rem}
+/* Das geprüfte Feld faerbt sich. Bisher wurden die Klassen gesetzt, ohne
+   dass eine Regel dazu bestand. */
+input.answerbox.ok{border-color:var(--green);background-color:#E3F3E9}
+input.answerbox.bad{border-color:var(--red);background-color:#FBE5E3}
 .feedback{margin-top:18px;padding-top:14px;border-top:2px dashed var(--grid)}
 .stamp{font-size:2rem;display:inline-block;transform:rotate(-4deg)}
 .stamp.ok{color:var(--green)}
 .stamp.bad{color:var(--red)}
+/* Teilweise richtig: weder gruen noch rot, sondern die Zahl. */
+.stamp.teil{color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){
   .stamp{animation:stamp .28s ease-out}
   @keyframes stamp{from{transform:rotate(-4deg) scale(1.6);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
@@ -338,6 +344,39 @@ svg.map circle.tapdot{stroke:#fff;stroke-width:2;vector-effect:non-scaling-strok
 .zscroll.mehrLinks.mehrRechts{-webkit-mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent);
  mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
 
+/* Die Tafel: fuenf Zeilen, je ein Wort. Die Kaestchen entstehen aus
+   einem Streifenmuster hinter einem Feld in gleicher Schrittweite;
+   ein eigenes Eingabefeld je Buchstabe waere auf dem iPad ein Kampf
+   mit dem Fokus. --n ist die Zahl der Zeichen. */
+.tafel{display:grid;gap:14px;margin-top:4px}
+.tafelzeile{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.tafelkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tafelde{font-weight:700;font-size:1.15rem;overflow-wrap:anywhere}
+.tafelknoepfe{display:flex;gap:6px;flex:0 0 auto}
+.tafeleingabe{display:flex;min-width:0;max-width:100%}
+.tafelfeld{min-width:0;max-width:100%}
+/* Ein Kaestchen je Buchstabe. Die Zellenbreite --z und das Polster --p
+   setzt tafelPassen() in Pixeln, sobald die Zeile im Dokument steht:
+   nur dort ist die wirkliche Breite bekannt. */
+input.tafelboxen{--z:1.7em;--p:4px;
+ font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+ padding-left:var(--p);padding-right:0;
+ width:calc(var(--n) * var(--z) + 2 * var(--p) + 4px);max-width:100%;
+ background-color:var(--white);
+ background-image:repeating-linear-gradient(to right,
+  transparent 0 calc(var(--z) - 2px),var(--grid) calc(var(--z) - 2px) var(--z));
+ background-position:var(--p) 0;
+ background-size:calc((var(--n) - 1) * var(--z) + 2px) 100%;
+ background-repeat:no-repeat}
+.tafelzeigt{color:var(--green);font-weight:700}
+.tafelhilf,.tafelton{flex:0 0 auto;padding:6px 9px}
+.tafelloesung{grid-column:1 / -1;font-size:1.15rem;color:var(--muted);min-height:0;display:none}
+.tafelloesung.da{display:block}
+.falle{color:var(--red);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.akzente{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.akz{font-size:1.15rem;padding:6px 10px;border-radius:8px;border:2px solid var(--grid);
+ background:var(--paper);cursor:pointer}
+@media(max-width:420px){.tafelde{font-size:1.05rem}}
 .kopfliste{display:grid;gap:10px;margin-top:4px}
 .kopfzeile{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
 .kopffrage{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;
@@ -1395,6 +1434,25 @@ T.fr.hint_shade="Touche les parts que tu veux colorier.";
 T.de.hint_coord="Tippe auf den richtigen Gitterpunkt.";
 T.en.hint_coord="Tap the right grid point.";
 T.fr.hint_coord="Touche le bon point du quadrillage.";
+/* Die Tafel */
+T.de.m_tafel="Tafel";
+T.en.m_tafel="Table";
+T.fr.m_tafel="Tableau";
+T.de.md_tafel="Fünf Wörter auf einmal, mit Kästchen und Hilfe an der schwierigen Stelle";
+T.en.md_tafel="Five words at once, with boxes and help at the hard spot";
+T.fr.md_tafel="Cinq mots à la fois, avec des cases et de l’aide à l’endroit difficile";
+T.de.hint_tafel="Alle fünf schreiben, dann prüfen. 💡 hilft an der Stelle, an der es klemmt.";
+T.en.hint_tafel="Write all five, then check. 💡 helps at the spot where it goes wrong.";
+T.fr.hint_tafel="Écris les cinq, puis vérifie. 💡 aide à l’endroit qui coince.";
+T.de.tafelErstVersuch="Zuerst selber versuchen, dann hilft 💡.";
+T.en.tafelErstVersuch="Try it yourself first, then 💡 helps.";
+T.fr.tafelErstVersuch="Essaie d’abord toi-même, ensuite 💡 t’aide.";
+T.de.tafelStempel="{n} von {m}";
+T.en.tafelStempel="{n} of {m}";
+T.fr.tafelStempel="{n} sur {m}";
+T.de.tafelTeil="{n} von {m} ohne Hilfe richtig. Die anderen kommen nochmals.";
+T.en.tafelTeil="{n} of {m} right without help. The others come back.";
+T.fr.tafelTeil="{n} sur {m} juste sans aide. Les autres reviennent.";
 T.de.m_hoeren="Nur Hören";
 T.en.m_hoeren="Audio only";
 T.fr.m_hoeren="Écoute seule";
@@ -2286,7 +2344,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V165';
+const APPVER='V166';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2629,10 +2687,19 @@ function viewRunSetup(p,g,prev){
  /* Zeitrennen, Survival und Duell ergeben bei einem Gespraech keinen
     Sinn: es gibt keine Frage, die schneller beantwortet waere, und keinen
     Zug, den ein Zweiter uebernehmen koennte. */
+ /* Die Tafel gibt es, wo Woerter geschrieben werden: in den
+    Sprachspielen mit Generator. */
+ const tafelDa=()=>{
+  if(!g.gen||SPRACHSPIEL.indexOf(g.id)<0)return false;
+  for(const id of (g.gen.topics||[])){const tp=mtopic(id);if(!tp)continue;
+   for(let k=0;k<3;k++){let x=null;try{x=genItem(tp,DIFF_LEVEL[sel.diff]||2,g.gen);}catch(_){}
+    if(tafelTauglich(x))return true;}}
+  return false;};
  const modes=g.gespraech?['sprechen']
   :(g.gen?['learn']:[]).concat(['classic','timed','survival'])
    .concat(nurEinzeln(g)?[]:['duel'])
-   .concat(hoerbarDa()?['hoeren']:[]);
+   .concat(hoerbarDa()?['hoeren']:[])
+   .concat(tafelDa()?['tafel']:[]);
  if(!modes.includes(sel.mode))sel.mode=modes[0]||'classic';
  /* Eine Tabelle statt vier Bloecke: jede Zeile eine Einstellung, jede
     Zelle eine Wahl, alles auf einen Blick. Wer schon einmal gespielt hat,
@@ -2897,7 +2964,7 @@ async function startRun(o){
  const R={id:uid(),players:o.players,game:o.game,mode:o.mode,diff:o.diff,adaptive:o.adaptive,sel:o.sel,started:new Date(),pool,used:new Set(),answers:[],
   score:o.players.map(()=>0),gold:o.players.map(()=>0),streak:o.players.map(()=>0),best:o.players.map(()=>0),lives:3,level:DIFF_LEVEL[o.diff],up:0,down:0,q:0,masteries,timer:null,ended:false,
   rechenart:RECHENARTEN.indexOf(o.rechenart)>=0?o.rechenart:'notiz'};
- R.target=o.mode==='classic'?25:o.mode==='duel'?26:o.mode==='sprechen'?3:(o.mode==='learn'||o.mode==='hoeren')?12:Infinity;
+ R.target=o.mode==='classic'?25:o.mode==='duel'?26:o.mode==='sprechen'?3:o.mode==='tafel'?5:(o.mode==='learn'||o.mode==='hoeren')?12:Infinity;
  /* Fuenf Rechnungen je Frage: 25 Fragen waeren 125 Rechnungen. */
  if(R.rechenart==='kopf'&&isFinite(R.target))R.target=Math.max(5,Math.round(R.target*0.4));R.retry=[];R.extra=0;R.gen=!!o.game.gen;R.topics=o.topics;R.cards=new Set();R.sub=o.sub||null;R.wcur={};
  /* Fortsetzen: der frisch gebaute Durchgang bekommt den abgelegten Stand
@@ -2966,7 +3033,7 @@ function prepare(item,diff){
  return Q;
 }
 function answerText(it){switch(it.type){case'single':return it.options[it.correct[0]];case'multi':return it.correct.map(i=>it.options[i]).join(', ');
- case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
+ case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'tafel':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
 const IMG_URLS={};
 async function imgURL(path){if(IMG_URLS[path])return IMG_URLS[path];
  /* Die Zeichnungen zu Natur und Technik liegen neben der App im Netz und
@@ -4555,6 +4622,12 @@ function nextQuestion(R){
      der Hoermodus mit den Bildern haelt. Gibt die Themenwahl nach
      vielen Zuegen nichts her, kommt die Aufgabe wie sie ist, statt den
      Durchgang abzubrechen. */
+  /* Die Tafel zieht vier weitere Woerter dazu. Gibt die Themenwahl
+     keine Schreibaufgabe her, bleibt die Aufgabe wie sie ist. */
+  if(R.mode==='tafel'){
+   if(tafelTauglich(item))item=tafelBlock(R,item);
+   else{R.tafelLeer=(R.tafelLeer||0)+1;
+    if(R.tafelLeer<60)return nextQuestion(R);}}
   if(rechenArt(R)==='kopf'&&rechenSpiel(R.game)){
    if(!kopfTauglich(item)){
     R.kopfLeer=(R.kopfLeer||0)+1;
@@ -4578,7 +4651,7 @@ function hud(R){
   (R.gold&&R.gold[i])?h('span',{title:t('goldName')},'🪙 '+R.gold[i]):null,
   R.mode==='survival'?h('span',{'aria-label':t('lives')+': '+R.lives},'❤️'.repeat(R.lives)+'🤍'.repeat(3-R.lives)):null,
   R.mode==='timed'?h('span',{id:'timer'},'⏱ '+Math.max(0,Math.ceil((R.deadline-Date.now())/1000))+' s'):null,
-  (R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen')?h('span',{},Math.min(R.q+1,R.target)+' / '+R.target):null,
+  (R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen'||R.mode==='tafel')?h('span',{},Math.min(R.q+1,R.target)+' / '+R.target):null,
   h('span',{class:'sp'}),
   R.answers.length?h('button',{class:'btn ghost small',onclick:async()=>{
    clearInterval(R.timer);R.timer=null;S.onEnter=null;wachAus();
@@ -6549,6 +6622,101 @@ function renderQuestion(R,Q){
     h('span',{class:'small muted'},t('stellenHinweis')),groesseB),
    gitterRahmen,status,tasten,h('div',{style:'margin-top:14px'},pruefB));
   S.onEnter=go;
+ }else if(it.type==='tafel'){
+  /* Eine Zeile je Wort: links Deutsch, rechts das Feld mit einem
+     Kaestchen je Buchstabe. Die Kaestchen verraten die Laenge, und das
+     ist Absicht: sie zeigen, dass «grand» fuenf Zeichen hat. Bei mehr
+     als achtzehn Zeichen steht ein gewoehnliches Feld, sonst wird die
+     Zeile auf dem Telefon unleserlich. */
+  const zeilen=[];
+  const tabelle=h('div',{class:'tafel'},(it.teile||[]).map((tl,nr)=>{
+   const lang=tl.fr.length;
+   const boxen=lang<=TAFEL_BOXEN;
+   const inp=h('input',{type:'text',autocomplete:'off',autocorrect:'off',
+    autocapitalize:'off',spellcheck:'false',
+    class:'answerbox tafelfeld'+(boxen?' tafelboxen':''),'aria-label':tl.de,
+    style:boxen?('--n:'+lang):''});
+   if(boxen)inp.style.setProperty('--n',String(lang));
+   const loesung=h('div',{class:'tafelloesung'});
+   const hoer=h('button',{class:'btn ghost small tafelton',type:'button',title:t('listen'),
+    onclick:()=>{if(tl.sound)sayFr(tl.sound);}},'🔊');
+   hoer.disabled=true;
+   const z={inp,tl,loesung,hoer,hinweise:0,gezeigt:false};
+   zeilen.push(z);
+   const hilf=h('button',{class:'btn ghost small tafelhilf',type:'button'},'💡');
+   hilf.addEventListener('click',()=>{
+    if(done||R.ended)return;
+    /* Erst ein eigener Versuch: ohne Eingabe keine Hilfe. */
+    if(!String(inp.value).trim()){status.textContent=t('tafelErstVersuch');inp.focus();return;}
+    if(z.hinweise>=2){
+     if(z.gezeigt)return;
+     z.gezeigt=true;const vorher=inp.value;
+     inp.value=tl.fr;inp.classList.add('tafelzeigt');
+     setTimeout(()=>{if(done||R.ended)return;inp.value=vorher;inp.classList.remove('tafelzeigt');},3000);
+     return;}
+    const i=tafelAbweichung(tl.fr,inp.value);
+    inp.value=tl.fr.slice(0,i+1);
+    z.hinweise++;R.hintsUsed=(R.hintsUsed||0)+1;
+    inp.focus();});
+   /* Das deutsche Wort und die beiden Knoepfe stehen oben, das Feld
+      darunter auf der ganzen Breite: nur so bleibt fuer die Kaestchen
+      auf dem Telefon genug Platz. */
+   return h('div',{class:'tafelzeile'},
+    h('div',{class:'tafelkopf'},
+     h('span',{class:'tafelde'},tl.de),
+     h('span',{class:'tafelknoepfe'},hilf,hoer)),
+    h('div',{class:'tafeleingabe'},inp),
+    loesung);}));
+  /* Die Akzenttasten: ein Akzentfehler soll aus dem Kopf kommen, nicht
+     aus der Tastatur. */
+  const setz=z=>c=>{const i=zeilen.find(x=>x.inp===document.activeElement)||z;
+   if(!i||i.inp.disabled)return;i.inp.value+=c;i.inp.focus();};
+  const akzente=h('div',{class:'akzente'},['é','è','ê','à','â','î','ô','û','ç','ë','ï','ü','’']
+   .map(c=>h('button',{class:'akz',type:'button',onclick:()=>setz(zeilen[0])(c)},c)));
+  const status=h('p',{class:'small muted',style:'min-height:1.3em;margin:8px 0 0','aria-live':'polite'});
+  const pruefB=h('button',{class:'btn big'},t('check'));
+  const go=()=>{
+   if(done||R.ended)return;
+   const leer=zeilen.filter(z=>!String(z.inp.value).trim()).length;
+   if(leer){status.textContent=t('kopfOffen',{n:leer});
+    const e=zeilen.find(z=>!String(z.inp.value).trim());if(e)e.inp.focus();return;}
+   let richtig=0;
+   for(const z of zeilen){
+    const gut=[z.tl.fr].concat(z.tl.accept||[]).some(a=>antwortGleich(a,z.inp.value))&&!z.hinweise;
+    const formGut=[z.tl.fr].concat(z.tl.accept||[]).some(a=>antwortGleich(a,z.inp.value));
+    z.richtig=gut;
+    z.inp.classList.toggle('ok',formGut&&!z.hinweise);
+    z.inp.classList.toggle('bad',!formGut);
+    /* Die eigene falsche Schreibung verschwindet: das Feld traegt ab
+       jetzt die richtige Form. */
+    if(!formGut)z.inp.value=z.tl.fr;
+    z.loesung.replaceChildren(...tafelWortMitFallen(z.tl.fr));
+    z.loesung.classList.add('da');
+    z.hoer.disabled=false;
+    tafelMerken(R,z.tl.quelle&&z.tl.quelle.id,gut);
+    if(gut)richtig++;
+    /* Was Hilfe brauchte oder falsch war, kommt ohne Hilfe wieder. */
+    if(!gut&&z.tl.quelle&&R.retry.length<24)
+     R.retry.push({item:z.tl.quelle,due:R.q+2,count:1,player:curIdx(R)});}
+   const ok=richtig===zeilen.length;
+   /* Die Zwischenmeldung weicht der Rueckmeldung: der Stand steht gleich
+      darunter und soll nicht zweimal dastehen. */
+   status.textContent='';
+   R.tafelStand={n:richtig,m:zeilen.length};
+   submit(zeilen.map(z=>String(z.tl.fr)).join(', '),ok,()=>{});
+   /* submit sperrt alle Knoepfe des Feldes. Der Ton gehoert zur
+      Rueckmeldung und wird danach wieder freigegeben. */
+   zeilen.forEach(z=>{z.hoer.disabled=false;});};
+  pruefB.addEventListener('click',go);
+  zeilen.forEach((z,i)=>z.inp.addEventListener('keydown',e=>{
+   if(e.key!=='Enter')return;e.preventDefault();
+   if(i+1<zeilen.length)zeilen[i+1].inp.focus();else go();}));
+  area.append(tabelle,akzente,h('div',{class:'row'},pruefB),status);
+  setTimeout(()=>{tafelPassen(zeilen);if(zeilen[0])zeilen[0].inp.focus();},50);
+  const neuMessen=()=>{if(!zeilen[0]||!zeilen[0].inp.isConnected)
+   return window.removeEventListener('resize',neuMessen);
+   tafelPassen(zeilen);};
+  window.addEventListener('resize',neuMessen);
  }else if(it.type==='kopf'){
   /* Fuenf Rechnungen untereinander, je ein Feld. Geprueft wird erst,
      wenn alle fuenf dastehen: beim Kopfrechnen zaehlt die Zeit fuer den
@@ -7049,22 +7217,30 @@ function onAnswer(R,Q,given,correct,fb){
   if(Q.hintsUsed)pts=Math.max(2,Math.round(pts*Math.max(0.25,1-0.25*Q.hintsUsed)));R.score[i]+=pts;
   if(!Q.second){R.up++;R.down=0;}}
  else{R.streak[i]=0;R.down++;R.up=0;if(R.mode==='survival')R.lives--;const pen=R.mode==='learn'?0:5*(it.difficulty||1);const old=R.score[i];R.score[i]=Math.max(0,old-pen);pts=R.score[i]-old;
-  if((Q.retry||0)<2)R.retry.push({item:it,due:R.q+4,count:(Q.retry||0)+1,player:i});
+  /* Die Tafel stellt ihre fuenf Wörter einzeln wieder: der Block als
+     Ganzes kommt nicht zurueck, sonst kaemen die gekonnten Wörter mit. */
+  if((Q.retry||0)<2&&it.type!=='tafel')R.retry.push({item:it,due:R.q+4,count:(Q.retry||0)+1,player:i});
   if((R.mode==='classic'||R.mode==='learn')&&R.extra<(R.mode==='learn'?6:15)){R.target++;R.extra++;}}
  if(R.adaptive&&!joke){if(R.up>=3&&R.level<3){R.level++;R.up=0;}if(R.down>=2&&R.level>1){R.level--;R.down=0;}}
- if(!joke){const gm=(R.masteries[p.id][R.game.id]=R.masteries[p.id][R.game.id]||{});const ms2=gm[it.id]||{box:0,seen:0,right:0};
+ if(!joke&&it.type!=='tafel'){const gm=(R.masteries[p.id][R.game.id]=R.masteries[p.id][R.game.id]||{});const ms2=gm[it.id]||{box:0,seen:0,right:0};
   ms2.seen++;if(correct&&!Q.second){ms2.right++;ms2.box=Math.min(5,ms2.box+1);}else if(!correct)ms2.box=Math.max(0,ms2.box-2);ms2.last=new Date().toISOString();gm[it.id]=ms2;}
  const note=Q.pad?Q.pad.data():null;const noteOk=note&&JSON.stringify(note).length<9000&&(R.noteBytes=(R.noteBytes||0)+JSON.stringify(note).length)<140000;
  R.answers.push({itemId:it.id,type:it.type,topic:it.topic||undefined,lv:it.difficulty||undefined,cons:(Q.board?JSON.stringify(Q.board.data()).slice(0,4000):undefined),prompt:plain(Q.prompt||it.prompt),hints:Q.hintsUsed||undefined,note:noteOk?note:undefined,expected:answerText(it),given,correct,ms,points:pts,player:p.id,
   second:Q.second?Q.firstGiven:undefined,joke:joke||undefined,retry:Q.retry||undefined});
  R.q++;
  pauseSichernLokal(R);
- const over=()=>(R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen')?R.q>=R.target:R.mode==='survival'?R.lives<=0:(R.mode==='timed'&&Date.now()>=R.deadline);
+ const over=()=>(R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen'||R.mode==='tafel')?R.q>=R.target:R.mode==='survival'?R.lives<=0:(R.mode==='timed'&&Date.now()>=R.deadline);
  const proceed=()=>{if(R.ended)return;if(over())finishRun(R,false);else nextQuestion(R);};
  fb.className='feedback';
- const stampTxt=joke?t('jokeTag'):correct?'✓ '+t('correct')+(Q.second?' '+t('secondOk'):''):'✗ '+t('wrong');
- fb.append(...[h('div',{class:'stamp hand '+(correct||joke?'ok':'bad')},stampTxt),
-  (!correct||joke)?h('p',{},h('b',{},t('rightAnswer',{a:answerText(it)}))):(it.type==='map'?h('p',{},h('b',{},answerText(it))):null),
+ /* Die Tafel hat ihr Urteil schon in der Zeile: jedes Wort steht dort
+    richtig da, markiert und mit Ton. Ein zweites «Leider falsch» ueber
+    den ganzen Block waere unbillig, wo vier von fuenf sassen. */
+ const tafelB=it.type==='tafel'&&R.tafelStand;
+ const stampTxt=joke?t('jokeTag'):correct?'✓ '+t('correct')+(Q.second?' '+t('secondOk'):'')
+  :tafelB?t('tafelStempel',R.tafelStand):'✗ '+t('wrong');
+ fb.append(...[h('div',{class:'stamp hand '+(correct||joke?'ok':'bad')
+   +(tafelB&&R.tafelStand.n>0?' teil':'')},stampTxt),
+  tafelB?h('p',{class:'muted'},t('tafelTeil',R.tafelStand)):(!correct||joke)?h('p',{},h('b',{},t('rightAnswer',{a:answerText(it)}))):(it.type==='map'?h('p',{},h('b',{},answerText(it))):null),
   !correct&&(it.type==='input'||it.type==='order'||(it.type==='map'&&it.map.task==='name'))?h('p',{class:'muted'},t('yourAnswer',{a:given})):null,
   pts?h('p',{class:'hand',style:'font-size:1.2rem;color:'+(pts>0?'var(--green)':'var(--red)')},pts>0?t('ptsPlus',{n:pts}):t('ptsMinus',{n:-pts})):null,
   (R.mode!=='timed'||joke)&&it.explanation?h('p',{class:'muted'},it.explanation):null].filter(Boolean));
@@ -20075,6 +20251,124 @@ function kopfTauglich(it){
  const a=String(it.answer==null?'':it.answer).trim();
  if(!/^-?\d+$/.test(a))return false;
  return plain(String(it.prompt||'')).length<=44;}
+/* ================= Wortschatz: die Tafel =================
+   Fuenf Woerter auf einem Schirm statt eines, eine Zeile je Wort. Die
+   Begruendung steht in der Untersuchung vom 13.12.2026: das Abrufen
+   aus dem Gedaechtnis traegt das Lernen, nicht die Zahl der Schirme,
+   und eine Rueckmeldung nach einer knappen Minute ist der sofortigen
+   nicht nachweisbar unterlegen. Fuenf Zeilen sparen Tipparbeit und
+   halten den Blick auf dem Wortfeld.
+
+   Drei Dinge folgen aus derselben Untersuchung und stehen hier
+   bewusst anders, als es zuerst geplant war:
+
+   Der Hinweis fuellt die erste falsche oder fehlende Stelle, nicht den
+   ersten Buchstaben. Von links gezaehlt traefe er Buchstaben, die das
+   Kind laengst kann; die Fehler der Kinder liegen bei Akzenten,
+   Doppelbuchstaben, Cedille und stummen Endungen.
+
+   Ein Wort mit Hinweis gilt nicht als gekonnt. Es kommt im selben
+   Durchgang ohne Hilfe wieder, sonst steht die Hilfe an der Stelle
+   des Lernens (Finley u.a. 2011).
+
+   Die eigene falsche Schreibung verschwindet mit der Korrektur und
+   wird nie wieder gezeigt (Brown 1988). Markiert wird die schwierige
+   Stelle, und zwar an der richtigen Form. */
+const TAFEL_ZAHL=5;
+const TAFEL_BOXEN=18;
+function tafelTauglich(it){
+ return !!(it&&it.type==='input'&&it.fr&&it.nat&&String(it.answer||'').trim());}
+/* Die Fallen eines Wortes: Akzent, Cedille, Doppelbuchstabe, stumme
+   Endung, Elisionsapostroph. Zurueck kommen Bereiche [von,bis). */
+function tafelFallen(wort){
+ const s=String(wort||'');const f=[];
+ const dazu=(a,b)=>{for(const r of f)if(a<r[1]&&b>r[0]){r[0]=Math.min(r[0],a);r[1]=Math.max(r[1],b);return;}f.push([a,b]);};
+ for(let i=0;i<s.length;i++){
+  const c=s[i];
+  if('àâäéèêëîïôöùûüÿçÀÂÄÉÈÊËÎÏÔÖÙÛÜŸÇ'.indexOf(c)>=0)dazu(i,i+1);
+  if(c==='’'||c==="'")dazu(i,i+1);
+  if(i>0&&c.toLowerCase()===s[i-1].toLowerCase()&&/[a-zäöüéèêç]/i.test(c))dazu(i-1,i+1);}
+ /* Stumme Endung: der letzte Buchstabe eines Wortes, der im
+    Franzoesischen gewoehnlich nicht gesprochen wird. */
+ const woerter=[...s.matchAll(/[A-Za-zÀ-ÿ’']+/g)];
+ for(const w of woerter){
+  const t2=w[0],start=w.index;
+  const m=/(ent|es|s|t|d|x|z|p|g)$/i.exec(t2);
+  if(m&&t2.length>2&&!/[aeiouéèêàâ]$/i.test(t2))dazu(start+t2.length-m[1].length,start+t2.length);}
+ return f.sort((a,b)=>a[0]-b[0]);}
+/* Das Wort mit markierten Fallen, als Knotenliste. */
+function tafelWortMitFallen(wort){
+ const f=tafelFallen(wort),s=String(wort||'');const aus=[];let i=0;
+ for(const [a,b] of f){
+  if(a>i)aus.push(document.createTextNode(s.slice(i,a)));
+  aus.push(h('span',{class:'falle'},s.slice(a,b)));i=b;}
+ if(i<s.length)aus.push(document.createTextNode(s.slice(i)));
+ return aus;}
+/* Die erste Stelle, an der die Eingabe von der Loesung abweicht. */
+function tafelAbweichung(soll,ist){
+ const a=String(soll||''),b=String(ist||'');
+ for(let i=0;i<a.length;i++)if(b[i]!==a[i])return i;
+ return b.length>a.length?a.length-1:a.length-1;}
+/* Die Kaestchen bekommen ihre Breite erst im Dokument: gemessen wird,
+   was die Zeile hergibt, und daraus folgen Zellenbreite, Schriftgrad und
+   Sperrung. Ohne das stehen die Buchstaben neben ihren Kaestchen. */
+const TAFEL_SCHRIFT='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+function tafelPassen(zeilen){
+ const mess=tafelPassen.c||(tafelPassen.c=(()=>{
+  try{return document.createElement('canvas').getContext('2d');}catch(_){return null;}})());
+ for(const z of (zeilen||[])){
+  const inp=z&&z.inp;
+  if(!inp||!inp.isConnected||!inp.classList.contains('tafelboxen'))continue;
+  const n=String(z.tl.fr).length;if(!n)continue;
+  /* Gemessen wird die Tafel, nicht die Zeile: die Zeile richtet sich
+     nach dem Feld, und das Feld richtet sich hier nach dem Platz. */
+  const rahmen=inp.closest('.tafel')||inp.parentElement;
+  const platz=(rahmen&&rahmen.clientWidth)||0;
+  if(platz<40)continue;
+  let zelle=Math.floor((platz-12)/n);
+  zelle=Math.max(13,Math.min(32,zelle));
+  let grad=Math.min(21,Math.round(zelle*1.45));
+  if(mess){
+   mess.font=grad+'px '+TAFEL_SCHRIFT;
+   let breit=mess.measureText('m').width;
+   while(breit>zelle-3&&grad>9){grad--;mess.font=grad+'px '+TAFEL_SCHRIFT;
+    breit=mess.measureText('m').width;}
+   inp.style.letterSpacing=Math.max(0,zelle-breit)+'px';
+   inp.style.setProperty('--p',Math.max(3,(zelle-breit)/2)+'px');}
+  else inp.style.letterSpacing='.35em';
+  inp.style.fontSize=grad+'px';
+  inp.style.setProperty('--z',zelle+'px');}}
+/* Der Lernstand wird je Wort gefuehrt und nicht je Block: die
+   Blockkennung ist eine Kombination und kaeme nie wieder, womit die
+   Wiederholung der einzelnen Wörter blind waere. */
+function tafelMerken(R,id,gut){
+ if(!id)return;
+ const p=R.players[curIdx(R)];if(!p)return;
+ const alle=(R.masteries[p.id]=R.masteries[p.id]||{});
+ const gm=(alle[R.game.id]=alle[R.game.id]||{});
+ const m=gm[id]||{box:0,seen:0,right:0};
+ m.seen++;
+ if(gut){m.right++;m.box=Math.min(5,m.box+1);}else m.box=Math.max(0,m.box-2);
+ m.last=new Date().toISOString();gm[id]=m;}
+function tafelBlock(R,erste){
+ if(!tafelTauglich(erste))return erste;
+ const teile=[erste];
+ for(let k=0;k<60&&teile.length<TAFEL_ZAHL;k++){
+  let w=pickItem(R);
+  if(!w)break;
+  R.used.add(w.id);
+  if(w.slot){const tp=mtopic(w.topic);if(!tp)continue;
+   w=genItem(tp,R.adaptive?R.level:DIFF_LEVEL[R.diff],R.game.gen);}
+  if(!w||!tafelTauglich(w))continue;
+  if(teile.some(x=>String(x.answer)===String(w.answer)))continue;
+  teile.push(w);}
+ if(teile.length<2)return erste;
+ return {type:'tafel',id:'tafel-'+teile.map(x=>x.id).join('~'),
+  topic:erste.topic,difficulty:erste.difficulty,fr:true,
+  prompt:X('Schreibe die fünf Wörter auf Französisch.','Write the five words in French.','Écris les cinq mots en français.'),
+  teile:teile.map(x=>({de:plain(String(x.nat||'')),fr:String(x.answer).trim(),
+   accept:x.accept||[],sound:x.sound||String(x.answer).trim(),quelle:x})),
+  answer:teile.map(x=>String(x.answer).trim()).join(', ')};}
 function kopfBlock(R,erste){
  if(!kopfTauglich(erste))return erste;
  const teile=[erste];
