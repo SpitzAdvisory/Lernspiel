@@ -368,6 +368,26 @@ input.tafelboxen{--z:1.7em;--p:4px;
  background-position:var(--p) 0;
  background-size:calc((var(--n) - 1) * var(--z) + 2px) 100%;
  background-repeat:no-repeat}
+/* Die Auswertung: ein Balken je Fehlerart, darunter die Wörter. */
+.balken{display:grid;gap:8px}
+.balkenzeile{display:grid;grid-template-columns:minmax(7em,auto) 1fr auto;gap:10px;align-items:center}
+.balkenname{font-weight:700}
+.balkenstab{display:block;height:14px;background:var(--grid);border-radius:7px;overflow:hidden}
+.balkenfuell{display:block;height:100%;background:var(--red);border-radius:7px}
+.balkenzahl{font-variant-numeric:tabular-nums;color:var(--muted)}
+.hartliste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hartliste li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.hartde{font-weight:700}
+.hartfr{grid-column:1;font-size:1.15rem}
+@media(max-width:420px){.balkenzeile{grid-template-columns:1fr auto}
+ .balkenname{grid-column:1;grid-row:1}.balkenzahl{grid-column:2;grid-row:1}
+ .balkenstab{grid-column:1 / -1;grid-row:2}}
+/* Die Markierung im Fokuslauf: ein Strich unter den Kaestchen, die die
+   geuebte Stelle tragen. Der Buchstabe steht nicht da. */
+/* Zwei Pixel mehr: das Feld hat einen Rand, die Markierungszeile nicht. */
+.tafelmarke{display:flex;padding-left:calc(var(--p,4px) + 2px);margin:-2px 0 0;height:5px}
+.tafelmarke .mk{width:var(--z,1.7em);height:5px}
+.tafelmarke .mk.heiss{background:var(--red);border-radius:3px}
 .tafelzeigt{color:var(--green);font-weight:700}
 .tafelhilf,.tafelton{flex:0 0 auto;padding:6px 9px}
 .tafelloesung{grid-column:1 / -1;font-size:1.15rem;color:var(--muted);min-height:0;display:none}
@@ -1447,6 +1467,36 @@ T.fr.hint_tafel="Écris les cinq, puis vérifie. 💡 aide à l’endroit qui co
 T.de.tafelErstVersuch="Zuerst selber versuchen, dann hilft 💡.";
 T.en.tafelErstVersuch="Try it yourself first, then 💡 helps.";
 T.fr.tafelErstVersuch="Essaie d’abord toi-même, ensuite 💡 t’aide.";
+T.de.fa_akzent="Akzente";T.en.fa_akzent="Accents";T.fr.fa_akzent="Accents";
+T.de.fa_cedille="Cedille";T.en.fa_cedille="Cedilla";T.fr.fa_cedille="Cédille";
+T.de.fa_doppel="Doppelbuchstaben";T.en.fa_doppel="Double letters";T.fr.fa_doppel="Lettres doubles";
+T.de.fa_stumm="Stumme Endungen";T.en.fa_stumm="Silent endings";T.fr.fa_stumm="Terminaisons muettes";
+T.de.fa_apostroph="Apostroph";T.en.fa_apostroph="Apostrophe";T.fr.fa_apostroph="Apostrophe";
+T.de.fa_artikel="Artikel";T.en.fa_artikel="Articles";T.fr.fa_artikel="Articles";
+T.de.fa_laut="Nach Gehör geschrieben";T.en.fa_laut="Spelled by ear";T.fr.fa_laut="Écrit à l’oreille";
+T.de.fa_rest="Übriges";T.en.fa_rest="Other";T.fr.fa_rest="Autres";
+T.de.fa_hilfe="Mit Hilfe";T.en.fa_hilfe="With help";T.fr.fa_hilfe="Avec aide";
+T.de.ausw_titel="Auswertung Schreibweise";
+T.en.ausw_titel="Spelling review";
+T.fr.ausw_titel="Bilan de l’orthographe";
+T.de.ausw_zahl="{n} geschriebene Wörter, {f} davon unsicher.";
+T.en.ausw_zahl="{n} words written, {f} of them shaky.";
+T.fr.ausw_zahl="{n} mots écrits, dont {f} mal assurés.";
+T.de.ausw_leer="Noch zu wenig geschrieben. Die Auswertung steht ab zwanzig Wörtern.";
+T.en.ausw_leer="Not enough written yet. The review starts at twenty words.";
+T.fr.ausw_leer="Pas encore assez de mots. Le bilan commence à vingt mots.";
+T.de.ausw_sauber="Alle Wörter sassen. Nichts zu üben.";
+T.en.ausw_sauber="Every word sat. Nothing to drill.";
+T.fr.ausw_sauber="Tous les mots étaient justes. Rien à travailler.";
+T.de.ausw_arten="Woran es liegt";T.en.ausw_arten="Where it goes wrong";T.fr.ausw_arten="Où cela coince";
+T.de.ausw_hart="Die hartnäckigsten Wörter";T.en.ausw_hart="The stubborn words";T.fr.ausw_hart="Les mots qui résistent";
+T.de.ausw_plan="Das kommt als nächstes";T.en.ausw_plan="Coming next";T.fr.ausw_plan="La suite";
+T.de.ausw_planText="Die Tafel zieht jetzt bevorzugt Wörter mit der schwierigen Stelle: {a}. Sie steht dort von Anfang an markiert.";
+T.en.ausw_planText="The table now favours words with the hard spot: {a}. It is marked there from the start.";
+T.fr.ausw_planText="Le tableau tire maintenant surtout des mots avec l’endroit difficile : {a}. Il y est marqué dès le début.";
+T.de.ausw_uebung="Jetzt üben";T.en.ausw_uebung="Drill now";T.fr.ausw_uebung="S’exercer";
+T.de.ausw_knopf="Auswertung";T.en.ausw_knopf="Review";T.fr.ausw_knopf="Bilan";
+T.de.ausw_malN="{n}×";T.en.ausw_malN="{n}×";T.fr.ausw_malN="{n}×";
 T.de.tafelStempel="{n} von {m}";
 T.en.tafelStempel="{n} of {m}";
 T.fr.tafelStempel="{n} sur {m}";
@@ -2344,7 +2394,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V166';
+const APPVER='V167';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2476,6 +2526,14 @@ async function viewGames(p){
     (codeGesetzt(p)?'\u{1F512} ':'')+t(codeGesetzt(p)?'codeAendernBtn':'codeSetzenBtn')),
    codeGesetzt(p)?h('button',{class:'btn ghost small',onclick:()=>codeAufheben(p,true,()=>viewGames(p))},
     t('codeAufhebenBtn')):null),
+  /* Die Auswertung der Schreibweise steht da, sobald genug
+     geschrieben wurde. */
+  (schreibVersuche(p.id,null,SCHREIB_MINDEST).length>=SCHREIB_MINDEST)
+   ?h('button',{class:'item',onclick:()=>viewSchreibbild(p,FRV_GAME,{back:()=>viewGames(p)})},
+    h('span',{style:'font-size:1.6rem'},'\u{1F50D}'),
+    h('div',{class:'grow'},h('b',{},t('ausw_titel')),
+     h('div',{class:'small muted'},t('ausw_knopf'))),
+    h('span',{'aria-hidden':'true'},'›')):null,
   /* Der Kalender steht nur im Dezember da und nur bis zum 24. */
   adventZeit()?h('button',{class:'item',onclick:()=>adventSchirm(p,()=>viewGames(p))},
    h('span',{style:'font-size:1.6rem'},'\u{1F384}'),
@@ -2861,6 +2919,41 @@ function viewTopicCard(tp,o){
    h('div',{},h('b',{},t('solution'))),stepsL,more),
   h('div',{},h('button',{class:'btn big',onclick:o.next||o.back},o.next?t('yourTurn'):t('back')))));
 }
+/* Die Auswertung der Schreibweise. Gerechnet wird aus den
+   Laufprotokollen, die ohnehin auf dem Geraet liegen. */
+function viewSchreibbild(p,g,o){
+ o=o||{};
+ const b=schreibBild(p.id,null,SCHREIB_FENSTER);
+ const zurueck=o.back||(()=>viewHome());
+ const kopf=h('section',{class:'card'},
+  h('p',{class:'muted',style:'margin:0'},t('ausw_zahl',{n:b.zahl,f:b.falsch})));
+ const teile=[kopf];
+ if(b.zahl<20)teile.push(h('section',{class:'card'},h('p',{},t('ausw_leer'))));
+ else if(!b.falsch)teile.push(h('section',{class:'card'},h('p',{},t('ausw_sauber'))));
+ else{
+  const groesste=b.rang[0][1]||1;
+  teile.push(h('section',{class:'card stack'},
+   h('h3',{style:'margin:0'},t('ausw_arten')),
+   h('div',{class:'balken'},b.rang.map(([k,n])=>h('div',{class:'balkenzeile'},
+    h('span',{class:'balkenname'},t('fa_'+k)),
+    h('span',{class:'balkenstab'},h('span',{class:'balkenfuell',
+     style:'width:'+Math.max(6,Math.round(n/groesste*100))+'%'})),
+    h('span',{class:'balkenzahl'},String(n)))))));
+  teile.push(h('section',{class:'card stack'},
+   h('h3',{style:'margin:0'},t('ausw_hart')),
+   h('ul',{class:'hartliste'},b.hart.map(w=>h('li',{},
+    h('span',{class:'hartde'},w.de||''),
+    h('span',{class:'hartfr'},...tafelWortMitFallen(w.soll)),
+    h('span',{class:'muted small'},t('ausw_malN',{n:w.schlecht})))))));
+  if(b.schwaeche){
+   const uebB=h('button',{class:'btn big'},t('ausw_uebung'));
+   uebB.addEventListener('click',()=>startRun({players:[p],game:g||FRV_GAME,mode:'tafel',
+    diff:o.diff||'medium',adaptive:true,topics:null,minis:false,fokus:b.schwaeche}));
+   teile.push(h('section',{class:'card stack'},
+    h('h3',{style:'margin:0'},t('ausw_plan')),
+    h('p',{},t('ausw_planText',{a:t('fa_'+b.schwaeche)})),
+    uebB));}}
+ zeigeSeite(topbar(t('ausw_titel'),{back:zurueck}),h('main',{class:'page stack'},...teile));}
 function viewGlossary(o){
  const ids=[...new Set((o.topics||MT).flatMap(x=>x.terms||[]))];const items=ids.map(id=>glossTerm(id)).filter(Boolean).sort((a,b)=>a.t.localeCompare(b.t,S.lang));
  const q=h('input',{type:'search',placeholder:'🔎','aria-label':t('glossary')});const dl=h('dl',{class:'glos'});
@@ -2967,6 +3060,11 @@ async function startRun(o){
  R.target=o.mode==='classic'?25:o.mode==='duel'?26:o.mode==='sprechen'?3:o.mode==='tafel'?5:(o.mode==='learn'||o.mode==='hoeren')?12:Infinity;
  /* Fuenf Rechnungen je Frage: 25 Fragen waeren 125 Rechnungen. */
  if(R.rechenart==='kopf'&&isFinite(R.target))R.target=Math.max(5,Math.round(R.target*0.4));R.retry=[];R.extra=0;R.gen=!!o.game.gen;R.topics=o.topics;R.cards=new Set();R.sub=o.sub||null;R.wcur={};
+ /* Die Auswertung kann einen Durchgang auf eine Fehlerart richten. Die
+    Tafel zieht dann bevorzugt Woerter, die diese Stelle enthalten. */
+ R.fokus=o.fokus||null;
+ /* Ein Fokuslauf dauert vier Tafeln, also zwanzig Woerter. */
+ if(R.fokus&&o.mode==='tafel')R.target=4;
  /* Fortsetzen: der frisch gebaute Durchgang bekommt den abgelegten Stand
     uebergestuelpt. Die zuletzt offene Frage kehrt nicht zurueck - sie
     wird neu gezogen. */
@@ -6658,15 +6756,28 @@ function renderQuestion(R,Q){
     inp.value=tl.fr.slice(0,i+1);
     z.hinweise++;R.hintsUsed=(R.hintsUsed||0)+1;
     inp.focus();});
+   /* Im Fokuslauf steht unter den Kaestchen, welche Stelle die
+      schwierige ist - die Stelle, nicht der Buchstabe. */
+   let marke=null;
+   if(it.fokus&&boxen){
+    const f=tafelFallenArt(tl.fr,it.fokus);
+    if(f.length){
+     const heiss=new Set();
+     for(const [a,b] of f)for(let i=a;i<b;i++)heiss.add(i);
+     marke=h('div',{class:'tafelmarke','aria-hidden':'true'},
+      Array.from({length:lang},(_,i)=>h('span',{class:'mk'+(heiss.has(i)?' heiss':'')})));}}
    /* Das deutsche Wort und die beiden Knoepfe stehen oben, das Feld
       darunter auf der ganzen Breite: nur so bleibt fuer die Kaestchen
       auf dem Telefon genug Platz. */
-   return h('div',{class:'tafelzeile'},
+   const zeile=h('div',{class:'tafelzeile'},
     h('div',{class:'tafelkopf'},
      h('span',{class:'tafelde'},tl.de),
      h('span',{class:'tafelknoepfe'},hilf,hoer)),
     h('div',{class:'tafeleingabe'},inp),
-    loesung);}));
+    marke,
+    loesung);
+   z.zeile=zeile;
+   return zeile;}));
   /* Die Akzenttasten: ein Akzentfehler soll aus dem Kopf kommen, nicht
      aus der Tastatur. */
   const setz=z=>c=>{const i=zeilen.find(x=>x.inp===document.activeElement)||z;
@@ -6681,9 +6792,15 @@ function renderQuestion(R,Q){
    if(leer){status.textContent=t('kopfOffen',{n:leer});
     const e=zeilen.find(z=>!String(z.inp.value).trim());if(e)e.inp.focus();return;}
    let richtig=0;
+   /* Was das Kind geschrieben hat, wird vor der Berichtigung
+      festgehalten: die Auswertung rechnet damit. */
+   const protokoll=[];
    for(const z of zeilen){
+    const eigen=String(z.inp.value);
     const gut=[z.tl.fr].concat(z.tl.accept||[]).some(a=>antwortGleich(a,z.inp.value))&&!z.hinweise;
     const formGut=[z.tl.fr].concat(z.tl.accept||[]).some(a=>antwortGleich(a,z.inp.value));
+    protokoll.push({id:(z.tl.quelle&&z.tl.quelle.id)||null,de:z.tl.de,soll:z.tl.fr,
+     ist:eigen,hilfen:z.hinweise||0,richtig:gut});
     z.richtig=gut;
     z.inp.classList.toggle('ok',formGut&&!z.hinweise);
     z.inp.classList.toggle('bad',!formGut);
@@ -6703,7 +6820,8 @@ function renderQuestion(R,Q){
       darunter und soll nicht zweimal dastehen. */
    status.textContent='';
    R.tafelStand={n:richtig,m:zeilen.length};
-   submit(zeilen.map(z=>String(z.tl.fr)).join(', '),ok,()=>{});
+   R.tafelZeilen=protokoll;
+   submit(protokoll.map(x=>x.ist).join(', '),ok,()=>{});
    /* submit sperrt alle Knoepfe des Feldes. Der Ton gehoert zur
       Rueckmeldung und wird danach wieder freigegeben. */
    zeilen.forEach(z=>{z.hoer.disabled=false;});};
@@ -7226,7 +7344,11 @@ function onAnswer(R,Q,given,correct,fb){
   ms2.seen++;if(correct&&!Q.second){ms2.right++;ms2.box=Math.min(5,ms2.box+1);}else if(!correct)ms2.box=Math.max(0,ms2.box-2);ms2.last=new Date().toISOString();gm[it.id]=ms2;}
  const note=Q.pad?Q.pad.data():null;const noteOk=note&&JSON.stringify(note).length<9000&&(R.noteBytes=(R.noteBytes||0)+JSON.stringify(note).length)<140000;
  R.answers.push({itemId:it.id,type:it.type,topic:it.topic||undefined,lv:it.difficulty||undefined,cons:(Q.board?JSON.stringify(Q.board.data()).slice(0,4000):undefined),prompt:plain(Q.prompt||it.prompt),hints:Q.hintsUsed||undefined,note:noteOk?note:undefined,expected:answerText(it),given,correct,ms,points:pts,player:p.id,
+  /* Die Tafel haelt jede Zeile einzeln fest: die Auswertung braucht
+     Soll und Ist je Wort, nicht die Summe des Blocks. */
+  tafel:(it.type==='tafel'&&R.tafelZeilen)?R.tafelZeilen:undefined,
   second:Q.second?Q.firstGiven:undefined,joke:joke||undefined,retry:Q.retry||undefined});
+ if(it.type==='tafel')R.tafelZeilen=null;
  R.q++;
  pauseSichernLokal(R);
  const over=()=>(R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen'||R.mode==='tafel')?R.q>=R.target:R.mode==='survival'?R.lives<=0:(R.mode==='timed'&&Date.now()>=R.deadline);
@@ -7366,9 +7488,23 @@ function viewResult(R,results,winner,draw){
    h('h3',{},t('progressTitle',{name:r.p.name})),progressChart(runs));}),
   h('div',{class:'row'},
    h('button',{class:'btn',onclick:()=>startRun({players:R.players,game:R.game,mode:R.mode,diff:R.diff,adaptive:R.adaptive,rechenart:R.rechenart,sel:R.sel,topics:R.topics,sub:R.sub})},t('again')),
+   schreibDa(R)?h('button',{class:'btn ghost',onclick:()=>viewSchreibbild(p0,R.game,
+    {back:()=>viewResult(R,results,winner,draw),diff:R.diff})},'🔍 '+t('ausw_knopf')):null,
    h('button',{class:'btn ghost',onclick:()=>viewGames(p0)},t('otherGame')),
    h('button',{class:'btn ghost',onclick:viewHome},t('changePlayer')))));
+ /* Nach je hundert geschriebenen Woertern geht die Auswertung von
+    selbst auf: der Stand wird gelesen, nicht gezaehlt. */
+ if(schreibDa(R)){
+  const nach=schreibVersuche(p0.id,null,5000).length;
+  const indiesem=R.answers.filter(x=>x.player===p0.id&&!x.joke)
+   .reduce((a,x)=>a+(x.type==='tafel'&&Array.isArray(x.tafel)?x.tafel.length:(x.type==='input'?1:0)),0);
+  const vor=Math.max(0,nach-indiesem);
+  if(indiesem&&Math.floor(nach/SCHREIB_FENSTER)>Math.floor(vor/SCHREIB_FENSTER))
+   setTimeout(()=>{if(!S.run||S.run.id===R.id)
+    viewSchreibbild(p0,R.game,{back:()=>viewResult(R,results,winner,draw),diff:R.diff});},900);}
 }
+/* Die Auswertung gibt es, wo franzoesische Woerter geschrieben werden. */
+function schreibDa(R){return !!(R&&R.game&&FRSPIELE.has(R.game.id)&&R.players&&R.players.length===1);}
 
 /* ================= Mathematik (eingebaut, Lehrplan 21) ================= */
 const X=(de,en,fr)=>({de,en,fr}[S.lang]||de);
@@ -20296,6 +20432,26 @@ function tafelFallen(wort){
   const m=/(ent|es|s|t|d|x|z|p|g)$/i.exec(t2);
   if(m&&t2.length>2&&!/[aeiouéèêàâ]$/i.test(t2))dazu(start+t2.length-m[1].length,start+t2.length);}
  return f.sort((a,b)=>a[0]-b[0]);}
+/* Die Fallen einer bestimmten Art. Gebraucht wird das im Fokuslauf:
+   dort steht nur die geuebte Stelle markiert, nicht jede. */
+function tafelFallenArt(wort,art){
+ const s=String(wort||'');const f=tafelFallen(s);
+ if(!art||art==='rest')return f;
+ const pruef={
+  akzent:x=>/[àâäéèêëîïôöùûüÿ]/i.test(x),
+  cedille:x=>/ç/i.test(x),
+  doppel:x=>x.length>1&&x[0].toLowerCase()===x[1].toLowerCase(),
+  apostroph:x=>/['’]/.test(x),
+  stumm:(x,a,b)=>b===s.length||!/[a-zà-ÿ]/i.test(s[b]||''),
+  laut:x=>/[çc]|ss|qu|ph|h/i.test(x),
+  artikel:()=>false}[art];
+ if(!pruef)return [];
+ return f.filter(([a,b])=>pruef(s.slice(a,b),a,b));}
+/* Traegt ein Wort die geuebte Stelle ueberhaupt? */
+function tafelArtPasst(wort,art){
+ if(!art||art==='rest')return true;
+ if(art==='artikel')return /^(le|la|les|l['’]|un|une|des|du)\s/i.test(String(wort||''));
+ return tafelFallenArt(wort,art).length>0;}
 /* Das Wort mit markierten Fallen, als Knotenliste. */
 function tafelWortMitFallen(wort){
  const f=tafelFallen(wort),s=String(wort||'');const aus=[];let i=0;
@@ -20309,6 +20465,110 @@ function tafelAbweichung(soll,ist){
  const a=String(soll||''),b=String(ist||'');
  for(let i=0;i<a.length;i++)if(b[i]!==a[i])return i;
  return b.length>a.length?a.length-1:a.length-1;}
+/* ---- Fehlerarten beim Schreiben ----
+   Nach hundert geschriebenen Woertern soll dastehen, woran es liegt.
+   Dafuer wird jeder Fehler einer Art zugeordnet. Die Reihenfolge der
+   Pruefung entscheidet: der engere Fall zuerst, sonst faengt der
+   Akzent jeden Lautersatz mit ab. Geordnet wird nach dem, was ein
+   Kind ueben kann, nicht nach der Linguistik. */
+const FEHLERARTEN=['akzent','cedille','doppel','stumm','apostroph','artikel','laut','rest','hilfe'];
+/* Geuebt wird nur, was sich ueben laesst: «Übriges» ist keine Stelle,
+   und «Mit Hilfe» ist eine Zaehlweise, keine Fehlerart. */
+const FEHLER_UEBBAR=new Set(['akzent','cedille','doppel','stumm','apostroph','artikel','laut']);
+function fehlerNorm(s){return String(s||'').toLowerCase().replace(APOSTROPHE,"'")
+ .replace(/\s+/g,' ').trim();}
+function fehlerOhneAkzent(s){
+ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ç/gi,'c');}
+/* Der Artikel eines franzoesischen Eintrags, wenn er dasteht. */
+function fehlerArtikel(s){const m=/^(le|la|les|l'|un|une|des|du|de la)\s/i.exec(fehlerNorm(s));
+ return m?m[1].toLowerCase():'';}
+function fehlerArt(soll,ist){
+ const a=fehlerNorm(soll),b=fehlerNorm(ist);
+ if(!a||a===b)return null;
+ const aA=fehlerArtikel(a),bA=fehlerArtikel(b);
+ /* Der Artikel steht vorn und wird darum zuerst geprueft: steht er
+    falsch da und stimmt der Rest, ist es ein Artikelfehler. */
+ if(aA&&aA!==bA&&a.slice(aA.length).trim()===b.slice(bA.length).trim())return 'artikel';
+ const na=fehlerOhneAkzent(a),nb=fehlerOhneAkzent(b);
+ if(na===nb){
+  /* Gleich bis auf die Zeichen ueber und unter den Buchstaben. */
+  if(/ç/.test(a)&&!/ç/.test(b))return 'cedille';
+  return 'akzent';}
+ if(a.replace(/'/g,'')===b.replace(/'/g,''))return 'apostroph';
+ /* Doppelbuchstabe: gleich, sobald jede Verdoppelung auf einen
+    Buchstaben gekuerzt wird. */
+ const einfach=s=>s.replace(/([a-zà-ÿ])\1/g,'$1');
+ if(einfach(na)===einfach(nb))return 'doppel';
+ /* Stumme Endung: ein Wort verliert oder gewinnt am Schluss einen
+    Buchstaben, der nicht gesprochen wird. */
+ const wa=na.split(' '),wb=nb.split(' ');
+ if(wa.length===wb.length&&wa.every((w,i)=>{const v=wb[i];
+  if(w===v)return true;
+  const kurz=w.length>v.length?v:w,lang=w.length>v.length?w:v;
+  return lang.length-kurz.length<=2&&lang.startsWith(kurz)
+   &&/^(e|s|t|d|x|z|p|g|es|ent|er|re)$/.test(lang.slice(kurz.length));}))return 'stumm';
+ /* Lautersatz: so geschrieben, wie es klingt. */
+ const laut=s=>s.replace(/ss/g,'s').replace(/c([eiy])/g,'s$1').replace(/qu/g,'k')
+  .replace(/ph/g,'f').replace(/[sxz]\b/g,'').replace(/h/g,'').replace(/er\b/g,'e');
+ if(laut(na)===laut(nb))return 'laut';
+ return 'rest';}
+/* Die geschriebenen franzoesischen Woerter eines Spielers aus den
+   Laufprotokollen, das neueste zuerst. Gelesen wird, was ohnehin auf
+   dem Geraet liegt; ein eigener Speicher entsteht nicht. */
+function schreibVersuche(spielerId,spielId,hoechstens){
+ const aus=[];
+ const logs=uniqLogs().filter(l=>l&&(!spielId||(l.game&&l.game.id===spielId)))
+  .sort((a,b)=>String(b.started||'').localeCompare(String(a.started||'')));
+ for(const l of logs){
+  const ant=(l.answers||[]);
+  for(let i=ant.length-1;i>=0;i--){
+   const x=ant[i];
+   if(x.player!==spielerId||x.joke)continue;
+   if(x.type==='tafel'&&Array.isArray(x.tafel)){
+    for(let k=x.tafel.length-1;k>=0;k--){const z=x.tafel[k];
+     aus.push({id:z.id,de:z.de,soll:z.soll,ist:z.ist,hilfen:z.hilfen||0,
+      richtig:!!z.richtig,wann:l.started});
+     if(aus.length>=hoechstens)return aus;}
+    continue;}
+   /* Eine gewoehnliche Schreibaufgabe zaehlt mit, sobald eine
+      franzoesische Form verlangt war. */
+   if(x.type!=='input'||!x.expected)continue;
+   if(!/[a-zà-ÿ]/i.test(String(x.expected)))continue;
+   if(!FRSPIELE.has(String((l.game&&l.game.id)||'')))continue;
+   aus.push({id:x.itemId,de:plain(x.prompt||'').split('\n').pop(),soll:String(x.expected),
+    ist:String(x.given||''),hilfen:x.hints||0,richtig:!!x.correct,wann:l.started});
+   if(aus.length>=hoechstens)return aus;}}
+ return aus;}
+const FRSPIELE=new Set(['fr-vocab','fr-gram','fr-pruefung']);
+/* Die Auswertung: Verteilung der Fehlerarten, die hartnaeckigsten
+   Woerter und daraus die naechste Uebung. */
+function schreibBild(spielerId,spielId,fenster){
+ const v=schreibVersuche(spielerId,spielId,fenster||SCHREIB_FENSTER);
+ const klassen={};for(const k of FEHLERARTEN)klassen[k]=0;
+ const woerter=new Map();
+ let falsch=0;
+ for(const x of v){
+  const schlecht=!x.richtig||x.hilfen>0;
+  const e=woerter.get(x.soll)||{soll:x.soll,de:x.de,id:x.id,mal:0,schlecht:0,art:null};
+  e.mal++;
+  if(schlecht){
+   e.schlecht++;falsch++;
+   /* Stimmt die Form und war doch Hilfe im Spiel, ist nicht die
+      Schreibung die Fehlerstelle, sondern das Gedaechtnis. */
+   const geschrieben=fehlerArt(x.soll,x.ist);
+   const art=geschrieben||(x.hilfen>0?'hilfe':null);
+   if(art&&klassen[art]!==undefined){klassen[art]++;e.art=e.art||art;}}
+  woerter.set(x.soll,e);}
+ const rang=FEHLERARTEN.map(k=>[k,klassen[k]]).filter(x=>x[1]>0)
+  .sort((a,b)=>b[1]-a[1]);
+ const hart=[...woerter.values()].filter(x=>x.schlecht>0)
+  .sort((a,b)=>b.schlecht-a.schlecht||b.mal-a.mal).slice(0,5);
+ const uebbar=rang.filter(x=>FEHLER_UEBBAR.has(x[0]));
+ return {zahl:v.length,falsch,klassen,rang,hart,
+  schwaeche:uebbar.length?uebbar[0][0]:null,
+  woerter:[...woerter.values()]};}
+const SCHREIB_FENSTER=100;
+const SCHREIB_MINDEST=20;
 /* Die Kaestchen bekommen ihre Breite erst im Dokument: gemessen wird,
    was die Zeile hergibt, und daraus folgen Zellenbreite, Schriftgrad und
    Sperrung. Ohne das stehen die Buchstaben neben ihren Kaestchen. */
@@ -20337,7 +20597,10 @@ function tafelPassen(zeilen){
    inp.style.setProperty('--p',Math.max(3,(zelle-breit)/2)+'px');}
   else inp.style.letterSpacing='.35em';
   inp.style.fontSize=grad+'px';
-  inp.style.setProperty('--z',zelle+'px');}}
+  inp.style.setProperty('--z',zelle+'px');
+  /* Die Markierungszeile rechnet mit denselben Zellen. */
+  if(z.zeile){z.zeile.style.setProperty('--z',zelle+'px');
+   z.zeile.style.setProperty('--p',inp.style.getPropertyValue('--p')||'4px');}}}
 /* Der Lernstand wird je Wort gefuehrt und nicht je Block: die
    Blockkennung ist eine Kombination und kaeme nie wieder, womit die
    Wiederholung der einzelnen Wörter blind waere. */
@@ -20353,19 +20616,40 @@ function tafelMerken(R,id,gut){
 function tafelBlock(R,erste){
  if(!tafelTauglich(erste))return erste;
  const teile=[erste];
- for(let k=0;k<60&&teile.length<TAFEL_ZAHL;k++){
-  let w=pickItem(R);
-  if(!w)break;
-  R.used.add(w.id);
-  if(w.slot){const tp=mtopic(w.topic);if(!tp)continue;
-   w=genItem(tp,R.adaptive?R.level:DIFF_LEVEL[R.diff],R.game.gen);}
-  if(!w||!tafelTauglich(w))continue;
-  if(teile.some(x=>String(x.answer)===String(w.answer)))continue;
-  teile.push(w);}
+ /* Im Fokuslauf werden Woerter mit der geuebten Stelle bevorzugt. Die
+    ersten vierzig Zuege nehmen nur passende; danach zaehlt, dass der
+    Block voll wird. Ein Vorrat ohne solche Woerter soll den Lauf nicht
+    anhalten. */
+ const fokus=R.fokus||null;
+ const neu=x=>x&&tafelTauglich(x)&&!teile.some(y=>String(y.answer)===String(x.answer));
+ /* Ein Thema liefert viele Woerter. Im Fokuslauf wird darum innerhalb
+    des gezogenen Themas mehrmals gewuerfelt, statt das Thema nach dem
+    ersten unpassenden Wort zu verbrauchen: der Vorrat besteht aus
+    Themen, nicht aus Woertern, und waere sonst nach fuenf Zuegen leer. */
+ const ausThema=(tp,streng)=>{
+  for(let v=0;v<(streng?10:1);v++){
+   const x=genItem(tp,R.adaptive?R.level:DIFF_LEVEL[R.diff],R.game.gen);
+   if(!neu(x))continue;
+   if(streng&&!tafelArtPasst(String(x.answer).trim(),fokus))continue;
+   return x;}
+  return null;};
+ for(const streng of (fokus?[true,false]:[false])){
+  for(let k=0;k<60&&teile.length<TAFEL_ZAHL;k++){
+   let w=pickItem(R);
+   if(!w)break;
+   R.used.add(w.id);
+   if(w.slot){const tp=mtopic(w.topic);if(!tp)continue;
+    w=ausThema(tp,streng);}
+   else if(streng&&!tafelArtPasst(String(w.answer||'').trim(),fokus))continue;
+   if(!neu(w))continue;
+   teile.push(w);}}
  if(teile.length<2)return erste;
  return {type:'tafel',id:'tafel-'+teile.map(x=>x.id).join('~'),
-  topic:erste.topic,difficulty:erste.difficulty,fr:true,
-  prompt:X('Schreibe die fünf Wörter auf Französisch.','Write the five words in French.','Écris les cinq mots en français.'),
+  topic:erste.topic,difficulty:erste.difficulty,fr:true,fokus:fokus||undefined,
+  prompt:fokus?X('Schreibe die fünf Wörter. Die markierte Stelle ist die schwierige.',
+    'Write the five words. The marked spot is the hard one.',
+    'Écris les cinq mots. L’endroit marqué est le difficile.')
+   :X('Schreibe die fünf Wörter auf Französisch.','Write the five words in French.','Écris les cinq mots en français.'),
   teile:teile.map(x=>({de:plain(String(x.nat||'')),fr:String(x.answer).trim(),
    accept:x.accept||[],sound:x.sound||String(x.answer).trim(),quelle:x})),
   answer:teile.map(x=>String(x.answer).trim()).join(', ')};}
