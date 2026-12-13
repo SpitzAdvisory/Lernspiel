@@ -69,83 +69,12 @@ const namen=manifest.map(x=>x.file);
    if(!satz.has(datei))ohneDatei.push(it.nat+' -> '+datei);
   }
   pruef('Aufgaben mit Muttersprachseite kommen vor',mitNat>20,mitNat+' von 400');
-  /* Seit dem 29.11.2026 stehen 37 deutsche Texte ohne Aufnahme da: die
-     Kartensets der Lernplattform haben die Unité 1 der Baende 7 und 8
-     vervollstaendigt, die Stimme ist dafuer noch nicht erzeugt. Die App
-     spricht sie darum mit der Geraetestimme statt mit der Aufnahme.
-     Geprueft wird genau diese Liste - jede weitere Luecke faellt auf.
-     Wer die Aufnahmen erzeugt, streicht die Eintraege hier. */
-  /* Die Warteliste: deutsche Texte des Wortschatzes, zu denen noch keine
-     Tondatei erzeugt ist. Gesprochen wird die erste Nennung eines
-     Eintrags, darum stehen hier genau diese. Stand 1.12.2026, nach dem
-     neuen Wortschatz von «dis donc! 7» und «dis donc! 8» (1740 statt
-     1503 Eintraege): 259 von 1416.
-     Die Liste entsteht aus vocabulaire.enc gegen de_audio_manifest.json
-     und schrumpft mit jedem Lauf des Sprechers. */
-  const OHNE_TON=new Set([
-   'Ausflüge mit dem Velo machen','Bleib ruhig.','Das ist das teuerste Messer der Welt.',
-   'Das macht süchtig.','Der Rhythmus macht mir Lust zu tanzen.',
-   'Dieses Lied macht mich glücklich. (m.)','Doch!','Er bringt mich zum Lachen.',
-   'Er hilft mir oft.','Er ist verschwunden.',
-   'Er kann eine Geschwindigkeit von 55 km/h erreichen.','Er zerstört die Felder.',
-   'Es hat mehrere Funktionen.','Es ist minus zehn Grad.','Es ist verboten zu rauchen.',
-   'Es tut mir leid. (f.)','Es tut mir leid. (m.)','Geh ins Spital.','Glück haben',
-   'Hast du gut geschlafen?','Ich auch nicht.','Ich finde das schade.',
-   'Ich gehe an den Hockeymatch.','Ich habe mir den Fuss verstaucht.',
-   'Ich habe mir in den Finger geschnitten.','Ich habe zweimal erbrochen.',
-   'Ich kann ihm/ihr alles erzählen.','Ich kann ihm/ihr vertrauen.','Ich kenne ihn',
-   'Ich möchte Eishockey ausprobieren.','Ich möchte ein Star werden.',
-   'Ich träume davon, ein schönes Haus zu haben.','Ich würde gerne Turnschuhe bekommen.',
-   'Ihr müsst nicht lange warten.','Ihr werdet es lieben!','Leg dich ins Bett.',
-   'Mach dir keine Sorgen!','Man kann seinen Platz wählen.','Meine Familie fehlt mir.',
-   'Setzen Sie sich.','Sie bleibt immer in Kontakt mit mir.',
-   'Sie hat gelogen, was ihr Alter betrifft.','Sie hat mich angelogen.','Sie leben in Gruppen.',
-   'Sie legt ein Ei.','Tiere beobachten','Trinken Sie Tee.','Tut das weh?',
-   'Wir gehen an den See.','Wir senden uns Clips zu.','Wir werden Abenteuer erleben.',
-   'Wo tut es Ihnen weh?','abgereist','alle (sämtliche Personen)','an Land','angeben',
-   'auf dem Schulweg','aufhören','aufs Land','aufwachen','aus Gold','aus Silber',
-   'aus etw. bestehen','bei','bemerken','bewegen (sich)','das Armband','das Eis','das Gesicht',
-   'das Gewicht','das Heu','das Missverständnis','das Motorrad','das Mountainbike',
-   'das Personal','das Raubtier','das Süsswasser','das Tablet','den Puls kontrollieren',
-   'dennoch','der Ball (grosser Ball, z.B. Fussball)','der Durchfall','der Grund','der Husten',
-   'der Knieschoner','der Liedtext','der Planet','der Schläger (Hockey, Golf)','der Schnabel',
-   'der Schnee','der Teilnehmer','der Unterschied','der beste','die Disziplin','die Eisbahn',
-   'die Farbe wechseln','die Feder','die Flosse (eines Tieres)','die Freiheit',
-   'die Fremdsprache','die Frisur','die Höhe','die Jugend','die Körner','die Meisterschaft',
-   'die Nationalität','die Pause','die Sachen (persönliche Gegenstände)','die Schulsachen',
-   'die Sehenswürdigkeit','die Socken','die Sonnencreme','die Sporthalle','die Teilnehmerin',
-   'die Unterwäsche','die Verletzung','die Weltmeisterschaft','die Weltreise','die Zeit',
-   'die beste','ein Exemplar','ein Fotoapparat','ein Hindernis','ein Idol','ein Schal',
-   'ein Schmerzmittel','ein freier Nachmittag','eine Art','eine Berufslehre','eine Einladung',
-   'eine Ferienwohnung','eine Freinacht machen','eine Nachricht an die falsche Person senden',
-   'eine Sprache lernen','eine berühmte Person treffen','einen Korb werfen',
-   'einen Streich spielen','empfohlen von','entscheiden','er ist aufmerksam','er ist bequem',
-   'er ist böse','er ist ehrlich','er ist fleissig','er ist geschwätzig','er ist gesund',
-   'er ist kreativ','er ist müde','er ist ordentlich','er ist quadratisch','er ist respektvoll',
-   'er ist riesig','er ist schlimm','er ist sicher','er ist spannend','er ist spektakulär',
-   'er ist umweltverschmutzend','er ist verrückt','er ist weich','er ist wichtig',
-   'er sieht unglücklich aus','es ist schrecklich','es lustig haben','etw. berühren',
-   'etw. bestehen','etw. sehr gernhaben','für den Englischtest üben','gekommen','gelegt',
-   'gelesen','genommen','genug Geld haben','geschrieben','gleichzeitig','guter Stimmung sein',
-   'hinausgegangen','hinausgehen','hinuntergestiegen','hinuntersteigen','im Innern',
-   'in Panik geraten','in den Vereinigten Staaten','in der Nähe des Strandes','individuell',
-   'jmdm. die Wahrheit sagen','jmdm. etw. anbieten','jmdm. etw. mitbringen','jmdm. etw. sagen',
-   'jmdm. etw. zurückgeben','jmdm. ähnlich sehen','jmdn. abholen','jmdn. hören','kein/e',
-   'kennen','lange (zeitlich)','leider','lesen','letzten Samstag',
-   'lustige Schulstunden vorbereiten','man nennt sie/ihn/es',
-   'mit diesem Gegenstand können Sie...','mithilfe von','nachdenken','reiten','rennen',
-   'schlafen','schliessen','schliesslich','schreiben','sich bräunen','sich einprägen',
-   'sich für jmdn. interessieren','sich rasieren','sich schminken','sich schämen',
-   'sich täuschen','sich über jmdn. lustig machen','sie ist aufmerksam','sie ist bequem',
-   'sie ist böse','sie ist ehrlich','sie ist fleissig','sie ist geschwätzig','sie ist gesund',
-   'sie ist kreativ','sie ist müde','sie ist ordentlich','sie ist quadratisch',
-   'sie ist respektvoll','sie ist riesig','sie ist schlimm','sie ist sicher','sie ist spannend',
-   'sie ist spektakulär','sie ist umweltverschmutzend','sie ist verrückt','sie ist weich',
-   'sie ist wichtig','sie sieht unglücklich aus','so schnell wie möglich','springen',
-   'studieren','um zehn nach fünf','unmöglich','vom aussergewöhnlichen Preis profitieren',
-   'vor (zeitlich)','vor (örtlich)','wie viel/e','wohingegen (während)','wunderschön',
-   'während dieser Zeit','zu spät','zu viel/e','zu wenig/e','zusammen sein (ein Paar sein)',
-   'zweiter/ zweite','ähnlich wie','öffnen','überqueren']);
+  /* Die Warteliste ist leer. Am 13.12.2026 sind die fehlenden Aufnahmen
+     erzeugt worden: 297 franzoesische, 518 deutsche und 224 englische,
+     ueber den Vermittler und damit mit derselben Stimme wie die
+     bestehenden. Jeder deutsche Text des Wortschatzes hat jetzt eine
+     Tondatei; eine neue Luecke faellt hier sofort auf. */
+  const OHNE_TON=new Set([]);
   const neuLuecke=ohneDatei.filter(x=>!OHNE_TON.has(String(x).split(' -> ')[0]));
   pruef('Jede davon hat eine erzeugte Tondatei oder steht auf der Warteliste',
    neuLuecke.length===0,neuLuecke.slice(0,3).join(' | '));

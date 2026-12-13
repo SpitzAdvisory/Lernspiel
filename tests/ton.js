@@ -12,7 +12,7 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
  const perr=[];pg.on('pageerror',e=>perr.push(e.message));
  await pg.goto('http://127.0.0.1:'+srv.address().port+'/');
  await pg.waitForFunction(()=>typeof audioUrl==='function');
- const r=await pg.evaluate(()=>{
+ const r=await pg.evaluate(async()=>{
   const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':String(x)]);
   /* Pfade */
   const w='la cloche';
@@ -37,13 +37,18 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
    getVoices:()=>[{lang:'de-DE',name:'Anna'},{lang:'de-CH',name:'Petra'},
                   {lang:'fr-FR',name:'Amelie'},{lang:'en-US',name:'Sam'}],
    speak:u=>gewaehlt.push({lang:u.lang,voice:u.voice&&u.voice.name})}});
-  ttsBrowser('Hallo','de');
+  /* Seit dem 13.12.2026 liegt zwischen cancel() und der Aeusserung eine
+     kurze Pause - Safari verschluckt sonst das erste Wort. Die Pruefung
+     wartet sie ab. */
+  const warte=ms=>new Promise(r=>setTimeout(r,ms));
+  ttsBrowser('Hallo','de');await warte(150);
   pruef('Deutsch nimmt die Schweizer Stimme',gewaehlt[0]&&gewaehlt[0].voice==='Petra',JSON.stringify(gewaehlt[0]));
-  ttsBrowser('Bonjour','fr');
+  ttsBrowser('Bonjour','fr');await warte(150);
   pruef('Franzoesisch nimmt die franzoesische Stimme',gewaehlt[1]&&gewaehlt[1].voice==='Amelie',JSON.stringify(gewaehlt[1]));
-  ttsBrowser('Hello','en');
+  ttsBrowser('Hello','en');await warte(150);
   pruef('Englisch nimmt die englische Stimme',gewaehlt[2]&&gewaehlt[2].voice==='Sam',JSON.stringify(gewaehlt[2]));
-  pruef('ttsFr bleibt franzoesisch',(ttsBrowser._x,ttsFr('Bonjour'),gewaehlt[3]&&gewaehlt[3].lang==='fr-FR'),
+  ttsFr('Bonjour');await warte(150);
+  pruef('ttsFr bleibt franzoesisch',gewaehlt[3]&&gewaehlt[3].lang==='fr-FR',
    JSON.stringify(gewaehlt[3]));
   /* Knopf */
   const b1=sndBtn('die Glocke',true,'de');

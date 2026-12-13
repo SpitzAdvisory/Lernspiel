@@ -1958,13 +1958,41 @@ const NEUIGKEITEN=[
  {v:'V171',de:[
    {marke:'prisma89',wo:'spiel',
     titel:'Prisma: zwei neue Kapitel',
-    text:'«Wachstum von Pflanzen» und «Atombau und Periodensystem» sind da, mit 131 Aufgaben zu elf Zeichnungen.'}],
+    text:'«Wachstum von Pflanzen» und «Atombau und Periodensystem» sind da, mit 131 Aufgaben zu elf Zeichnungen.'},
+   {marke:'tafelda',wo:'spiel',
+    titel:'Die Tafel erscheint zuverlässig',
+    text:'Auch bei einer einzelnen Unité steht die Tafel zur Wahl. Sie nimmt nur noch Wörter und kurze Wendungen, keine ganzen Sätze.'},
+   {marke:'tonkette',wo:'spiel',
+    titel:'Hören klappt jetzt bei jedem Wort',
+    text:'Rund ein Fünftel des Wortschatzes hatte keine Aufnahme. Fehlt sie, spricht die Begleiterin das Wort und merkt es sich im Gerät.'},
+   {marke:'nachhoeren',wo:'spiel',
+    titel:'Jede Vokabel wird vorgesprochen',
+    text:'Nach der Antwort hörst du das Wort, richtig oder falsch. Bei der Tafel laufen die fünf Wörter der Reihe nach.'},
+   {marke:'masslinie',wo:'spiel',
+    titel:'Klare Masse in den Figuren',
+    text:'Jedes Mass steht an einer eigenen Linie mit Anfang und Ende. Vorher stand die Zahl neben der Kante und meinte manchmal eine andere Strecke.'}],
   en:[
    {marke:'prisma89',wo:'spiel',titel:'Prisma: two new chapters',
-    text:'«Plant growth» and «Atoms and the periodic table» are in, with 131 tasks on eleven drawings.'}],
+    text:'«Plant growth» and «Atoms and the periodic table» are in, with 131 tasks on eleven drawings.'},
+   {marke:'tafelda',wo:'spiel',titel:'The table shows up reliably',
+    text:'The table is on offer even for a single unité. It takes words and short phrases only, no full sentences.'},
+   {marke:'tonkette',wo:'spiel',titel:'Listening now works on every word',
+    text:'About a fifth of the vocabulary had no recording. Where one is missing, the companion speaks the word and keeps it on the device.'},
+   {marke:'nachhoeren',wo:'spiel',titel:'Every word is spoken back',
+    text:'After your answer you hear the word, right or wrong. On the table the five words run one after the other.'},
+   {marke:'masslinie',wo:'spiel',titel:'Clear measurements in the figures',
+    text:'Every measurement sits on its own line with a start and an end. Before, the number stood beside an edge and sometimes meant another one.'}],
   fr:[
    {marke:'prisma89',wo:'spiel',titel:'Prisma : deux nouveaux chapitres',
-    text:'« Croissance des plantes » et « Structure de l’atome et tableau périodique » sont là, avec 131 exercices sur onze dessins.'}]},
+    text:'« Croissance des plantes » et « Structure de l’atome et tableau périodique » sont là, avec 131 exercices sur onze dessins.'},
+   {marke:'tafelda',wo:'spiel',titel:'Le tableau apparaît à coup sûr',
+    text:'Le tableau est proposé même pour une seule unité. Il ne prend que des mots et des tournures courtes, pas de phrases entières.'},
+   {marke:'tonkette',wo:'spiel',titel:'L’écoute marche sur chaque mot',
+    text:'Un cinquième du vocabulaire n’avait pas d’enregistrement. S’il manque, la compagne dit le mot et le garde dans l’appareil.'},
+   {marke:'nachhoeren',wo:'spiel',titel:'Chaque mot est prononcé après coup',
+    text:'Après ta réponse tu entends le mot, juste ou faux. Au tableau, les cinq mots passent l’un après l’autre.'},
+   {marke:'masslinie',wo:'spiel',titel:'Des mesures claires dans les figures',
+    text:'Chaque mesure a sa propre ligne, avec un début et une fin. Avant, le nombre était posé près d’un côté et désignait parfois un autre.'}]},
  {v:'V170',de:[
    {marke:'schriftdeen',wo:'spiel',
     titel:'Von Hand auch in Deutsch und Englisch',
@@ -5016,15 +5044,25 @@ const AUDOK={};let AUDEL=null;
 function audioUrl(text,spr){return 'audio/'+(spr||'fr')+'/'+fnv1a(text)+'.mp3';}
 /* Vorzug je Sprache: erst die schweizerische Variante, dann die grosse. */
 const TONSPR={fr:['fr-CH','fr-FR','fr'],de:['de-CH','de-DE','de'],en:['en-GB','en-US','en']};
-function ttsBrowser(say,spr){try{const sp=window.speechSynthesis;if(!sp)return false;sp.cancel();
+/* Safari verschluckt eine Aeusserung, die unmittelbar auf cancel() folgt.
+   Zwischen beiden liegt darum eine kurze Pause. Die Stimmenliste ist beim
+   ersten Aufruf oft noch leer; sie kommt mit «voiceschanged» nach. */
+function ttsBrowser(say,spr,fehlt){try{const sp=window.speechSynthesis;if(!sp)return false;sp.cancel();
  const reihe=TONSPR[spr||'fr']||TONSPR.fr;
- const u=new SpeechSynthesisUtterance(say);u.lang=reihe[1];u.rate=0.9;u.volume=1;
  const kurz=reihe[2];
- const vs=sp.getVoices().filter(v=>new RegExp('^'+kurz,'i').test(v.lang));
- if(vs.length){let w=null;
-  for(const k of reihe){w=vs.find(v=>v.lang.replace('_','-').toLowerCase()===k.toLowerCase());if(w)break;}
-  u.voice=w||vs[0];}
- sp.speak(u);return true;}catch(_){return false;}}
+ let gesagt=false;
+ const los=()=>{
+  if(gesagt)return;gesagt=true;
+  const u=new SpeechSynthesisUtterance(say);u.lang=reihe[1];u.rate=0.9;u.volume=1;
+  const vs=sp.getVoices().filter(v=>new RegExp('^'+kurz,'i').test(v.lang));
+  if(vs.length){let w=null;
+   for(const k of reihe){w=vs.find(v=>v.lang.replace('_','-').toLowerCase()===k.toLowerCase());if(w)break;}
+   u.voice=w||vs[0];}
+  if(fehlt)u.onerror=()=>fehlt();
+  sp.speak(u);};
+ const da=sp.getVoices().length;
+ if(!da)try{sp.addEventListener('voiceschanged',los,{once:true});}catch(_){}
+ setTimeout(los,da?60:350);return true;}catch(_){return false;}}
 function ttsFr(say){return ttsBrowser(say,'fr');}
 /* Auf dem iPad darf erst nach einer Beruehrung Ton kommen. Beim ersten
    Antippen wird darum ein stummer Schnipsel abgespielt; danach ist das
@@ -5073,29 +5111,111 @@ function lesbar(text,spr){
   if((spr||'fr')==='de')for(const [r,x] of DEKURZ)s=s.replace(r,x); }
  return s.replace(/\s+/g,' ').trim();}
 function sayFr(fr,fehlt){return sag(fr,'fr',fehlt);}
+/* Drei Quellen in dieser Reihenfolge: die vorgenerierte Aufnahme, dann der
+   Vermittler mit derselben Stimme, zuletzt die Stimme des Geraets.
+   Gemessen am 13.12.2026 haben 312 von 1740 Eintraegen des Wortschatzes
+   keine Aufnahme - je nach Unité 2 bis 42 Prozent. Fuer diese Woerter gab
+   es bisher nur die Geraetestimme, und die schweigt auf dem iPad oft:
+   «Hör zu und schreibe» funktionierte darum nur manchmal. Der Vermittler
+   spricht sie jetzt mit der Stimme der uebrigen Aufnahmen. */
+let AUDLAUF=0;
 function sag(text,spr,fehlt){
  if(MIKROAN)return;
  spr=spr||'fr';
  const say=lesbar(text,spr);
  const url=audioUrl(text,spr);
- const weiter=()=>{if(!ttsBrowser(say,spr)&&fehlt)fehlt();};
+ const geraet=()=>{if(!ttsBrowser(say,spr,fehlt)&&fehlt)fehlt();};
+ /* tonBesorgen holt die Aufnahme beim Vermittler und legt sie im Geraet
+    ab: dasselbe Wort kostet nur einmal und klingt danach sofort. */
+ const weiter=()=>{
+  if(TTSKAPUTT)return geraet();
+  tonBesorgen(text,spr).then(b=>{
+   if(!b)return geraet();
+   let u=null;
+   try{
+    if(!AUDEL)AUDEL=new Audio();
+    const marke=++AUDLAUF;
+    u=URL.createObjectURL(b);
+    AUDEL.muted=false;AUDEL.volume=1;AUDEL.src=u;
+    try{AUDEL.load();}catch(_){}
+    const p=AUDEL.play();
+    if(p&&p.catch)p.catch(()=>{if(marke===AUDLAUF)geraet();});
+    const weg=u;setTimeout(()=>{try{URL.revokeObjectURL(weg);}catch(_){}},120000);
+   }catch(_){geraet();}
+  },()=>geraet());};
  if(AUDOK[url]===false)return weiter();
  try{
   if(!AUDEL)AUDEL=new Audio();
+  const marke=++AUDLAUF;
+  /* Eine fehlende Datei meldet sich auf manchen Geraeten nur ueber das
+     error-Ereignis und nicht ueber das zurueckgewiesene Versprechen.
+     Ohne diesen Horcher bleibt es still, und niemand erfaehrt warum. */
+  const panne=()=>{AUDEL.removeEventListener('error',panne);
+   if(marke!==AUDLAUF)return;
+   AUDOK[url]=false;weiter();};
+  AUDEL.addEventListener('error',panne);
   AUDEL.muted=false;AUDEL.volume=1;AUDEL.src=url;
   try{AUDEL.load();}catch(_){}            /* Safari braucht das nach src */
   const pr=AUDEL.play();
-  if(pr&&pr.catch)pr.then(()=>{AUDOK[url]=true;}).catch(e=>{
+  if(pr&&pr.catch)pr.then(()=>{AUDOK[url]=true;AUDEL.removeEventListener('error',panne);}).catch(e=>{
    /* Eine verweigerte Wiedergabe sagt nichts ueber die Datei. Wer sie hier
       als fehlend vermerkt, schaltet den Ton fuer den Rest der Sitzung ab -
       auch fuer den Knopf. */
+   AUDEL.removeEventListener('error',panne);
+   if(marke!==AUDLAUF)return;
+   /* Eine gesperrte Wiedergabe sperrt auch den Vermittler; sie geht
+      darum nicht ueber ihn, sonst kostet sie Guthaben ohne Ton. */
    const gesperrt=e&&(e.name==='NotAllowedError'||e.name==='AbortError');
-   if(!gesperrt)AUDOK[url]=false;
-   weiter();});
+   if(gesperrt)return geraet();
+   AUDOK[url]=false;weiter();});
  }catch(e){
-  const gesperrt=e&&e.name==='NotAllowedError';
-  if(!gesperrt)AUDOK[url]=false;
-  weiter();}}
+  if(e&&e.name==='NotAllowedError')return geraet();
+  AUDOK[url]=false;weiter();}}
+/* ---- Nach der Antwort: das Wort hoeren ----
+   Jede Vokabel wird nach der Antwort vorgesprochen, richtig oder falsch.
+   Wer sie falsch geschrieben hat, braucht den Klang am dringendsten; wer
+   sie richtig hatte, bekommt ihn bestaetigt. Bei der Tafel laufen die
+   fuenf Woerter nacheinander, darum wartet jedes auf das Ende des
+   vorigen. */
+function audSpielen(b){return new Promise(res=>{
+ let u=null;
+ try{
+  if(!AUDEL)AUDEL=new Audio();
+  const marke=++AUDLAUF;
+  const fertig=ok=>{AUDEL.removeEventListener('ended',fEnde);AUDEL.removeEventListener('error',fPanne);
+   if(u)setTimeout(()=>{try{URL.revokeObjectURL(u);}catch(_){}},2000);
+   res(marke===AUDLAUF&&ok);};
+  const fEnde=()=>fertig(true),fPanne=()=>fertig(false);
+  AUDEL.addEventListener('ended',fEnde);AUDEL.addEventListener('error',fPanne);
+  u=URL.createObjectURL(b);
+  AUDEL.muted=false;AUDEL.volume=1;AUDEL.src=u;
+  try{AUDEL.load();}catch(_){}
+  const p=AUDEL.play();
+  if(p&&p.catch)p.catch(()=>fertig(false));
+ }catch(_){res(false);}});}
+async function hoerReihe(woerter,spr){
+ spr=spr||'fr';
+ for(const w of woerter){
+  const roh=String(w||'').trim();
+  if(!roh||MIKROAN)return;
+  let b=null;try{b=await tonBesorgen(roh,spr);}catch(_){}
+  if(b&&await audSpielen(b)){await new Promise(r=>setTimeout(r,260));continue;}
+  if(MIKROAN)return;
+  ttsBrowser(lesbar(roh,spr),spr);
+  await new Promise(r=>setTimeout(r,1300));}}
+/* Das Wort, das nach der Antwort zu hoeren ist. «sprich» traegt bei den
+   Wortschatzaufgaben das franzoesische Wort - auch dort, wo die Frage
+   deutsch war und gar kein Lautsprecher stand. */
+function nachhoeren(it){
+ if(!it||MIKROAN)return;
+ if(it.type==='speak'||it.type==='dialog')return;
+ if(it.type==='tafel'){
+  const w=(it.teile||[]).map(p=>p.fr||p.sound).filter(Boolean);
+  if(w.length)setTimeout(()=>hoerReihe(w,'fr'),500);
+  return;}
+ const wort=it.sprich||(it.fr?(it.answer||it.solution):null)||null;
+ if(!wort)return;
+ setTimeout(()=>hoerReihe([String(wort).split('\n')[0]],'fr'),420);}
 /* Vorleseknopf fuer die ganze Aufgabe. Die Vokabelkarten haben ihren
    eigenen Knopf fuer das einzelne Wort; dieser liest den Aufgabentext und
    die Auswahl. */
@@ -6389,7 +6509,11 @@ function tonBesorgen(text,spr){
  if(TONLAUF[schl])return TONLAUF[schl];
  const p=(async()=>{
   let b=await tonHolen(schl);
-  if(b==='nix')return null;
+  /* Ein Fehlschlag wird vermerkt, aber nur fuer einen Tag: war der
+     Vermittler gerade nicht erreichbar, bliebe das Wort sonst fuer immer
+     ohne Aufnahme. Der alte Vermerk 'nix' kannte keine Frist. */
+  if(b==='nix')b=null;
+  else if(b&&b.nix){if(Date.now()-b.t<864e5)return null;b=null;}
   if(b)return b;
   try{const r=await fetch(audioUrl(roh,spr),{cache:'force-cache'});
    if(r.ok){const bb=await r.blob();if(bb&&bb.size>400)b=bb;}}catch(_){}
@@ -6403,7 +6527,7 @@ function tonBesorgen(text,spr){
     }
    }catch(_){}
   }
-  await tonLegen(schl,b||'nix');
+  await tonLegen(schl,b||{nix:1,t:Date.now()});
   return b||null;
  })();
  TONLAUF[schl]=p;
@@ -6440,8 +6564,9 @@ function vorleseText(R,Q,it){
 }
 
 async function tutorSprich(text,spr){
+ const zurueck=()=>sag(text,spr);
  const prox=await vermittler();
- if(!prox||TTSKAPUTT)return sag(text,spr);
+ if(!prox||TTSKAPUTT)return zurueck();
  let u=null;
  try{
   const r=await fetch(prox+'/tts',{method:'POST',headers:{'content-type':'application/json'},
@@ -6454,12 +6579,12 @@ async function tutorSprich(text,spr){
   AUDEL.muted=false;AUDEL.volume=1;AUDEL.src=u;
   try{AUDEL.load();}catch(_){}
   const p=AUDEL.play();
-  if(p&&p.catch)p.catch(()=>sag(text,spr));
+  if(p&&p.catch)p.catch(()=>zurueck());
   const weg=u;setTimeout(()=>{try{URL.revokeObjectURL(weg);}catch(_){}} ,120000);
  }catch(_){
   if(u)try{URL.revokeObjectURL(u);}catch(__){}
   TTSKAPUTT=true;
-  sag(text,spr);
+  zurueck();
  }
 }
 
@@ -6766,6 +6891,7 @@ function renderQuestion(R,Q){
  let sndEl=null;
  const submit=(given,correct,mark)=>{if(done||R.ended)return;done=true;retryMsg.textContent='';mark&&mark();area.querySelectorAll('button,input').forEach(b=>b.disabled=true);
   if(sndEl){sndEl.disabled=false;sndEl.title=t('listen');sndEl.setAttribute('aria-label',t('listen'));}
+  nachhoeren(it);
   onAnswer(R,Q,given,correct,fb);};
  const retryMsg=h('p',{class:'hand',style:'color:var(--red);font-size:1.15rem;margin:10px 0 0','aria-live':'polite'});
  const attempt=(given,ok,nOpts,markWrong,markFinal)=>{if(done||R.ended)return;
@@ -8196,6 +8322,31 @@ function figGrid(cols,rows,filled,o){/* o:{axis:col index line, edit:Set, onTogg
 function figRectGrid(w,hh,showArea){const c=30;const s=svgBox((w+2)*c,(hh+2)*c);for(let r=0;r<=hh+2;r++)s.append(sv('line',{x1:0,y1:r*c,x2:(w+2)*c,y2:r*c,stroke:GRID}));
  for(let q=0;q<=w+2;q++)s.append(sv('line',{x1:q*c,y1:0,x2:q*c,y2:(hh+2)*c,stroke:GRID}));
  s.append(sv('rect',{x:c,y:c,width:w*c,height:hh*c,fill:showArea?'#C8D3DE':'none',stroke:INK,'stroke-width':4}));return s;}
+/* ---- Masslinien ----
+   Eine blosse Zahl neben einer Kante sagt nicht, welche Strecke sie meint.
+   Felix bekam am 12.12.2026 eine Winkelfigur, deren «4 cm» auf halber
+   Hoehe der linken Seite stand - genau auf der Hoehe der inneren Ecke, im
+   zwei Zentimeter breiten linken Streifen. Gemeint war die ganze linke
+   Seite, gelesen wurde das obere Stueck. Die Masslinie zeigt mit
+   Hilfslinien und Endstrichen, wo die Strecke anfaengt und aufhoert. */
+function massText(s,x,y,text){
+ const br=String(text).length*7.8+10;
+ s.append(sv('rect',{x:x-br/2,y:y-10,width:br,height:20,fill:'#fff',rx:3}));
+ s.append(stx(x,y+5,String(text),{'font-size':14,fill:RED}));}
+function massWaag(s,x1,x2,y,text,von){
+ const q=5;
+ if(von!=null)for(const x of [x1,x2])
+  s.append(sv('line',{x1:x,y1:von,x2:x,y2:y,stroke:RED,'stroke-width':1,'stroke-dasharray':'3 3'}));
+ s.append(sv('line',{x1:x1,y1:y,x2:x2,y2:y,stroke:RED,'stroke-width':1.6}));
+ for(const x of [x1,x2])s.append(sv('line',{x1:x,y1:y-q,x2:x,y2:y+q,stroke:RED,'stroke-width':1.6}));
+ massText(s,(x1+x2)/2,y,text);}
+function massSenk(s,y1,y2,x,text,von){
+ const q=5;
+ if(von!=null)for(const y of [y1,y2])
+  s.append(sv('line',{x1:von,y1:y,x2:x,y2:y,stroke:RED,'stroke-width':1,'stroke-dasharray':'3 3'}));
+ s.append(sv('line',{x1:x,y1:y1,x2:x,y2:y2,stroke:RED,'stroke-width':1.6}));
+ for(const y of [y1,y2])s.append(sv('line',{x1:x-q,y1:y,x2:x+q,y2:y,stroke:RED,'stroke-width':1.6}));
+ massText(s,x,(y1+y2)/2,text);}
 function figAngles(kinds){const s=svgBox(480,150);kinds.forEach((k,i)=>{const cx=40+i*155,cy=120;const deg=k==='right'?90:k==='acute'?ri(35,65):ri(115,150);const a=deg*Math.PI/180;
   s.append(sv('path',{d:`M${cx+100} ${cy} L${cx} ${cy} L${cx+Math.cos(a)*100} ${cy-Math.sin(a)*100}`,fill:'none',stroke:INK,'stroke-width':4,'stroke-linecap':'round'}));
   s.append(sv('path',{d:`M${cx+22} ${cy} A22 22 0 0 0 ${cx+Math.cos(a)*22} ${cy-Math.sin(a)*22}`,fill:'none',stroke:RED,'stroke-width':2}));
@@ -9436,9 +9587,21 @@ topic('m5-angletypes',5,2,['Winkelarten','Types of angles','Types d’angles'],
 topic('m5-composite',5,2,['Zusammengesetzte Flächen','Composite areas','Aires composées'],
  ['Zerlege die Figur in Rechtecke, berechne jede Fläche und addiere. Oder: grosses Rechteck minus das fehlende Stück.','Split the shape into rectangles, work out each area and add. Or: big rectangle minus the missing piece.','Découpe la figure en rectangles, calcule chaque aire et additionne. Ou : grand rectangle moins la partie manquante.'],['area'],
  lv=>{const W=ri(5,10),H=ri(4,8),w=ri(2,W-2),h2=ri(2,H-2);const area=W*H-w*h2;const c=30;
-  const fig=()=>{const s=svgBox((W+2)*c,(H+2)*c);for(let r=0;r<=H+2;r++)s.append(sv('line',{x1:0,y1:r*c,x2:(W+2)*c,y2:r*c,stroke:GRID}));for(let q=0;q<=W+2;q++)s.append(sv('line',{x1:q*c,y1:0,x2:q*c,y2:(H+2)*c,stroke:GRID}));
-   s.append(sv('path',{d:`M${c} ${c} h${(W-w)*c} v${h2*c} h${w*c} v${(H-h2)*c} h${-W*c} z`,fill:'#C8D3DE',stroke:INK,'stroke-width':4}));
-   s.append(stx(c+W*c/2,(H+1)*c+22,W+' cm',{'font-size':14}),stx(c+6,c+H*c/2+(h2<H/2?c:0),H+' cm',{'font-size':14,'text-anchor':'start'}),stx(c+(W-w)*c+w*c/2,c+h2*c-6,w+' cm',{'font-size':13,fill:RED}),stx(c+(W-w)*c+6,c+h2*c/2,h2+' cm',{'font-size':13,fill:RED,'text-anchor':'start'}));return s;};
+  /* Jedes Mass steht ausserhalb der Figur an einer eigenen Masslinie: die
+     Laenge unten, die Hoehe links, die beiden Masse des fehlenden Stuecks
+     oben und rechts. Das fehlende Rechteck ist gestrichelt angedeutet, so
+     traegt jede Masslinie zwei sichtbare Ecken. */
+  const fig=()=>{const ml=2*c,mt=c,Wb=(W+3.5)*c,Hb=(H+2.5)*c;
+   const s=svgBox(Wb,Hb);
+   for(let r=0;r*c<=Hb;r++)s.append(sv('line',{x1:0,y1:r*c,x2:Wb,y2:r*c,stroke:GRID}));
+   for(let q=0;q*c<=Wb;q++)s.append(sv('line',{x1:q*c,y1:0,x2:q*c,y2:Hb,stroke:GRID}));
+   s.append(sv('rect',{x:ml+(W-w)*c,y:mt,width:w*c,height:h2*c,fill:'none',stroke:'#9AAABD','stroke-width':1.4,'stroke-dasharray':'5 4'}));
+   s.append(sv('path',{d:`M${ml} ${mt} h${(W-w)*c} v${h2*c} h${w*c} v${(H-h2)*c} h${-W*c} z`,fill:'#C8D3DE',stroke:INK,'stroke-width':4}));
+   massWaag(s,ml,ml+W*c,mt+H*c+0.9*c,W+' cm',mt+H*c);
+   massSenk(s,mt,mt+H*c,ml-0.9*c,H+' cm',ml);
+   massWaag(s,ml+(W-w)*c,ml+W*c,mt-0.5*c,w+' cm',mt);
+   massSenk(s,mt,mt+h2*c,ml+W*c+0.5*c,h2+' cm',ml+W*c);
+   return s;};
   const it=numItem(X('Wie gross ist die Fläche der Figur in cm²? (1 Häuschen = 1 cm²)','What is the area of the shape in cm²? (1 square = 1 cm²)','Quelle est l’aire de la figure en cm² ? (1 carreau = 1 cm²)'),area,{fig});
   return steps(it,[X('Denke dir das ganze Rechteck: ','Imagine the whole rectangle: ','Imagine le rectangle entier : ')+W+' · '+H+' = '+W*H+' cm².',X('Das fehlende Stück: ','The missing piece: ','La partie manquante : ')+w+' · '+h2+' = '+w*h2+' cm².',W*H+' − '+w*h2+' = '+area+' cm²']);});
 topic('m5-volume',5,2,['Volumen mit Würfeln','Volume with cubes','Volume avec des cubes'],

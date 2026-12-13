@@ -5,599 +5,157 @@
   "file": "2679b330.mp3"
  },
  {
-  "fr": "Au revoir, bonne journée!",
-  "say": "Au revoir, bonne journée!",
-  "file": "cae42ff0.mp3"
+  "fr": "À bientôt.",
+  "say": "À bientôt.",
+  "file": "9d44f058.mp3"
  },
  {
-  "fr": "Bien sûr.",
-  "say": "Bien sûr.",
-  "file": "bb00a1b8.mp3"
+  "fr": "à cause de",
+  "say": "à cause de",
+  "file": "055f7a50.mp3"
  },
  {
-  "fr": "Bon courage!",
-  "say": "Bon courage!",
-  "file": "83f3435e.mp3"
+  "fr": "à cinq heures dix",
+  "say": "à cinq heures dix",
+  "file": "0a8973dc.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Bon week-end.",
-  "say": "Bon week-end.",
-  "file": "9ffdbba2.mp3"
+  "fr": "à côté de",
+  "say": "à côté de",
+  "file": "10fad950.mp3"
  },
  {
-  "fr": "Bonne journée.",
-  "say": "Bonne journée.",
-  "file": "790aea3f.mp3"
+  "fr": "À demain.",
+  "say": "À demain.",
+  "file": "24b0cb9c.mp3"
  },
  {
-  "fr": "Bonne soirée.",
-  "say": "Bonne soirée.",
-  "file": "5fb310e8.mp3"
+  "fr": "à deux heures et demie",
+  "say": "à deux heures et demie",
+  "file": "34bde380.mp3"
  },
  {
-  "fr": "C'est aussi un cadeau original.",
-  "say": "C'est aussi un cadeau original.",
-  "file": "27312f70.mp3"
+  "fr": "à droite de",
+  "say": "à droite de",
+  "file": "55477b78.mp3"
  },
  {
-  "fr": "C'est tout?",
-  "say": "C'est tout?",
-  "file": "e9c25e11.mp3"
+  "fr": "à gauche de",
+  "say": "à gauche de",
+  "file": "f2eae538.mp3"
  },
  {
-  "fr": "C'est vrai.",
-  "say": "C'est vrai.",
-  "file": "483f1694.mp3"
+  "fr": "à Genève",
+  "say": "à Genève",
+  "file": "49b46085.mp3"
  },
  {
-  "fr": "Ce n'est pas une bonne idée.",
-  "say": "Ce n'est pas une bonne idée.",
-  "file": "3f4eeda8.mp3"
+  "fr": "à l'aéroport",
+  "say": "à l'aéroport",
+  "file": "367e3fa8.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Ce n'est rien pour moi.",
-  "say": "Ce n'est rien pour moi.",
-  "file": "d0226a1c.mp3"
+  "fr": "à l’aéroport",
+  "say": "à l’aéroport",
+  "file": "0493352e.mp3"
  },
  {
-  "fr": "Ce poste m’intéresse parce que …",
-  "say": "Ce poste m’intéresse parce que",
-  "file": "ecd60c62.mp3"
+  "fr": "à l'aide de",
+  "say": "à l'aide de",
+  "file": "d7218840.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Cette chanson me rend heureux.",
-  "say": "Cette chanson me rend heureux.",
-  "file": "6c622658.mp3"
+  "fr": "à l'école",
+  "say": "à l'école",
+  "file": "544f9ed0.mp3"
  },
  {
-  "fr": "Combien?",
-  "say": "Combien?",
-  "file": "1d5812f4.mp3"
+  "fr": "à l'étranger",
+  "say": "à l'étranger",
+  "file": "41e50fc4.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Comment est-ce que tu te sens?",
-  "say": "Comment est-ce que tu te sens?",
-  "file": "6f698bdc.mp3"
+  "fr": "à l'heure",
+  "say": "à l'heure",
+  "file": "3d6fccb4.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Comment tu t’appelles?",
-  "say": "Comment tu t’appelles?",
-  "file": "109833e0.mp3"
+  "fr": "à l’heure",
+  "say": "à l’heure",
+  "file": "9e39ffcc.mp3"
  },
  {
-  "fr": "Comment ça va?",
-  "say": "Comment ça va?",
-  "file": "d97c9e64.mp3"
+  "fr": "à l'intérieur",
+  "say": "à l'intérieur",
+  "file": "a90ccd4c.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "C’est ma scène préférée.",
-  "say": "C’est ma scène préférée.",
-  "file": "89570558.mp3"
+  "fr": "à la campagne",
+  "say": "à la campagne",
+  "file": "b904af08.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "C’est à quelle heure?",
-  "say": "C’est à quelle heure?",
-  "file": "7958d53c.mp3"
+  "fr": "à la fin",
+  "say": "à la fin",
+  "file": "4feaf2ac.mp3"
  },
  {
-  "fr": "Dans ma valise, il y a un pull.",
-  "say": "Dans ma valise, il y a un pull.",
-  "file": "56bf3964.mp3"
+  "fr": "à la gare",
+  "say": "à la gare",
+  "file": "7be61bd8.mp3"
  },
  {
-  "fr": "De rien.",
-  "say": "De rien.",
-  "file": "124df910.mp3"
+  "fr": "à la plage",
+  "say": "à la plage",
+  "file": "159f1f93.mp3"
  },
  {
-  "fr": "Elle donne naissance à un petit.",
-  "say": "Elle donne naissance à un petit.",
-  "file": "0d211bbe.mp3"
+  "fr": "à lʼétranger",
+  "say": "à lʼétranger",
+  "file": "c8956e12.mp3"
  },
  {
-  "fr": "Elle fait trois mètres de haut.",
-  "say": "Elle fait trois mètres de haut.",
-  "file": "5913ceb6.mp3"
+  "fr": "à midi",
+  "say": "à midi",
+  "file": "a8e1ddfc.mp3"
  },
  {
-  "fr": "Elle lui plaît.",
-  "say": "Elle lui plaît.",
-  "file": "ebaf8ef0.mp3"
+  "fr": "À mon avis, …",
+  "say": "À mon avis,",
+  "file": "c4123408.mp3"
  },
  {
-  "fr": "Elle me fait peur.",
-  "say": "Elle me fait peur.",
-  "file": "8193727c.mp3"
+  "fr": "À ne pas rater.",
+  "say": "À ne pas rater.",
+  "file": "fa4211a4.mp3"
  },
  {
-  "fr": "Elle ment.",
-  "say": "Elle ment.",
-  "file": "53f63428.mp3"
+  "fr": "à quatre heures moins le quart",
+  "say": "à quatre heures moins le quart",
+  "file": "a1098e8c.mp3"
  },
  {
-  "fr": "Elle mesure quatre mètres.",
-  "say": "Elle mesure quatre mètres.",
-  "file": "11462e00.mp3"
+  "fr": "À tout à l'heure.",
+  "say": "À tout à l'heure.",
+  "file": "1e75da5c.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "Elles s’entendent bien.",
-  "say": "Elles s’entendent bien.",
-  "file": "dfa5c38c.mp3"
+  "fr": "À tout à l’heure.",
+  "say": "À tout à l’heure.",
+  "file": "000d7902.mp3"
  },
  {
-  "fr": "Elles s’entendent mal.",
-  "say": "Elles s’entendent mal.",
-  "file": "51dfcb60.mp3"
- },
- {
-  "fr": "En moyenne, un chat vit 15 ans.",
-  "say": "En moyenne, un chat vit 15 ans.",
-  "file": "c0229ac6.mp3"
- },
- {
-  "fr": "Il a plusieurs fonctions.",
-  "say": "Il a plusieurs fonctions.",
-  "file": "ec00cef5.mp3"
- },
- {
-  "fr": "Il aime bien ses parents.",
-  "say": "Il aime bien ses parents.",
-  "file": "3cd90f30.mp3"
- },
- {
-  "fr": "Il est interdit de …",
-  "say": "Il est interdit de",
-  "file": "a77e7a94.mp3"
- },
- {
-  "fr": "Il est possible de",
-  "say": "Il est possible de",
-  "file": "907403b0.mp3"
- },
- {
-  "fr": "Il fait chaud.",
-  "say": "Il fait chaud.",
-  "file": "2cca45e6.mp3"
- },
- {
-  "fr": "Il fait froid.",
-  "say": "Il fait froid.",
-  "file": "049a5a70.mp3"
- },
- {
-  "fr": "Il fait trois mètres de long.",
-  "say": "Il fait trois mètres de long.",
-  "file": "f45b7098.mp3"
- },
- {
-  "fr": "Il ment souvent.",
-  "say": "Il ment souvent.",
-  "file": "2fef8506.mp3"
- },
- {
-  "fr": "Il m’a menti.",
-  "say": "Il m’a menti.",
-  "file": "568ede3a.mp3"
- },
- {
-  "fr": "Il nous donne peu de devoirs.",
-  "say": "Il nous donne peu de devoirs.",
-  "file": "22798872.mp3"
- },
- {
-  "fr": "Il pleut encore?",
-  "say": "Il pleut encore?",
-  "file": "18654dcc.mp3"
- },
- {
-  "fr": "Il pèse deux kilos.",
-  "say": "Il pèse deux kilos.",
-  "file": "32d88e24.mp3"
- },
- {
-  "fr": "Il pèse environ trois kilos.",
-  "say": "Il pèse environ trois kilos.",
-  "file": "8edc55ea.mp3"
- },
- {
-  "fr": "Il s’agit d’un film fantastique.",
-  "say": "Il s’agit d’un film fantastique.",
-  "file": "ff68ee70.mp3"
- },
- {
-  "fr": "Il va au cinéma.",
-  "say": "Il va au cinéma.",
-  "file": "3c0eb227.mp3"
- },
- {
-  "fr": "Il y a six élèves par classe.",
-  "say": "Il y a six élèves par classe.",
-  "file": "c080c3b8.mp3"
- },
- {
-  "fr": "Ils vivent dans la mer.",
-  "say": "Ils vivent dans la mer.",
-  "file": "c82fe940.mp3"
- },
- {
-  "fr": "J'ai mal au cœur.",
-  "say": "J'ai mal au cœur.",
-  "file": "8948b7b6.mp3"
- },
- {
-  "fr": "J'aime prendre des photos.",
-  "say": "J'aime prendre des photos.",
-  "file": "c1cf1ad2.mp3"
- },
- {
-  "fr": "J'ouvre la porte.",
-  "say": "J'ouvre la porte.",
-  "file": "f987b178.mp3"
- },
- {
-  "fr": "Je bois un verre d'eau.",
-  "say": "Je bois un verre d'eau.",
-  "file": "9da78e1a.mp3"
- },
- {
-  "fr": "Je connais cette situation.",
-  "say": "Je connais cette situation.",
-  "file": "5a0c7d3a.mp3"
- },
- {
-  "fr": "Je la connais.",
-  "say": "Je la connais.",
-  "file": "884fb3fe.mp3"
- },
- {
-  "fr": "Je le connais.",
-  "say": "Je le connais.",
-  "file": "5c488630.mp3"
- },
- {
-  "fr": "Je me lève tard.",
-  "say": "Je me lève tard.",
-  "file": "d3959588.mp3"
- },
- {
-  "fr": "Je me lève tôt.",
-  "say": "Je me lève tôt.",
-  "file": "c5f40888.mp3"
- },
- {
-  "fr": "Je me lève à 6 h 30.",
-  "say": "Je me lève à 6 h 30.",
-  "file": "1bf906d0.mp3"
- },
- {
-  "fr": "Je me réjouis.",
-  "say": "Je me réjouis.",
-  "file": "458fa3e2.mp3"
- },
- {
-  "fr": "Je me sens mal.",
-  "say": "Je me sens mal.",
-  "file": "213ad1b0.mp3"
- },
- {
-  "fr": "Je me suis cassé le bras.",
-  "say": "Je me suis cassé le bras.",
-  "file": "e933862e.mp3"
- },
- {
-  "fr": "Je ne suis pas d'accord.",
-  "say": "Je ne suis pas d'accord.",
-  "file": "453bcac0.mp3"
- },
- {
-  "fr": "Je n’ai pas le temps.",
-  "say": "Je n’ai pas le temps.",
-  "file": "07f47378.mp3"
- },
- {
-  "fr": "Je peux tout lui raconter.",
-  "say": "Je peux tout lui raconter.",
-  "file": "4588439c.mp3"
- },
- {
-  "fr": "Je prends le bus.",
-  "say": "Je prends le bus.",
-  "file": "7b501298.mp3"
- },
- {
-  "fr": "Je suis désolé.",
-  "say": "Je suis désolé.",
-  "file": "35274ca3.mp3"
- },
- {
-  "fr": "Je suis désolée.",
-  "say": "Je suis désolée.",
-  "file": "3892a8e0.mp3"
- },
- {
-  "fr": "Je suis relax.",
-  "say": "Je suis relax.",
-  "file": "0964b6be.mp3"
- },
- {
-  "fr": "Je vais bien.",
-  "say": "Je vais bien.",
-  "file": "c3d4abf6.mp3"
- },
- {
-  "fr": "Je vais lire un livre.",
-  "say": "Je vais lire un livre.",
-  "file": "98e7d6a0.mp3"
- },
- {
-  "fr": "Je vais à l'école à vélo.",
-  "say": "Je vais à l'école à vélo.",
-  "file": "f36b16a0.mp3"
- },
- {
-  "fr": "Je vais à la piscine.",
-  "say": "Je vais à la piscine.",
-  "file": "84181656.mp3"
- },
- {
-  "fr": "Je vais à pied.",
-  "say": "Je vais à pied.",
-  "file": "a18ff8c8.mp3"
- },
- {
-  "fr": "Jʼai envoyé un message à Lisa.",
-  "say": "Jʼai envoyé un message à Lisa.",
-  "file": "e54f2d68.mp3"
- },
- {
-  "fr": "J’ai appelé la police.",
-  "say": "J’ai appelé la police.",
-  "file": "aac1a736.mp3"
- },
- {
-  "fr": "J’aide souvent à la maison.",
-  "say": "J’aide souvent à la maison.",
-  "file": "40e2a31c.mp3"
- },
- {
-  "fr": "J’aurais besoin de …",
-  "say": "J’aurais besoin de",
-  "file": "00de635c.mp3"
- },
- {
-  "fr": "L'appareil existe depuis 1930.",
-  "say": "L'appareil existe depuis 1930.",
-  "file": "6a7c5f2a.mp3"
- },
- {
-  "fr": "La musique me plaît.",
-  "say": "La musique me plaît.",
-  "file": "f0e93af4.mp3"
- },
- {
-  "fr": "La mélodie me plaît.",
-  "say": "La mélodie me plaît.",
-  "file": "4e3eadd0.mp3"
- },
- {
-  "fr": "La vache nous donne du lait.",
-  "say": "La vache nous donne du lait.",
-  "file": "bc0775d2.mp3"
- },
- {
-  "fr": "Le clip me fait rire.",
-  "say": "Le clip me fait rire.",
-  "file": "13b1c8a6.mp3"
- },
- {
-  "fr": "Le début du film m’a plu.",
-  "say": "Le début du film m’a plu.",
-  "file": "f706d5a0.mp3"
- },
- {
-  "fr": "Le film m’a fait rire.",
-  "say": "Le film m’a fait rire.",
-  "file": "be4dc11a.mp3"
- },
- {
-  "fr": "Le sport me plaît.",
-  "say": "Le sport me plaît.",
-  "file": "a203b1e6.mp3"
- },
- {
-  "fr": "Le terrain fait neuf mètres de large.",
-  "say": "Le terrain fait neuf mètres de large.",
-  "file": "826fd888.mp3"
- },
- {
-  "fr": "Les Suisses préfèrent …",
-  "say": "Les Suisses préfèrent",
-  "file": "e73f7d86.mp3"
- },
- {
-  "fr": "Les cours se terminent à midi.",
-  "say": "Les cours se terminent à midi.",
-  "file": "c7f881a8.mp3"
- },
- {
-  "fr": "Merci beaucoup.",
-  "say": "Merci beaucoup.",
-  "file": "58b44cf8.mp3"
- },
- {
-  "fr": "Mettez une écharpe.",
-  "say": "Mettez une écharpe.",
-  "file": "a2e20498.mp3"
- },
- {
-  "fr": "Moi aussi.",
-  "say": "Moi aussi.",
-  "file": "a0da7bc6.mp3"
- },
- {
-  "fr": "Moi pas.",
-  "say": "Moi pas.",
-  "file": "09df1ec8.mp3"
- },
- {
-  "fr": "Non, malheureusement pas.",
-  "say": "Non, malheureusement pas.",
-  "file": "5337bfbc.mp3"
- },
- {
-  "fr": "Nous aimons sortir le soir.",
-  "say": "Nous aimons sortir le soir.",
-  "file": "595fd432.mp3"
- },
- {
-  "fr": "Nous allons dormir à l'hôtel.",
-  "say": "Nous allons dormir à l'hôtel.",
-  "file": "b03e1b90.mp3"
- },
- {
-  "fr": "Nous allons découvrir la ville.",
-  "say": "Nous allons découvrir la ville.",
-  "file": "a3da44c8.mp3"
- },
- {
-  "fr": "Nous allons en ville.",
-  "say": "Nous allons en ville.",
-  "file": "7d6e7450.mp3"
- },
- {
-  "fr": "Nous sortons ensemble.",
-  "say": "Nous sortons ensemble.",
-  "file": "b10b1d60.mp3"
- },
- {
-  "fr": "On a inventé ce sport en Chine.",
-  "say": "On a inventé ce sport en Chine.",
-  "file": "4c143df0.mp3"
- },
- {
-  "fr": "On doit partager sa chambre.",
-  "say": "On doit partager sa chambre.",
-  "file": "e3d58c48.mp3"
- },
- {
-  "fr": "On est loin de sa maison.",
-  "say": "On est loin de sa maison.",
-  "file": "312c2cc8.mp3"
- },
- {
-  "fr": "On l'utilise pour faire la cuisine.",
-  "say": "On l'utilise pour faire la cuisine.",
-  "file": "a13a02b0.mp3"
- },
- {
-  "fr": "On sort souvent ensemble.",
-  "say": "On sort souvent ensemble.",
-  "file": "9b21d7a8.mp3"
- },
- {
-  "fr": "On tutoie les amis.",
-  "say": "On tutoie les amis.",
-  "file": "ac434bb8.mp3"
- },
- {
-  "fr": "On vouvoie le chef.",
-  "say": "On vouvoie le chef.",
-  "file": "c16350c0.mp3"
- },
- {
-  "fr": "Oui, volontiers.",
-  "say": "Oui, volontiers.",
-  "file": "0b31a1d8.mp3"
- },
- {
-  "fr": "Ouvrez la bouche.",
-  "say": "Ouvrez la bouche.",
-  "file": "4d211f8e.mp3"
- },
- {
-  "fr": "Où est-ce que vous avez mal?",
-  "say": "Où est-ce que vous avez mal?",
-  "file": "990ac6c4.mp3"
- },
- {
-  "fr": "Où vas-tu?",
-  "say": "Où vas-tu?",
-  "file": "427c7214.mp3"
- },
- {
-  "fr": "Pardon.",
-  "say": "Pardon.",
-  "file": "eeb4ad60.mp3"
- },
- {
-  "fr": "Pourquoi?",
-  "say": "Pourquoi?",
-  "file": "81455f2d.mp3"
- },
- {
-  "fr": "Pourrais-tu m’aider à …",
-  "say": "Pourrais-tu m’aider à",
-  "file": "011d0f9a.mp3"
- },
- {
-  "fr": "Qu'est-ce que tu as fait?",
-  "say": "Qu'est-ce que tu as fait?",
-  "file": "829b3ddc.mp3"
- },
- {
-  "fr": "Qu'est-ce que tu vas faire?",
-  "say": "Qu'est-ce que tu vas faire?",
-  "file": "93faf5c2.mp3"
- },
- {
-  "fr": "Quand est-ce que ça s'est passé?",
-  "say": "Quand est-ce que ça s'est passé?",
-  "file": "9ea57f71.mp3"
- },
- {
-  "fr": "Qui?",
-  "say": "Qui?",
-  "file": "8dbbc6cc.mp3"
- },
- {
-  "fr": "Tire-toi!",
-  "say": "Tire-toi!",
-  "file": "79ba423c.mp3"
- },
- {
-  "fr": "Tu peux essayer de …",
-  "say": "Tu peux essayer de",
-  "file": "5aa96a1a.mp3"
- },
- {
-  "fr": "Tu viens d’où?",
-  "say": "Tu viens d’où?",
-  "file": "dcecfa14.mp3"
- },
- {
-  "fr": "Une mi-temps dure 45 minutes.",
-  "say": "Une mi-temps dure 45 minutes.",
-  "file": "4752abb8.mp3"
+  "fr": "à une heure et quart",
+  "say": "à une heure et quart",
+  "file": "d59ce8c4.mp3"
  },
  {
   "fr": "aborder",
@@ -618,6 +176,22 @@
   "fr": "acheter des vêtements",
   "say": "acheter des vêtements",
   "file": "0e2a91f4.mp3"
+ },
+ {
+  "fr": "adorer qc",
+  "say": "adorer quelque chose",
+  "file": "b9012fa4.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "âgé",
+  "say": "âgé",
+  "file": "38198379.mp3"
+ },
+ {
+  "fr": "âgée",
+  "say": "âgée",
+  "file": "6c296514.mp3"
  },
  {
   "fr": "aider qn",
@@ -685,6 +259,12 @@
   "file": "c6b02664.mp3"
  },
  {
+  "fr": "apprendre une langue",
+  "say": "apprendre une langue",
+  "file": "a74597f8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "après",
   "say": "après",
   "file": "a637bb48.mp3"
@@ -695,9 +275,36 @@
   "file": "b4bc8d38.mp3"
  },
  {
+  "fr": "arrêter",
+  "say": "arrêter",
+  "file": "38247f18.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "arrêter de faire qc",
+  "say": "arrêter de faire quelque chose",
+  "file": "ab8f73e0.mp3"
+ },
+ {
   "fr": "arriver",
   "say": "arriver",
   "file": "0e9bec8e.mp3"
+ },
+ {
+  "fr": "arriver à faire qc",
+  "say": "arriver à faire quelque chose",
+  "file": "1807b569.mp3"
+ },
+ {
+  "fr": "arriver à l'hôtel",
+  "say": "arriver à l'hôtel",
+  "file": "2c1be4ec.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "arriver à l’hôtel",
+  "say": "arriver à l’hôtel",
+  "file": "83a8069c.mp3"
  },
  {
   "fr": "arriver en retard",
@@ -710,24 +317,15 @@
   "file": "a0867048.mp3"
  },
  {
-  "fr": "arriver à faire qc",
-  "say": "arriver à faire quelque chose",
-  "file": "1807b569.mp3"
- },
- {
-  "fr": "arriver à l’hôtel",
-  "say": "arriver à l’hôtel",
-  "file": "83a8069c.mp3"
- },
- {
   "fr": "arroser les plantes",
   "say": "arroser les plantes",
   "file": "1a7dc928.mp3"
  },
  {
-  "fr": "arrêter de faire qc",
-  "say": "arrêter de faire quelque chose",
-  "file": "ab8f73e0.mp3"
+  "fr": "Asseyez-vous.",
+  "say": "Asseyez-vous.",
+  "file": "eb63ab80.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "assez de",
@@ -755,11 +353,6 @@
   "file": "81a258f8.mp3"
  },
  {
-  "fr": "au Portugal",
-  "say": "au Portugal",
-  "file": "af6a3c28.mp3"
- },
- {
   "fr": "au bord de la mer",
   "say": "au bord de la mer",
   "file": "44018918.mp3"
@@ -775,6 +368,11 @@
   "file": "3acb7441.mp3"
  },
  {
+  "fr": "au Portugal",
+  "say": "au Portugal",
+  "file": "af6a3c28.mp3"
+ },
+ {
   "fr": "au premier étage",
   "say": "au premier étage",
   "file": "5bec6e8c.mp3"
@@ -785,9 +383,26 @@
   "file": "7f4e0828.mp3"
  },
  {
+  "fr": "Au revoir, bonne journée!",
+  "say": "Au revoir, bonne journée!",
+  "file": "cae42ff0.mp3"
+ },
+ {
+  "fr": "aujourd'hui",
+  "say": "aujourd'hui",
+  "file": "17691c98.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "aujourdʼhui",
   "say": "aujourdʼhui",
   "file": "06b6372b.mp3"
+ },
+ {
+  "fr": "aussi vite que possible",
+  "say": "aussi vite que possible",
+  "file": "b5f373d7.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "aux États-Unis",
@@ -815,6 +430,12 @@
   "file": "77cdf928.mp3"
  },
  {
+  "fr": "avoir assez d'argent",
+  "say": "avoir assez d'argent",
+  "file": "b90f3e60.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "avoir besoin de",
   "say": "avoir besoin de",
   "file": "d6c79f34.mp3"
@@ -840,14 +461,26 @@
   "file": "21194464.mp3"
  },
  {
-  "fr": "avoir de la fièvre",
-  "say": "avoir de la fièvre",
-  "file": "dcd03ff0.mp3"
+  "fr": "avoir de l'expérience",
+  "say": "avoir de l'expérience",
+  "file": "004c9e87.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "avoir de l’expérience",
   "say": "avoir de l’expérience",
   "file": "0fa81b96.mp3"
+ },
+ {
+  "fr": "avoir de la chance",
+  "say": "avoir de la chance",
+  "file": "6b3873d0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "avoir de la fièvre",
+  "say": "avoir de la fièvre",
+  "file": "dcd03ff0.mp3"
  },
  {
   "fr": "avoir de mauvaises notes",
@@ -878,6 +511,12 @@
   "fr": "avoir faim",
   "say": "avoir faim",
   "file": "253eec8f.mp3"
+ },
+ {
+  "fr": "avoir honte",
+  "say": "avoir honte",
+  "file": "191c952c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "avoir le rhume",
@@ -940,6 +579,11 @@
   "file": "51054b17.mp3"
  },
  {
+  "fr": "Bien sûr.",
+  "say": "Bien sûr.",
+  "file": "bb00a1b8.mp3"
+ },
+ {
   "fr": "bientôt",
   "say": "bientôt",
   "file": "7e658258.mp3"
@@ -948,6 +592,11 @@
   "fr": "bizarre",
   "say": "bizarre",
   "file": "5ec095d8.mp3"
+ },
+ {
+  "fr": "Bon courage!",
+  "say": "Bon courage!",
+  "file": "83f3435e.mp3"
  },
  {
   "fr": "bon marché",
@@ -960,9 +609,133 @@
   "file": "afd91f50.mp3"
  },
  {
+  "fr": "Bon week-end.",
+  "say": "Bon week-end.",
+  "file": "9ffdbba2.mp3"
+ },
+ {
+  "fr": "Bonne journée.",
+  "say": "Bonne journée.",
+  "file": "790aea3f.mp3"
+ },
+ {
+  "fr": "Bonne soirée.",
+  "say": "Bonne soirée.",
+  "file": "5fb310e8.mp3"
+ },
+ {
   "fr": "bouger",
   "say": "bouger",
   "file": "88b5cce8.mp3"
+ },
+ {
+  "fr": "bronzer",
+  "say": "bronzer",
+  "file": "473eb598.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Buvez du thé.",
+  "say": "Buvez du thé.",
+  "file": "e1924c40.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "C'est à quelle heure?",
+  "say": "C'est à quelle heure?",
+  "file": "85319ebc.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "C’est à quelle heure?",
+  "say": "C’est à quelle heure?",
+  "file": "7958d53c.mp3"
+ },
+ {
+  "fr": "C'est aussi un cadeau original.",
+  "say": "C'est aussi un cadeau original.",
+  "file": "27312f70.mp3"
+ },
+ {
+  "fr": "c'est horrible",
+  "say": "c'est horrible",
+  "file": "d6faee5b.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "C'est le couteau le plus cher du monde.",
+  "say": "C'est le couteau le plus cher du monde.",
+  "file": "286cd52f.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "C'est ma scène préférée.",
+  "say": "C'est ma scène préférée.",
+  "file": "582fbc60.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "C’est ma scène préférée.",
+  "say": "C’est ma scène préférée.",
+  "file": "89570558.mp3"
+ },
+ {
+  "fr": "C'est tout?",
+  "say": "C'est tout?",
+  "file": "e9c25e11.mp3"
+ },
+ {
+  "fr": "C'est vrai.",
+  "say": "C'est vrai.",
+  "file": "483f1694.mp3"
+ },
+ {
+  "fr": "Ça fait mal?",
+  "say": "Ça fait mal?",
+  "file": "93427577.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Ça m'énerve.",
+  "say": "Ça m'énerve.",
+  "file": "e24906e0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Ça m’énerve.",
+  "say": "Ça m’énerve.",
+  "file": "b1e6615a.mp3"
+ },
+ {
+  "fr": "Ça m'est égal.",
+  "say": "Ça m'est égal.",
+  "file": "3a62935a.mp3"
+ },
+ {
+  "fr": "Ça me fait penser à …",
+  "say": "Ça me fait penser à",
+  "file": "383e4d7a.mp3"
+ },
+ {
+  "fr": "Ça me plaît.",
+  "say": "Ça me plaît.",
+  "file": "90df4d68.mp3"
+ },
+ {
+  "fr": "Ça ne se fait pas.",
+  "say": "Ça ne se fait pas.",
+  "file": "0bc124f2.mp3"
+ },
+ {
+  "fr": "Ça rend accro.",
+  "say": "Ça rend accro.",
+  "file": "f20fb081.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Ça va?",
+  "say": "Ça va?",
+  "file": "8e690f20.mp3"
  },
  {
   "fr": "cacher",
@@ -990,9 +763,51 @@
   "file": "29617352.mp3"
  },
  {
+  "fr": "Ce n'est pas une bonne idée.",
+  "say": "Ce n'est pas une bonne idée.",
+  "file": "3f4eeda8.mp3"
+ },
+ {
+  "fr": "Ce n'est rien pour moi.",
+  "say": "Ce n'est rien pour moi.",
+  "file": "d0226a1c.mp3"
+ },
+ {
+  "fr": "Ce poste m'intéresse parce que …",
+  "say": "Ce poste m'intéresse parce que",
+  "file": "92a709e2.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Ce poste m’intéresse parce que …",
+  "say": "Ce poste m’intéresse parce que",
+  "file": "ecd60c62.mp3"
+ },
+ {
+  "fr": "célèbre",
+  "say": "célèbre",
+  "file": "00fae660.mp3"
+ },
+ {
+  "fr": "célibataire",
+  "say": "célibataire",
+  "file": "b3f8ed58.mp3"
+ },
+ {
+  "fr": "Cette chanson me rend heureux.",
+  "say": "Cette chanson me rend heureux.",
+  "file": "6c622658.mp3"
+ },
+ {
   "fr": "changer",
   "say": "changer",
   "file": "4c845c04.mp3"
+ },
+ {
+  "fr": "changer de couleur",
+  "say": "changer de couleur",
+  "file": "591168e8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "changer le pansement",
@@ -1055,14 +870,14 @@
   "file": "5f86d40c.mp3"
  },
  {
+  "fr": "Combien?",
+  "say": "Combien?",
+  "file": "1d5812f4.mp3"
+ },
+ {
   "fr": "comme",
   "say": "comme",
   "file": "44766fb8.mp3"
- },
- {
-  "fr": "comme moi",
-  "say": "comme moi",
-  "file": "fdc10390.mp3"
  },
  {
   "fr": "comme ça",
@@ -1070,14 +885,35 @@
   "file": "58f58270.mp3"
  },
  {
+  "fr": "comme moi",
+  "say": "comme moi",
+  "file": "fdc10390.mp3"
+ },
+ {
   "fr": "commencer",
   "say": "commencer",
   "file": "7de74bee.mp3"
  },
  {
-  "fr": "comprendre",
-  "say": "comprendre",
-  "file": "9fbcdd18.mp3"
+  "fr": "Comment ça va?",
+  "say": "Comment ça va?",
+  "file": "d97c9e64.mp3"
+ },
+ {
+  "fr": "Comment est-ce que tu te sens?",
+  "say": "Comment est-ce que tu te sens?",
+  "file": "6f698bdc.mp3"
+ },
+ {
+  "fr": "Comment tu t'appelles?",
+  "say": "Comment tu t'appelles?",
+  "file": "0eca67dc.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Comment tu t’appelles?",
+  "say": "Comment tu t’appelles?",
+  "file": "109833e0.mp3"
  },
  {
   "fr": "compréhensif",
@@ -1090,9 +926,20 @@
   "file": "2879b1ec.mp3"
  },
  {
+  "fr": "comprendre",
+  "say": "comprendre",
+  "file": "9fbcdd18.mp3"
+ },
+ {
   "fr": "confortable",
   "say": "confortable",
   "file": "3321b590.mp3"
+ },
+ {
+  "fr": "connaître",
+  "say": "connaître",
+  "file": "c3a6fb90.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "content",
@@ -1115,6 +962,12 @@
   "file": "5e762fc4.mp3"
  },
  {
+  "fr": "contrôler le pouls",
+  "say": "contrôler le pouls",
+  "file": "7d2c89e5.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "courageuse",
   "say": "courageuse",
   "file": "c159fbe4.mp3"
@@ -1125,6 +978,12 @@
   "file": "70b7c634.mp3"
  },
  {
+  "fr": "courir",
+  "say": "courir",
+  "file": "94ab77e0.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "coûter",
   "say": "coûter",
   "file": "c5f8caa2.mp3"
@@ -1133,16 +992,6 @@
   "fr": "crier",
   "say": "crier",
   "file": "be68b44c.mp3"
- },
- {
-  "fr": "célibataire",
-  "say": "célibataire",
-  "file": "b3f8ed58.mp3"
- },
- {
-  "fr": "célèbre",
-  "say": "célèbre",
-  "file": "00fae660.mp3"
  },
  {
   "fr": "d'abord",
@@ -1165,9 +1014,35 @@
   "file": "9966e118.mp3"
  },
  {
+  "fr": "Dans ma valise, il y a un pull.",
+  "say": "Dans ma valise, il y a un pull.",
+  "file": "56bf3964.mp3"
+ },
+ {
+  "fr": "De rien.",
+  "say": "De rien.",
+  "file": "124df910.mp3"
+ },
+ {
   "fr": "de temps en temps",
   "say": "de temps en temps",
   "file": "4ef3f048.mp3"
+ },
+ {
+  "fr": "décider",
+  "say": "décider",
+  "file": "1d1fc012.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "déçu",
+  "say": "déçu",
+  "file": "0b678f07.mp3"
+ },
+ {
+  "fr": "déçue",
+  "say": "déçue",
+  "file": "5606b746.mp3"
  },
  {
   "fr": "dedans",
@@ -1175,9 +1050,34 @@
   "file": "063504a1.mp3"
  },
  {
+  "fr": "dégoûtant",
+  "say": "dégoûtant",
+  "file": "2c0a94b6.mp3"
+ },
+ {
+  "fr": "dégoûtante",
+  "say": "dégoûtante",
+  "file": "27a84828.mp3"
+ },
+ {
   "fr": "dehors",
   "say": "dehors",
   "file": "58bd3c30.mp3"
+ },
+ {
+  "fr": "déjà",
+  "say": "déjà",
+  "file": "ad8c2554.mp3"
+ },
+ {
+  "fr": "délicieuse",
+  "say": "délicieuse",
+  "file": "e0d4dbf0.mp3"
+ },
+ {
+  "fr": "délicieux",
+  "say": "délicieux",
+  "file": "20f09480.mp3"
  },
  {
   "fr": "demain",
@@ -1188,6 +1088,17 @@
   "fr": "demander à qn",
   "say": "demander à quelqu'un",
   "file": "bd2559d8.mp3"
+ },
+ {
+  "fr": "dépenser de l'argent",
+  "say": "dépenser de l'argent",
+  "file": "e7cc4956.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "dépenser de l’argent",
+  "say": "dépenser de l’argent",
+  "file": "6b63f52c.mp3"
  },
  {
   "fr": "depuis",
@@ -1213,6 +1124,33 @@
   "fr": "derrière",
   "say": "derrière",
   "file": "f164bfa8.mp3"
+ },
+ {
+  "fr": "descendre",
+  "say": "descendre",
+  "file": "cd5e7598.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "descendu",
+  "say": "descendu",
+  "file": "5d7152c0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "désespéré",
+  "say": "désespéré",
+  "file": "32d4aa94.mp3"
+ },
+ {
+  "fr": "désespérée",
+  "say": "désespérée",
+  "file": "f5c91964.mp3"
+ },
+ {
+  "fr": "détester",
+  "say": "détester",
+  "file": "5a0aab07.mp3"
  },
  {
   "fr": "deux fois par semaine",
@@ -1255,6 +1193,18 @@
   "file": "f76b5c20.mp3"
  },
  {
+  "fr": "dire la vérité à qn",
+  "say": "dire la vérité à quelqu’un",
+  "file": "41ce8950.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "dire qc à qn",
+  "say": "dire quelque chose à quelqu’un",
+  "file": "4c3cbeb6.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "discuter",
   "say": "discuter",
   "file": "6c808250.mp3"
@@ -1285,6 +1235,12 @@
   "file": "a8f586cc.mp3"
  },
  {
+  "fr": "dormir",
+  "say": "dormir",
+  "file": "b8831d18.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "draguer qn",
   "say": "draguer quelqu'un",
   "file": "27084d10.mp3"
@@ -1310,64 +1266,69 @@
   "file": "806c5140.mp3"
  },
  {
-  "fr": "dégoûtant",
-  "say": "dégoûtant",
-  "file": "2c0a94b6.mp3"
+  "fr": "écouter de la musique",
+  "say": "écouter de la musique",
+  "file": "f96d83e6.mp3"
  },
  {
-  "fr": "dégoûtante",
-  "say": "dégoûtante",
-  "file": "27a84828.mp3"
+  "fr": "écouter qn",
+  "say": "écouter quelqu'un",
+  "file": "77b08efe.mp3"
  },
  {
-  "fr": "déjà",
-  "say": "déjà",
-  "file": "ad8c2554.mp3"
+  "fr": "écouter qn / écouter qc",
+  "say": "écouter quelqu’un / écouter quelque chose",
+  "file": "1b5c46e4.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "délicieuse",
-  "say": "délicieuse",
-  "file": "e0d4dbf0.mp3"
+  "fr": "écraser",
+  "say": "écraser",
+  "file": "dda92922.mp3"
  },
  {
-  "fr": "délicieux",
-  "say": "délicieux",
-  "file": "20f09480.mp3"
+  "fr": "écrire",
+  "say": "écrire",
+  "file": "e9765227.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "dépenser de l’argent",
-  "say": "dépenser de l’argent",
-  "file": "6b63f52c.mp3"
+  "fr": "écrire qc à qn",
+  "say": "écrire quelque chose à quelqu'un",
+  "file": "4271637a.mp3"
  },
  {
-  "fr": "désespéré",
-  "say": "désespéré",
-  "file": "32d4aa94.mp3"
+  "fr": "écrire une lettre à qn",
+  "say": "écrire une lettre à quelqu'un",
+  "file": "879ea1d0.mp3"
  },
  {
-  "fr": "désespérée",
-  "say": "désespérée",
-  "file": "f5c91964.mp3"
+  "fr": "écrit",
+  "say": "écrit",
+  "file": "e53a1088.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "détester",
-  "say": "détester",
-  "file": "5a0aab07.mp3"
+  "fr": "elle a l'air malheureuse",
+  "say": "elle a l'air malheureuse",
+  "file": "db552dc8.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "déçu",
-  "say": "déçu",
-  "file": "0b678f07.mp3"
- },
- {
-  "fr": "déçue",
-  "say": "déçue",
-  "file": "5606b746.mp3"
+  "fr": "Elle a menti sur son âge.",
+  "say": "Elle a menti sur son âge.",
+  "file": "91354a8e.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle a pris",
   "say": "elle a pris",
   "file": "25b33939.mp3"
+ },
+ {
+  "fr": "Elle donne naissance à un petit.",
+  "say": "Elle donne naissance à un petit.",
+  "file": "0d211bbe.mp3"
  },
  {
   "fr": "elle est amoureuse de quelqu'un",
@@ -1378,6 +1339,18 @@
   "fr": "elle est amusante",
   "say": "elle est amusante",
   "file": "51794fe4.mp3"
+ },
+ {
+  "fr": "elle est attentive",
+  "say": "elle est attentive",
+  "file": "4e1daff0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est bavarde",
+  "say": "elle est bavarde",
+  "file": "5a8876e4.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est belle",
@@ -1395,6 +1368,18 @@
   "file": "b23be4e4.mp3"
  },
  {
+  "fr": "elle est bonne pour la santé",
+  "say": "elle est bonne pour la santé",
+  "file": "22f21d86.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est carrée",
+  "say": "elle est carrée",
+  "file": "c3bb2ae8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est chère",
   "say": "elle est chère",
   "file": "95866ef0.mp3"
@@ -1403,6 +1388,12 @@
   "fr": "elle est compréhensive",
   "say": "elle est compréhensive",
   "file": "8bb008a4.mp3"
+ },
+ {
+  "fr": "elle est confortable",
+  "say": "elle est confortable",
+  "file": "4e01a840.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est contente",
@@ -1415,9 +1406,20 @@
   "file": "e4f50663.mp3"
  },
  {
+  "fr": "elle est créative",
+  "say": "elle est créative",
+  "file": "ce73b33c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est dangereuse",
   "say": "elle est dangereuse",
   "file": "d2d7b16c.mp3"
+ },
+ {
+  "fr": "elle est décorative",
+  "say": "elle est décorative",
+  "file": "97a018a7.mp3"
  },
  {
   "fr": "elle est différente",
@@ -1435,14 +1437,42 @@
   "file": "1a9576c0.mp3"
  },
  {
-  "fr": "elle est décorative",
-  "say": "elle est décorative",
-  "file": "97a018a7.mp3"
+  "fr": "elle est écologique",
+  "say": "elle est écologique",
+  "file": "f5d8c6d4.mp3"
+ },
+ {
+  "fr": "elle est énervée",
+  "say": "elle est énervée",
+  "file": "8561c5b7.mp3"
  },
  {
   "fr": "elle est ennuyeuse",
   "say": "elle est ennuyeuse",
   "file": "007c3198.mp3"
+ },
+ {
+  "fr": "elle est fâchée contre quelqu'un",
+  "say": "elle est fâchée contre quelqu'un",
+  "file": "5c98c7d8.mp3"
+ },
+ {
+  "fr": "elle est fascinante",
+  "say": "elle est fascinante",
+  "file": "caa12e38.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est fatiguée",
+  "say": "elle est fatiguée",
+  "file": "3e69aab8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est folle",
+  "say": "elle est folle",
+  "file": "507f89fc.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est forte",
@@ -1455,9 +1485,20 @@
   "file": "ff268ef7.mp3"
  },
  {
-  "fr": "elle est fâchée contre quelqu'un",
-  "say": "elle est fâchée contre quelqu'un",
-  "file": "5c98c7d8.mp3"
+  "fr": "elle est géante",
+  "say": "elle est géante",
+  "file": "615f185b.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est généreuse",
+  "say": "elle est généreuse",
+  "file": "32baa138.mp3"
+ },
+ {
+  "fr": "elle est géniale",
+  "say": "elle est géniale",
+  "file": "a70c1bc4.mp3"
  },
  {
   "fr": "elle est gentille",
@@ -1470,14 +1511,10 @@
   "file": "66f5c087.mp3"
  },
  {
-  "fr": "elle est géniale",
-  "say": "elle est géniale",
-  "file": "a70c1bc4.mp3"
- },
- {
-  "fr": "elle est généreuse",
-  "say": "elle est généreuse",
-  "file": "32baa138.mp3"
+  "fr": "elle est grave",
+  "say": "elle est grave",
+  "file": "d3f72c14.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est heureuse",
@@ -1485,9 +1522,27 @@
   "file": "3ce9f7b0.mp3"
  },
  {
+  "fr": "elle est honnête",
+  "say": "elle est honnête",
+  "file": "7bec4fb4.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "elle est importante",
+  "say": "elle est importante",
+  "file": "085ee56c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est importante pour l'avenir",
   "say": "elle est importante pour l'avenir",
   "file": "a9943198.mp3"
+ },
+ {
+  "fr": "elle est individuelle",
+  "say": "elle est individuelle",
+  "file": "f86653b4.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est insolite",
@@ -1515,6 +1570,11 @@
   "file": "ce950150.mp3"
  },
  {
+  "fr": "elle est légère",
+  "say": "elle est légère",
+  "file": "39b472c0.mp3"
+ },
+ {
   "fr": "elle est lente",
   "say": "elle est lente",
   "file": "0732ba04.mp3"
@@ -1530,11 +1590,6 @@
   "file": "659d1e4c.mp3"
  },
  {
-  "fr": "elle est légère",
-  "say": "elle est légère",
-  "file": "39b472c0.mp3"
- },
- {
   "fr": "elle est malade",
   "say": "elle est malade",
   "file": "ef389648.mp3"
@@ -1543,6 +1598,12 @@
   "fr": "elle est mauvaise",
   "say": "elle est mauvaise",
   "file": "45bd3164.mp3"
+ },
+ {
+  "fr": "elle est méchante",
+  "say": "elle est méchante",
+  "file": "0be4b64c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est mignonne",
@@ -1555,6 +1616,12 @@
   "file": "0f1197cc.mp3"
  },
  {
+  "fr": "elle est molle",
+  "say": "elle est molle",
+  "file": "be5f5684.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est nerveuse",
   "say": "elle est nerveuse",
   "file": "c2ca509b.mp3"
@@ -1563,6 +1630,12 @@
   "fr": "elle est nouvelle",
   "say": "elle est nouvelle",
   "file": "c844d228.mp3"
+ },
+ {
+  "fr": "elle est ordonnée",
+  "say": "elle est ordonnée",
+  "file": "81b59253.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est originale",
@@ -1585,6 +1658,12 @@
   "file": "b951e6f8.mp3"
  },
  {
+  "fr": "elle est partie (partir)",
+  "say": "elle est partie (partir)",
+  "file": "7aed4aa4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est passionnante",
   "say": "elle est passionnante",
   "file": "2c027558.mp3"
@@ -1600,6 +1679,12 @@
   "file": "3567b934.mp3"
  },
  {
+  "fr": "elle est polluante",
+  "say": "elle est polluante",
+  "file": "81e479a4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est pratique",
   "say": "elle est pratique",
   "file": "3dc15731.mp3"
@@ -1608,6 +1693,12 @@
   "fr": "elle est rapide",
   "say": "elle est rapide",
   "file": "6ce7819c.mp3"
+ },
+ {
+  "fr": "elle est respectueuse",
+  "say": "elle est respectueuse",
+  "file": "d16c2620.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est ringarde",
@@ -1625,6 +1716,12 @@
   "file": "814e5be3.mp3"
  },
  {
+  "fr": "elle est spectaculaire",
+  "say": "elle est spectaculaire",
+  "file": "fea7e108.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est sportive",
   "say": "elle est sportive",
   "file": "4222f61b.mp3"
@@ -1633,6 +1730,12 @@
   "fr": "elle est stressée",
   "say": "elle est stressée",
   "file": "0e7eaf20.mp3"
+ },
+ {
+  "fr": "elle est sûre",
+  "say": "elle est sûre",
+  "file": "7838397f.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle est sympathique",
@@ -1645,14 +1748,15 @@
   "file": "0eb06f03.mp3"
  },
  {
+  "fr": "elle est travailleuse",
+  "say": "elle est travailleuse",
+  "file": "b368d990.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "elle est trop chère",
   "say": "elle est trop chère",
   "file": "771b8d18.mp3"
- },
- {
-  "fr": "elle est vieille",
-  "say": "elle est vieille",
-  "file": "d5c879a0.mp3"
  },
  {
   "fr": "elle est végétarienne",
@@ -1660,19 +1764,79 @@
   "file": "e262b58c.mp3"
  },
  {
-  "fr": "elle est écologique",
-  "say": "elle est écologique",
-  "file": "f5d8c6d4.mp3"
+  "fr": "elle est vieille",
+  "say": "elle est vieille",
+  "file": "d5c879a0.mp3"
  },
  {
-  "fr": "elle est énervée",
-  "say": "elle est énervée",
-  "file": "8561c5b7.mp3"
+  "fr": "Elle fait trois mètres de haut.",
+  "say": "Elle fait trois mètres de haut.",
+  "file": "5913ceb6.mp3"
+ },
+ {
+  "fr": "Elle garde toujours contact avec moi.",
+  "say": "Elle garde toujours contact avec moi.",
+  "file": "024bba90.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Elle lui plaît.",
+  "say": "Elle lui plaît.",
+  "file": "ebaf8ef0.mp3"
+ },
+ {
+  "fr": "Elle m'a menti.",
+  "say": "Elle m'a menti.",
+  "file": "e880b0ea.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Elle me fait peur.",
+  "say": "Elle me fait peur.",
+  "file": "8193727c.mp3"
+ },
+ {
+  "fr": "Elle ment.",
+  "say": "Elle ment.",
+  "file": "53f63428.mp3"
+ },
+ {
+  "fr": "Elle mesure quatre mètres.",
+  "say": "Elle mesure quatre mètres.",
+  "file": "11462e00.mp3"
+ },
+ {
+  "fr": "Elle pond un œuf.",
+  "say": "Elle pond un œuf.",
+  "file": "b3be11f8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "elle préfère",
   "say": "elle préfère",
   "file": "b351c960.mp3"
+ },
+ {
+  "fr": "Elles s'entendent bien.",
+  "say": "Elles s'entendent bien.",
+  "file": "512d7b50.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Elles s’entendent bien.",
+  "say": "Elles s’entendent bien.",
+  "file": "dfa5c38c.mp3"
+ },
+ {
+  "fr": "Elles s'entendent mal.",
+  "say": "Elles s'entendent mal.",
+  "file": "d7cfd478.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Elles s’entendent mal.",
+  "say": "Elles s’entendent mal.",
+  "file": "51dfcb60.mp3"
  },
  {
   "fr": "embrasser",
@@ -1695,6 +1859,12 @@
   "file": "3fc14043.mp3"
  },
  {
+  "fr": "en argent",
+  "say": "en argent",
+  "file": "3e610d28.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "en automne",
   "say": "en automne",
   "file": "6e7b9f61.mp3"
@@ -1708,6 +1878,11 @@
   "fr": "en cuir",
   "say": "en cuir",
   "file": "8d482e23.mp3"
+ },
+ {
+  "fr": "en été",
+  "say": "en été",
+  "file": "d098e848.mp3"
  },
  {
   "fr": "en face de",
@@ -1725,9 +1900,26 @@
   "file": "112c2790.mp3"
  },
  {
+  "fr": "en même temps",
+  "say": "en même temps",
+  "file": "752ad661.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "en métal",
   "say": "en métal",
   "file": "0fa8aae0.mp3"
+ },
+ {
+  "fr": "En moyenne, un chat vit 15 ans.",
+  "say": "En moyenne, un chat vit 15 ans.",
+  "file": "c0229ac6.mp3"
+ },
+ {
+  "fr": "en or",
+  "say": "en or",
+  "file": "2206cae8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "en panne",
@@ -1770,11 +1962,6 @@
   "file": "2cf34ed8.mp3"
  },
  {
-  "fr": "en été",
-  "say": "en été",
-  "file": "d098e848.mp3"
- },
- {
   "fr": "encore",
   "say": "encore",
   "file": "ff9d46df.mp3"
@@ -1800,6 +1987,11 @@
   "file": "0696fcb4.mp3"
  },
  {
+  "fr": "énorme",
+  "say": "énorme",
+  "file": "429dade2.mp3"
+ },
+ {
   "fr": "ensemble",
   "say": "ensemble",
   "file": "4263fe24.mp3"
@@ -1808,6 +2000,12 @@
   "fr": "ensuite",
   "say": "ensuite",
   "file": "3010611c.mp3"
+ },
+ {
+  "fr": "entendre qn / entendre qc",
+  "say": "entendre quelqu’un / entendre quelque chose",
+  "file": "bd6c6730.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "entre",
@@ -1825,6 +2023,12 @@
   "file": "5fb6b698.mp3"
  },
  {
+  "fr": "envoyer un message à la mauvaise personne",
+  "say": "envoyer un message à la mauvaise personne",
+  "file": "756ee2d5.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "essayer",
   "say": "essayer",
   "file": "e0db7c60.mp3"
@@ -1833,6 +2037,92 @@
   "fr": "et",
   "say": "et",
   "file": "471a6efc.mp3"
+ },
+ {
+  "fr": "être",
+  "say": "être",
+  "file": "2729a52c.mp3"
+ },
+ {
+  "fr": "être amoureuse de qn",
+  "say": "être amoureuse de quelqu'un",
+  "file": "8f7dd0c0.mp3"
+ },
+ {
+  "fr": "être amoureux de qn",
+  "say": "être amoureux de quelqu'un",
+  "file": "a18376b2.mp3"
+ },
+ {
+  "fr": "être de bonne humeur",
+  "say": "être de bonne humeur",
+  "file": "60a388e6.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "être fort en qc",
+  "say": "être fort en quelque chose",
+  "file": "b880687c.mp3"
+ },
+ {
+  "fr": "être forte en qc",
+  "say": "être forte en quelque chose",
+  "file": "00e449d0.mp3"
+ },
+ {
+  "fr": "être là pour qn",
+  "say": "être là pour quelqu'un",
+  "file": "c7842454.mp3"
+ },
+ {
+  "fr": "être marié avec qn",
+  "say": "être marié avec quelqu'un",
+  "file": "b3c5609a.mp3"
+ },
+ {
+  "fr": "être mariée avec qn",
+  "say": "être mariée avec quelqu'un",
+  "file": "ff47bbfa.mp3"
+ },
+ {
+  "fr": "être mort",
+  "say": "être mort",
+  "file": "35264cdc.mp3"
+ },
+ {
+  "fr": "être morte",
+  "say": "être morte",
+  "file": "644ac73c.mp3"
+ },
+ {
+  "fr": "être né",
+  "say": "être né",
+  "file": "71026a44.mp3"
+ },
+ {
+  "fr": "être née",
+  "say": "être née",
+  "file": "07cd11f4.mp3"
+ },
+ {
+  "fr": "être séparé",
+  "say": "être séparé",
+  "file": "2d135edc.mp3"
+ },
+ {
+  "fr": "être séparée",
+  "say": "être séparée",
+  "file": "ae7e1d3c.mp3"
+ },
+ {
+  "fr": "être sûr que …",
+  "say": "être sûr que",
+  "file": "52986238.mp3"
+ },
+ {
+  "fr": "être sûre que …",
+  "say": "être sûre que",
+  "file": "c2b8ea82.mp3"
  },
  {
   "fr": "eu",
@@ -1860,6 +2150,16 @@
   "file": "5851f896.mp3"
  },
  {
+  "fr": "fâché",
+  "say": "fâché",
+  "file": "445c784c.mp3"
+ },
+ {
+  "fr": "fâchée",
+  "say": "fâchée",
+  "file": "c691288c.mp3"
+ },
+ {
   "fr": "facile à apprendre",
   "say": "facile à apprendre",
   "file": "5ed5d0c4.mp3"
@@ -1885,6 +2185,12 @@
   "file": "c3911570.mp3"
  },
  {
+  "fr": "faire de l'équitation",
+  "say": "faire de l'équitation",
+  "file": "00b44c70.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "faire de la danse",
   "say": "faire de la danse",
   "file": "83b0c5d8.mp3"
@@ -1900,6 +2206,23 @@
   "file": "7a8e3e6c.mp3"
  },
  {
+  "fr": "faire des économies",
+  "say": "faire des économies",
+  "file": "1c7b874a.mp3"
+ },
+ {
+  "fr": "faire des études",
+  "say": "faire des études",
+  "file": "75f0f68c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "faire des excursions à vélo",
+  "say": "faire des excursions à vélo",
+  "file": "9c7a3dbd.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "faire des grillades",
   "say": "faire des grillades",
   "file": "a3867c1c.mp3"
@@ -1908,11 +2231,6 @@
   "fr": "faire des projets",
   "say": "faire des projets",
   "file": "a1dfe74c.mp3"
- },
- {
-  "fr": "faire des économies",
-  "say": "faire des économies",
-  "file": "1c7b874a.mp3"
  },
  {
   "fr": "faire du bruit",
@@ -1990,6 +2308,12 @@
   "file": "db65aa30.mp3"
  },
  {
+  "fr": "faire une farce",
+  "say": "faire une farce",
+  "file": "de3939c8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "faire une farce à qn",
   "say": "faire une farce à quelqu'un",
   "file": "9179b71e.mp3"
@@ -2040,19 +2364,31 @@
   "file": "4f6a09fc.mp3"
  },
  {
+  "fr": "fermer",
+  "say": "fermer",
+  "file": "83c10d00.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "fier",
   "say": "fier",
   "file": "061c0e28.mp3"
  },
  {
-  "fr": "finir",
-  "say": "finir",
-  "file": "eb91e082.mp3"
- },
- {
   "fr": "fière",
   "say": "fière",
   "file": "59ac14a0.mp3"
+ },
+ {
+  "fr": "finalement",
+  "say": "finalement",
+  "file": "b6eb7fbc.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "finir",
+  "say": "finir",
+  "file": "eb91e082.mp3"
  },
  {
   "fr": "folle",
@@ -2080,19 +2416,15 @@
   "file": "5bbf88cc.mp3"
  },
  {
-  "fr": "fâché",
-  "say": "fâché",
-  "file": "445c784c.mp3"
- },
- {
-  "fr": "fâchée",
-  "say": "fâchée",
-  "file": "c691288c.mp3"
- },
- {
   "fr": "gagner",
   "say": "gagner",
   "file": "51fea917.mp3"
+ },
+ {
+  "fr": "gagner de l'argent",
+  "say": "gagner de l'argent",
+  "file": "83f63418.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "gagner de l’argent",
@@ -2115,6 +2447,11 @@
   "file": "51a630bb.mp3"
  },
  {
+  "fr": "grâce à",
+  "say": "grâce à",
+  "file": "75fe7edc.mp3"
+ },
+ {
   "fr": "grave",
   "say": "grave",
   "file": "e7c95d00.mp3"
@@ -2123,11 +2460,6 @@
   "fr": "gronder qn",
   "say": "gronder quelqu'un",
   "file": "8d6f9dd6.mp3"
- },
- {
-  "fr": "grâce à",
-  "say": "grâce à",
-  "file": "75fe7edc.mp3"
  },
  {
   "fr": "habiter",
@@ -2195,6 +2527,34 @@
   "file": "814f4af8.mp3"
  },
  {
+  "fr": "Il a disparu.",
+  "say": "Il a disparu.",
+  "file": "dce57e32.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il a l'air malheureux",
+  "say": "il a l'air malheureux",
+  "file": "ea54888a.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il a plusieurs fonctions.",
+  "say": "Il a plusieurs fonctions.",
+  "file": "ec00cef5.mp3"
+ },
+ {
+  "fr": "Il aime bien ses parents.",
+  "say": "Il aime bien ses parents.",
+  "file": "3cd90f30.mp3"
+ },
+ {
+  "fr": "Il détruit les champs.",
+  "say": "Il détruit les champs.",
+  "file": "4eaa6630.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est amoureux de quelqu'un",
   "say": "il est amoureux de quelqu'un",
   "file": "c159daa8.mp3"
@@ -2203,6 +2563,18 @@
   "fr": "il est amusant",
   "say": "il est amusant",
   "file": "238d7ac4.mp3"
+ },
+ {
+  "fr": "il est attentif",
+  "say": "il est attentif",
+  "file": "08807490.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est bavard",
+  "say": "il est bavard",
+  "file": "b1057574.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est beau",
@@ -2220,6 +2592,18 @@
   "file": "837403d2.mp3"
  },
  {
+  "fr": "il est bon pour la santé",
+  "say": "il est bon pour la santé",
+  "file": "4c1a6110.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est carré",
+  "say": "il est carré",
+  "file": "06858058.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est cher",
   "say": "il est cher",
   "file": "d41cc80f.mp3"
@@ -2228,6 +2612,12 @@
   "fr": "il est compréhensif",
   "say": "il est compréhensif",
   "file": "18d89070.mp3"
+ },
+ {
+  "fr": "il est confortable",
+  "say": "il est confortable",
+  "file": "33a7c535.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est content",
@@ -2240,9 +2630,20 @@
   "file": "1c42c598.mp3"
  },
  {
+  "fr": "il est créatif",
+  "say": "il est créatif",
+  "file": "7fa0a9b6.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est dangereux",
   "say": "il est dangereux",
   "file": "d892fe78.mp3"
+ },
+ {
+  "fr": "il est décoratif",
+  "say": "il est décoratif",
+  "file": "d8f556d6.mp3"
  },
  {
   "fr": "il est différent",
@@ -2260,14 +2661,36 @@
   "file": "f985eb06.mp3"
  },
  {
-  "fr": "il est décoratif",
-  "say": "il est décoratif",
-  "file": "d8f556d6.mp3"
+  "fr": "il est écologique",
+  "say": "il est écologique",
+  "file": "aaaa76fb.mp3"
+ },
+ {
+  "fr": "il est énervé",
+  "say": "il est énervé",
+  "file": "cca539a4.mp3"
  },
  {
   "fr": "il est ennuyeux",
   "say": "il est ennuyeux",
   "file": "3c56a160.mp3"
+ },
+ {
+  "fr": "il est fâché contre quelqu'un",
+  "say": "il est fâché contre quelqu'un",
+  "file": "d5e29c96.mp3"
+ },
+ {
+  "fr": "il est fascinant",
+  "say": "il est fascinant",
+  "file": "d0e9fab8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est fatigué",
+  "say": "il est fatigué",
+  "file": "7e2bd5a0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est fort",
@@ -2280,9 +2703,26 @@
   "file": "dd20cf66.mp3"
  },
  {
-  "fr": "il est fâché contre quelqu'un",
-  "say": "il est fâché contre quelqu'un",
-  "file": "d5e29c96.mp3"
+  "fr": "il est fou",
+  "say": "il est fou",
+  "file": "e5890ffb.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est géant",
+  "say": "il est géant",
+  "file": "7193e5e8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est généreux",
+  "say": "il est généreux",
+  "file": "d28ce508.mp3"
+ },
+ {
+  "fr": "il est génial",
+  "say": "il est génial",
+  "file": "2e30a7dc.mp3"
  },
  {
   "fr": "il est gentil",
@@ -2295,19 +2735,27 @@
   "file": "9336554c.mp3"
  },
  {
-  "fr": "il est génial",
-  "say": "il est génial",
-  "file": "2e30a7dc.mp3"
- },
- {
-  "fr": "il est généreux",
-  "say": "il est généreux",
-  "file": "d28ce508.mp3"
+  "fr": "il est grave",
+  "say": "il est grave",
+  "file": "c44a2a28.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est heureux",
   "say": "il est heureux",
   "file": "e8cef8e4.mp3"
+ },
+ {
+  "fr": "il est honnête",
+  "say": "il est honnête",
+  "file": "88abf274.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "il est important",
+  "say": "il est important",
+  "file": "203c5fa0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est important pour l'avenir",
@@ -2318,6 +2766,17 @@
   "fr": "il est insolite",
   "say": "il est insolite",
   "file": "6945c0dc.mp3"
+ },
+ {
+  "fr": "Il est interdit de …",
+  "say": "Il est interdit de",
+  "file": "a77e7a94.mp3"
+ },
+ {
+  "fr": "Il est interdit de fumer.",
+  "say": "Il est interdit de fumer.",
+  "file": "90bd90c4.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est intéressant",
@@ -2340,6 +2799,11 @@
   "file": "b244ba4c.mp3"
  },
  {
+  "fr": "il est léger",
+  "say": "il est léger",
+  "file": "0b76d3e6.mp3"
+ },
+ {
   "fr": "il est lent",
   "say": "il est lent",
   "file": "424636f0.mp3"
@@ -2355,11 +2819,6 @@
   "file": "7839a49c.mp3"
  },
  {
-  "fr": "il est léger",
-  "say": "il est léger",
-  "file": "0b76d3e6.mp3"
- },
- {
   "fr": "il est malade",
   "say": "il est malade",
   "file": "10bddf34.mp3"
@@ -2368,6 +2827,12 @@
   "fr": "il est mauvais",
   "say": "il est mauvais",
   "file": "30e51ac4.mp3"
+ },
+ {
+  "fr": "il est méchant",
+  "say": "il est méchant",
+  "file": "e8c95714.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est mignon",
@@ -2380,6 +2845,12 @@
   "file": "eda97690.mp3"
  },
  {
+  "fr": "il est mou",
+  "say": "il est mou",
+  "file": "e0bec89b.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est nerveux",
   "say": "il est nerveux",
   "file": "06248e5c.mp3"
@@ -2388,6 +2859,12 @@
   "fr": "il est nouveau",
   "say": "il est nouveau",
   "file": "b8b0af9c.mp3"
+ },
+ {
+  "fr": "il est ordonné",
+  "say": "il est ordonné",
+  "file": "36643bd0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est original",
@@ -2420,6 +2897,17 @@
   "file": "a0bcbcb0.mp3"
  },
  {
+  "fr": "il est polluant",
+  "say": "il est polluant",
+  "file": "b009b758.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il est possible de",
+  "say": "Il est possible de",
+  "file": "907403b0.mp3"
+ },
+ {
   "fr": "il est pratique",
   "say": "il est pratique",
   "file": "991b31b7.mp3"
@@ -2428,6 +2916,12 @@
   "fr": "il est rapide",
   "say": "il est rapide",
   "file": "c7519120.mp3"
+ },
+ {
+  "fr": "il est respectueux",
+  "say": "il est respectueux",
+  "file": "07bcebbe.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est ringard",
@@ -2450,6 +2944,12 @@
   "file": "0164154b.mp3"
  },
  {
+  "fr": "il est spectaculaire",
+  "say": "il est spectaculaire",
+  "file": "39b1b478.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est sportif",
   "say": "il est sportif",
   "file": "ef68498a.mp3"
@@ -2458,6 +2958,12 @@
   "fr": "il est stressé",
   "say": "il est stressé",
   "file": "49c6a467.mp3"
+ },
+ {
+  "fr": "il est sûr",
+  "say": "il est sûr",
+  "file": "273130ea.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "il est sympathique",
@@ -2470,14 +2976,15 @@
   "file": "4bc38f00.mp3"
  },
  {
+  "fr": "il est travailleur",
+  "say": "il est travailleur",
+  "file": "945f9d90.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il est trop cher",
   "say": "il est trop cher",
   "file": "3d1b6aa8.mp3"
- },
- {
-  "fr": "il est vieux",
-  "say": "il est vieux",
-  "file": "17b6fb4c.mp3"
  },
  {
   "fr": "il est végétarien",
@@ -2485,14 +2992,30 @@
   "file": "4f26ae88.mp3"
  },
  {
-  "fr": "il est écologique",
-  "say": "il est écologique",
-  "file": "aaaa76fb.mp3"
+  "fr": "il est vieux",
+  "say": "il est vieux",
+  "file": "17b6fb4c.mp3"
  },
  {
-  "fr": "il est énervé",
-  "say": "il est énervé",
-  "file": "cca539a4.mp3"
+  "fr": "Il fait chaud.",
+  "say": "Il fait chaud.",
+  "file": "2cca45e6.mp3"
+ },
+ {
+  "fr": "Il fait froid.",
+  "say": "Il fait froid.",
+  "file": "049a5a70.mp3"
+ },
+ {
+  "fr": "Il fait moins 10 degrés.",
+  "say": "Il fait moins 10 degrés.",
+  "file": "eb788060.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il fait trois mètres de long.",
+  "say": "Il fait trois mètres de long.",
+  "file": "f45b7098.mp3"
  },
  {
   "fr": "il faut",
@@ -2500,9 +3023,91 @@
   "file": "b6b3701c.mp3"
  },
  {
+  "fr": "Il m'a menti.",
+  "say": "Il m'a menti.",
+  "file": "ec454036.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il m’a menti.",
+  "say": "Il m’a menti.",
+  "file": "568ede3a.mp3"
+ },
+ {
+  "fr": "Il m'aide souvent.",
+  "say": "Il m'aide souvent.",
+  "file": "41901298.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il me fait rire.",
+  "say": "Il me fait rire.",
+  "file": "d517f532.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il ment souvent.",
+  "say": "Il ment souvent.",
+  "file": "2fef8506.mp3"
+ },
+ {
+  "fr": "Il nous donne peu de devoirs.",
+  "say": "Il nous donne peu de devoirs.",
+  "file": "22798872.mp3"
+ },
+ {
+  "fr": "Il pèse deux kilos.",
+  "say": "Il pèse deux kilos.",
+  "file": "32d88e24.mp3"
+ },
+ {
+  "fr": "Il pèse environ trois kilos.",
+  "say": "Il pèse environ trois kilos.",
+  "file": "8edc55ea.mp3"
+ },
+ {
+  "fr": "Il peut atteindre une vitesse de 55 km/h.",
+  "say": "Il peut atteindre une vitesse de 55 km/h.",
+  "file": "de310180.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il pleut encore?",
+  "say": "Il pleut encore?",
+  "file": "18654dcc.mp3"
+ },
+ {
+  "fr": "Il pleut.",
+  "say": "Il pleut.",
+  "file": "a76a1d2c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il s'agit d'un film fantastique.",
+  "say": "Il s'agit d'un film fantastique.",
+  "file": "d44d9138.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Il s’agit d’un film fantastique.",
+  "say": "Il s’agit d’un film fantastique.",
+  "file": "ff68ee70.mp3"
+ },
+ {
+  "fr": "il s'agit de …",
+  "say": "il s'agit de",
+  "file": "6b230b72.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "il s’agit de …",
   "say": "il s’agit de",
   "file": "d7256b12.mp3"
+ },
+ {
+  "fr": "Il va au cinéma.",
+  "say": "Il va au cinéma.",
+  "file": "3c0eb227.mp3"
  },
  {
   "fr": "il y a",
@@ -2520,6 +3125,22 @@
   "file": "14fe5de1.mp3"
  },
  {
+  "fr": "Il y a six élèves par classe.",
+  "say": "Il y a six élèves par classe.",
+  "file": "c080c3b8.mp3"
+ },
+ {
+  "fr": "Ils vivent dans des groupes.",
+  "say": "Ils vivent dans des groupes.",
+  "file": "48c3fc62.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Ils vivent dans la mer.",
+  "say": "Ils vivent dans la mer.",
+  "file": "c82fe940.mp3"
+ },
+ {
   "fr": "impoli",
   "say": "impoli",
   "file": "82ceae7b.mp3"
@@ -2528,6 +3149,12 @@
   "fr": "impolie",
   "say": "impolie",
   "file": "095c1938.mp3"
+ },
+ {
+  "fr": "impossible",
+  "say": "impossible",
+  "file": "32f64d3c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "impressionner",
@@ -2543,6 +3170,18 @@
   "fr": "inconnue",
   "say": "inconnue",
   "file": "ab263b60.mp3"
+ },
+ {
+  "fr": "indiquer",
+  "say": "indiquer",
+  "file": "b3ffe12c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "individuel",
+  "say": "individuel",
+  "file": "cbb0cf58.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "inoubliable",
@@ -2580,6 +3219,95 @@
   "file": "28346f36.mp3"
  },
  {
+  "fr": "J'ai appelé la police.",
+  "say": "J'ai appelé la police.",
+  "file": "468906d0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J’ai appelé la police.",
+  "say": "J’ai appelé la police.",
+  "file": "aac1a736.mp3"
+ },
+ {
+  "fr": "J'ai envoyé un message à Lisa.",
+  "say": "J'ai envoyé un message à Lisa.",
+  "file": "540ffd32.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J'ai mal au cœur.",
+  "say": "J'ai mal au cœur.",
+  "file": "8948b7b6.mp3"
+ },
+ {
+  "fr": "J'ai vomi deux fois.",
+  "say": "J'ai vomi deux fois.",
+  "file": "bdee22d8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J'aide souvent à la maison.",
+  "say": "J'aide souvent à la maison.",
+  "file": "4c7dfef2.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J’aide souvent à la maison.",
+  "say": "J’aide souvent à la maison.",
+  "file": "40e2a31c.mp3"
+ },
+ {
+  "fr": "J'aime prendre des photos.",
+  "say": "J'aime prendre des photos.",
+  "file": "c1cf1ad2.mp3"
+ },
+ {
+  "fr": "j'aimerais",
+  "say": "j'aimerais",
+  "file": "5903c755.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J'aimerais essayer le hockey sur glace.",
+  "say": "J'aimerais essayer le hockey sur glace.",
+  "file": "daa45180.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J'aimerais recevoir des baskets.",
+  "say": "J'aimerais recevoir des baskets.",
+  "file": "dd3101ae.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J'aurais besoin de …",
+  "say": "J'aurais besoin de",
+  "file": "eccf6da8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "J’aurais besoin de …",
+  "say": "J’aurais besoin de",
+  "file": "00de635c.mp3"
+ },
+ {
+  "fr": "j'espère que …",
+  "say": "j'espère que",
+  "file": "ddd2f552.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "j’espère que …",
+  "say": "j’espère que",
+  "file": "e61f1c90.mp3"
+ },
+ {
+  "fr": "J'ouvre la porte.",
+  "say": "J'ouvre la porte.",
+  "file": "f987b178.mp3"
+ },
+ {
   "fr": "jalouse",
   "say": "jalouse",
   "file": "f90035db.mp3"
@@ -2590,9 +3318,87 @@
   "file": "eee2b6ac.mp3"
  },
  {
+  "fr": "Je bois un verre d'eau.",
+  "say": "Je bois un verre d'eau.",
+  "file": "9da78e1a.mp3"
+ },
+ {
+  "fr": "Je connais cette situation.",
+  "say": "Je connais cette situation.",
+  "file": "5a0c7d3a.mp3"
+ },
+ {
   "fr": "je crois que …",
   "say": "je crois que",
   "file": "98c69d50.mp3"
+ },
+ {
+  "fr": "Je la connais.",
+  "say": "Je la connais.",
+  "file": "884fb3fe.mp3"
+ },
+ {
+  "fr": "Je le connais.",
+  "say": "Je le connais.",
+  "file": "5c488630.mp3"
+ },
+ {
+  "fr": "Je me lève à 6 h 30.",
+  "say": "Je me lève à 6 h 30.",
+  "file": "1bf906d0.mp3"
+ },
+ {
+  "fr": "Je me lève tard.",
+  "say": "Je me lève tard.",
+  "file": "d3959588.mp3"
+ },
+ {
+  "fr": "Je me lève tôt.",
+  "say": "Je me lève tôt.",
+  "file": "c5f40888.mp3"
+ },
+ {
+  "fr": "Je me réjouis.",
+  "say": "Je me réjouis.",
+  "file": "458fa3e2.mp3"
+ },
+ {
+  "fr": "Je me sens mal.",
+  "say": "Je me sens mal.",
+  "file": "213ad1b0.mp3"
+ },
+ {
+  "fr": "Je me suis cassé le bras.",
+  "say": "Je me suis cassé le bras.",
+  "file": "e933862e.mp3"
+ },
+ {
+  "fr": "Je me suis coupé le doigt.",
+  "say": "Je me suis coupé le doigt.",
+  "file": "2a718b58.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je me suis foulé le pied.",
+  "say": "Je me suis foulé le pied.",
+  "file": "e4b24b68.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je n'ai pas le temps.",
+  "say": "Je n'ai pas le temps.",
+  "file": "84b95864.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je n’ai pas le temps.",
+  "say": "Je n’ai pas le temps.",
+  "file": "07f47378.mp3"
+ },
+ {
+  "fr": "Je ne suis pas d'accord.",
+  "say": "Je ne suis pas d'accord.",
+  "file": "453bcac0.mp3"
  },
  {
   "fr": "je pense que",
@@ -2600,9 +3406,89 @@
   "file": "81b1fb10.mp3"
  },
  {
+  "fr": "Je peux lui faire confiance.",
+  "say": "Je peux lui faire confiance.",
+  "file": "42b5d812.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je peux tout lui raconter.",
+  "say": "Je peux tout lui raconter.",
+  "file": "4588439c.mp3"
+ },
+ {
+  "fr": "Je prends le bus.",
+  "say": "Je prends le bus.",
+  "file": "7b501298.mp3"
+ },
+ {
+  "fr": "Je rêve d'avoir une belle maison.",
+  "say": "Je rêve d'avoir une belle maison.",
+  "file": "60d41310.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je suis désolé.",
+  "say": "Je suis désolé.",
+  "file": "35274ca3.mp3"
+ },
+ {
+  "fr": "Je suis désolée.",
+  "say": "Je suis désolée.",
+  "file": "3892a8e0.mp3"
+ },
+ {
+  "fr": "Je suis relax.",
+  "say": "Je suis relax.",
+  "file": "0964b6be.mp3"
+ },
+ {
+  "fr": "Je trouve ça dommage.",
+  "say": "Je trouve ça dommage.",
+  "file": "e414ed34.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "je trouve que",
   "say": "je trouve que",
   "file": "71d015a7.mp3"
+ },
+ {
+  "fr": "Je vais à l'école à vélo.",
+  "say": "Je vais à l'école à vélo.",
+  "file": "f36b16a0.mp3"
+ },
+ {
+  "fr": "Je vais à la piscine.",
+  "say": "Je vais à la piscine.",
+  "file": "84181656.mp3"
+ },
+ {
+  "fr": "Je vais à pied.",
+  "say": "Je vais à pied.",
+  "file": "a18ff8c8.mp3"
+ },
+ {
+  "fr": "Je vais au match de hockey.",
+  "say": "Je vais au match de hockey.",
+  "file": "b50cadc2.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Je vais bien.",
+  "say": "Je vais bien.",
+  "file": "c3d4abf6.mp3"
+ },
+ {
+  "fr": "Je vais lire un livre.",
+  "say": "Je vais lire un livre.",
+  "file": "98e7d6a0.mp3"
+ },
+ {
+  "fr": "Je veux devenir une star.",
+  "say": "Je veux devenir une star.",
+  "file": "2b2b4f5c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "jeune",
@@ -2610,9 +3496,25 @@
   "file": "6be21e34.mp3"
  },
  {
+  "fr": "jouer à l'ordinateur",
+  "say": "jouer à l'ordinateur",
+  "file": "d99b6e34.mp3"
+ },
+ {
   "fr": "jouer aux cartes",
   "say": "jouer aux cartes",
   "file": "c87679c8.mp3"
+ },
+ {
+  "fr": "jouer d'un instrument",
+  "say": "jouer d'un instrument",
+  "file": "512aa4a0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "jouer d’un instrument",
+  "say": "jouer d’un instrument",
+  "file": "6ca9fce8.mp3"
  },
  {
   "fr": "jouer de la guitare",
@@ -2625,19 +3527,9 @@
   "file": "324a7ed4.mp3"
  },
  {
-  "fr": "jouer d’un instrument",
-  "say": "jouer d’un instrument",
-  "file": "6ca9fce8.mp3"
- },
- {
   "fr": "jouer sur son portable",
   "say": "jouer sur son portable",
   "file": "40435034.mp3"
- },
- {
-  "fr": "jouer à l'ordinateur",
-  "say": "jouer à l'ordinateur",
-  "file": "d99b6e34.mp3"
  },
  {
   "fr": "joyeuse",
@@ -2655,9 +3547,20 @@
   "file": "69c9a70c.mp3"
  },
  {
+  "fr": "jusqu'à la gare",
+  "say": "jusqu'à la gare",
+  "file": "d07a61e8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "jusqu’à la gare",
   "say": "jusqu’à la gare",
   "file": "0bca4ec4.mp3"
+ },
+ {
+  "fr": "Jʼai envoyé un message à Lisa.",
+  "say": "Jʼai envoyé un message à Lisa.",
+  "file": "e54f2d68.mp3"
  },
  {
   "fr": "jʼaimerais",
@@ -2665,14 +3568,14 @@
   "file": "63313589.mp3"
  },
  {
-  "fr": "j’espère que …",
-  "say": "j’espère que",
-  "file": "e61f1c90.mp3"
- },
- {
   "fr": "l'année passée",
   "say": "l'année passée",
   "file": "5c174c14.mp3"
+ },
+ {
+  "fr": "L'appareil existe depuis 1930.",
+  "say": "L'appareil existe depuis 1930.",
+  "file": "6a7c5f2a.mp3"
  },
  {
   "fr": "l'après-midi",
@@ -2680,19 +3583,58 @@
   "file": "0a5a419c.mp3"
  },
  {
+  "fr": "l’après-midi",
+  "say": "l’après-midi",
+  "file": "70d9608c.mp3"
+ },
+ {
   "fr": "l'argent de poche",
   "say": "l'argent de poche",
   "file": "49e248d8.mp3"
  },
  {
+  "fr": "l'avenir",
+  "say": "l'avenir",
+  "file": "8aa011e1.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "l’avenir",
+  "say": "l’avenir",
+  "file": "3d457bae.mp3"
+ },
+ {
+  "fr": "l'eau",
+  "say": "l'eau",
+  "file": "9328af28.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "l’eau",
+  "say": "l’eau",
+  "file": "6dcdbece.mp3"
+ },
+ {
+  "fr": "l'eau douce",
+  "say": "l'eau douce",
+  "file": "397ba478.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "l'environnement",
+  "say": "l'environnement",
+  "file": "b12079f8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "l’environnement",
+  "say": "l’environnement",
+  "file": "05e66d4c.mp3"
+ },
+ {
   "fr": "l'humour",
   "say": "l'humour",
   "file": "3ffdc8d8.mp3"
- },
- {
-  "fr": "la Terre",
-  "say": "la Terre",
-  "file": "a182314b.mp3"
  },
  {
   "fr": "la balle",
@@ -2710,19 +3652,25 @@
   "file": "e1471a80.mp3"
  },
  {
+  "fr": "la blessure",
+  "say": "la blessure",
+  "file": "7cc1875f.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la boisson",
   "say": "la boisson",
   "file": "b4c6d54c.mp3"
  },
  {
-  "fr": "la boulangerie",
-  "say": "la boulangerie",
-  "file": "642b0ef0.mp3"
- },
- {
   "fr": "la boulangère",
   "say": "la boulangère",
   "file": "890d2454.mp3"
+ },
+ {
+  "fr": "la boulangerie",
+  "say": "la boulangerie",
+  "file": "642b0ef0.mp3"
  },
  {
   "fr": "la bouteille",
@@ -2765,6 +3713,12 @@
   "file": "deb042d7.mp3"
  },
  {
+  "fr": "la chambre",
+  "say": "la chambre",
+  "file": "e0805490.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la chanson",
   "say": "la chanson",
   "file": "4d897ed8.mp3"
@@ -2780,14 +3734,20 @@
   "file": "c3e05327.mp3"
  },
  {
+  "fr": "la clé",
+  "say": "la clé",
+  "file": "39c505a0.mp3"
+ },
+ {
   "fr": "la cloche",
   "say": "la cloche",
   "file": "3b4a5f5c.mp3"
  },
  {
-  "fr": "la clé",
-  "say": "la clé",
-  "file": "39c505a0.mp3"
+  "fr": "la coiffure",
+  "say": "la coiffure",
+  "file": "9884a5bf.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la colocataire",
@@ -2835,16 +3795,6 @@
   "file": "207f5410.mp3"
  },
  {
-  "fr": "la criminelle",
-  "say": "la criminelle",
-  "file": "2a0f5c30.mp3"
- },
- {
-  "fr": "la crosse",
-  "say": "la crosse",
-  "file": "a984bb0f.mp3"
- },
- {
   "fr": "la crème",
   "say": "la crème",
   "file": "859eab2c.mp3"
@@ -2853,6 +3803,22 @@
   "fr": "la crème Chantilly",
   "say": "la crème Chantilly",
   "file": "149a2463.mp3"
+ },
+ {
+  "fr": "la crème solaire",
+  "say": "la crème solaire",
+  "file": "0ac43908.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la criminelle",
+  "say": "la criminelle",
+  "file": "2a0f5c30.mp3"
+ },
+ {
+  "fr": "la crosse",
+  "say": "la crosse",
+  "file": "a984bb0f.mp3"
  },
  {
   "fr": "la cuillère",
@@ -2865,6 +3831,11 @@
   "file": "39ba1750.mp3"
  },
  {
+  "fr": "la décision",
+  "say": "la décision",
+  "file": "e89e6906.mp3"
+ },
+ {
   "fr": "la dent",
   "say": "la dent",
   "file": "e34319a4.mp3"
@@ -2875,6 +3846,24 @@
   "file": "3608cc78.mp3"
  },
  {
+  "fr": "la diarrhée",
+  "say": "la diarrhée",
+  "file": "4d713758.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la différence",
+  "say": "la différence",
+  "file": "530fa8bb.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la discipline",
+  "say": "la discipline",
+  "file": "eab7fd10.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la distance",
   "say": "la distance",
   "file": "98ccd8c0.mp3"
@@ -2883,11 +3872,6 @@
   "fr": "la douche",
   "say": "la douche",
   "file": "ff0c6adf.mp3"
- },
- {
-  "fr": "la décision",
-  "say": "la décision",
-  "file": "e89e6906.mp3"
  },
  {
   "fr": "la famille",
@@ -2908,6 +3892,16 @@
   "fr": "la femme",
   "say": "la femme",
   "file": "896682a8.mp3"
+ },
+ {
+  "fr": "la fête",
+  "say": "la fête",
+  "file": "717724d0.mp3"
+ },
+ {
+  "fr": "la fête de famille",
+  "say": "la fête de famille",
+  "file": "7d842794.mp3"
  },
  {
   "fr": "la fille",
@@ -2935,11 +3929,6 @@
   "file": "2d2787f8.mp3"
  },
  {
-  "fr": "la formation",
-  "say": "la formation",
-  "file": "748a9660.mp3"
- },
- {
   "fr": "la forêt",
   "say": "la forêt",
   "file": "932895f0.mp3"
@@ -2950,24 +3939,31 @@
   "file": "62e7d936.mp3"
  },
  {
+  "fr": "la formation",
+  "say": "la formation",
+  "file": "748a9660.mp3"
+ },
+ {
   "fr": "la fourchette",
   "say": "la fourchette",
   "file": "71bf8654.mp3"
  },
  {
-  "fr": "la fête",
-  "say": "la fête",
-  "file": "717724d0.mp3"
- },
- {
-  "fr": "la fête de famille",
-  "say": "la fête de famille",
-  "file": "7d842794.mp3"
- },
- {
   "fr": "la gare",
   "say": "la gare",
   "file": "0bade700.mp3"
+ },
+ {
+  "fr": "la genouillère",
+  "say": "la genouillère",
+  "file": "56fb59e7.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la glace",
+  "say": "la glace",
+  "file": "c1a3df30.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la glace à la vanille",
@@ -2995,9 +3991,21 @@
   "file": "d1dc0647.mp3"
  },
  {
+  "fr": "la hauteur",
+  "say": "la hauteur",
+  "file": "b031ec4e.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la jambe",
   "say": "la jambe",
   "file": "684e8450.mp3"
+ },
+ {
+  "fr": "la jeunesse",
+  "say": "la jeunesse",
+  "file": "544178b8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la joueuse",
@@ -3008,6 +4016,18 @@
   "fr": "la langue",
   "say": "la langue",
   "file": "e1c41e84.mp3"
+ },
+ {
+  "fr": "la langue étrangère",
+  "say": "la langue étrangère",
+  "file": "bfca2995.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la liberté",
+  "say": "la liberté",
+  "file": "7cfd8320.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la lumière",
@@ -3035,9 +4055,30 @@
   "file": "0212bde3.mp3"
  },
  {
+  "fr": "la mécanicienne",
+  "say": "la mécanicienne",
+  "file": "5ddbbbfc.mp3"
+ },
+ {
+  "fr": "la meilleure",
+  "say": "la meilleure",
+  "file": "e5b0786d.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la meilleure amie",
   "say": "la meilleure amie",
   "file": "f66dcf4f.mp3"
+ },
+ {
+  "fr": "La mélodie me plaît.",
+  "say": "La mélodie me plaît.",
+  "file": "4e3eadd0.mp3"
+ },
+ {
+  "fr": "la même",
+  "say": "la même",
+  "file": "c44eba9c.mp3"
  },
  {
   "fr": "la menteuse",
@@ -3065,19 +4106,38 @@
   "file": "8e70dce0.mp3"
  },
  {
-  "fr": "la mécanicienne",
-  "say": "la mécanicienne",
-  "file": "5ddbbbfc.mp3"
+  "fr": "la moto",
+  "say": "la moto",
+  "file": "22fdd3d4.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "la même",
-  "say": "la même",
-  "file": "c44eba9c.mp3"
+  "fr": "La musique me plaît.",
+  "say": "La musique me plaît.",
+  "file": "f0e93af4.mp3"
+ },
+ {
+  "fr": "la nageoire",
+  "say": "la nageoire",
+  "file": "a2a331d8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la natation",
   "say": "la natation",
   "file": "4578e15a.mp3"
+ },
+ {
+  "fr": "la nationalité",
+  "say": "la nationalité",
+  "file": "35e2f09c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la neige",
+  "say": "la neige",
+  "file": "3d1c5a60.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la nourriture",
@@ -3090,9 +4150,21 @@
   "file": "01b80cc8.mp3"
  },
  {
+  "fr": "la participante",
+  "say": "la participante",
+  "file": "9013cb85.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la patiente",
   "say": "la patiente",
   "file": "d7ee014c.mp3"
+ },
+ {
+  "fr": "la patinoire",
+  "say": "la patinoire",
+  "file": "258b2894.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la patte",
@@ -3115,6 +4187,11 @@
   "file": "52ec30e0.mp3"
  },
  {
+  "fr": "la pièce",
+  "say": "la pièce",
+  "file": "2fa77b04.mp3"
+ },
+ {
   "fr": "la piscine",
   "say": "la piscine",
   "file": "12e9c788.mp3"
@@ -3125,14 +4202,27 @@
   "file": "d46b74a8.mp3"
  },
  {
-  "fr": "la pièce",
-  "say": "la pièce",
-  "file": "2fa77b04.mp3"
+  "fr": "la place d'apprentissage",
+  "say": "la place d'apprentissage",
+  "file": "c665e1c0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la place d’apprentissage",
   "say": "la place d’apprentissage",
   "file": "d6d0dc7c.mp3"
+ },
+ {
+  "fr": "la planète",
+  "say": "la planète",
+  "file": "cc90885c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la plume",
+  "say": "la plume",
+  "file": "2d7d8d78.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la poire",
@@ -3185,6 +4275,12 @@
   "file": "6e146310.mp3"
  },
  {
+  "fr": "la raison",
+  "say": "la raison",
+  "file": "d5739ffa.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "la raquette",
   "say": "la raquette",
   "file": "9a533e44.mp3"
@@ -3193,6 +4289,17 @@
   "fr": "la recette",
   "say": "la recette",
   "file": "911811cb.mp3"
+ },
+ {
+  "fr": "la récréation",
+  "say": "la récréation",
+  "file": "2f8420e8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la règle",
+  "say": "la règle",
+  "file": "c9ba5ccf.mp3"
  },
  {
   "fr": "la relation",
@@ -3220,14 +4327,14 @@
   "file": "99734ed4.mp3"
  },
  {
-  "fr": "la règle",
-  "say": "la règle",
-  "file": "c9ba5ccf.mp3"
- },
- {
   "fr": "la salade",
   "say": "la salade",
   "file": "6daa89d0.mp3"
+ },
+ {
+  "fr": "la salle à manger",
+  "say": "la salle à manger",
+  "file": "f6f5c573.mp3"
  },
  {
   "fr": "la salle de bains",
@@ -3240,9 +4347,10 @@
   "file": "dee2e024.mp3"
  },
  {
-  "fr": "la salle à manger",
-  "say": "la salle à manger",
-  "file": "f6f5c573.mp3"
+  "fr": "la salle de gym",
+  "say": "la salle de gym",
+  "file": "0270ed22.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la saucisse",
@@ -3253,6 +4361,21 @@
   "fr": "la semaine passée",
   "say": "la semaine passée",
   "file": "11db1284.mp3"
+ },
+ {
+  "fr": "la série",
+  "say": "la série",
+  "file": "0b1f3ea0.mp3"
+ },
+ {
+  "fr": "la série télévisée",
+  "say": "la série télévisée",
+  "file": "e99edc27.mp3"
+ },
+ {
+  "fr": "la sœur",
+  "say": "la sœur",
+  "file": "0d375010.mp3"
  },
  {
   "fr": "la solution",
@@ -3275,24 +4398,20 @@
   "file": "f553501b.mp3"
  },
  {
-  "fr": "la série",
-  "say": "la série",
-  "file": "0b1f3ea0.mp3"
- },
- {
-  "fr": "la série télévisée",
-  "say": "la série télévisée",
-  "file": "e99edc27.mp3"
- },
- {
-  "fr": "la sœur",
-  "say": "la sœur",
-  "file": "0d375010.mp3"
- },
- {
   "fr": "la table",
   "say": "la table",
   "file": "0f47575c.mp3"
+ },
+ {
+  "fr": "la tablette numérique",
+  "say": "la tablette numérique",
+  "file": "bb290b78.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "la tâche",
+  "say": "la tâche",
+  "file": "fdef10ac.mp3"
  },
  {
   "fr": "la taille",
@@ -3300,14 +4419,35 @@
   "file": "c99908ff.mp3"
  },
  {
+  "fr": "la télé",
+  "say": "la télé",
+  "file": "052b54cc.mp3"
+ },
+ {
   "fr": "la tente",
   "say": "la tente",
   "file": "6b4c916c.mp3"
  },
  {
+  "fr": "la Terre",
+  "say": "la Terre",
+  "file": "a182314b.mp3"
+ },
+ {
+  "fr": "la tête",
+  "say": "la tête",
+  "file": "391f8ef8.mp3"
+ },
+ {
   "fr": "la tomate",
   "say": "la tomate",
   "file": "e354c29c.mp3"
+ },
+ {
+  "fr": "la toux",
+  "say": "la toux",
+  "file": "b477631c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "la tradition",
@@ -3320,24 +4460,19 @@
   "file": "6ae81e9c.mp3"
  },
  {
-  "fr": "la tâche",
-  "say": "la tâche",
-  "file": "fdef10ac.mp3"
- },
- {
-  "fr": "la télé",
-  "say": "la télé",
-  "file": "052b54cc.mp3"
- },
- {
-  "fr": "la tête",
-  "say": "la tête",
-  "file": "391f8ef8.mp3"
+  "fr": "La vache nous donne du lait.",
+  "say": "La vache nous donne du lait.",
+  "file": "bc0775d2.mp3"
  },
  {
   "fr": "la vendeuse",
   "say": "la vendeuse",
   "file": "61598574.mp3"
+ },
+ {
+  "fr": "la vérité",
+  "say": "la vérité",
+  "file": "8f08c027.mp3"
  },
  {
   "fr": "la veste",
@@ -3370,11 +4505,6 @@
   "file": "cdb2a668.mp3"
  },
  {
-  "fr": "la vérité",
-  "say": "la vérité",
-  "file": "8f08c027.mp3"
- },
- {
   "fr": "lancer",
   "say": "lancer",
   "file": "22c914d8.mp3"
@@ -3405,6 +4535,17 @@
   "file": "76da4158.mp3"
  },
  {
+  "fr": "le bâtiment",
+  "say": "le bâtiment",
+  "file": "243a4e54.mp3"
+ },
+ {
+  "fr": "le bec",
+  "say": "le bec",
+  "file": "2c2ab96c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le beurre",
   "say": "le beurre",
   "file": "996d8554.mp3"
@@ -3430,6 +4571,12 @@
   "file": "ce615d70.mp3"
  },
  {
+  "fr": "le bracelet",
+  "say": "le bracelet",
+  "file": "f1d6f82c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le bureau",
   "say": "le bureau",
   "file": "124dde94.mp3"
@@ -3438,11 +4585,6 @@
   "fr": "le but",
   "say": "le but",
   "file": "3b022e98.mp3"
- },
- {
-  "fr": "le bâtiment",
-  "say": "le bâtiment",
-  "file": "243a4e54.mp3"
  },
  {
   "fr": "le café",
@@ -3460,6 +4602,18 @@
   "file": "c46d9d48.mp3"
  },
  {
+  "fr": "le championnat",
+  "say": "le championnat",
+  "file": "0e6b28b8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "le championnat du monde",
+  "say": "le championnat du monde",
+  "file": "de4a7e7b.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le chanteur",
   "say": "le chanteur",
   "file": "d07121b8.mp3"
@@ -3473,6 +4627,11 @@
   "fr": "le chocolat",
   "say": "le chocolat",
   "file": "c79c9688.mp3"
+ },
+ {
+  "fr": "Le clip me fait rire.",
+  "say": "Le clip me fait rire.",
+  "file": "13b1c8a6.mp3"
  },
  {
   "fr": "le coca",
@@ -3525,9 +4684,35 @@
   "file": "738ddd63.mp3"
  },
  {
+  "fr": "le début",
+  "say": "le début",
+  "file": "45ec8454.mp3"
+ },
+ {
+  "fr": "Le début du film m'a plu.",
+  "say": "Le début du film m'a plu.",
+  "file": "a8c97eb3.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Le début du film m’a plu.",
+  "say": "Le début du film m’a plu.",
+  "file": "f706d5a0.mp3"
+ },
+ {
+  "fr": "le déjeuner",
+  "say": "le déjeuner",
+  "file": "d277b54a.mp3"
+ },
+ {
   "fr": "le dentifrice",
   "say": "le dentifrice",
   "file": "66c7be3c.mp3"
+ },
+ {
+  "fr": "le désert",
+  "say": "le désert",
+  "file": "4da20048.mp3"
  },
  {
   "fr": "le dessin",
@@ -3538,6 +4723,11 @@
   "fr": "le deuxième étage",
   "say": "le deuxième étage",
   "file": "8487f93c.mp3"
+ },
+ {
+  "fr": "le dîner",
+  "say": "le dîner",
+  "file": "0798e382.mp3"
  },
  {
   "fr": "le docteur",
@@ -3555,26 +4745,6 @@
   "file": "16925a2c.mp3"
  },
  {
-  "fr": "le début",
-  "say": "le début",
-  "file": "45ec8454.mp3"
- },
- {
-  "fr": "le déjeuner",
-  "say": "le déjeuner",
-  "file": "d277b54a.mp3"
- },
- {
-  "fr": "le désert",
-  "say": "le désert",
-  "file": "4da20048.mp3"
- },
- {
-  "fr": "le dîner",
-  "say": "le dîner",
-  "file": "0798e382.mp3"
- },
- {
   "fr": "le filet",
   "say": "le filet",
   "file": "6b5f5a44.mp3"
@@ -3585,9 +4755,31 @@
   "file": "a9c2084b.mp3"
  },
  {
+  "fr": "Le film m'a fait rire.",
+  "say": "Le film m'a fait rire.",
+  "file": "2854c698.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Le film m’a fait rire.",
+  "say": "Le film m’a fait rire.",
+  "file": "be4dc11a.mp3"
+ },
+ {
   "fr": "le fils",
   "say": "le fils",
   "file": "b7c21e55.mp3"
+ },
+ {
+  "fr": "le foin",
+  "say": "le foin",
+  "file": "57bb92b6.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "le frère",
+  "say": "le frère",
+  "file": "dcc67a0f.mp3"
  },
  {
   "fr": "le frigo",
@@ -3605,11 +4797,6 @@
   "file": "41289cf4.mp3"
  },
  {
-  "fr": "le frère",
-  "say": "le frère",
-  "file": "dcc67a0f.mp3"
- },
- {
   "fr": "le gant",
   "say": "le gant",
   "file": "6f23e000.mp3"
@@ -3620,6 +4807,11 @@
   "file": "f485554a.mp3"
  },
  {
+  "fr": "le gâteau",
+  "say": "le gâteau",
+  "file": "7c74916f.mp3"
+ },
+ {
   "fr": "le genou",
   "say": "le genou",
   "file": "2dcdaaf4.mp3"
@@ -3628,11 +4820,6 @@
   "fr": "le groupe",
   "say": "le groupe",
   "file": "e8785c98.mp3"
- },
- {
-  "fr": "le gâteau",
-  "say": "le gâteau",
-  "file": "7c74916f.mp3"
  },
  {
   "fr": "le jambon",
@@ -3670,6 +4857,11 @@
   "file": "04063670.mp3"
  },
  {
+  "fr": "le légume",
+  "say": "le légume",
+  "file": "002b3870.mp3"
+ },
+ {
   "fr": "le lendemain",
   "say": "le lendemain",
   "file": "570682fc.mp3"
@@ -3695,11 +4887,6 @@
   "file": "29596c90.mp3"
  },
  {
-  "fr": "le légume",
-  "say": "le légume",
-  "file": "002b3870.mp3"
- },
- {
   "fr": "le magasin",
   "say": "le magasin",
   "file": "c510083c.mp3"
@@ -3713,6 +4900,17 @@
   "fr": "le maillot de bain",
   "say": "le maillot de bain",
   "file": "85d03120.mp3"
+ },
+ {
+  "fr": "le mâle",
+  "say": "le mâle",
+  "file": "90a61b20.mp3"
+ },
+ {
+  "fr": "le malentendu",
+  "say": "le malentendu",
+  "file": "50f80c1b.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le mammifère",
@@ -3730,9 +4928,35 @@
   "file": "136ec304.mp3"
  },
  {
+  "fr": "le mécanicien",
+  "say": "le mécanicien",
+  "file": "9ab5dcb8.mp3"
+ },
+ {
+  "fr": "le médecin",
+  "say": "le médecin",
+  "file": "524d85b0.mp3"
+ },
+ {
+  "fr": "le médicament",
+  "say": "le médicament",
+  "file": "2f0b79a6.mp3"
+ },
+ {
+  "fr": "le meilleur",
+  "say": "le meilleur",
+  "file": "934d6af4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le meilleur ami",
   "say": "le meilleur ami",
   "file": "aaa7fd2c.mp3"
+ },
+ {
+  "fr": "le même",
+  "say": "le même",
+  "file": "f861d474.mp3"
  },
  {
   "fr": "le menteur",
@@ -3743,6 +4967,16 @@
   "fr": "le message",
   "say": "le message",
   "file": "411ab868.mp3"
+ },
+ {
+  "fr": "le métier",
+  "say": "le métier",
+  "file": "309a5fbe.mp3"
+ },
+ {
+  "fr": "le métier manuel",
+  "say": "le métier manuel",
+  "file": "4592adec.mp3"
  },
  {
   "fr": "le meuble",
@@ -3770,44 +5004,15 @@
   "file": "e9df379c.mp3"
  },
  {
+  "fr": "le monument",
+  "say": "le monument",
+  "file": "c9f93870.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le musée",
   "say": "le musée",
   "file": "6d9d4c0c.mp3"
- },
- {
-  "fr": "le mâle",
-  "say": "le mâle",
-  "file": "90a61b20.mp3"
- },
- {
-  "fr": "le mécanicien",
-  "say": "le mécanicien",
-  "file": "9ab5dcb8.mp3"
- },
- {
-  "fr": "le médecin",
-  "say": "le médecin",
-  "file": "524d85b0.mp3"
- },
- {
-  "fr": "le médicament",
-  "say": "le médicament",
-  "file": "2f0b79a6.mp3"
- },
- {
-  "fr": "le métier",
-  "say": "le métier",
-  "file": "309a5fbe.mp3"
- },
- {
-  "fr": "le métier manuel",
-  "say": "le métier manuel",
-  "file": "4592adec.mp3"
- },
- {
-  "fr": "le même",
-  "say": "le même",
-  "file": "f861d474.mp3"
  },
  {
   "fr": "le nez",
@@ -3835,14 +5040,20 @@
   "file": "7352f514.mp3"
  },
  {
-  "fr": "le passeport",
-  "say": "le passeport",
-  "file": "5ce7ca10.mp3"
+  "fr": "le participant",
+  "say": "le participant",
+  "file": "d42fdd30.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le passé",
   "say": "le passé",
   "file": "b1f7ce7c.mp3"
+ },
+ {
+  "fr": "le passeport",
+  "say": "le passeport",
+  "file": "5ce7ca10.mp3"
  },
  {
   "fr": "le patient",
@@ -3875,6 +5086,12 @@
   "file": "03afbaa0.mp3"
  },
  {
+  "fr": "le personnel",
+  "say": "le personnel",
+  "file": "08004d88.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le petit copain",
   "say": "le petit copain",
   "file": "1307abe4.mp3"
@@ -3905,6 +5122,12 @@
   "file": "f92acdfc.mp3"
  },
  {
+  "fr": "le poids",
+  "say": "le poids",
+  "file": "fcab0ca0.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le point faible",
   "say": "le point faible",
   "file": "00870b08.mp3"
@@ -3928,6 +5151,12 @@
   "fr": "le pont",
   "say": "le pont",
   "file": "630512d4.mp3"
+ },
+ {
+  "fr": "le prédateur",
+  "say": "le prédateur",
+  "file": "d9976ad0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le problème",
@@ -3975,6 +5204,16 @@
   "file": "03f7b8e8.mp3"
  },
  {
+  "fr": "le rêve",
+  "say": "le rêve",
+  "file": "3b915264.mp3"
+ },
+ {
+  "fr": "le réveil",
+  "say": "le réveil",
+  "file": "efcc5009.mp3"
+ },
+ {
   "fr": "le riz",
   "say": "le riz",
   "file": "6f3f8d8c.mp3"
@@ -3985,14 +5224,10 @@
   "file": "f195de2c.mp3"
  },
  {
-  "fr": "le réveil",
-  "say": "le réveil",
-  "file": "efcc5009.mp3"
- },
- {
-  "fr": "le rêve",
-  "say": "le rêve",
-  "file": "3b915264.mp3"
+  "fr": "Le rythme me donne envie de danser.",
+  "say": "Le rythme me donne envie de danser.",
+  "file": "4e406560.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le sac à main",
@@ -4055,14 +5290,31 @@
   "file": "44a336ca.mp3"
  },
  {
-  "fr": "le sport dʼhiver",
-  "say": "le sport dʼhiver",
-  "file": "dfd62e32.mp3"
+  "fr": "le sport d'équipe",
+  "say": "le sport d'équipe",
+  "file": "2104dc03.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "le sport d'hiver",
+  "say": "le sport d'hiver",
+  "file": "8ff646d0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le sport dʼéquipe",
   "say": "le sport dʼéquipe",
   "file": "882f2534.mp3"
+ },
+ {
+  "fr": "le sport dʼhiver",
+  "say": "le sport dʼhiver",
+  "file": "dfd62e32.mp3"
+ },
+ {
+  "fr": "Le sport me plaît.",
+  "say": "Le sport me plaît.",
+  "file": "a203b1e6.mp3"
  },
  {
   "fr": "le stage",
@@ -4095,14 +5347,31 @@
   "file": "aac07758.mp3"
  },
  {
+  "fr": "le temps",
+  "say": "le temps",
+  "file": "3fcf57a9.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le terrain de sport",
   "say": "le terrain de sport",
   "file": "92fab334.mp3"
  },
  {
+  "fr": "Le terrain fait neuf mètres de large.",
+  "say": "Le terrain fait neuf mètres de large.",
+  "file": "826fd888.mp3"
+ },
+ {
   "fr": "le thé froid",
   "say": "le thé froid",
   "file": "80fd37e0.mp3"
+ },
+ {
+  "fr": "le tour du monde",
+  "say": "le tour du monde",
+  "file": "5e350c04.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le train",
@@ -4135,6 +5404,12 @@
   "file": "bb0e262f.mp3"
  },
  {
+  "fr": "le visage",
+  "say": "le visage",
+  "file": "848965df.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "le voisin",
   "say": "le voisin",
   "file": "cae89ca8.mp3"
@@ -4143,6 +5418,12 @@
   "fr": "le voyage",
   "say": "le voyage",
   "file": "b3f2139c.mp3"
+ },
+ {
+  "fr": "le VTT (vélo tout terrain)",
+  "say": "le VTT (vélo tout terrain)",
+  "file": "0bee47a3.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "le week-end",
@@ -4160,6 +5441,12 @@
   "file": "8b72ef50.mp3"
  },
  {
+  "fr": "les affaires d'école",
+  "say": "les affaires d'école",
+  "file": "a3885be4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "les animaux",
   "say": "les animaux",
   "file": "fe983324.mp3"
@@ -4170,9 +5457,21 @@
   "file": "20f6a72e.mp3"
  },
  {
+  "fr": "les chaussettes",
+  "say": "les chaussettes",
+  "file": "9cc51ea4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "les chaussures",
   "say": "les chaussures",
   "file": "67ef1c29.mp3"
+ },
+ {
+  "fr": "les copains sont venus (venir)",
+  "say": "les copains sont venus (venir)",
+  "file": "6911e4ed.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "les copines sont descendues",
@@ -4180,9 +5479,20 @@
   "file": "c1007571.mp3"
  },
  {
+  "fr": "les copines sont descendues (descendre)",
+  "say": "les copines sont descendues (descendre)",
+  "file": "badcd06b.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "les copins sont venus",
   "say": "les copins sont venus",
   "file": "1c765a70.mp3"
+ },
+ {
+  "fr": "Les cours se terminent à midi.",
+  "say": "Les cours se terminent à midi.",
+  "file": "c7f881a8.mp3"
  },
  {
   "fr": "les frites",
@@ -4200,6 +5510,12 @@
   "file": "d630a490.mp3"
  },
  {
+  "fr": "les graines",
+  "say": "les graines",
+  "file": "8f148f28.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "les grands-parents",
   "say": "les grands-parents",
   "file": "7e4861b8.mp3"
@@ -4208,6 +5524,11 @@
   "fr": "les jeux",
   "say": "les jeux",
   "file": "1b2805cd.mp3"
+ },
+ {
+  "fr": "les légumes",
+  "say": "les légumes",
+  "file": "f7f0ae50.mp3"
  },
  {
   "fr": "les loisirs",
@@ -4220,14 +5541,15 @@
   "file": "58683bcc.mp3"
  },
  {
-  "fr": "les légumes",
-  "say": "les légumes",
-  "file": "f7f0ae50.mp3"
- },
- {
   "fr": "les parents",
   "say": "les parents",
   "file": "0cd947f5.mp3"
+ },
+ {
+  "fr": "les paroles",
+  "say": "les paroles",
+  "file": "2e7d2b60.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "les pâtes",
@@ -4235,14 +5557,25 @@
   "file": "a4a46bf4.mp3"
  },
  {
-  "fr": "les toilettes",
-  "say": "les toilettes",
-  "file": "689523ac.mp3"
+  "fr": "les sous-vêtements",
+  "say": "les sous-vêtements",
+  "file": "13936788.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Les Suisses préfèrent …",
+  "say": "Les Suisses préfèrent",
+  "file": "e73f7d86.mp3"
  },
  {
   "fr": "les tâches ménagères",
   "say": "les tâches ménagères",
   "file": "07171e5c.mp3"
+ },
+ {
+  "fr": "les toilettes",
+  "say": "les toilettes",
+  "file": "689523ac.mp3"
  },
  {
   "fr": "les vêtements",
@@ -4258,6 +5591,12 @@
   "fr": "libre",
   "say": "libre",
   "file": "2c812050.mp3"
+ },
+ {
+  "fr": "lire",
+  "say": "lire",
+  "file": "5cbf0728.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "lire qc",
@@ -4280,6 +5619,12 @@
   "file": "44b03579.mp3"
  },
  {
+  "fr": "lorsque",
+  "say": "lorsque",
+  "file": "e8f33a7c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "louer",
   "say": "louer",
   "file": "3915b870.mp3"
@@ -4288,6 +5633,12 @@
   "fr": "louer un vélo",
   "say": "louer un vélo",
   "file": "b43b1670.mp3"
+ },
+ {
+  "fr": "lu",
+  "say": "lu",
+  "file": "5731e17b.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "lundi prochain",
@@ -4305,29 +5656,21 @@
   "file": "f319f32e.mp3"
  },
  {
-  "fr": "l’après-midi",
-  "say": "l’après-midi",
-  "file": "70d9608c.mp3"
- },
- {
-  "fr": "l’avenir",
-  "say": "l’avenir",
-  "file": "3d457bae.mp3"
- },
- {
-  "fr": "l’eau",
-  "say": "l’eau",
-  "file": "6dcdbece.mp3"
- },
- {
-  "fr": "l’environnement",
-  "say": "l’environnement",
-  "file": "05e66d4c.mp3"
- },
- {
   "fr": "ma famille",
   "say": "ma famille",
   "file": "9fb038b3.mp3"
+ },
+ {
+  "fr": "Ma famille me manque.",
+  "say": "Ma famille me manque.",
+  "file": "bedaddc8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "magnifique",
+  "say": "magnifique",
+  "file": "96fef124.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "maintenant",
@@ -4343,6 +5686,12 @@
   "fr": "malheureuse",
   "say": "malheureuse",
   "file": "c1eb2838.mp3"
+ },
+ {
+  "fr": "malheureusement",
+  "say": "malheureusement",
+  "file": "e5efc424.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "malheureux",
@@ -4370,6 +5719,16 @@
   "file": "6b7b0c64.mp3"
  },
  {
+  "fr": "méchant",
+  "say": "méchant",
+  "file": "74d82fc4.mp3"
+ },
+ {
+  "fr": "méchante",
+  "say": "méchante",
+  "file": "9152fa74.mp3"
+ },
+ {
   "fr": "meilleur",
   "say": "meilleur",
   "file": "19cc4e28.mp3"
@@ -4380,34 +5739,20 @@
   "file": "e99f4337.mp3"
  },
  {
-  "fr": "mettre",
-  "say": "mettre",
-  "file": "2a625070.mp3"
+  "fr": "même",
+  "say": "même",
+  "file": "1841c504.mp3"
  },
  {
-  "fr": "moche",
-  "say": "moche",
-  "file": "d4387c47.mp3"
+  "fr": "mémoriser",
+  "say": "mémoriser",
+  "file": "5c02db68.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "monter",
-  "say": "monter",
-  "file": "b4dbdaeb.mp3"
- },
- {
-  "fr": "montrer qc à qn",
-  "say": "montrer quelque chose à quelqu'un",
-  "file": "3851098c.mp3"
- },
- {
-  "fr": "méchant",
-  "say": "méchant",
-  "file": "74d82fc4.mp3"
- },
- {
-  "fr": "méchante",
-  "say": "méchante",
-  "file": "9152fa74.mp3"
+  "fr": "Merci beaucoup.",
+  "say": "Merci beaucoup.",
+  "file": "58b44cf8.mp3"
  },
  {
   "fr": "méticuleuse",
@@ -4420,9 +5765,63 @@
   "file": "0f662894.mp3"
  },
  {
-  "fr": "même",
-  "say": "même",
-  "file": "1841c504.mp3"
+  "fr": "Mets-toi au lit.",
+  "say": "Mets-toi au lit.",
+  "file": "18b753be.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Mettez une écharpe.",
+  "say": "Mettez une écharpe.",
+  "file": "a2e20498.mp3"
+ },
+ {
+  "fr": "mettre",
+  "say": "mettre",
+  "file": "2a625070.mp3"
+ },
+ {
+  "fr": "mettre un panier",
+  "say": "mettre un panier",
+  "file": "547b979e.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "mis",
+  "say": "mis",
+  "file": "cc8f4a10.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "moche",
+  "say": "moche",
+  "file": "d4387c47.mp3"
+ },
+ {
+  "fr": "Moi aussi.",
+  "say": "Moi aussi.",
+  "file": "a0da7bc6.mp3"
+ },
+ {
+  "fr": "Moi non plus.",
+  "say": "Moi non plus.",
+  "file": "4f6040a0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Moi pas.",
+  "say": "Moi pas.",
+  "file": "09df1ec8.mp3"
+ },
+ {
+  "fr": "monter",
+  "say": "monter",
+  "file": "b4dbdaeb.mp3"
+ },
+ {
+  "fr": "montrer qc à qn",
+  "say": "montrer quelque chose à quelqu'un",
+  "file": "3851098c.mp3"
  },
  {
   "fr": "nager",
@@ -4433,6 +5832,11 @@
   "fr": "ne ... jamais",
   "say": "ne ... jamais",
   "file": "56857360.mp3"
+ },
+ {
+  "fr": "ne … jamais",
+  "say": "ne jamais",
+  "file": "24440f00.mp3"
  },
  {
   "fr": "ne ... pas",
@@ -4455,14 +5859,25 @@
   "file": "f0343df2.mp3"
  },
  {
-  "fr": "ne … jamais",
-  "say": "ne jamais",
-  "file": "24440f00.mp3"
+  "fr": "Ne t'inquiète pas!",
+  "say": "Ne t'inquiète pas!",
+  "file": "79539064.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "nécessaire",
+  "say": "nécessaire",
+  "file": "408170b0.mp3"
  },
  {
   "fr": "nettoyer",
   "say": "nettoyer",
   "file": "8a2e78f2.mp3"
+ },
+ {
+  "fr": "Non, malheureusement pas.",
+  "say": "Non, malheureusement pas.",
+  "file": "5337bfbc.mp3"
  },
  {
   "fr": "normal",
@@ -4475,14 +5890,79 @@
   "file": "a1469528.mp3"
  },
  {
+  "fr": "Nous aimons sortir le soir.",
+  "say": "Nous aimons sortir le soir.",
+  "file": "595fd432.mp3"
+ },
+ {
+  "fr": "Nous allons au bord du lac.",
+  "say": "Nous allons au bord du lac.",
+  "file": "8faaf066.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Nous allons découvrir la ville.",
+  "say": "Nous allons découvrir la ville.",
+  "file": "a3da44c8.mp3"
+ },
+ {
+  "fr": "Nous allons dormir à l'hôtel.",
+  "say": "Nous allons dormir à l'hôtel.",
+  "file": "b03e1b90.mp3"
+ },
+ {
+  "fr": "Nous allons en ville.",
+  "say": "Nous allons en ville.",
+  "file": "7d6e7450.mp3"
+ },
+ {
+  "fr": "Nous allons vivre des aventures.",
+  "say": "Nous allons vivre des aventures.",
+  "file": "f4f1adfe.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "nous avons compris",
   "say": "nous avons compris",
   "file": "143fb980.mp3"
  },
  {
-  "fr": "nécessaire",
-  "say": "nécessaire",
-  "file": "408170b0.mp3"
+  "fr": "Nous nous envoyons des clips.",
+  "say": "Nous nous envoyons des clips.",
+  "file": "bc834d98.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Nous sortons ensemble.",
+  "say": "Nous sortons ensemble.",
+  "file": "b10b1d60.mp3"
+ },
+ {
+  "fr": "observer des animaux",
+  "say": "observer des animaux",
+  "file": "11c3dea8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "offrir qc à qn",
+  "say": "offrir quelque chose à quelqu’un",
+  "file": "4cf09c6a.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "On a inventé ce sport en Chine.",
+  "say": "On a inventé ce sport en Chine.",
+  "file": "4c143df0.mp3"
+ },
+ {
+  "fr": "On doit partager sa chambre.",
+  "say": "On doit partager sa chambre.",
+  "file": "e3d58c48.mp3"
+ },
+ {
+  "fr": "On est loin de sa maison.",
+  "say": "On est loin de sa maison.",
+  "file": "312c2cc8.mp3"
  },
  {
   "fr": "on l'appelle",
@@ -4490,9 +5970,35 @@
   "file": "30329eac.mp3"
  },
  {
+  "fr": "On l'utilise pour faire la cuisine.",
+  "say": "On l'utilise pour faire la cuisine.",
+  "file": "a13a02b0.mp3"
+ },
+ {
+  "fr": "On peut choisir sa place.",
+  "say": "On peut choisir sa place.",
+  "file": "9bc15130.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "on pourrait",
   "say": "on pourrait",
   "file": "2104b999.mp3"
+ },
+ {
+  "fr": "On sort souvent ensemble.",
+  "say": "On sort souvent ensemble.",
+  "file": "9b21d7a8.mp3"
+ },
+ {
+  "fr": "On tutoie les amis.",
+  "say": "On tutoie les amis.",
+  "file": "ac434bb8.mp3"
+ },
+ {
+  "fr": "On vouvoie le chef.",
+  "say": "On vouvoie le chef.",
+  "file": "c16350c0.mp3"
  },
  {
   "fr": "ordonné",
@@ -4510,6 +6016,16 @@
   "file": "4634054f.mp3"
  },
  {
+  "fr": "Où est-ce que vous avez mal?",
+  "say": "Où est-ce que vous avez mal?",
+  "file": "990ac6c4.mp3"
+ },
+ {
+  "fr": "Où vas-tu?",
+  "say": "Où vas-tu?",
+  "file": "427c7214.mp3"
+ },
+ {
   "fr": "oublier",
   "say": "oublier",
   "file": "0059f648.mp3"
@@ -4518,6 +6034,11 @@
   "fr": "oublier son porte-monnaie",
   "say": "oublier son porte-monnaie",
   "file": "8b6f3be8.mp3"
+ },
+ {
+  "fr": "Oui, volontiers.",
+  "say": "Oui, volontiers.",
+  "file": "0b31a1d8.mp3"
  },
  {
   "fr": "ouvert",
@@ -4530,9 +6051,26 @@
   "file": "0cbd9ccd.mp3"
  },
  {
+  "fr": "Ouvrez la bouche.",
+  "say": "Ouvrez la bouche.",
+  "file": "4d211f8e.mp3"
+ },
+ {
+  "fr": "ouvrir",
+  "say": "ouvrir",
+  "file": "544267f2.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "ovale",
   "say": "ovale",
   "file": "efc0981c.mp3"
+ },
+ {
+  "fr": "paniquer",
+  "say": "paniquer",
+  "file": "cfc5c8b8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "par terre",
@@ -4543,6 +6081,11 @@
   "fr": "parce que",
   "say": "parce que",
   "file": "2b55c868.mp3"
+ },
+ {
+  "fr": "Pardon.",
+  "say": "Pardon.",
+  "file": "eeb4ad60.mp3"
  },
  {
   "fr": "parfois",
@@ -4563,6 +6106,12 @@
   "fr": "partager un appartement",
   "say": "partager un appartement",
   "file": "9ac7a8b0.mp3"
+ },
+ {
+  "fr": "parti",
+  "say": "parti",
+  "file": "22938bdc.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "participer à qc",
@@ -4590,6 +6139,17 @@
   "file": "70c166b2.mp3"
  },
  {
+  "fr": "passer l'aspirateur",
+  "say": "passer l'aspirateur",
+  "file": "7d64e4ce.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "passer l’aspirateur",
+  "say": "passer l’aspirateur",
+  "file": "0d47bf10.mp3"
+ },
+ {
   "fr": "passer le temps libre ensemble",
   "say": "passer le temps libre ensemble",
   "file": "bf86b22c.mp3"
@@ -4600,9 +6160,10 @@
   "file": "fd3eceb4.mp3"
  },
  {
-  "fr": "passer l’aspirateur",
-  "say": "passer l’aspirateur",
-  "file": "0d47bf10.mp3"
+  "fr": "passer une nuit blanche",
+  "say": "passer une nuit blanche",
+  "file": "66498290.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "passionnant",
@@ -4625,9 +6186,21 @@
   "file": "12d5ec99.mp3"
  },
  {
+  "fr": "pendant ce temps",
+  "say": "pendant ce temps",
+  "file": "4bfe8638.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "pendant les vacances",
   "say": "pendant les vacances",
   "file": "ccf57878.mp3"
+ },
+ {
+  "fr": "pendant les vacances d'été",
+  "say": "pendant les vacances d'été",
+  "file": "882fc1f8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "pendant les vacances d’été",
@@ -4675,6 +6248,12 @@
   "file": "21cd15f8.mp3"
  },
  {
+  "fr": "plusieurs",
+  "say": "plusieurs",
+  "file": "0334f998.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "plutôt",
   "say": "plutôt",
   "file": "0f8574b0.mp3"
@@ -4720,6 +6299,28 @@
   "file": "b48640b0.mp3"
  },
  {
+  "fr": "Pourquoi?",
+  "say": "Pourquoi?",
+  "file": "81455f2d.mp3"
+ },
+ {
+  "fr": "Pourrais-tu m'aider à …",
+  "say": "Pourrais-tu m'aider à",
+  "file": "54ae5782.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Pourrais-tu m’aider à …",
+  "say": "Pourrais-tu m’aider à",
+  "file": "011d0f9a.mp3"
+ },
+ {
+  "fr": "pourtant",
+  "say": "pourtant",
+  "file": "5ee6aa9c.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "pouvoir",
   "say": "pouvoir",
   "file": "8ebee290.mp3"
@@ -4728,6 +6329,16 @@
   "fr": "pratiquer un sport",
   "say": "pratiquer un sport",
   "file": "a652a838.mp3"
+ },
+ {
+  "fr": "préféré",
+  "say": "préféré",
+  "file": "5bb04e4c.mp3"
+ },
+ {
+  "fr": "préférée",
+  "say": "préférée",
+  "file": "7f8b0a8c.mp3"
  },
  {
   "fr": "premier",
@@ -4750,44 +6361,10 @@
   "file": "db493808.mp3"
  },
  {
-  "fr": "presque",
-  "say": "presque",
-  "file": "c8ce9a42.mp3"
- },
- {
-  "fr": "prochain",
-  "say": "prochain",
-  "file": "b02aabee.mp3"
- },
- {
-  "fr": "prochaine",
-  "say": "prochaine",
-  "file": "de2c0bd0.mp3"
- },
- {
-  "fr": "profiter de la belle vue",
-  "say": "profiter de la belle vue",
-  "file": "8b434ea8.mp3"
- },
- {
-  "fr": "profiter de qc",
-  "say": "profiter de quelque chose",
-  "file": "7872ccc4.mp3"
- },
- {
-  "fr": "propre",
-  "say": "propre",
-  "file": "c18596b0.mp3"
- },
- {
-  "fr": "préféré",
-  "say": "préféré",
-  "file": "5bb04e4c.mp3"
- },
- {
-  "fr": "préférée",
-  "say": "préférée",
-  "file": "7f8b0a8c.mp3"
+  "fr": "préparer des cours amusants",
+  "say": "préparer des cours amusants",
+  "file": "fc049210.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "préparer le dîner",
@@ -4800,9 +6377,57 @@
   "file": "4f15fa09.mp3"
  },
  {
+  "fr": "presque",
+  "say": "presque",
+  "file": "c8ce9a42.mp3"
+ },
+ {
   "fr": "prêter qc à qn",
   "say": "prêter quelque chose à quelqu'un",
   "file": "17f7bd66.mp3"
+ },
+ {
+  "fr": "pris",
+  "say": "pris",
+  "file": "68fcff7c.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "prochain",
+  "say": "prochain",
+  "file": "b02aabee.mp3"
+ },
+ {
+  "fr": "prochaine",
+  "say": "prochaine",
+  "file": "de2c0bd0.mp3"
+ },
+ {
+  "fr": "proche de la plage",
+  "say": "proche de la plage",
+  "file": "0e79b764.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "profiter de la belle vue",
+  "say": "profiter de la belle vue",
+  "file": "8b434ea8.mp3"
+ },
+ {
+  "fr": "profiter de qc",
+  "say": "profiter de quelque chose",
+  "file": "7872ccc4.mp3"
+ },
+ {
+  "fr": "profiter du prix exceptionnel",
+  "say": "profiter du prix exceptionnel",
+  "file": "cae77518.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "propre",
+  "say": "propre",
+  "file": "c18596b0.mp3"
  },
  {
   "fr": "puis",
@@ -4810,9 +6435,24 @@
   "file": "97e6de08.mp3"
  },
  {
+  "fr": "Qu'est-ce que tu as fait?",
+  "say": "Qu'est-ce que tu as fait?",
+  "file": "829b3ddc.mp3"
+ },
+ {
+  "fr": "Qu'est-ce que tu vas faire?",
+  "say": "Qu'est-ce que tu vas faire?",
+  "file": "93faf5c2.mp3"
+ },
+ {
   "fr": "quand",
   "say": "quand",
   "file": "42fb612a.mp3"
+ },
+ {
+  "fr": "Quand est-ce que ça s'est passé?",
+  "say": "Quand est-ce que ça s'est passé?",
+  "file": "9ea57f71.mp3"
  },
  {
   "fr": "quand je suis triste",
@@ -4830,6 +6470,12 @@
   "file": "ede148a8.mp3"
  },
  {
+  "fr": "quelqu'un",
+  "say": "quelqu'un",
+  "file": "55536d5a.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "quelque chose",
   "say": "quelque chose",
   "file": "aaa567f8.mp3"
@@ -4843,6 +6489,11 @@
   "fr": "quelquʼun",
   "say": "quelquʼun",
   "file": "1640e796.mp3"
+ },
+ {
+  "fr": "Qui?",
+  "say": "Qui?",
+  "file": "8dbbc6cc.mp3"
  },
  {
   "fr": "quitter la maison",
@@ -4865,16 +6516,6 @@
   "file": "3b87e748.mp3"
  },
  {
-  "fr": "ranger",
-  "say": "ranger",
-  "file": "9d7f34c0.mp3"
- },
- {
-  "fr": "ranger la chambre",
-  "say": "ranger la chambre",
-  "file": "9a49406f.mp3"
- },
- {
   "fr": "rangé",
   "say": "rangé",
   "file": "6b67e9e8.mp3"
@@ -4883,6 +6524,16 @@
   "fr": "rangée",
   "say": "rangée",
   "file": "a194a8f8.mp3"
+ },
+ {
+  "fr": "ranger",
+  "say": "ranger",
+  "file": "9d7f34c0.mp3"
+ },
+ {
+  "fr": "ranger la chambre",
+  "say": "ranger la chambre",
+  "file": "9a49406f.mp3"
  },
  {
   "fr": "rapide",
@@ -4900,6 +6551,12 @@
   "file": "7b2d16f9.mp3"
  },
  {
+  "fr": "recommandé par",
+  "say": "recommandé par",
+  "file": "e3649202.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "recommander",
   "say": "recommander",
   "file": "452b47c0.mp3"
@@ -4908,6 +6565,17 @@
   "fr": "rectangulaire",
   "say": "rectangulaire",
   "file": "46b80ea0.mp3"
+ },
+ {
+  "fr": "reçu",
+  "say": "reçu",
+  "file": "52161c23.mp3"
+ },
+ {
+  "fr": "réfléchir",
+  "say": "réfléchir",
+  "file": "22f8d890.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "regarder qc",
@@ -4923,6 +6591,17 @@
   "fr": "regarder un film",
   "say": "regarder un film",
   "file": "fd530c44.mp3"
+ },
+ {
+  "fr": "régulièrement",
+  "say": "régulièrement",
+  "file": "8467f5d8.mp3"
+ },
+ {
+  "fr": "remarquer",
+  "say": "remarquer",
+  "file": "4bb35ba8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "rencontrer",
@@ -4945,6 +6624,12 @@
   "file": "3f0b5b40.mp3"
  },
  {
+  "fr": "rencontrer une personne célèbre",
+  "say": "rencontrer une personne célèbre",
+  "file": "f5fce9d0.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "rendre heureuse",
   "say": "rendre heureuse",
   "file": "216cd324.mp3"
@@ -4953,6 +6638,12 @@
   "fr": "rendre heureux",
   "say": "rendre heureux",
   "file": "47e96e88.mp3"
+ },
+ {
+  "fr": "rendre qc à qn",
+  "say": "rendre quelque chose à quelqu’un",
+  "file": "aa39a4d4.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "rendre triste",
@@ -4975,9 +6666,19 @@
   "file": "af024d64.mp3"
  },
  {
+  "fr": "réparer",
+  "say": "réparer",
+  "file": "2f4b6978.mp3"
+ },
+ {
   "fr": "repasser",
   "say": "repasser",
   "file": "9b6466f8.mp3"
+ },
+ {
+  "fr": "répondre à qn",
+  "say": "répondre à quelqu'un",
+  "file": "b8f8e740.mp3"
  },
  {
   "fr": "respecter une règle",
@@ -4985,14 +6686,48 @@
   "file": "b1236d1c.mp3"
  },
  {
+  "fr": "ressembler à qn / ressembler à qc",
+  "say": "ressembler à quelqu’un / ressembler à quelque chose",
+  "file": "33c8e534.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Reste tranquille.",
+  "say": "Reste tranquille.",
+  "file": "dd83caea.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "rester au lit",
   "say": "rester au lit",
   "file": "e22df630.mp3"
  },
  {
-  "fr": "reçu",
-  "say": "reçu",
-  "file": "52161c23.mp3"
+  "fr": "réussir",
+  "say": "réussir",
+  "file": "fe1e9530.mp3"
+ },
+ {
+  "fr": "réussir qc",
+  "say": "réussir quelque chose",
+  "file": "04b9c590.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "rêver",
+  "say": "rêver",
+  "file": "97fa9728.mp3"
+ },
+ {
+  "fr": "rêver de qc",
+  "say": "rêver de quelque chose",
+  "file": "54aec5d0.mp3"
+ },
+ {
+  "fr": "réviser pour le test d'anglais",
+  "say": "réviser pour le test d'anglais",
+  "file": "cd0a07f0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "riche",
@@ -5015,34 +6750,71 @@
   "file": "0da1570c.mp3"
  },
  {
-  "fr": "régulièrement",
-  "say": "régulièrement",
-  "file": "8467f5d8.mp3"
+  "fr": "s'amuser",
+  "say": "s'amuser",
+  "file": "21e32516.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "réparer",
-  "say": "réparer",
-  "file": "2f4b6978.mp3"
+  "fr": "s'embrasser",
+  "say": "s'embrasser",
+  "file": "72fccd88.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "répondre à qn",
-  "say": "répondre à quelqu'un",
-  "file": "b8f8e740.mp3"
+  "fr": "s’embrasser",
+  "say": "s’embrasser",
+  "file": "8850ffd0.mp3"
  },
  {
-  "fr": "réussir",
-  "say": "réussir",
-  "file": "fe1e9530.mp3"
+  "fr": "s'énerver",
+  "say": "s'énerver",
+  "file": "34bd8c90.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "rêver",
-  "say": "rêver",
-  "file": "97fa9728.mp3"
+  "fr": "s'énerver contre qc",
+  "say": "s'énerver contre quelque chose",
+  "file": "6ca0059c.mp3",
+  "quelle": "DDV"
  },
  {
-  "fr": "rêver de qc",
-  "say": "rêver de quelque chose",
-  "file": "54aec5d0.mp3"
+  "fr": "s’énerver contre qc",
+  "say": "s’énerver contre quelque chose",
+  "file": "77cc1c8c.mp3"
+ },
+ {
+  "fr": "s'énerver contre qn",
+  "say": "s'énerver contre quelqu’un",
+  "file": "71a00d7b.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’énerver contre qn",
+  "say": "s’énerver contre quelqu'un",
+  "file": "6acc0818.mp3"
+ },
+ {
+  "fr": "s'énerver rapidement",
+  "say": "s'énerver rapidement",
+  "file": "94a4a000.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’énerver rapidement",
+  "say": "s’énerver rapidement",
+  "file": "27cd93a0.mp3"
+ },
+ {
+  "fr": "s'entendre bien",
+  "say": "s'entendre bien",
+  "file": "30bec186.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’entendre bien",
+  "say": "s’entendre bien",
+  "file": "3846c1af.mp3"
  },
  {
   "fr": "s'entraîner",
@@ -5050,9 +6822,59 @@
   "file": "86d282f8.mp3"
  },
  {
+  "fr": "s'excuser",
+  "say": "s'excuser",
+  "file": "37dd7ec0.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’excuser",
+  "say": "s’excuser",
+  "file": "2b41bbaa.mp3"
+ },
+ {
   "fr": "s'habiller",
   "say": "s'habiller",
   "file": "bab56450.mp3"
+ },
+ {
+  "fr": "s'il te plaît",
+  "say": "s'il te plaît",
+  "file": "b4de4d28.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’il te plaît",
+  "say": "s’il te plaît",
+  "file": "1da2ecf4.mp3"
+ },
+ {
+  "fr": "s'intéresser à qn",
+  "say": "s'intéresser à quelqu’un",
+  "file": "6c90d830.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s'occuper de qc",
+  "say": "s'occuper de quelque chose",
+  "file": "d074c790.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’occuper de qc",
+  "say": "s’occuper de quelque chose",
+  "file": "cc62cbb4.mp3"
+ },
+ {
+  "fr": "s'occuper de qn",
+  "say": "s'occuper de quelqu’un",
+  "file": "cb74bfb2.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "s’occuper de qn",
+  "say": "s’occuper de quelqu'un",
+  "file": "c162ba64.mp3"
  },
  {
   "fr": "sage",
@@ -5065,6 +6887,12 @@
   "file": "d50866cb.mp3"
  },
  {
+  "fr": "samedi dernier",
+  "say": "samedi dernier",
+  "file": "d2387150.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "sans",
   "say": "sans",
   "file": "e1026981.mp3"
@@ -5073,6 +6901,12 @@
   "fr": "sans argent",
   "say": "sans argent",
   "file": "3bf0e4e4.mp3"
+ },
+ {
+  "fr": "sauter",
+  "say": "sauter",
+  "file": "db2b53f0.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "sauver",
@@ -5100,9 +6934,25 @@
   "file": "787f88cf.mp3"
  },
  {
+  "fr": "se composer de qc",
+  "say": "se composer de quelque chose",
+  "file": "27d15df8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "se concentrer",
   "say": "se concentrer",
   "file": "edc23c70.mp3"
+ },
+ {
+  "fr": "se décider",
+  "say": "se décider",
+  "file": "20e3ef28.mp3"
+ },
+ {
+  "fr": "se dépêcher",
+  "say": "se dépêcher",
+  "file": "a04b1040.mp3"
  },
  {
   "fr": "se disputer",
@@ -5120,19 +6970,15 @@
   "file": "d00e71a4.mp3"
  },
  {
-  "fr": "se décider",
-  "say": "se décider",
-  "file": "20e3ef28.mp3"
- },
- {
-  "fr": "se dépêcher",
-  "say": "se dépêcher",
-  "file": "a04b1040.mp3"
- },
- {
   "fr": "se laver le visage",
   "say": "se laver le visage",
   "file": "02b7d134.mp3"
+ },
+ {
+  "fr": "se maquiller",
+  "say": "se maquiller",
+  "file": "55a05fb8.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "se marier avec qn",
@@ -5140,14 +6986,21 @@
   "file": "8218b24e.mp3"
  },
  {
+  "fr": "se moquer de qn",
+  "say": "se moquer de quelqu’un",
+  "file": "f06f4106.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "se poser des questions",
   "say": "se poser des questions",
   "file": "ca1fa1e8.mp3"
  },
  {
-  "fr": "se reposer",
-  "say": "se reposer",
-  "file": "32e080af.mp3"
+  "fr": "se raser",
+  "say": "se raser",
+  "file": "0fbc943e.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "se réfugier",
@@ -5155,9 +7008,26 @@
   "file": "0947c0fe.mp3"
  },
  {
+  "fr": "se reposer",
+  "say": "se reposer",
+  "file": "32e080af.mp3"
+ },
+ {
+  "fr": "se réveiller",
+  "say": "se réveiller",
+  "file": "13a12c02.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "se sentir bien",
   "say": "se sentir bien",
   "file": "4894485e.mp3"
+ },
+ {
+  "fr": "se tromper",
+  "say": "se tromper",
+  "file": "a632c25a.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "se trouver",
@@ -5170,9 +7040,41 @@
   "file": "37e16598.mp3"
  },
  {
+  "fr": "semblable à qc",
+  "say": "semblable à quelque chose",
+  "file": "bce31871.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "sembler",
   "say": "sembler",
   "file": "6ca2c368.mp3"
+ },
+ {
+  "fr": "séparé",
+  "say": "séparé",
+  "file": "637ae074.mp3"
+ },
+ {
+  "fr": "séparée",
+  "say": "séparée",
+  "file": "ab6ebac4.mp3"
+ },
+ {
+  "fr": "sérieuse",
+  "say": "sérieuse",
+  "file": "67157ea3.mp3"
+ },
+ {
+  "fr": "sérieux",
+  "say": "sérieux",
+  "file": "0efb00b4.mp3"
+ },
+ {
+  "fr": "seul",
+  "say": "seul",
+  "file": "a113c696.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "seul / seule",
@@ -5180,9 +7082,20 @@
   "file": "80233998.mp3"
  },
  {
+  "fr": "seule",
+  "say": "seule",
+  "file": "85223088.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "seulement",
   "say": "seulement",
   "file": "f5a86c54.mp3"
+ },
+ {
+  "fr": "sévère",
+  "say": "sévère",
+  "file": "1a378008.mp3"
  },
  {
   "fr": "si",
@@ -5190,9 +7103,33 @@
   "file": "3e520dcb.mp3"
  },
  {
+  "fr": "Si!",
+  "say": "Si!",
+  "file": "6ab683b8.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "sonner",
   "say": "sonner",
   "file": "def24b72.mp3"
+ },
+ {
+  "fr": "sorti",
+  "say": "sorti",
+  "file": "37cf1744.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "sortir",
+  "say": "sortir",
+  "file": "11018a02.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "sortir ensemble",
+  "say": "sortir ensemble",
+  "file": "a53e9e43.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "souhaiter",
@@ -5235,6 +7172,18 @@
   "file": "5c7e452d.mp3"
  },
  {
+  "fr": "sur le chemin de l'école",
+  "say": "sur le chemin de l'école",
+  "file": "aab2bb23.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "sur terre",
+  "say": "sur terre",
+  "file": "3a30f178.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "surpris",
   "say": "surpris",
   "file": "095e23dc.mp3"
@@ -5250,39 +7199,9 @@
   "file": "a133962c.mp3"
  },
  {
-  "fr": "séparé",
-  "say": "séparé",
-  "file": "637ae074.mp3"
- },
- {
-  "fr": "séparée",
-  "say": "séparée",
-  "file": "ab6ebac4.mp3"
- },
- {
-  "fr": "sérieuse",
-  "say": "sérieuse",
-  "file": "67157ea3.mp3"
- },
- {
-  "fr": "sérieux",
-  "say": "sérieux",
-  "file": "0efb00b4.mp3"
- },
- {
-  "fr": "sévère",
-  "say": "sévère",
-  "file": "1a378008.mp3"
- },
- {
   "fr": "sʼembrasser",
   "say": "sʼembrasser",
   "file": "6a4fd05e.mp3"
- },
- {
-  "fr": "sʼentraîner",
-  "say": "sʼentraîner",
-  "file": "72e27f9e.mp3"
  },
  {
   "fr": "sʼénerver",
@@ -5290,54 +7209,19 @@
   "file": "9abe5fe0.mp3"
  },
  {
-  "fr": "s’embrasser",
-  "say": "s’embrasser",
-  "file": "8850ffd0.mp3"
- },
- {
-  "fr": "s’entendre bien",
-  "say": "s’entendre bien",
-  "file": "3846c1af.mp3"
- },
- {
-  "fr": "s’excuser",
-  "say": "s’excuser",
-  "file": "2b41bbaa.mp3"
- },
- {
-  "fr": "s’il te plaît",
-  "say": "s’il te plaît",
-  "file": "1da2ecf4.mp3"
- },
- {
-  "fr": "s’occuper de qc",
-  "say": "s’occuper de quelque chose",
-  "file": "cc62cbb4.mp3"
- },
- {
-  "fr": "s’occuper de qn",
-  "say": "s’occuper de quelqu'un",
-  "file": "c162ba64.mp3"
- },
- {
-  "fr": "s’énerver contre qc",
-  "say": "s’énerver contre quelque chose",
-  "file": "77cc1c8c.mp3"
- },
- {
-  "fr": "s’énerver contre qn",
-  "say": "s’énerver contre quelqu'un",
-  "file": "6acc0818.mp3"
- },
- {
-  "fr": "s’énerver rapidement",
-  "say": "s’énerver rapidement",
-  "file": "27cd93a0.mp3"
+  "fr": "sʼentraîner",
+  "say": "sʼentraîner",
+  "file": "72e27f9e.mp3"
  },
  {
   "fr": "tandis que",
   "say": "tandis que",
   "file": "4c8d9e33.mp3"
+ },
+ {
+  "fr": "téléphoner à qn",
+  "say": "téléphoner à quelqu'un",
+  "file": "9701af32.mp3"
  },
  {
   "fr": "terminer",
@@ -5348,6 +7232,11 @@
   "fr": "timide",
   "say": "timide",
   "file": "5ae493f7.mp3"
+ },
+ {
+  "fr": "Tire-toi!",
+  "say": "Tire-toi!",
+  "file": "79ba423c.mp3"
  },
  {
   "fr": "tirer sur le but",
@@ -5380,6 +7269,11 @@
   "file": "b8818a98.mp3"
  },
  {
+  "fr": "tôt",
+  "say": "tôt",
+  "file": "401a8890.mp3"
+ },
+ {
   "fr": "touchant",
   "say": "touchant",
   "file": "afe08f68.mp3"
@@ -5393,6 +7287,12 @@
   "fr": "toucher",
   "say": "toucher",
   "file": "226405ac.mp3"
+ },
+ {
+  "fr": "toucher qc",
+  "say": "toucher quelque chose",
+  "file": "90335b08.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "toujours",
@@ -5420,6 +7320,11 @@
   "file": "dafa3748.mp3"
  },
  {
+  "fr": "tout à coup",
+  "say": "tout à coup",
+  "file": "a37ac998.mp3"
+ },
+ {
   "fr": "tout de suite",
   "say": "tout de suite",
   "file": "963661b8.mp3"
@@ -5435,9 +7340,9 @@
   "file": "306d5324.mp3"
  },
  {
-  "fr": "tout à coup",
-  "say": "tout à coup",
-  "file": "a37ac998.mp3"
+  "fr": "traîner",
+  "say": "traîner",
+  "file": "6421c17a.mp3"
  },
  {
   "fr": "traiter bien",
@@ -5455,14 +7360,20 @@
   "file": "36c1d1d8.mp3"
  },
  {
+  "fr": "travailler en équipe",
+  "say": "travailler en équipe",
+  "file": "918c36dc.mp3"
+ },
+ {
   "fr": "travailler en silence",
   "say": "travailler en silence",
   "file": "3276a56c.mp3"
  },
  {
-  "fr": "travailler en équipe",
-  "say": "travailler en équipe",
-  "file": "918c36dc.mp3"
+  "fr": "traverser",
+  "say": "traverser",
+  "file": "7970074e.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "traverser la place",
@@ -5470,9 +7381,9 @@
   "file": "08dc0c5c.mp3"
  },
  {
-  "fr": "traîner",
-  "say": "traîner",
-  "file": "6421c17a.mp3"
+  "fr": "très",
+  "say": "très",
+  "file": "816c1ee4.mp3"
  },
  {
   "fr": "triste",
@@ -5505,14 +7416,27 @@
   "file": "8e1540d4.mp3"
  },
  {
+  "fr": "trop peu de",
+  "say": "trop peu de",
+  "file": "7ea85324.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "trop tard",
+  "say": "trop tard",
+  "file": "782914a4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "trouver",
   "say": "trouver",
   "file": "0618fdde.mp3"
  },
  {
-  "fr": "très",
-  "say": "très",
-  "file": "816c1ee4.mp3"
+  "fr": "Tu as bien dormi?",
+  "say": "Tu as bien dormi?",
+  "file": "be80d768.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "tu devrais",
@@ -5520,9 +7444,25 @@
   "file": "ee95c340.mp3"
  },
  {
+  "fr": "Tu peux essayer de …",
+  "say": "Tu peux essayer de",
+  "file": "5aa96a1a.mp3"
+ },
+ {
   "fr": "tu pourrais",
   "say": "tu pourrais",
   "file": "1061f218.mp3"
+ },
+ {
+  "fr": "Tu viens d'où?",
+  "say": "Tu viens d'où?",
+  "file": "81ccc5d4.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Tu viens d’où?",
+  "say": "Tu viens d’où?",
+  "file": "dcecfa14.mp3"
  },
  {
   "fr": "tuer",
@@ -5533,16 +7473,6 @@
   "fr": "typique",
   "say": "typique",
   "file": "94d6df4c.mp3"
- },
- {
-  "fr": "téléphoner à qn",
-  "say": "téléphoner à quelqu'un",
-  "file": "9701af32.mp3"
- },
- {
-  "fr": "tôt",
-  "say": "tôt",
-  "file": "401a8890.mp3"
  },
  {
   "fr": "un accident",
@@ -5590,14 +7520,44 @@
   "file": "315aa450.mp3"
  },
  {
+  "fr": "un antidouleur",
+  "say": "un antidouleur",
+  "file": "8565fa17.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "un appareil",
   "say": "un appareil",
   "file": "415ed0c8.mp3"
  },
  {
+  "fr": "un appareil photo",
+  "say": "un appareil photo",
+  "file": "37908fe4.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "un appartement",
   "say": "un appartement",
   "file": "31f42884.mp3"
+ },
+ {
+  "fr": "un appartement de vacances",
+  "say": "un appartement de vacances",
+  "file": "b44f055f.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "un apprentissage",
+  "say": "un apprentissage",
+  "file": "93f5ddb3.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "un après-midi de congé",
+  "say": "un après-midi de congé",
+  "file": "76878c43.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "un arbitre",
@@ -5640,14 +7600,35 @@
   "file": "161431e0.mp3"
  },
  {
+  "fr": "un énorme succès",
+  "say": "un énorme succès",
+  "file": "1999af40.mp3"
+ },
+ {
   "fr": "un entraînement",
   "say": "un entraînement",
   "file": "9da0fc28.mp3"
  },
  {
+  "fr": "un épisode",
+  "say": "un épisode",
+  "file": "60269a1b.mp3"
+ },
+ {
+  "fr": "un équipement",
+  "say": "un équipement",
+  "file": "0f80b20a.mp3"
+ },
+ {
   "fr": "un escalier",
   "say": "un escalier",
   "file": "64ec38b6.mp3"
+ },
+ {
+  "fr": "un exemplaire",
+  "say": "un exemplaire",
+  "file": "d47ee154.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "un exercice",
@@ -5700,9 +7681,26 @@
   "file": "3e991c3c.mp3"
  },
  {
+  "fr": "un obstacle",
+  "say": "un obstacle",
+  "file": "afc64378.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "un oeil",
   "say": "un oeil",
   "file": "1ca59cbe.mp3"
+ },
+ {
+  "fr": "un œil",
+  "say": "un œil",
+  "file": "83efbff8.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "un œuf",
+  "say": "un œuf",
+  "file": "ade574ba.mp3"
  },
  {
   "fr": "un oignon",
@@ -5733,26 +7731,6 @@
   "fr": "un séjour",
   "say": "un séjour",
   "file": "67c549e8.mp3"
- },
- {
-  "fr": "un énorme succès",
-  "say": "un énorme succès",
-  "file": "1999af40.mp3"
- },
- {
-  "fr": "un épisode",
-  "say": "un épisode",
-  "file": "60269a1b.mp3"
- },
- {
-  "fr": "un équipement",
-  "say": "un équipement",
-  "file": "0f80b20a.mp3"
- },
- {
-  "fr": "un œuf",
-  "say": "un œuf",
-  "file": "ade574ba.mp3"
  },
  {
   "fr": "une actrice connue",
@@ -5810,14 +7788,56 @@
   "file": "d3561828.mp3"
  },
  {
+  "fr": "une écharpe",
+  "say": "une écharpe",
+  "file": "cd847d78.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "une école de rêve",
+  "say": "une école de rêve",
+  "file": "8494ea4c.mp3"
+ },
+ {
+  "fr": "une église",
+  "say": "une église",
+  "file": "da56f56c.mp3"
+ },
+ {
   "fr": "une entreprise",
   "say": "une entreprise",
   "file": "f53112f4.mp3"
  },
  {
+  "fr": "une épaule",
+  "say": "une épaule",
+  "file": "03e6c280.mp3"
+ },
+ {
+  "fr": "une équipe de six joueurs",
+  "say": "une équipe de six joueurs",
+  "file": "6d9c76f8.mp3"
+ },
+ {
   "fr": "une erreur",
   "say": "une erreur",
   "file": "7aaff4c4.mp3"
+ },
+ {
+  "fr": "une espèce",
+  "say": "une espèce",
+  "file": "5a7b2d84.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "une étagère",
+  "say": "une étagère",
+  "file": "d2b07f00.mp3"
+ },
+ {
+  "fr": "une étoile",
+  "say": "une étoile",
+  "file": "e7b7c3d0.mp3"
  },
  {
   "fr": "une excursion",
@@ -5828,6 +7848,17 @@
   "fr": "une histoire",
   "say": "une histoire",
   "file": "6206c324.mp3"
+ },
+ {
+  "fr": "une idole",
+  "say": "une idole",
+  "file": "6d57dad4.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "une île",
+  "say": "une île",
+  "file": "095c88b4.mp3"
  },
  {
   "fr": "une infirmière",
@@ -5845,9 +7876,20 @@
   "file": "9912b498.mp3"
  },
  {
+  "fr": "une invitation",
+  "say": "une invitation",
+  "file": "5f7434e0.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "une mauvaise note",
   "say": "une mauvaise note",
   "file": "ffeea3dc.mp3"
+ },
+ {
+  "fr": "Une mi-temps dure 45 minutes.",
+  "say": "Une mi-temps dure 45 minutes.",
+  "file": "4752abb8.mp3"
  },
  {
   "fr": "une oreille",
@@ -5860,44 +7902,25 @@
   "file": "414b8b9c.mp3"
  },
  {
-  "fr": "une école de rêve",
-  "say": "une école de rêve",
-  "file": "8494ea4c.mp3"
- },
- {
-  "fr": "une église",
-  "say": "une église",
-  "file": "da56f56c.mp3"
- },
- {
-  "fr": "une épaule",
-  "say": "une épaule",
-  "file": "03e6c280.mp3"
- },
- {
-  "fr": "une équipe de six joueurs",
-  "say": "une équipe de six joueurs",
-  "file": "6d9c76f8.mp3"
- },
- {
-  "fr": "une étagère",
-  "say": "une étagère",
-  "file": "d2b07f00.mp3"
- },
- {
-  "fr": "une étoile",
-  "say": "une étoile",
-  "file": "e7b7c3d0.mp3"
- },
- {
-  "fr": "une île",
-  "say": "une île",
-  "file": "095c88b4.mp3"
- },
- {
   "fr": "utiliser",
   "say": "utiliser",
   "file": "6d7125a8.mp3"
+ },
+ {
+  "fr": "Va à l'hôpital.",
+  "say": "Va à l'hôpital.",
+  "file": "dc171482.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "végétarien",
+  "say": "végétarien",
+  "file": "4e7c29e2.mp3"
+ },
+ {
+  "fr": "végétarienne",
+  "say": "végétarienne",
+  "file": "14d12693.mp3"
  },
  {
   "fr": "vendre",
@@ -5908,6 +7931,18 @@
   "fr": "venir",
   "say": "venir",
   "file": "a5ae0388.mp3"
+ },
+ {
+  "fr": "venir chercher qn",
+  "say": "venir chercher quelqu’un",
+  "file": "a2ab99d6.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "venu",
+  "say": "venu",
+  "file": "60f3a76c.mp3",
+  "quelle": "DDV"
  },
  {
   "fr": "vide",
@@ -5935,6 +7970,12 @@
   "file": "131decd6.mp3"
  },
  {
+  "fr": "visiter un parc d'attractions",
+  "say": "visiter un parc d'attractions",
+  "file": "72854114.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "visiter un parc d’attractions",
   "say": "visiter un parc d’attractions",
   "file": "4d3200ec.mp3"
@@ -5955,6 +7996,18 @@
   "file": "5f6db89c.mp3"
  },
  {
+  "fr": "Vous allez l'adorer!",
+  "say": "Vous allez l'adorer!",
+  "file": "e1cd8e58.mp3",
+  "quelle": "DDV"
+ },
+ {
+  "fr": "Vous ne devez pas attendre longtemps.",
+  "say": "Vous ne devez pas attendre longtemps.",
+  "file": "ce8bcf08.mp3",
+  "quelle": "DDV"
+ },
+ {
   "fr": "voyager",
   "say": "voyager",
   "file": "38e388a3.mp3"
@@ -5968,270 +8021,5 @@
   "fr": "vu",
   "say": "vu",
   "file": "5949e987.mp3"
- },
- {
-  "fr": "végétarien",
-  "say": "végétarien",
-  "file": "4e7c29e2.mp3"
- },
- {
-  "fr": "végétarienne",
-  "say": "végétarienne",
-  "file": "14d12693.mp3"
- },
- {
-  "fr": "À bientôt.",
-  "say": "À bientôt.",
-  "file": "9d44f058.mp3"
- },
- {
-  "fr": "À demain.",
-  "say": "À demain.",
-  "file": "24b0cb9c.mp3"
- },
- {
-  "fr": "À mon avis, …",
-  "say": "À mon avis,",
-  "file": "c4123408.mp3"
- },
- {
-  "fr": "À ne pas rater.",
-  "say": "À ne pas rater.",
-  "file": "fa4211a4.mp3"
- },
- {
-  "fr": "À tout à l’heure.",
-  "say": "À tout à l’heure.",
-  "file": "000d7902.mp3"
- },
- {
-  "fr": "Ça m'est égal.",
-  "say": "Ça m'est égal.",
-  "file": "3a62935a.mp3"
- },
- {
-  "fr": "Ça me fait penser à …",
-  "say": "Ça me fait penser à",
-  "file": "383e4d7a.mp3"
- },
- {
-  "fr": "Ça me plaît.",
-  "say": "Ça me plaît.",
-  "file": "90df4d68.mp3"
- },
- {
-  "fr": "Ça m’énerve.",
-  "say": "Ça m’énerve.",
-  "file": "b1e6615a.mp3"
- },
- {
-  "fr": "Ça ne se fait pas.",
-  "say": "Ça ne se fait pas.",
-  "file": "0bc124f2.mp3"
- },
- {
-  "fr": "Ça va?",
-  "say": "Ça va?",
-  "file": "8e690f20.mp3"
- },
- {
-  "fr": "à Genève",
-  "say": "à Genève",
-  "file": "49b46085.mp3"
- },
- {
-  "fr": "à cause de",
-  "say": "à cause de",
-  "file": "055f7a50.mp3"
- },
- {
-  "fr": "à côté de",
-  "say": "à côté de",
-  "file": "10fad950.mp3"
- },
- {
-  "fr": "à deux heures et demie",
-  "say": "à deux heures et demie",
-  "file": "34bde380.mp3"
- },
- {
-  "fr": "à droite de",
-  "say": "à droite de",
-  "file": "55477b78.mp3"
- },
- {
-  "fr": "à gauche de",
-  "say": "à gauche de",
-  "file": "f2eae538.mp3"
- },
- {
-  "fr": "à l'école",
-  "say": "à l'école",
-  "file": "544f9ed0.mp3"
- },
- {
-  "fr": "à la fin",
-  "say": "à la fin",
-  "file": "4feaf2ac.mp3"
- },
- {
-  "fr": "à la gare",
-  "say": "à la gare",
-  "file": "7be61bd8.mp3"
- },
- {
-  "fr": "à la plage",
-  "say": "à la plage",
-  "file": "159f1f93.mp3"
- },
- {
-  "fr": "à lʼétranger",
-  "say": "à lʼétranger",
-  "file": "c8956e12.mp3"
- },
- {
-  "fr": "à l’aéroport",
-  "say": "à l’aéroport",
-  "file": "0493352e.mp3"
- },
- {
-  "fr": "à l’heure",
-  "say": "à l’heure",
-  "file": "9e39ffcc.mp3"
- },
- {
-  "fr": "à midi",
-  "say": "à midi",
-  "file": "a8e1ddfc.mp3"
- },
- {
-  "fr": "à quatre heures moins le quart",
-  "say": "à quatre heures moins le quart",
-  "file": "a1098e8c.mp3"
- },
- {
-  "fr": "à une heure et quart",
-  "say": "à une heure et quart",
-  "file": "d59ce8c4.mp3"
- },
- {
-  "fr": "âgé",
-  "say": "âgé",
-  "file": "38198379.mp3"
- },
- {
-  "fr": "âgée",
-  "say": "âgée",
-  "file": "6c296514.mp3"
- },
- {
-  "fr": "écouter de la musique",
-  "say": "écouter de la musique",
-  "file": "f96d83e6.mp3"
- },
- {
-  "fr": "écouter qn",
-  "say": "écouter quelqu'un",
-  "file": "77b08efe.mp3"
- },
- {
-  "fr": "écraser",
-  "say": "écraser",
-  "file": "dda92922.mp3"
- },
- {
-  "fr": "écrire qc à qn",
-  "say": "écrire quelque chose à quelqu'un",
-  "file": "4271637a.mp3"
- },
- {
-  "fr": "écrire une lettre à qn",
-  "say": "écrire une lettre à quelqu'un",
-  "file": "879ea1d0.mp3"
- },
- {
-  "fr": "énorme",
-  "say": "énorme",
-  "file": "429dade2.mp3"
- },
- {
-  "fr": "être",
-  "say": "être",
-  "file": "2729a52c.mp3"
- },
- {
-  "fr": "être amoureuse de qn",
-  "say": "être amoureuse de quelqu'un",
-  "file": "8f7dd0c0.mp3"
- },
- {
-  "fr": "être amoureux de qn",
-  "say": "être amoureux de quelqu'un",
-  "file": "a18376b2.mp3"
- },
- {
-  "fr": "être fort en qc",
-  "say": "être fort en quelque chose",
-  "file": "b880687c.mp3"
- },
- {
-  "fr": "être forte en qc",
-  "say": "être forte en quelque chose",
-  "file": "00e449d0.mp3"
- },
- {
-  "fr": "être là pour qn",
-  "say": "être là pour quelqu'un",
-  "file": "c7842454.mp3"
- },
- {
-  "fr": "être marié avec qn",
-  "say": "être marié avec quelqu'un",
-  "file": "b3c5609a.mp3"
- },
- {
-  "fr": "être mariée avec qn",
-  "say": "être mariée avec quelqu'un",
-  "file": "ff47bbfa.mp3"
- },
- {
-  "fr": "être mort",
-  "say": "être mort",
-  "file": "35264cdc.mp3"
- },
- {
-  "fr": "être morte",
-  "say": "être morte",
-  "file": "644ac73c.mp3"
- },
- {
-  "fr": "être né",
-  "say": "être né",
-  "file": "71026a44.mp3"
- },
- {
-  "fr": "être née",
-  "say": "être née",
-  "file": "07cd11f4.mp3"
- },
- {
-  "fr": "être séparé",
-  "say": "être séparé",
-  "file": "2d135edc.mp3"
- },
- {
-  "fr": "être séparée",
-  "say": "être séparée",
-  "file": "ae7e1d3c.mp3"
- },
- {
-  "fr": "être sûr que …",
-  "say": "être sûr que",
-  "file": "52986238.mp3"
- },
- {
-  "fr": "être sûre que …",
-  "say": "être sûre que",
-  "file": "c2b8ea82.mp3"
  }
 ]

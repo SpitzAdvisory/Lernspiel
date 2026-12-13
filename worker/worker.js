@@ -82,15 +82,29 @@ function antwort(obj, status, origin) {
   });
 }
 
+/* Der Zaehler ist eine Bremse, kein Dienst. Faellt er aus, laeuft die App
+   weiter: ein stummer Vermittler ist schlimmer als eine Anfrage ueber der
+   Grenze. Am 13.12.2026 war das keine graue Theorie - beim Nachziehen von
+   1109 fehlenden Aufnahmen lief das Schreibkontingent von KV (1000 je Tag
+   im freien Tarif) leer, der put warf, und der Worker beantwortete jede
+   Anfrage mit 1101. Kein Ton, keine Handschrift, kein Wortschatz. */
+async function zaehlen(env, schluessel) {
+  try {
+    const n = parseInt((await env.ZAEHLER.get(schluessel)) || '0', 10) + 1;
+    await env.ZAEHLER.put(schluessel, String(n), { expirationTtl: 172800 });
+    return n;
+  } catch (_) {
+    return 0;          /* 0 heisst: nicht gezaehlt, also nicht gebremst */
+  }
+}
+
 /* Tagesgrenze. Ohne KV-Namensraum entfaellt sie; der Herkunftsnachweis
    bleibt die einzige Schranke. */
 async function ueberGrenze(env) {
   if (!env.ZAEHLER) return false;
   const grenze = parseInt(env.TAGESGRENZE || '500', 10);
   const tag = new Date().toISOString().slice(0, 10);
-  const n = parseInt((await env.ZAEHLER.get('tag:' + tag)) || '0', 10) + 1;
-  await env.ZAEHLER.put('tag:' + tag, String(n), { expirationTtl: 172800 });
-  return n > grenze;
+  return await zaehlen(env, 'tag:' + tag) > grenze;
 }
 
 /* Die Sprechgespraeche kosten je Minute, nicht je Anfrage. Darum zaehlen
@@ -101,9 +115,7 @@ async function ueberAgentGrenze(env) {
   if (!env.ZAEHLER) return false;
   const grenze = parseInt(env.AGENTGRENZE || '24', 10);
   const tag = new Date().toISOString().slice(0, 10);
-  const n = parseInt((await env.ZAEHLER.get('agent:' + tag)) || '0', 10) + 1;
-  await env.ZAEHLER.put('agent:' + tag, String(n), { expirationTtl: 172800 });
-  return n > grenze;
+  return await zaehlen(env, 'agent:' + tag) > grenze;
 }
 
 /* Die unterschriebene Adresse fuer ein Sprechgespraech. Der Schluessel
@@ -312,9 +324,7 @@ function gleichLang(a, b) {
 async function zuvieleVersuche(env) {
   if (!env.ZAEHLER) return false;
   const tag = new Date().toISOString().slice(0, 10);
-  const n = parseInt((await env.ZAEHLER.get('wort:' + tag)) || '0', 10) + 1;
-  await env.ZAEHLER.put('wort:' + tag, String(n), { expirationTtl: 172800 });
-  return n > parseInt(env.WORTGRENZE || '20', 10);
+  return await zaehlen(env, 'wort:' + tag) > parseInt(env.WORTGRENZE || '20', 10);
 }
 
 export default {
