@@ -1551,6 +1551,9 @@ T.fr.tafelStempel="{n} sur {m}";
 T.de.tafelTeil="{n} von {m} ohne Hilfe richtig. Die anderen kommen nochmals.";
 T.en.tafelTeil="{n} of {m} right without help. The others come back.";
 T.fr.tafelTeil="{n} sur {m} juste sans aide. Les autres reviennent.";
+T.de.goldErklaert="Goldmünzen sind dein Taschengeld-Guthaben. Du verdienst sie beim Lernen und in den Minispielen. 1000 Münzen sind 1 Franken, auszahlen lässt du sie in der Münzkasse auf deiner Seite.";
+T.en.goldErklaert="Gold Coins are your pocket-money balance. You earn them by learning and in the minigames. 1000 coins make 1 franc, and you cash them in at the coin bank on your page.";
+T.fr.goldErklaert="Les pièces d’or sont ton avoir d’argent de poche. Tu les gagnes en apprenant et dans les mini-jeux. 1000 pièces font 1 franc, et tu les encaisses à la caisse sur ta page.";
 T.de.kasseTitel="Münzkasse";
 T.en.kasseTitel="Coin bank";
 T.fr.kasseTitel="Caisse des pièces";
@@ -5177,7 +5180,9 @@ function spielSchirm(R){
     ergebnis.textContent=t('kraftAktiv',{k:k.n[i]});});
    kraftReihe.append(b);}};
  const zielP=h('p',{style:'margin:0;font-weight:700'});
- const wertP=h('p',{class:'muted',style:'margin:0;font-size:.95rem'});
+ /* Auch hier sagt der Hinweis, wofuer die Muenzen gut sind. */
+ const wertP=h('p',{class:'muted',style:'margin:0;font-size:.95rem;cursor:help',
+  title:t('goldErklaert'),onclick:()=>toast(t('goldErklaert'))});
  const leichtB=h('button',{class:'btn ghost small',type:'button'},'↓ '+t('spielZuSchwer'));
  const schwerB=h('button',{class:'btn ghost small',type:'button'},'↑ '+t('spielZuLeicht'));
  const zielZeige=()=>{
@@ -5278,7 +5283,12 @@ function hud(R){
  return h('div',{class:'hud'},
   R.mode==='duel'?R.players.map((pl,k)=>h('span',{style:k===i?'':'opacity:.5'},pl.avatar+' '+pl.name+': '+R.score[k])):h('span',{},p.avatar+' '+R.score[0]+' '+t('points')),
   h('span',{title:t('streak')},'🔥 '+R.streak[i]),
-  (R.gold&&R.gold[i])?h('span',{title:t('goldName')},'🪙 '+R.gold[i]):null,
+  /* Die Kinder wussten nicht, wofuer die Muenzen gut sind. Der Zaehler
+     sagt es jetzt selbst: beim Zeigen mit der Maus und beim Tippen auf
+     dem iPad, wo es kein Zeigen gibt. */
+  (R.gold&&R.gold[i])?h('span',{title:t('goldName')+' — '+t('goldErklaert'),
+   style:'cursor:help',role:'button',tabindex:'0',
+   onclick:()=>toast(t('goldErklaert'))},'🪙 '+R.gold[i]):null,
   R.mode==='survival'?h('span',{'aria-label':t('lives')+': '+R.lives},'❤️'.repeat(R.lives)+'🤍'.repeat(3-R.lives)):null,
   R.mode==='timed'?h('span',{id:'timer'},'⏱ '+Math.max(0,Math.ceil((R.deadline-Date.now())/1000))+' s'):null,
   (R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen'||R.mode==='tafel')?h('span',{},Math.min(R.q+1,R.target)+' / '+R.target):null,
@@ -8323,7 +8333,9 @@ function viewResult(R,results,winner,draw){
    h('div',{class:'row'},h('span',{style:'font-size:2.4rem'},r.p.avatar),h('b',{style:'font-size:1.2rem'},r.p.name)),
    h('div',{class:'row',style:'gap:28px;align-items:flex-end'},h('span',{class:'bigscore hand'},r.score),
     h('div',{},h('div',{},t('accuracy')+': '+Math.round(r.acc*100)+' % ('+r.correct+'/'+r.answered+')'),h('div',{},t('bestStreak')+': '+r.best),(()=>{const rs=runsFor(r.p.id,R.game.id);const last=rs[rs.length-1];return last?h('div',{title:t('chartExplain')},t('chartIndex')+': '+last.idx+' / 100'):null;})())),
-   r.gold?h('p',{class:'hand',style:'font-size:1.3rem;margin:0'},'🪙 '+t('goldName')+': '+r.gold):null,
+   r.gold?h('p',{class:'hand',style:'font-size:1.3rem;margin:0',
+     title:t('goldErklaert')},'🪙 '+t('goldName')+': '+r.gold):null,
+   r.gold?h('p',{class:'small muted',style:'margin:2px 0 0'},t('goldErklaert')):null,
    r.levelAfter>r.levelBefore?h('p',{class:'hand',style:'font-size:1.3rem;color:var(--green)'},'⬆ '+t('levelUp',{n:r.levelAfter})):null,
    r.unlocked.map(d=>h('p',{class:'hand',style:'font-size:1.2rem;color:var(--ink)'},'🔓 '+t('unlocked',{d:t('d_'+d)}))),
    r.newBadges.length?h('div',{},h('h3',{},t('newBadges')),h('div',{class:'stickers'},r.newBadges.map(badgeSticker))):null)),

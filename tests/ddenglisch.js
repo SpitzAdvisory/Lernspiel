@@ -105,8 +105,13 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
    if(it.type!=='input'||!it.answer)continue;
    /* Der Eintrag wird ueber die franzoesische Antwort gefunden, nicht ueber
       den englischen Text: mehrere Eintraege teilen sich eine Uebersetzung. */
-   const d=alle.find(x=>x[0]===it.answer);
-   if(!d||d[2]!==it.nat)falschePaare.push(it.answer+' -> '+it.nat+' statt '+(d&&d[2]));
+   /* Ein franzoesischer Eintrag kann mehrere englische Formen tragen -
+      «j'aimerais» steht als «I would like» und als «I'd like». Geprueft
+      wird darum gegen alle Eintraege mit dieser Antwort, nicht gegen
+      den ersten gefundenen. */
+   const treffer=alle.filter(x=>x[0]===it.answer);
+   if(!treffer.length||!treffer.some(x=>x[2]===it.nat))
+    falschePaare.push(it.answer+' -> '+it.nat+' statt '+treffer.map(x=>x[2]).join(' / '));
   }
   pruef('Der englische Eintrag steht im Fragetext',ohneText.length===0,ohneText.slice(0,3).join(' | '));
   pruef('Solche Aufgaben kamen vor',imText>20,imText+' von 400');

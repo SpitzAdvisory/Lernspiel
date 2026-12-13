@@ -102,7 +102,19 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   viewKasse(valentin,{});
   A.schirmKnopf=!!document.querySelector('main button.big');
 
-  /* ---- 7 Die Verwaltung zeigt offene Antraege ---- */
+  /* ---- 7 Die Erklaerung steht am Zaehler ---- */
+  {const R={id:'t',players:[felix],game:MATH_GAME,mode:'learn',diff:'medium',adaptive:false,
+    started:new Date(),pool:[],used:new Set(),answers:[],score:[12],gold:[340],streak:[0],
+    best:[0],lives:3,level:2,up:0,down:0,q:0,masteries:{},timer:null,ended:false,target:9,
+    retry:[],extra:0,gen:true,topics:null,cards:new Set(),sub:null,wcur:{},jokes:[],jokeAt:Infinity};
+   const el=hud(R);
+   const muenze=[...el.querySelectorAll('span')].find(x=>x.textContent.indexOf('🪙')===0);
+   A.zaehlerDa=!!muenze;
+   A.zaehlerErklaert=!!(muenze&&muenze.getAttribute('title')
+    &&muenze.getAttribute('title').indexOf(t('goldErklaert'))>=0);
+   A.zaehlerTippbar=!!(muenze&&muenze.getAttribute('role')==='button');}
+
+  /* ---- 8 Die Verwaltung zeigt offene Antraege ---- */
   await kasseAntrag(johannes,2000);
   S.admin=true;viewAdmin('players');
   const txt=document.querySelector('main').textContent;
@@ -133,6 +145,9 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('eine Zurückweisung kostet keine Münzen',r.abgelehnt);
  pruef('der Schirm nennt die Wochengrenze',r.schirmVoll);
  pruef('und bietet den Knopf an',r.schirmKnopf);
+ pruef('der Münzzähler steht im Lauf',r.zaehlerDa);
+ pruef('und erklärt sich beim Zeigen',r.zaehlerErklaert);
+ pruef('auf dem iPad auch beim Tippen',r.zaehlerTippbar);
  pruef('die Verwaltung zeigt den Antrag',r.adminZeigt);
  pruef('mit einem Knopf zum Bestätigen',r.adminKnopf);
  pruef('keine Seitenfehler',perr.length===0,perr.join(' | '));
