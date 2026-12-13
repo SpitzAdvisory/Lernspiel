@@ -1955,6 +1955,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V170',de:[
+   {marke:'schriftdeen',wo:'spiel',
+    titel:'Von Hand auch in Deutsch und Englisch',
+    text:'Die Wahl «Von Hand» gilt jetzt für alle drei Sprachen. Das scharfe s zählt als ss, Umlaute und Akzente zählen genau.'}],
+  en:[
+   {marke:'schriftdeen',wo:'spiel',titel:'By hand in German and English too',
+    text:'The choice «By hand» now covers all three languages. The sharp s counts as ss; umlauts and accents count exactly.'}],
+  fr:[
+   {marke:'schriftdeen',wo:'spiel',titel:'À la main aussi en allemand et en anglais',
+    text:'Le choix « À la main » vaut maintenant pour les trois langues. Le s dur compte comme ss ; trémas et accents comptent exactement.'}]},
  {v:'V169',de:[
    {marke:'stiftwahl',wo:'spiel',
     titel:'Von Hand oder getippt',
@@ -2523,7 +2533,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V169';
+const APPVER='V170';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2941,7 +2951,7 @@ function viewRunSetup(p,g,prev){
     setzt sie unmittelbar. Die Zeile steht bei den Sprachen und nur mit
     Erkennung, sonst waere die Wahl ohne Wirkung. */
  const schreibZeile=()=>{
-  if(!SCHRIFTOK||g.subject!=='lang'||g.gespraech)return null;
+  if(!SCHRIFTOK||g.gespraech||!schreibSpielDa(g))return null;
   const akt=schreibWeise();
   const items=[{v:'auto',label:t('schreibAuto')},{v:'stift',label:t('schreibStift')},
    {v:'tastatur',label:t('schreibTastatur')}];
@@ -2966,7 +2976,7 @@ function viewRunSetup(p,g,prev){
   return a&&a.desc?h('div',{},h('b',{},a.label+': '),a.desc):null;};
  const wahlErklaerung=h('div',{class:'small muted',style:'margin-top:10px;display:grid;gap:3px'},
   erklaert(wahlArt,'mode'),
-  (SCHRIFTOK&&g.subject==='lang'&&!g.gespraech)
+  (SCHRIFTOK&&!g.gespraech&&schreibSpielDa(g))
    ?h('div',{},h('b',{},t('schreibTitel')+': '),t('schreibNote')):null,
   erklaert(wahlStufe,'diff'),
   erklaert(wahlAnpass,'adaptive'),sel.mode==='duel'?null:erklaert(wahlMinis,'minis'));
@@ -6062,14 +6072,30 @@ function schreibStift(){
  return stiftGeraet();}
 /* Laesst sich diese Aufgabe umschalten? Lange Antworten bleiben
    getippt: die Erkennung wird dort unzuverlaessig. */
-function schreibUmschaltbar(it){
+/* Die Sprache einer Aufgabe. Am Eintrag selbst, sonst am Spiel: die
+   Erkennung und der Vergleich richten sich danach. */
+function schreibSprache(it,spiel){
+ if(!it)return null;
+ if(it.fr)return 'fr';
+ if(it.spr==='en'||it.spr==='de'||it.spr==='fr')return it.spr;
+ const g=String((spiel&&spiel.id)||(S.run&&S.run.game&&S.run.game.id)||'');
+ if(/^ow-|english|^lmvz-conn/.test(g))return 'en';
+ if(/^de-|deutsch/.test(g))return 'de';
+ if(/^fr-|^disdonc/.test(g))return 'fr';
+ return null;}
+/* Hat dieses Spiel ueberhaupt Schreibaufgaben in einer Sprache? Die
+   Zeile im Startschirm steht nur dort, sonst waere die Wahl ohne
+   Wirkung. */
+function schreibSpielDa(g){
+ if(!g||g.gespraech)return false;
+ return g.subject==='lang'||!!schreibSprache({},g);}
+function schreibUmschaltbar(it,spiel){
  if(!it||!SCHRIFTOK)return false;
  if(it.type==='handwrite')return !!(it.answer||it.solution);
  if(it.type!=='input')return false;
- /* Nur das Franzoesische: dort ist die Erkennung erprobt und der
-    Vergleich auf Akzente eingerichtet. Rechnen hat seine eigene
-    Rechenart, und fuer Deutsch ist der Vergleich nicht gebaut. */
- if(!it.fr)return false;
+ /* Gesprochene Sprachen: Franzoesisch, Deutsch, Englisch. Das Rechnen
+    hat seine eigene Rechenart und bleibt aussen vor. */
+ if(!schreibSprache(it,spiel))return false;
  const a=String(it.answer||'').trim();
  if(!a||a.length>SCHRIFT_MAX||a.indexOf('\n')>=0)return false;
  /* Eine Zahl schreibt sich nicht von Hand: dafuer gibt es die
@@ -6079,8 +6105,8 @@ function schreibUmschaltbar(it){
    sie gebaut wurde: der Generator entscheidet dann wie bisher. Erst
    eine ausdrueckliche Wahl stellt jede Aufgabe um - sonst schriebe ein
    Kind auf dem iPad ploetzlich alles von Hand. */
-function schreibForm(it){
- if(!schreibUmschaltbar(it))return it;
+function schreibForm(it,spiel){
+ if(!schreibUmschaltbar(it,spiel))return it;
  const w=schreibWeise();
  if(w==='auto')return it;
  const stift=schreibStift();
@@ -6691,7 +6717,7 @@ function renderHoeren(R,Q){
 /* Der Umschalter an der Aufgabe. Ein Tipp stellt die laufende Aufgabe
    um und setzt zugleich die Vorgabe fuer dieses Geraet. */
 function schreibSchalter(R,Q,it){
- if(!schreibUmschaltbar(Q.item))return null;
+ if(!schreibUmschaltbar(Q.item,R.game))return null;
  const stift=it.type==='handwrite';
  const b=h('button',{class:'btn ghost small schreibschalt',type:'button',
   title:t(stift?'schreibZuTast':'schreibZuStift'),
@@ -6709,7 +6735,7 @@ function renderQuestion(R,Q){
     Aufgabe: dieselbe Aufgabe laesst sich so umschalten, und die
     Grammatik bekommt den Stift, ohne dass ein zweiter Generator
     daneben steht. */
- const it=schreibForm(Q.item);Q.schrift=it!==Q.item?schreibWeise():null;
+ const it=schreibForm(Q.item,R.game);Q.schrift=it!==Q.item?schreibWeise():null;
  const area=h('div',{});const fb=h('div',{});let done=false;
  let sndEl=null;
  const submit=(given,correct,mark)=>{if(done||R.ended)return;done=true;retryMsg.textContent='';mark&&mark();area.querySelectorAll('button,input').forEach(b=>b.disabled=true);
@@ -7240,7 +7266,7 @@ function renderQuestion(R,Q){
    if(fehler){zeige('',false);status.textContent=
     fehler==='kein-schluessel'?t('schriftKeinWeg'):t('schriftFehler',{e:String(fehler).slice(0,90)});return;}
    if(!text){zeige('',false,true);status.textContent='';return;}
-   const ok=schriftGleich(text,it.solution);
+   const ok=schriftGleich(text,it.solution,schreibSprache(it,R.game));
    zeige(text,ok);
    status.textContent=ok?'':t('schriftNochmals');
    if(ok){pruef.disabled=true;setTimeout(()=>submit(text,true,null),700);}});
@@ -21188,11 +21214,27 @@ async function leseHandschrift(dataUrl,modus){
 }
 /* Vergleich der Schreibweise. Gross- und Kleinschreibung zaehlt nicht,
    Akzente zaehlen - sie sind Teil des Wortes. */
-function schriftGleich(gelesen,ziel){
- const norm=x=>String(x||'').toLowerCase()
-  .replace(/[\u2018\u2019\u02bc]/g,"'")
-  .replace(/[.,;:!?]+$/g,'')
-  .replace(/\s+/g,' ').trim();
+/* Der Vergleich der gelesenen Handschrift mit der Loesung.
+
+   Gross- und Kleinschreibung zaehlt nicht. Im Deutschen waere sie zwar
+   eine Lernfrage fuer sich, doch die Erkennung liest ein handgeschriebenes
+   H nicht zuverlaessig als gross oder klein; eine Regel darauf zu
+   gruenden hiesse, Kinder fuer Fehler der Maschine zu bestrafen.
+
+   Akzente und Umlaute zaehlen: sie gehoeren zum Wort, und ein a statt
+   eines \u00e4 ist ein Schreibfehler, kein Lesefehler.
+
+   Das scharfe s gilt als ss. In der Schweiz wird es nicht geschrieben,
+   und eine Vorlage aus Deutschland soll darum nicht als falsch gelten.
+   Englisch braucht ueber den Apostroph hinaus nichts Eigenes. */
+function schriftGleich(gelesen,ziel,sprache){
+ const de=sprache==='de';
+ const norm=x=>{let s=String(x||'').toLowerCase()
+   .replace(/[\u2018\u2019\u02bc]/g,"'")
+   .replace(/[.,;:!?]+$/g,'')
+   .replace(/\s+/g,' ').trim();
+  if(de)s=s.replace(/\u00df/g,'ss');
+  return s;};
  const g=norm(gelesen), z=norm(ziel);
  if(!g||!z)return false;
  if(g===z)return true;

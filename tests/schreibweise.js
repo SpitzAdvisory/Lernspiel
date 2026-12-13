@@ -71,12 +71,39 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    prompt:'Setze die Form ein:\nnous (commencer)'};
   p('Eine Grammatikaufgabe wird von Hand geschrieben',
     schreibForm(gram).type==='handwrite',schreibForm(gram).type);
-  /* Rechnen und Deutsch bleiben aussen vor: dort ist der Vergleich
-     nicht gebaut, und das Rechnen hat seine eigene Rechenart. */
+  /* Das Rechnen bleibt aussen vor: es hat seine eigene Rechenart. */
   p('Eine Rechenaufgabe bleibt getippt',
-    schreibUmschaltbar({type:'input',answer:'42'})===false);
-  p('Eine deutsche Schreibaufgabe bleibt getippt',
-    schreibUmschaltbar({type:'input',answer:'Haus'})===false);
+    schreibUmschaltbar({type:'input',answer:'42'},MATH_GAME)===false);
+  p('Eine Zahl als Antwort bleibt getippt',
+    schreibUmschaltbar({type:'input',answer:'1 250',spr:'de'},DE_GAME)===false);
+
+  /* 4b Deutsch und Englisch schreiben sich ebenfalls von Hand. */
+  p('Die Sprache kommt vom Eintrag',schreibSprache({fr:true})==='fr'
+    &&schreibSprache({spr:'en'})==='en'&&schreibSprache({spr:'de'})==='de');
+  p('Sonst vom Spiel',schreibSprache({type:'input'},DE_GAME)==='de'
+    &&schreibSprache({type:'input'},OW_GAME)==='en'
+    &&schreibSprache({type:'input'},FRV_GAME)==='fr',
+    [schreibSprache({type:'input'},DE_GAME),schreibSprache({type:'input'},OW_GAME),
+     schreibSprache({type:'input'},FRV_GAME)].join('|'));
+  p('Das Rechnen hat keine Sprache',schreibSprache({type:'input'},MATH_GAME)===null,
+    String(schreibSprache({type:'input'},MATH_GAME)));
+  const deutsch={type:'input',answer:'Fahrrad',nat:'bicycle'};
+  const englisch={type:'input',answer:'bicycle',spr:'en'};
+  p('Eine deutsche Schreibaufgabe wird von Hand geschrieben',
+    schreibForm(deutsch,DE_GAME).type==='handwrite',schreibForm(deutsch,DE_GAME).type);
+  p('Eine englische auch',schreibForm(englisch,OW_GAME).type==='handwrite',
+    schreibForm(englisch,OW_GAME).type);
+
+  /* 4c Der Vergleich je Sprache. */
+  p('Gross und klein zählt nicht',schriftGleich('haus','Haus','de')===true);
+  p('Das scharfe s gilt als ss',schriftGleich('Strasse','Straße','de')===true);
+  p('Umgekehrt ebenso',schriftGleich('Straße','Strasse','de')===true);
+  p('Ein Umlaut zählt',schriftGleich('Hase','Häse','de')===false);
+  p('Ein Akzent zählt',schriftGleich('eleve','élève','fr')===false);
+  p('Der Apostroph wird vereinheitlicht',schriftGleich('don’t','don\'t','en')===true);
+  p('Der Punkt am Schluss stört nicht',schriftGleich('the house.','the house','en')===true);
+  p('Ein anderes Wort bleibt falsch',schriftGleich('mouse','house','en')===false);
+  p('Ohne Sprache bleibt das scharfe s stehen',schriftGleich('Strasse','Straße')===false);
 
   /* 5 Die Liste der Neuerungen. */
   const n=neuigkeiten(APPVER);
