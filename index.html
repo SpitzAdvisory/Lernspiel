@@ -2918,14 +2918,30 @@ function viewRunSetup(p,g,prev){
     Schreibaufgaben hergeben. Die frühere Beschraenkung auf
     SPRACHSPIEL liess die Tafel bei «dis donc!» verschwinden, obwohl
     dort Woerter geschrieben werden. */
+ /* Gezogen wird oft genug, um sicher zu sein. Eine Einheit aus «dis
+    donc!» liefert nur etwa jede sechste Aufgabe als Schreibaufgabe;
+    mit vier Zuegen fehlte die Tafel darum in der Haelfte der Faelle,
+    und Johannes sah sie am 13.12.2026 nicht. Achtzig Zuege haben in
+    dreissig Versuchen keinen Fehlschlag mehr ergeben. Beim ersten
+    Treffer ist Schluss,
+    und das Ergebnis wird gemerkt: der Startschirm zeichnet sich bei
+    jeder Wahl neu. */
  const tafelDa=()=>{
   if(!g.gen)return false;
   const ids=[...(sel.topics||[])];
-  const liste=(ids.length?ids:(g.gen.topics||[])).slice(0,40);
-  for(const id of liste){const tp=mtopic(id);if(!tp)continue;
-   for(let k=0;k<4;k++){let x=null;try{x=genItem(tp,DIFF_LEVEL[sel.diff]||2,g.gen);}catch(_){}
-    if(tafelTauglich(x))return true;}}
-  return false;};
+  const liste=(ids.length?ids:(g.gen.topics||[])).slice(0,12);
+  if(!liste.length)return false;
+  const schluessel=g.id+'|'+sel.diff+'|'+liste.join(',');
+  if(TAFEL_DA_CACHE.has(schluessel))return TAFEL_DA_CACHE.get(schluessel);
+  let da=false;
+  for(const id of liste){
+   const tp=mtopic(id);if(!tp)continue;
+   for(let k=0;k<80&&!da;k++){let x=null;
+    try{x=genItem(tp,DIFF_LEVEL[sel.diff]||2,g.gen);}catch(_){}
+    if(tafelTauglich(x))da=true;}
+   if(da)break;}
+  TAFEL_DA_CACHE.set(schluessel,da);
+  return da;};
  const modes=g.gespraech?['sprechen']
   :(g.gen?['learn']:[]).concat(['classic','timed','survival'])
    .concat(nurEinzeln(g)?[]:['duel'])
@@ -20750,10 +20766,20 @@ function kopfTauglich(it){
    Die eigene falsche Schreibung verschwindet mit der Korrektur und
    wird nie wieder gezeigt (Brown 1988). Markiert wird die schwierige
    Stelle, und zwar an der richtigen Form. */
+/* Ob ein Thema Schreibaufgaben hergibt, aendert sich waehrend eines
+   Besuchs nicht. Der Startschirm zeichnet sich bei jeder Wahl neu, und
+   die Probe kostet vierzig Zuege; darum wird sie gemerkt. */
+const TAFEL_DA_CACHE=new Map();
 const TAFEL_ZAHL=5;
 const TAFEL_BOXEN=18;
+/* Die Tafel ist für Wörter gedacht, nicht für Sätze: fünf ganze Sätze
+   auf einem Schirm sind zu viel Schreibarbeit auf einmal, und die
+   Kästchen tragen sie nicht. Gemessen wird am französischen Ausdruck. */
+const TAFEL_LAENGE=24;
 function tafelTauglich(it){
- return !!(it&&it.type==='input'&&it.fr&&it.nat&&String(it.answer||'').trim());}
+ if(!(it&&it.type==='input'&&it.fr&&it.nat))return false;
+ const a=String(it.answer||'').trim();
+ return !!a&&a.length<=TAFEL_LAENGE;}
 /* Die Fallen eines Wortes: Akzent, Cedille, Doppelbuchstabe, stumme
    Endung, Elisionsapostroph. Zurueck kommen Bereiche [von,bis). */
 function tafelFallen(wort){

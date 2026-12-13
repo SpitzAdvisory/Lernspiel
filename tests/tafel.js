@@ -52,6 +52,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
     tafelTauglich({type:'single',options:['a','b'],correct:0})===false);
   p('Eine deutsche Eingabe ist es nicht',
     tafelTauglich({type:'input',answer:'Haus'})===false);
+  /* Ganze Sätze gehören nicht auf die Tafel: fünf davon auf einem
+     Schirm sind zu viel Schreibarbeit auf einmal. */
+  p('Ein kurzer Ausdruck ist tauglich',
+    tafelTauglich(mach('Schwimmbad','la piscine'))===true);
+  p('Ein ganzer Satz ist es nicht',
+    tafelTauglich(mach('Man muss sein Zimmer teilen.',
+      'On doit partager sa chambre.'))===false);
   return a;
  });
  for(const [ok,n,x] of r)pruef(n,ok,x);
@@ -154,6 +161,36 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Die Tafel steht im Startschirm zur Wahl',wahl.da,wahl.arten);
  pruef('Die Tafel laesst sich wählen',wahl.gewaehlt===true,String(wahl.gewaehlt));
  pruef('Der Lauf startet in der Tafel',wahl.lauf==='tafel',String(wahl.lauf));
+
+
+ /* 6 Die Tafel steht auch bei einer einzelnen Einheit aus «dis donc!»
+    zur Wahl. Dort ist nur etwa jede sechste Aufgabe eine
+    Schreibaufgabe; eine zu kurze Probe liess die Spielart in der
+    Hälfte der Fälle verschwinden (13.12.2026). */
+ const voc=path.join(__dirname,'..','vocabulaire.json');
+ if(fs.existsSync(voc)){
+  const liste=JSON.parse(fs.readFileSync(voc,'utf8'));
+  const dd=await pg.evaluate(async([v,runden])=>{
+   S.lang='de';ddvAnmelden(v);
+   S.profiles=S.profiles.filter(x=>x.id!==TEST_PLAYER.id).concat([TEST_PLAYER]);
+   window.saveProfiles=async()=>{};
+   const aus={};
+   for(const id of ['dd7-2-1','dd8-1-1','dd9-2-1']){
+    if(!mtopic(id)){aus[id]='fehlt';continue;}
+    let treffer=0;
+    for(let w=0;w<runden;w++){
+     TAFEL_DA_CACHE.clear();
+     viewRunSetup(TEST_PLAYER,FRV_GAME,{mode:'classic',diff:'medium',adaptive:true,
+      topics:new Set([id]),year:null,minis:true});
+     await new Promise(r=>setTimeout(r,40));
+     const nur=x=>x.textContent.trim().replace(t('neuMarke'),'').trim();
+     if([...document.querySelectorAll('main .wahltabelle button')]
+        .some(x=>nur(x)===t('m_tafel')))treffer++;}
+    aus[id]=treffer;}
+   return aus;},[liste,6]);
+  for(const id of Object.keys(dd))
+   pruef('Die Tafel steht bei '+id+' jedesmal zur Wahl',dd[id]===6,String(dd[id]));
+ }else pruef('Wortschatz für die dis-donc-Probe vorhanden',true,'übersprungen');
 
  pruef('Keine Seitenfehler',perr.length===0,perr.join(' | '));
 
