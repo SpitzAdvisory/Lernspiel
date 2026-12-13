@@ -41,9 +41,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    .find(x=>x.textContent.indexOf(t('m_tafel'))===0);
   p('Der Tafelknopf steht da',!!knopf,knopf?knopf.textContent:'');
   p('Der Tafelknopf trägt die Marke',!!(knopf&&knopf.querySelector('.neumarke')));
-  const andere=[...document.querySelectorAll('main .wahltabelle button')]
-   .filter(x=>x.querySelector('.neumarke')).length;
-  p('Nur die Tafel ist markiert',andere===1,andere);
+  /* Markiert ist genau das Neue: die Tafel und die Wahl «Von Hand». */
+  const markiert=[...document.querySelectorAll('main .wahltabelle button')]
+   .filter(x=>x.querySelector('.neumarke'))
+   .map(x=>x.textContent.trim().replace(t('neuMarke'),'').trim()).sort();
+  p('Die Marken stehen am Neuen',
+    JSON.stringify(markiert)===JSON.stringify([t('m_tafel'),t('schreibStift')].sort()),
+    markiert.join('|'));
 
   /* 3 In der Spielliste steht sie am Spiel. */
   p('Das Wortschatzspiel ist markiert',spielNeu(FRV_GAME)!==null,String(spielNeu(FRV_GAME)));
@@ -76,7 +80,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 
  /* 7 Der Startschirm ohne Marke, sobald die Tafel benutzt wurde. */
  const ohne=await pg.evaluate(async()=>{
-  await neuBenutzt('tafel');
+  for(const k of Object.keys(NEU_SEIT))await neuBenutzt(k);
   viewRunSetup(TEST_PLAYER,FRV_GAME);
   await new Promise(r=>setTimeout(r,120));
   return [...document.querySelectorAll('main .wahltabelle button')]

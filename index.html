@@ -103,6 +103,11 @@ button.item{border-color:var(--ink)}
 .wahlzeile{display:flex;flex-wrap:wrap;gap:8px}
 .wahlzelle{border:2px solid var(--ink);border-radius:10px;background:var(--white);padding:8px 12px;font:inherit;font-weight:600;min-height:40px}
 .wahlzelle[aria-pressed="true"]{background:var(--mark)}
+/* Der Umschalter steht in der Hinweiszeile, rechts, und traegt sein
+   Wort mit: ein Zeichen allein liesse offen, wohin es führt. */
+.hint .schreibschalt{margin-left:10px;vertical-align:middle;white-space:nowrap}
+.schreibwort{margin-left:6px;font-weight:700}
+@media(max-width:420px){.schreibwort{display:none}}
 /* Die Marke für Neues: klein, am Wort, nie allein stehend. */
 .neumarke{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
  background:var(--mint);color:var(--midnight);font-size:.68rem;font-weight:800;
@@ -380,6 +385,9 @@ input.tafelboxen{--z:1.7em;--p:4px;
 .balkenstab{display:block;height:14px;background:var(--grid);border-radius:7px;overflow:hidden}
 .balkenfuell{display:block;height:100%;background:var(--red);border-radius:7px}
 .balkenzahl{font-variant-numeric:tabular-nums;color:var(--muted)}
+.neuliste{display:grid;gap:12px}
+.neuzeile{display:flex;align-items:flex-start;gap:12px}
+.neuzeile .grow{flex:1;min-width:0}
 .hartliste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .hartliste li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
 .hartde{font-weight:700}
@@ -1502,7 +1510,22 @@ T.fr.ausw_planText="Le tableau tire maintenant surtout des mots avec l’endroit
 T.de.ausw_uebung="Jetzt üben";T.en.ausw_uebung="Drill now";T.fr.ausw_uebung="S’exercer";
 T.de.ausw_knopf="Auswertung";T.en.ausw_knopf="Review";T.fr.ausw_knopf="Bilan";
 T.de.neuMarke="Neu";T.en.neuMarke="New";T.fr.neuMarke="Nouveau";
+T.de.schreibStift="Von Hand";T.en.schreibStift="By hand";T.fr.schreibStift="À la main";
+T.de.schreibTastatur="Tippen";T.en.schreibTastatur="Typing";T.fr.schreibTastatur="Au clavier";
+T.de.schreibAuto="Automatisch";T.en.schreibAuto="Automatic";T.fr.schreibAuto="Automatique";
+T.de.schreibZuStift="Von Hand schreiben";T.en.schreibZuStift="Write by hand";T.fr.schreibZuStift="Écrire à la main";
+T.de.schreibZuTast="Lieber tippen";T.en.schreibZuTast="Type instead";T.fr.schreibZuTast="Plutôt taper";
+T.de.schreibTitel="Schreibweise";T.en.schreibTitel="Writing";T.fr.schreibTitel="Écriture";
+T.de.schreibNote="Gilt für dieses Gerät. «Automatisch» heisst: von Hand, wo ein Stift da ist.";
+T.en.schreibNote="Applies to this device. «Automatic» means by hand wherever a pen is present.";
+T.fr.schreibNote="Vaut pour cet appareil. « Automatique » signifie à la main là où un stylo existe.";
 T.de.neuTitel="Neu in dieser Fassung";T.en.neuTitel="New in this version";T.fr.neuTitel="Nouveau dans cette version";
+T.de.neuAelter="Frühere Fassungen";T.en.neuAelter="Earlier versions";T.fr.neuAelter="Versions précédentes";
+T.de.neuZeigen="Zeigen";T.en.neuZeigen="Show";T.fr.neuZeigen="Montrer";
+T.de.neuNichts="Für diese Fassung ist nichts verzeichnet.";
+T.en.neuNichts="Nothing is recorded for this version.";
+T.fr.neuNichts="Rien n’est noté pour cette version.";
+T.de.neuFassung="Fassung {v}";T.en.neuFassung="Version {v}";T.fr.neuFassung="Version {v}";
 T.de.ausw_malN="{n}×";T.en.ausw_malN="{n}×";T.fr.ausw_malN="{n}×";
 T.de.tafelStempel="{n} von {m}";
 T.en.tafelStempel="{n} of {m}";
@@ -1925,7 +1948,81 @@ function fassungNeuer(dort,hier){
    von ihnen weiss. Jedes neue Stueck traegt darum eine Marke, bis es
    einmal benutzt wurde. Gemerkt wird das auf dem Geraet: eine Marke
    ist ein Hinweis und kein Spielstand. */
-const NEU_SEIT={tafel:'V166',auswertung:'V167',hoerschreiben:'V167'};
+/* ---- Was jede Fassung gebracht hat ----
+   Die Liste reist mit der Fassung und steht in der App selbst, nicht in
+   der Nachrichtendatei: so liest jedes Geraet genau das, was es
+   ausfuehrt. Der neueste Eintrag steht zuoberst. «wo» fuehrt dorthin,
+   wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
+   Marke «Neu» an Ort und Stelle. */
+const NEUIGKEITEN=[
+ {v:'V169',de:[
+   {marke:'stiftwahl',wo:'spiel',
+    titel:'Von Hand oder getippt',
+    text:'Die Schreibweise steht jetzt zur Wahl: automatisch, von Hand oder getippt. Die Wahl gilt für das Gerät und lässt sich an jeder Aufgabe umstellen.'},
+   {marke:'stiftgrammatik',wo:'spiel',
+    titel:'Stift auch in der Grammatik',
+    text:'Kurze Antworten werden überall von Hand geschrieben, nicht nur beim Wortschatz. Längere Sätze bleiben getippt.'},
+   {marke:'neuigkeiten',wo:'neu',
+    titel:'Diese Seite',
+    text:'Jede Fassung bringt ihre Neuerungen mit. Die Seite geht nach einer Aktualisierung einmal von selbst auf.'}],
+  en:[
+   {marke:'stiftwahl',wo:'spiel',titel:'By hand or typed',
+    text:'Writing is now a choice: automatic, by hand or typed. The choice holds for the device and can be switched on any task.'},
+   {marke:'stiftgrammatik',wo:'spiel',titel:'Pen in grammar too',
+    text:'Short answers are written by hand everywhere, not only in vocabulary. Longer sentences stay typed.'},
+   {marke:'neuigkeiten',wo:'neu',titel:'This page',
+    text:'Every version brings its own list of changes. The page opens once by itself after an update.'}],
+  fr:[
+   {marke:'stiftwahl',wo:'spiel',titel:'À la main ou au clavier',
+    text:'L’écriture se choisit : automatique, à la main ou au clavier. Le choix vaut pour l’appareil et se change sur chaque exercice.'},
+   {marke:'stiftgrammatik',wo:'spiel',titel:'Le stylo aussi en grammaire',
+    text:'Les réponses courtes s’écrivent à la main partout, pas seulement en vocabulaire. Les phrases longues restent au clavier.'},
+   {marke:'neuigkeiten',wo:'neu',titel:'Cette page',
+    text:'Chaque version apporte sa liste. La page s’ouvre une fois d’elle-même après une mise à jour.'}]},
+ {v:'V168',de:[
+   {titel:'Marke für Neues',
+    text:'Neues trägt eine Marke, am Spiel und am Knopf selbst, bis es einmal benutzt wurde.'},
+   {marke:'hoerschreiben',wo:'spiel',titel:'Hören beim Schreiben',
+    text:'🔊 liest das Wort vor, sobald etwas im Feld steht. Vorher bleibt er stumm, sonst wäre es ein Diktat.'},
+   {titel:'Handschrift in den Sprachen',
+    text:'Die Erkennung läuft über den Vermittler und steht damit auf jedem Gerät bereit.'}],
+  en:[
+   {titel:'Badge for new things',
+    text:'Anything new carries a badge, on the game and on the button, until it has been used once.'},
+   {marke:'hoerschreiben',wo:'spiel',titel:'Listening while writing',
+    text:'🔊 reads the word out once something is in the field. Before that it stays silent, or it would be a dictation.'},
+   {titel:'Handwriting in the language games',
+    text:'Recognition runs through the relay and is therefore available on every device.'}],
+  fr:[
+   {titel:'Marque pour les nouveautés',
+    text:'Toute nouveauté porte une marque, sur le jeu et sur le bouton, jusqu’à son premier usage.'},
+   {marke:'hoerschreiben',wo:'spiel',titel:'Écouter en écrivant',
+    text:'🔊 lit le mot dès qu’il y a quelque chose dans la case. Avant, il se tait, sinon ce serait une dictée.'},
+   {titel:'Écriture à la main dans les langues',
+    text:'La reconnaissance passe par le relais et est donc disponible sur chaque appareil.'}]},
+ {v:'V167',de:[
+   {marke:'auswertung',wo:'auswertung',titel:'Auswertung der Schreibweise',
+    text:'Nach hundert geschriebenen Wörtern steht da, woran es liegt. Die Tafel übt danach genau diese Stelle.'}],
+  en:[{marke:'auswertung',wo:'auswertung',titel:'Spelling review',
+    text:'After a hundred written words it shows where it goes wrong. The table then drills that spot.'}],
+  fr:[{marke:'auswertung',wo:'auswertung',titel:'Bilan de l’orthographe',
+    text:'Après cent mots écrits, il montre où cela coince. Le tableau travaille ensuite cet endroit.'}]},
+ {v:'V166',de:[
+   {marke:'tafel',wo:'spiel',titel:'Die Tafel',
+    text:'Fünf Wörter auf einem Schirm, ein Kästchen je Buchstabe, 💡 hilft an der Stelle, an der es klemmt.'}],
+  en:[{marke:'tafel',wo:'spiel',titel:'The table',
+    text:'Five words on one screen, one box per letter, 💡 helps at the spot where it goes wrong.'}],
+  fr:[{marke:'tafel',wo:'spiel',titel:'Le tableau',
+    text:'Cinq mots sur un écran, une case par lettre, 💡 aide à l’endroit qui coince.'}]}];
+function neuigkeiten(fassung){
+ const e=NEUIGKEITEN.find(x=>x.v===fassung);
+ if(!e)return [];
+ return e[S.lang]||e.de||[];}
+/* Die Marken kommen aus derselben Liste: zwei Stellen liefen sonst
+   auseinander. */
+const NEU_SEIT=(()=>{const o={};
+ for(const e of NEUIGKEITEN)for(const x of (e.de||[]))if(x.marke&&!o[x.marke])o[x.marke]=e.v;
+ return o;})();
 /* Wie viele Fassungen lang eine Marke stehen bleibt, wenn sie niemand
    benutzt. Danach ist das Stueck nicht mehr neu, sondern da. */
 const NEU_DAUER=6;
@@ -2426,7 +2523,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V168';
+const APPVER='V169';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2558,6 +2655,13 @@ async function viewGames(p){
     (codeGesetzt(p)?'\u{1F512} ':'')+t(codeGesetzt(p)?'codeAendernBtn':'codeSetzenBtn')),
    codeGesetzt(p)?h('button',{class:'btn ghost small',onclick:()=>codeAufheben(p,true,()=>viewGames(p))},
     t('codeAufhebenBtn')):null),
+  /* Was die Fassung gebracht hat, steht immer zur Hand. */
+  h('button',{class:'item',onclick:()=>viewNeuigkeiten(p,{back:()=>viewGames(p)})},
+   h('span',{style:'font-size:1.6rem'},'✨'),
+   h('div',{class:'grow'},h('b',{},t('neuTitel'),
+     neuFassungOffen()?neuMarke('neuigkeiten'):null),
+    h('div',{class:'small muted'},t('neuFassung',{v:APPVER}))),
+   h('span',{'aria-hidden':'true'},'›')),
   /* Die Auswertung der Schreibweise steht da, sobald genug
      geschrieben wurde. */
   (schreibVersuche(p.id,null,SCHREIB_MINDEST).length>=SCHREIB_MINDEST)
@@ -2580,6 +2684,11 @@ async function viewGames(p){
     ART_ORDER.map(a=>{const gs=gb.filter(g=>artVon(g)===a);if(!gs.length)return null;
      return h('div',{},h('div',{class:'small muted',style:'margin:10px 0 4px'},t('art_'+a)),
       h('div',{class:'list'},gs.map(g=>spielZeile(p,g,m))));}));})));
+ /* Nach einer Aktualisierung geht die Liste der Neuerungen einmal von
+    selbst auf. Danach steht sie nur noch auf dieser Seite. */
+ if(neuFassungOffen())setTimeout(()=>{
+  if(S.run&&!S.run.ended)return;
+  viewNeuigkeiten(p,{back:()=>viewGames(p)});},500);
 }
 /* Eine Zeile der Spielliste: Titel, Umfang, Beherrschung. */
 /* Ein Spiel traegt die Marke, solange etwas Neues darin ungenutzt ist:
@@ -2828,8 +2937,22 @@ function viewRunSetup(p,g,prev){
                     {v:'schriftlich',label:t('r_schriftlich'),desc:t('rd_schriftlich'),
                      disabled:!stiftGeraet(),
                      ...(stiftGeraet()?{}:{desc:t('rd_schriftlichOhne')})}];
+ /* Die Schreibweise gehoert zum Geraet und nicht zum Lauf: die Zelle
+    setzt sie unmittelbar. Die Zeile steht bei den Sprachen und nur mit
+    Erkennung, sonst waere die Wahl ohne Wirkung. */
+ const schreibZeile=()=>{
+  if(!SCHRIFTOK||g.subject!=='lang'||g.gespraech)return null;
+  const akt=schreibWeise();
+  const items=[{v:'auto',label:t('schreibAuto')},{v:'stift',label:t('schreibStift')},
+   {v:'tastatur',label:t('schreibTastatur')}];
+  return [h('div',{class:'wl'},t('schreibTitel')),
+   h('div',{class:'wahlzeile'},items.map(x=>h('button',{class:'wahlzelle',type:'button',
+    'aria-pressed':String(akt===x.v),
+    onclick:()=>{schreibWeiseSetzen(x.v);re();}},x.label,
+    x.v==='stift'?neuMarke('stiftwahl'):null)))];};
  const wahlTabelle=h('div',{class:'wahltabelle'},
   zeile(t('mode'),'mode',wahlArt),
+  schreibZeile(),
   sel.mode==='duel'&&others.length
    ?zeile(t('opponent'),'opp',others.map(o=>({v:o.id,label:o.avatar+' '+o.name}))):null,
   rechenSpiel(g)?zeile(t('rechenart'),'rechenart',wahlRechnen):null,
@@ -2842,7 +2965,10 @@ function viewRunSetup(p,g,prev){
  const erklaert=(items,key)=>{const a=items.find(x=>x.v===sel[key]);
   return a&&a.desc?h('div',{},h('b',{},a.label+': '),a.desc):null;};
  const wahlErklaerung=h('div',{class:'small muted',style:'margin-top:10px;display:grid;gap:3px'},
-  erklaert(wahlArt,'mode'),erklaert(wahlStufe,'diff'),
+  erklaert(wahlArt,'mode'),
+  (SCHRIFTOK&&g.subject==='lang'&&!g.gespraech)
+   ?h('div',{},h('b',{},t('schreibTitel')+': '),t('schreibNote')):null,
+  erklaert(wahlStufe,'diff'),
   erklaert(wahlAnpass,'adaptive'),sel.mode==='duel'?null:erklaert(wahlMinis,'minis'));
  const anleitung=anleitungVon(g);
  zeigeSeite(topbar(g.title,{back:()=>viewGames(p),rerender:re}),h('main',{class:'page stack'},
@@ -2965,6 +3091,42 @@ function viewTopicCard(tp,o){
    h('div',{},h('b',{},t('solution'))),stepsL,more),
   h('div',{},h('button',{class:'btn big',onclick:o.next||o.back},o.next?t('yourTurn'):t('back')))));
 }
+/* Was diese Fassung gebracht hat. Die Seite geht nach einer
+   Aktualisierung einmal von selbst auf und steht danach auf der
+   Spielerseite. */
+function viewNeuigkeiten(p,o){
+ o=o||{};
+ const zurueck=o.back||(()=>p?viewGames(p):viewHome());
+ const fuehre=(wo)=>()=>{
+  if(wo==='auswertung'&&p)return viewSchreibbild(p,FRV_GAME,{back:()=>viewNeuigkeiten(p,o)});
+  if(wo==='neu')return;
+  if(p)return viewGames(p);
+  return viewHome();};
+ const eintrag=(x)=>h('div',{class:'neuzeile'},
+  h('div',{class:'grow'},h('b',{},x.titel),h('div',{class:'small muted'},x.text)),
+  x.wo&&x.wo!=='neu'?h('button',{class:'btn ghost small',type:'button',
+   onclick:fuehre(x.wo)},t('neuZeigen')):null);
+ const jetzt=neuigkeiten(APPVER);
+ const frueher=NEUIGKEITEN.filter(e=>e.v!==APPVER).slice(0,4);
+ zeigeSeite(topbar(t('neuTitel'),{back:zurueck}),h('main',{class:'page stack'},
+  h('section',{class:'card stack'},
+   h('h3',{style:'margin:0'},t('neuFassung',{v:APPVER})),
+   jetzt.length?h('div',{class:'neuliste'},jetzt.map(eintrag))
+    :h('p',{class:'muted'},t('neuNichts'))),
+  frueher.length?h('details',{class:'card'},h('summary',{},t('neuAelter')),
+   h('div',{class:'neuliste',style:'margin-top:10px'},
+    frueher.map(e=>h('div',{},h('div',{class:'small muted',style:'margin-bottom:4px'},
+      t('neuFassung',{v:e.v})),
+     h('div',{class:'neuliste'},(e[S.lang]||e.de||[]).map(eintrag)))))):null));
+ neuGesehenMerken();}
+/* Nach einer Aktualisierung einmal von selbst. Gemerkt wird die zuletzt
+   gezeigte Fassung auf dem Geraet. */
+function neuGesehenMerken(){try{localStorage.setItem('spitz.neuFassung',APPVER);}catch(_){}}
+function neuFassungOffen(){
+ /* Ein Geraet ohne Eintrag hat die Liste noch nie gesehen - auch das
+    erste Mal zaehlt, sonst bliebe die Einfuehrung selbst ungelesen. */
+ try{return localStorage.getItem('spitz.neuFassung')!==APPVER;}
+ catch(_){return false;}}
 /* Die Auswertung der Schreibweise. Gerechnet wird aus den
    Laufprotokollen, die ohnehin auf dem Geraet liegen. */
 function viewSchreibbild(p,g,o){
@@ -5878,6 +6040,46 @@ function stiftGeraetGet(){try{const v=localStorage.getItem('spitz.stift');
  return 'auto';}
 function stiftGeraetSet(v){try{if(v==='auto')localStorage.removeItem('spitz.stift');
   else localStorage.setItem('spitz.stift',v);}catch(_){}}
+/* ---- Stift oder Tastatur ----
+   Die Wahl steht am Geraet und gilt, bis sie geaendert wird: auf dem
+   iPad mit Stift schreibt es sich von Hand, am Rechner tippt es sich
+   schneller. «auto» ueberlaesst es dem Geraet. Umgeschaltet wird an der
+   Aufgabe selbst, damit niemand die Einstellung suchen muss. */
+const SCHREIB_ARTEN=['auto','stift','tastatur'];
+const SCHRIFT_MAX=40;
+function schreibWeise(){try{const v=localStorage.getItem('spitz.schreibweise');
+  if(SCHREIB_ARTEN.indexOf(v)>0)return v;}catch(_){}
+ return 'auto';}
+function schreibWeiseSetzen(v){try{
+  if(v==='auto')localStorage.removeItem('spitz.schreibweise');
+  else localStorage.setItem('spitz.schreibweise',v);}catch(_){}}
+/* Wird von Hand geschrieben? Ohne Erkennung nie. */
+function schreibStift(){
+ if(!SCHRIFTOK)return false;
+ const w=schreibWeise();
+ if(w==='tastatur')return false;
+ if(w==='stift')return true;
+ return stiftGeraet();}
+/* Laesst sich diese Aufgabe umschalten? Lange Antworten bleiben
+   getippt: die Erkennung wird dort unzuverlaessig. */
+function schreibUmschaltbar(it){
+ if(!it||!SCHRIFTOK)return false;
+ if(it.type==='handwrite')return !!(it.answer||it.solution);
+ if(it.type!=='input')return false;
+ const a=String(it.answer||'').trim();
+ return !!a&&a.length<=SCHRIFT_MAX&&a.indexOf('\n')<0;}
+/* Die Aufgabe in der gewaehlten Form. */
+function schreibForm(it){
+ if(!schreibUmschaltbar(it))return it;
+ const stift=schreibStift();
+ if(it.type==='handwrite'&&!stift)
+  return Object.assign({},it,{type:'input',
+   answer:String(it.answer||it.solution).replace(/\n/g,' ').trim(),
+   solution:undefined});
+ if(it.type==='input'&&stift)
+  return Object.assign({},it,{type:'handwrite',
+   solution:String(it.answer).trim(),sound:it.sound,soundTipp:undefined});
+ return it;}
 function stiftGeraet(){
  const v=stiftGeraetGet();
  if(v==='ja')return true;
@@ -6474,10 +6676,29 @@ function renderHoeren(R,Q){
  if(R.hoerAuf)setTimeout(lauf,350);
 }
 
+/* Der Umschalter an der Aufgabe. Ein Tipp stellt die laufende Aufgabe
+   um und setzt zugleich die Vorgabe fuer dieses Geraet. */
+function schreibSchalter(R,Q,it){
+ if(!schreibUmschaltbar(Q.item))return null;
+ const stift=it.type==='handwrite';
+ const b=h('button',{class:'btn ghost small schreibschalt',type:'button',
+  title:t(stift?'schreibZuTast':'schreibZuStift'),
+  'aria-label':t(stift?'schreibZuTast':'schreibZuStift')},
+  stift?'⌨':'🖊',h('span',{class:'schreibwort'},t(stift?'schreibTastatur':'schreibStift')));
+ b.addEventListener('click',()=>{
+  if(R.ended)return;
+  schreibWeiseSetzen(stift?'tastatur':'stift');
+  renderQuestion(R,Q);});
+ return b;}
 function renderQuestion(R,Q){
  if(R.mode==='hoeren'&&hoerbarItem(Q.item))return renderHoeren(R,Q);
  R.cur=Q;
- const it=Q.item;const area=h('div',{});const fb=h('div',{});let done=false;
+ /* Stift oder Tastatur entscheidet sich erst hier, nicht beim Bauen der
+    Aufgabe: dieselbe Aufgabe laesst sich so umschalten, und die
+    Grammatik bekommt den Stift, ohne dass ein zweiter Generator
+    daneben steht. */
+ const it=schreibForm(Q.item);Q.schrift=it!==Q.item?schreibWeise():null;
+ const area=h('div',{});const fb=h('div',{});let done=false;
  let sndEl=null;
  const submit=(given,correct,mark)=>{if(done||R.ended)return;done=true;retryMsg.textContent='';mark&&mark();area.querySelectorAll('button,input').forEach(b=>b.disabled=true);
   if(sndEl){sndEl.disabled=false;sndEl.title=t('listen');sndEl.setAttribute('aria-label',t('listen'));}
@@ -7272,7 +7493,8 @@ function renderQuestion(R,Q){
    it.satz?h('p',{class:'beispiel'},it.satz):null,
    h('p',{class:'prompt'},rich(Q.prompt||it.prompt),it.sound?(sndEl=sndBtn(it.sound,!!it.soundPre,it.spr||'fr')):null,
    it.nat?sndBtn(it.nat,true,it.natSpr||'de'):null,
-   (it.type==='speak'||it.type==='dialog')?null:leseBtn(R,Q,it)),figEl,h('div',{class:'hint'},t(hinweisSchluessel(it))),area,helpEl,fragEl,it.type==='dialog'?null:fragestelleBox({fach:R.game.title,thema:themaName(it.topic)||it.topic||'',aufgabe:plain(Q.prompt||it.prompt||''),schritte:(it.steps||[]).join(' '),loesung:answerText(it),vorname:(R.players[curIdx(R)]||{}).name,alter:alterJahre(R.players[curIdx(R)]),lauf:R,spieler:R.players[curIdx(R)]}),retryMsg,fb),padBox));
+   (it.type==='speak'||it.type==='dialog')?null:leseBtn(R,Q,it)),figEl,
+   h('div',{class:'hint'},t(hinweisSchluessel(it)),schreibSchalter(R,Q,it)),area,helpEl,fragEl,it.type==='dialog'?null:fragestelleBox({fach:R.game.title,thema:themaName(it.topic)||it.topic||'',aufgabe:plain(Q.prompt||it.prompt||''),schritte:(it.steps||[]).join(' '),loesung:answerText(it),vorname:(R.players[curIdx(R)]||{}).name,alter:alterJahre(R.players[curIdx(R)]),lauf:R,spieler:R.players[curIdx(R)]}),retryMsg,fb),padBox));
  if(pen)area.querySelectorAll('input[type=text],input[type=number]').forEach(i=>{i.classList.add('penfield');
   i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');
   const ph=i.getAttribute('placeholder');if(ph)i.addEventListener('input',()=>{if(i.value)i.removeAttribute('placeholder');else i.setAttribute('placeholder',ph);});});
@@ -14319,7 +14541,7 @@ function frPairs(tp){const es=shuffle(tp.w).slice(0,5);
    es.map(e=>frWord(e)+' = '+natPlain(e)).join('   ')]);}
 /* Von Hand schreiben ohne Erkennung heisst: selbst urteilen. Das bringt
    beim Vokabellernen nichts, darum wird getippt. */
-function frWrite(tp){return (SCHRIFTOK&&stiftGeraet())?frWriteAlt(tp):frType(tp);}
+function frWrite(tp){return schreibStift()?frWriteAlt(tp):frType(tp);}
 function frWriteAlt(tp){const nouns=tp.w.filter(x=>x[3]);const es=shuffle(nouns.length?nouns:tp.w).slice(0,1);const withArt=es.every(e=>e[3]);
  return steps({type:'handwrite',prompt:(withArt?X('Schreibe von Hand auf Französisch, mit Artikel:','Write by hand in French, with the article:','Écris à la main en français, avec l’article :')
    :X('Schreibe von Hand auf Französisch:','Write by hand in French:','Écris à la main en français :'))+'\n'+es.map(e=>'• '+natPlain(e)).join('\n'),
@@ -14495,7 +14717,7 @@ function ddPairs(tp){
   [X('Fang mit den Wörtern an, die du sicher weisst.','Start with the words you are sure about.','Commence par les mots que tu connais bien.'),
    es.map(d=>ddFr(d)+' = '+ddDe(d)).join('   ')]);}
 
-function ddWrite(tp){return (SCHRIFTOK&&stiftGeraet())?ddWriteAlt(tp):ddType(tp);}
+function ddWrite(tp){return schreibStift()?ddWriteAlt(tp):ddType(tp);}
 function ddWriteAlt(tp){
  const es=ddTake(tp,1);
  if(!es.length)return ddType(tp);
