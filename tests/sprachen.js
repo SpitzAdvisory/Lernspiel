@@ -1,8 +1,14 @@
-/* Bei den Sprachen darf kein Schreibblatt erscheinen, und keine Aufgabe
-   darf verlangen, von Hand zu schreiben. */
+/* Bei den Sprachen haengt die Handschrift an der Erkennung: ohne
+   Vermittler und ohne Schluessel bliebe das Blatt eine Flaeche ohne
+   Rueckmeldung, und keine Aufgabe darf dann verlangen, von Hand zu
+   schreiben. Seit dem 13.12.2026 haelt der Vermittler den Schluessel,
+   und seine Vorgabe gilt auf jedem Geraet; geprueft werden darum beide
+   Zustaende. Beim Rechnen steht das Blatt unabhaengig davon. */
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
-const D='/tmp/claude-0/wtest';
+const D='/tmp/claude-0/sprachentest';
+fs.mkdirSync(D,{recursive:true});
+fs.copyFileSync(path.join(__dirname,'..','index.html'),path.join(D,'app.html'));
 const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':decodeURIComponent(q.url).split('?')[0]);
  if(!fs.existsSync(f)){s.writeHead(404);return s.end();}
  s.writeHead(200,{'Content-Type':'text/html'});s.end(fs.readFileSync(f));}).listen(0);
@@ -34,6 +40,12 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
      if(document.querySelector('.padbox'))mitBlatt++;
     }}
    return {n,hand,mitBlatt};};
+  /* Zuerst ohne Erkennung: der Vermittler wird fuer dieses Geraet
+     abgeschaltet. */
+  await IDB.del('kv','apiKey').catch(()=>{});
+  await IDB.set('kv','proxyUrl','aus');
+  await schriftPruefen();
+  pruef('Ohne Vermittler ist die Erkennung aus',SCHRIFTOK===false,String(SCHRIFTOK));
   for(const [spiel,blatt] of [[FRV_GAME,false],[FRG_GAME,false],[IT_GAME,false],[MATH_GAME,true]]){
    if(!spiel)continue;
    const z=pruefSpiel(spiel,blatt);
@@ -41,6 +53,24 @@ const srv=http.createServer((q,s)=>{const f=path.join(D,q.url==='/'?'app.html':d
    if(blatt) pruef(spiel.id+': Blatt weiterhin da', z.mitBlatt>0, z.mitBlatt+' von '+z.n);
    else      pruef(spiel.id+': kein Blatt', z.mitBlatt===0, z.mitBlatt+' von '+z.n);
   }
+  /* Danach mit der Vorgabe des Vermittlers: die Handschrift steht in
+     den Sprachen offen, das Blatt gehoert dazu. */
+  await IDB.del('kv','proxyUrl').catch(()=>{});
+  await schriftPruefen();
+  pruef('Mit dem Vermittler steht die Erkennung bereit',SCHRIFTOK===true,String(SCHRIFTOK));
+  const mit=pruefSpiel(FRV_GAME,false);
+  pruef('fr-vocab: von Hand geschrieben wird jetzt',mit.hand>0,mit.hand+' von '+mit.n);
+  pruef('fr-vocab: das Blatt steht dazu',mit.mitBlatt>0,mit.mitBlatt+' von '+mit.n);
+  const grammatik=pruefSpiel(FRG_GAME,false);
+  pruef('fr-gram: die Grammatik bleibt grösstenteils getippt',
+    grammatik.hand/Math.max(1,grammatik.n)<0.1,grammatik.hand+' von '+grammatik.n);
+  /* Ohne Stift am Gerät bleibt alles getippt, auch mit Erkennung: auf
+     dem Telefon soll keine Aufgabe einen Stift verlangen. */
+  stiftGeraetSet('nein');
+  const ohneStift=pruefSpiel(FRV_GAME,false);
+  pruef('Ohne Stift am Gerät wird nichts von Hand geschrieben',
+    ohneStift.hand===0,ohneStift.hand+' von '+ohneStift.n);
+  stiftGeraetSet('auto');
   pruef('Versionsangabe vorhanden',typeof APPVER==='string'&&/^V\d+$/.test(APPVER),APPVER);
   return aus;});
  let f=0;

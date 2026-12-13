@@ -131,8 +131,10 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   window.saveProfiles=async()=>{};
   viewRunSetup(TEST_PLAYER,FRV_GAME);
   await new Promise(r=>setTimeout(r,80));
+  /* Der Knopf traegt seit V168 die Marke «Neu» im Text. */
+  const nurName=x=>x.textContent.trim().replace(t('neuMarke'),'').trim();
   const knopf=[...document.querySelectorAll('main .wahltabelle button')]
-   .find(x=>x.textContent.trim()===t('m_tafel'));
+   .find(x=>nurName(x)===t('m_tafel'));
   const o={da:!!knopf,name:t('m_tafel'),
    arten:[...document.querySelectorAll('main .wahltabelle .wahlzeile')][0]
     ?[...document.querySelectorAll('main .wahltabelle .wahlzeile')][0].textContent:''};
@@ -140,7 +142,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   knopf.click();
   await new Promise(r=>setTimeout(r,80));
   o.gewaehlt=[...document.querySelectorAll('main .wahltabelle button')]
-   .some(x=>x.textContent.trim()===t('m_tafel')&&x.getAttribute('aria-pressed')==='true');
+   .some(x=>nurName(x)===t('m_tafel')&&x.getAttribute('aria-pressed')==='true');
   /* Der Knopf «Los» wird abgefangen: der Lauf soll nicht starten. */
   const echt=window.startRun;let ue=null;window.startRun=x=>{ue=x;};
   const los=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===t('start'));

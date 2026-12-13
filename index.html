@@ -103,6 +103,11 @@ button.item{border-color:var(--ink)}
 .wahlzeile{display:flex;flex-wrap:wrap;gap:8px}
 .wahlzelle{border:2px solid var(--ink);border-radius:10px;background:var(--white);padding:8px 12px;font:inherit;font-weight:600;min-height:40px}
 .wahlzelle[aria-pressed="true"]{background:var(--mark)}
+/* Die Marke für Neues: klein, am Wort, nie allein stehend. */
+.neumarke{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+ background:var(--mint);color:var(--midnight);font-size:.68rem;font-weight:800;
+ letter-spacing:.03em;vertical-align:middle;line-height:1.5}
+.wahlzelle .neumarke{margin-left:8px}
 .wahlzelle:disabled{opacity:.5;border-style:dashed}
 @media(max-width:560px){.wahltabelle{grid-template-columns:1fr;gap:2px 0}.wahltabelle>.wl{margin-top:12px}}
 .stickers{display:flex;flex-wrap:wrap;gap:10px}
@@ -1461,9 +1466,9 @@ T.fr.m_tafel="Tableau";
 T.de.md_tafel="Fünf Wörter auf einmal, mit Kästchen und Hilfe an der schwierigen Stelle";
 T.en.md_tafel="Five words at once, with boxes and help at the hard spot";
 T.fr.md_tafel="Cinq mots à la fois, avec des cases et de l’aide à l’endroit difficile";
-T.de.hint_tafel="Alle fünf schreiben, dann prüfen. 💡 hilft an der Stelle, an der es klemmt.";
-T.en.hint_tafel="Write all five, then check. 💡 helps at the spot where it goes wrong.";
-T.fr.hint_tafel="Écris les cinq, puis vérifie. 💡 aide à l’endroit qui coince.";
+T.de.hint_tafel="Alle fünf schreiben, dann prüfen. 🔊 liest vor, sobald etwas dasteht, 💡 hilft an der Stelle, an der es klemmt.";
+T.en.hint_tafel="Write all five, then check. 🔊 reads it out once something is there, 💡 helps at the spot where it goes wrong.";
+T.fr.hint_tafel="Écris les cinq, puis vérifie. 🔊 lit le mot dès que tu as écrit quelque chose, 💡 aide à l’endroit qui coince.";
 T.de.tafelErstVersuch="Zuerst selber versuchen, dann hilft 💡.";
 T.en.tafelErstVersuch="Try it yourself first, then 💡 helps.";
 T.fr.tafelErstVersuch="Essaie d’abord toi-même, ensuite 💡 t’aide.";
@@ -1496,6 +1501,8 @@ T.en.ausw_planText="The table now favours words with the hard spot: {a}. It is m
 T.fr.ausw_planText="Le tableau tire maintenant surtout des mots avec l’endroit difficile : {a}. Il y est marqué dès le début.";
 T.de.ausw_uebung="Jetzt üben";T.en.ausw_uebung="Drill now";T.fr.ausw_uebung="S’exercer";
 T.de.ausw_knopf="Auswertung";T.en.ausw_knopf="Review";T.fr.ausw_knopf="Bilan";
+T.de.neuMarke="Neu";T.en.neuMarke="New";T.fr.neuMarke="Nouveau";
+T.de.neuTitel="Neu in dieser Fassung";T.en.neuTitel="New in this version";T.fr.neuTitel="Nouveau dans cette version";
 T.de.ausw_malN="{n}×";T.en.ausw_malN="{n}×";T.fr.ausw_malN="{n}×";
 T.de.tafelStempel="{n} von {m}";
 T.en.tafelStempel="{n} of {m}";
@@ -1913,6 +1920,31 @@ function fassungNeuer(dort,hier){
  if(a!==null&&b!==null)return a>b;
  return String(dort)!==String(hier);}
 
+/* ---- Neues in der App markieren ----
+   Eine neue Fassung bringt Dinge mit, die niemand sucht, weil niemand
+   von ihnen weiss. Jedes neue Stueck traegt darum eine Marke, bis es
+   einmal benutzt wurde. Gemerkt wird das auf dem Geraet: eine Marke
+   ist ein Hinweis und kein Spielstand. */
+const NEU_SEIT={tafel:'V166',auswertung:'V167',hoerschreiben:'V167'};
+/* Wie viele Fassungen lang eine Marke stehen bleibt, wenn sie niemand
+   benutzt. Danach ist das Stueck nicht mehr neu, sondern da. */
+const NEU_DAUER=6;
+let NEU_WEG=new Set();
+(async()=>{try{const l=await IDB.get('kv','neuGesehen');
+ if(Array.isArray(l))NEU_WEG=new Set(l);}catch(_){}})();
+function neuDa(schluessel){
+ const v=NEU_SEIT[schluessel];
+ if(!v||NEU_WEG.has(schluessel))return false;
+ const z=s=>{const m=/^V(\d+)$/.exec(String(s||''));return m?+m[1]:null;};
+ const a=z(v),b=z(APPVER);
+ if(a===null||b===null)return true;
+ return b-a<NEU_DAUER;}
+function neuMarke(schluessel){
+ return neuDa(schluessel)?h('span',{class:'neumarke'},t('neuMarke')):null;}
+async function neuBenutzt(schluessel){
+ if(!NEU_SEIT[schluessel]||NEU_WEG.has(schluessel))return;
+ NEU_WEG.add(schluessel);
+ try{await IDB.set('kv','neuGesehen',[...NEU_WEG]);}catch(_){}}
 async function nachrichtHolen(){
  if(NACHRICHT_LAEUFT)return;
  if(Date.now()-NACHRICHT_ZULETZT<30000)return;
@@ -2394,7 +2426,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V167';
+const APPVER='V168';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2531,7 +2563,7 @@ async function viewGames(p){
   (schreibVersuche(p.id,null,SCHREIB_MINDEST).length>=SCHREIB_MINDEST)
    ?h('button',{class:'item',onclick:()=>viewSchreibbild(p,FRV_GAME,{back:()=>viewGames(p)})},
     h('span',{style:'font-size:1.6rem'},'\u{1F50D}'),
-    h('div',{class:'grow'},h('b',{},t('ausw_titel')),
+    h('div',{class:'grow'},h('b',{},t('ausw_titel'),neuMarke('auswertung')),
      h('div',{class:'small muted'},t('ausw_knopf'))),
     h('span',{'aria-hidden':'true'},'›')):null,
   /* Der Kalender steht nur im Dezember da und nur bis zum 24. */
@@ -2550,9 +2582,14 @@ async function viewGames(p){
       h('div',{class:'list'},gs.map(g=>spielZeile(p,g,m))));}));})));
 }
 /* Eine Zeile der Spielliste: Titel, Umfang, Beherrschung. */
+/* Ein Spiel traegt die Marke, solange etwas Neues darin ungenutzt ist:
+   die Spur beginnt in der Spielliste und endet beim Knopf selbst. */
+const NEU_SPIEL={'fr-vocab':['tafel','auswertung']};
+function spielNeu(g){const l=NEU_SPIEL[g&&g.id]||[];return l.find(neuDa)||null;}
 function spielZeile(p,g,m){const pct=masteryPct(g,m);
+ const neu=spielNeu(g);
  return h('button',{class:'item',onclick:()=>viewRunSetup(p,g)},
-  h('div',{class:'grow'},h('b',{},g.title),
+  h('div',{class:'grow'},h('b',{},g.title,neu?neuMarke(neu):null),
    h('div',{class:'small muted'},(g.gen?t('topicsN',{n:gameUnits(g).length}):t('questions',{n:g.items.length}))+' · '+t('mastered',{p:pct})),
    h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+pct+'%'}))),
   h('span',{'aria-hidden':'true'},'\u203A'));}
@@ -2747,10 +2784,17 @@ function viewRunSetup(p,g,prev){
     Zug, den ein Zweiter uebernehmen koennte. */
  /* Die Tafel gibt es, wo Woerter geschrieben werden: in den
     Sprachspielen mit Generator. */
+ /* Gemessen wird an echten Aufgaben, nicht an einer Liste von Spielen:
+    die Tafel steht da, wo die gewaehlten Themen franzoesische
+    Schreibaufgaben hergeben. Die frühere Beschraenkung auf
+    SPRACHSPIEL liess die Tafel bei «dis donc!» verschwinden, obwohl
+    dort Woerter geschrieben werden. */
  const tafelDa=()=>{
-  if(!g.gen||SPRACHSPIEL.indexOf(g.id)<0)return false;
-  for(const id of (g.gen.topics||[])){const tp=mtopic(id);if(!tp)continue;
-   for(let k=0;k<3;k++){let x=null;try{x=genItem(tp,DIFF_LEVEL[sel.diff]||2,g.gen);}catch(_){}
+  if(!g.gen)return false;
+  const ids=[...(sel.topics||[])];
+  const liste=(ids.length?ids:(g.gen.topics||[])).slice(0,40);
+  for(const id of liste){const tp=mtopic(id);if(!tp)continue;
+   for(let k=0;k<4;k++){let x=null;try{x=genItem(tp,DIFF_LEVEL[sel.diff]||2,g.gen);}catch(_){}
     if(tafelTauglich(x))return true;}}
   return false;};
  const modes=g.gespraech?['sprechen']
@@ -2764,10 +2808,12 @@ function viewRunSetup(p,g,prev){
     findet alles gesetzt vor und tippt nur noch auf Los. */
  const zelle=(key,it)=>h('button',{class:'wahlzelle','aria-pressed':String(sel[key]===it.v),
   disabled:it.disabled||false,title:it.desc||'',
-  onclick:()=>{sel[key]=it.v;re();}},(it.disabled?'🔒 ':'')+it.label);
+  onclick:()=>{sel[key]=it.v;re();}},(it.disabled?'🔒 ':'')+it.label,
+  it.neu?neuMarke(it.neu):null);
  const zeile=(titel,key,items)=>[h('div',{class:'wl'},titel),
   h('div',{class:'wahlzeile'},items.map(it=>zelle(key,it)))];
- const wahlArt=modes.map(v=>({v,label:t('m_'+v),desc:t('md_'+v)}));
+ const wahlArt=modes.map(v=>({v,label:t('m_'+v),desc:t('md_'+v),
+  neu:v==='tafel'?'tafel':null}));
  const wahlStufe=DIFFS.map(v=>{const lock=!isUnlocked(p,g,v);
   return{v,label:t('d_'+v),desc:lock?t('lock_'+v):t('dd_'+v),disabled:lock};});
  const wahlAnpass=[{v:true,label:t('adaptive'),desc:t('ad_adaptive')},
@@ -2923,6 +2969,7 @@ function viewTopicCard(tp,o){
    Laufprotokollen, die ohnehin auf dem Geraet liegen. */
 function viewSchreibbild(p,g,o){
  o=o||{};
+ neuBenutzt('auswertung');
  const b=schreibBild(p.id,null,SCHREIB_FENSTER);
  const zurueck=o.back||(()=>viewHome());
  const kopf=h('section',{class:'card'},
@@ -3065,6 +3112,7 @@ async function startRun(o){
  R.fokus=o.fokus||null;
  /* Ein Fokuslauf dauert vier Tafeln, also zwanzig Woerter. */
  if(R.fokus&&o.mode==='tafel')R.target=4;
+ if(o.mode==='tafel')neuBenutzt('tafel');
  /* Fortsetzen: der frisch gebaute Durchgang bekommt den abgelegten Stand
     uebergestuelpt. Die zuletzt offene Frage kehrt nicht zurueck - sie
     wird neu gezogen. */
@@ -6738,7 +6786,13 @@ function renderQuestion(R,Q){
    const loesung=h('div',{class:'tafelloesung'});
    const hoer=h('button',{class:'btn ghost small tafelton',type:'button',title:t('listen'),
     onclick:()=>{if(tl.sound)sayFr(tl.sound);}},'🔊');
-   hoer.disabled=true;
+   /* Hoeren beim Schreiben. Im Fokuslauf geht es nur um die Schreibung,
+      dort steht der Ton von Anfang an bereit. Sonst wird er frei,
+      sobald etwas im Feld steht: der Klang stuetzt dann die Schreibung,
+      ohne das Wort vorher zu verraten. */
+   hoer.disabled=!it.fokus;
+   if(!it.fokus)inp.addEventListener('input',()=>{
+    if(String(inp.value).trim())hoer.disabled=false;});
    const z={inp,tl,loesung,hoer,hinweise:0,gezeigt:false};
    zeilen.push(z);
    const hilf=h('button',{class:'btn ghost small tafelhilf',type:'button'},'💡');
@@ -7222,6 +7276,14 @@ function renderQuestion(R,Q){
  if(pen)area.querySelectorAll('input[type=text],input[type=number]').forEach(i=>{i.classList.add('penfield');
   i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false');
   const ph=i.getAttribute('placeholder');if(ph)i.addEventListener('input',()=>{if(i.value)i.removeAttribute('placeholder');else i.setAttribute('placeholder',ph);});});
+ /* Hoeren beim Schreiben. Der Ton wird frei, sobald etwas im Feld
+    steht: so stuetzt der Klang die Schreibung, ohne das Wort vorher zu
+    verraten - vor dem ersten Versuch waere es ein Diktat. */
+ if(it.soundTipp&&it.sound&&sndEl){
+  const feld=area.querySelector('input.answerbox');
+  if(feld)feld.addEventListener('input',()=>{
+   if(!String(feld.value).trim()||!sndEl.disabled)return;
+   sndEl.disabled=false;sndEl.title=t('listen');sndEl.setAttribute('aria-label',t('listen'));});}
  if(it.autoSound&&it.sound&&it.soundPre)setTimeout(()=>{
   if(it.spr&&it.spr!=='fr')tutorSprich(it.sound,it.spr);
   else sayFr(it.sound,()=>{
@@ -13971,8 +14033,15 @@ const SPRACHSPIEL=['fr-vocab','fr-gram','fr-pruefung','it-lp21'];
    nur mit hinterlegtem Schluessel. Ohne Erkennung bliebe es eine Flaeche
    ohne Rueckmeldung. */
 let SCHRIFTOK=false;
-Promise.all([IDB.get('kv','apiKey'),IDB.get('kv','proxyUrl')])
- .then(([k,p])=>{SCHRIFTOK=!!k||/^https:\/\//.test(String(p||'').trim());}).catch(()=>{});
+/* Der Vermittler haelt den Schluessel, und seine Vorgabe gilt auf jedem
+   Geraet. Geprueft wurde hier frueher nur, was auf dem Geraet selbst
+   stand: damit blieb die Handschrift in den Sprachspielen ueberall aus,
+   obwohl der Vermittler laengst antwortete. */
+async function schriftPruefen(){
+ try{const k=await IDB.get('kv','apiKey');
+  SCHRIFTOK=!!k||!!(await vermittler());}catch(_){SCHRIFTOK=false;}
+ return SCHRIFTOK;}
+schriftPruefen();
 function blattSpiel(g){return !!g && (SPRACHSPIEL.indexOf(g.id)<0 || SCHRIFTOK);}
 function penNow(){const R=S.run;
  /* stiftGeraet() steht vornean: ohne Stift am Geraet nuetzt die
@@ -14234,7 +14303,8 @@ function frChoice(tp,toFr){const es=shuffle(tp.w).slice(0,4);const e=es[0];
   frWord(e)+' = '+deOf(e)+(enOf(e)&&enOf(e)!==deOf(e)?' / '+enOf(e):'')]);}
 function frType(tp){const e=pick(tp.w);
  const it={type:'input',prompt:X('Schreibe auf Französisch:','Write in French:','Écris en français :')+'\n'+natPlain(e),
-  answer:frWord(e),accept:frAccept(e),fr:true,nat:natPlain(e),natSpr:natSpr()};
+  answer:frWord(e),accept:frAccept(e),fr:true,nat:natPlain(e),natSpr:natSpr(),
+  sound:frWord(e),soundTipp:true};
  return steps(it,[e[3]?X('Vergiss den Artikel nicht.','Don’t forget the article.','N’oublie pas l’article.')
    :X('Achte auf die Akzente.','Watch the accents.','Attention aux accents.'),frWord(e)]);}
 function frArticle(tp){const nouns=tp.w.filter(x=>x[3]&&x[3]!=='pl'&&x[3]!=='mv'&&x[3]!=='fv');
@@ -14365,7 +14435,7 @@ function ddChoice(tp,toFr){
 function ddType(tp){
  const d=ddOne(tp);
  const it={type:'input',prompt:X('Schreibe auf Französisch:','Write in French:','Écris en français :')+'\n'+ddDe(d),
-  answer:ddFr(d),accept:ddAccept(d),fr:true,sound:ddFr(d),
+  answer:ddFr(d),accept:ddAccept(d),fr:true,sound:ddFr(d),soundTipp:true,
   nat:ddDeList(d)[0],natSpr:natSpr(),
   sprich:ddFr(d),sprichAccept:ddAccept(d)};
  return steps(it,[ddArt(d)?X('Vergiss den Artikel nicht.','Don’t forget the article.','N’oublie pas l’article.')
@@ -21042,7 +21112,7 @@ async function adminSettings(body){
     await IDB.set('kv','elevenKey',ekey.value.trim());
     await IDB.set('kv','proxyUrl',prox.value.trim());
     await IDB.set('kv','model',model.value.trim()||DEFAULT_MODEL);
-    SCHRIFTOK=!!key.value.trim()||/^https:\/\//.test(prox.value.trim());
+    await schriftPruefen();
     HOERWEG=null;HOERKAPUTT=null;toast(t('keySaved'));}},t('save')),
    h('h4',{},t('changePw')),
    h('div',{class:'zeile'},h('label',{class:'f',for:'np'},t('newPw')),npw),
