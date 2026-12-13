@@ -43,6 +43,18 @@
    "titel": "Lebensraum Gewässer",
    "datei": "nt/kapitel-07.enc",
    "aufgaben": 61
+  },
+  {
+   "nummer": 8,
+   "titel": "Wachstum von Pflanzen",
+   "datei": "nt/kapitel-08.enc",
+   "aufgaben": 71
+  },
+  {
+   "nummer": 9,
+   "titel": "Atombau und Periodensystem",
+   "datei": "nt/kapitel-09.enc",
+   "aufgaben": 60
   }
  ]
 }

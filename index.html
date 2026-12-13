@@ -1955,6 +1955,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V171',de:[
+   {marke:'prisma89',wo:'spiel',
+    titel:'Prisma: zwei neue Kapitel',
+    text:'«Wachstum von Pflanzen» und «Atombau und Periodensystem» sind da, mit 131 Aufgaben zu elf Zeichnungen.'}],
+  en:[
+   {marke:'prisma89',wo:'spiel',titel:'Prisma: two new chapters',
+    text:'«Plant growth» and «Atoms and the periodic table» are in, with 131 tasks on eleven drawings.'}],
+  fr:[
+   {marke:'prisma89',wo:'spiel',titel:'Prisma : deux nouveaux chapitres',
+    text:'« Croissance des plantes » et « Structure de l’atome et tableau périodique » sont là, avec 131 exercices sur onze dessins.'}]},
  {v:'V170',de:[
    {marke:'schriftdeen',wo:'spiel',
     titel:'Von Hand auch in Deutsch und Englisch',
@@ -2533,7 +2543,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V170';
+const APPVER='V171';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
