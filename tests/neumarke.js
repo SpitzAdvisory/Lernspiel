@@ -65,7 +65,10 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   p('Das Wortschatzspiel ist markiert, solange eines offen ist',
     (spielNeu(FRV_GAME)!==null)===(offen.length>0),
     String(spielNeu(FRV_GAME))+' bei '+offen.join(','));
-  p('Das Rechnen ist nicht markiert',spielNeu(MATH_GAME)===null,String(spielNeu(MATH_GAME)));
+  const mathOffen=(NEU_SPIEL[MATH_GAME.id]||[]).filter(m=>neuDa(m));
+  p('Das Rechnen ist markiert, solange dort etwas neu ist',
+    (spielNeu(MATH_GAME)!==null)===(mathOffen.length>0),
+    String(spielNeu(MATH_GAME))+' bei '+mathOffen.join(','));
 
   /* 4 Benutzt heisst weg. */
   if(offen.length){

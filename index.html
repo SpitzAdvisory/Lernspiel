@@ -358,6 +358,21 @@ svg.map circle.tapdot{stroke:#fff;stroke-width:2;vector-effect:non-scaling-strok
    einem Streifenmuster hinter einem Feld in gleicher Schrittweite;
    ein eigenes Eingabefeld je Buchstabe waere auf dem iPad ein Kampf
    mit dem Fokus. --n ist die Zahl der Zeichen. */
+/* Der Reihenblitz: fuenf Rechnungen untereinander, die Frage links, das
+   Feld daneben, das Urteil rechts. Die Uhr steht darueber und faerbt
+   sich nicht - sie treibt an, sie droht nicht. */
+.maluhr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.maluhrzahl{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem;min-width:4.2em}
+.malbalken{flex:1;height:8px;border-radius:4px;background:var(--grid,#DDE5EE);overflow:hidden}
+.malbalken>i{display:block;height:100%;width:0;border-radius:4px;background:var(--teal,#4FB8B0);transition:width .12s linear}
+.malblock{display:grid;gap:12px;margin-top:4px}
+.malzeile{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr) minmax(2.6em,auto);
+ gap:10px;align-items:center}
+.malfrage{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+input.malfeld{font-size:1.5rem;text-align:center;font-variant-numeric:tabular-nums;min-width:0}
+.malloesung{font-size:1.25rem;font-weight:700;color:var(--red);opacity:0;white-space:nowrap}
+.malloesung.da{opacity:1}
+@media(max-width:380px){.malfrage{font-size:1.25rem}input.malfeld{font-size:1.25rem}}
 .tafel{display:grid;gap:14px;margin-top:4px}
 .tafelzeile{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .tafelkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1074,6 +1089,9 @@ T.fr.rd_schriftlich="Chaque exercice en grille de cases, au stylo ou au clavier.
 T.de.rd_schriftlichOhne="Dieses Gerät hat keinen Stift. In den Einstellungen umstellbar.";
 T.en.rd_schriftlichOhne="This device has no pen. Change it in the settings.";
 T.fr.rd_schriftlichOhne="Cet appareil n’a pas de stylo. Modifiable dans les réglages.";
+T.de.hint_malblock="Alle fünf im Kopf rechnen, dann prüfen. Kein Blatt, keine Finger - die Reihen sollen sitzen.";
+T.en.hint_malblock="Work out all five in your head, then check. No paper, no fingers - the tables should be automatic.";
+T.fr.hint_malblock="Calcule les cinq de tête, puis vérifie. Pas de papier, pas de doigts : les tables doivent être automatiques.";
 T.de.hint_kopf="Alle fünf ausfüllen, dann prüfen.";
 T.en.hint_kopf="Fill in all five, then check.";
 T.fr.hint_kopf="Remplis les cinq, puis vérifie.";
@@ -1533,6 +1551,72 @@ T.fr.tafelStempel="{n} sur {m}";
 T.de.tafelTeil="{n} von {m} ohne Hilfe richtig. Die anderen kommen nochmals.";
 T.en.tafelTeil="{n} of {m} right without help. The others come back.";
 T.fr.tafelTeil="{n} sur {m} juste sans aide. Les autres reviennent.";
+T.de.kasseTitel="Münzkasse";
+T.en.kasseTitel="Coin bank";
+T.fr.kasseTitel="Caisse des pièces";
+T.de.kasseKurs="{n} Goldmünzen sind 1 Franken.";
+T.en.kasseKurs="{n} Gold Coins make 1 franc.";
+T.fr.kasseKurs="{n} pièces d’or font 1 franc.";
+T.de.kasseWoche="Diese Woche ausgezahlt: {a} von {b}.";
+T.en.kasseWoche="Paid out this week: {a} of {b}.";
+T.fr.kasseWoche="Versé cette semaine : {a} sur {b}.";
+T.de.kasseFrage="Du kannst {a} auszahlen lassen.";
+T.en.kasseFrage="You can ask for {a} to be paid out.";
+T.fr.kasseFrage="Tu peux demander {a}.";
+T.de.kasseKnopf="Auszahlen lassen";
+T.en.kasseKnopf="Ask for payout";
+T.fr.kasseKnopf="Demander le versement";
+T.de.kasseGestellt="Antrag gestellt.";
+T.en.kasseGestellt="Request sent.";
+T.fr.kasseGestellt="Demande envoyée.";
+T.de.kasseOffen="Antrag läuft: {a}";
+T.en.kasseOffen="Request pending: {a}";
+T.fr.kasseOffen="Demande en cours : {a}";
+T.de.kasseOffenText="Mama oder Papa bestätigt ihn. Danach ist das Geld deins.";
+T.en.kasseOffenText="Mum or Dad confirms it. After that the money is yours.";
+T.fr.kasseOffenText="Maman ou papa le confirme. Ensuite l’argent est à toi.";
+T.de.kasseZuWenig="Ab {n} Goldmünzen kannst du auszahlen lassen.";
+T.en.kasseZuWenig="From {n} Gold Coins you can ask for a payout.";
+T.fr.kasseZuWenig="À partir de {n} pièces d’or, tu peux demander un versement.";
+T.de.kasseWocheVoll="Für diese Woche ist die Grenze erreicht. Ab Montag geht es weiter.";
+T.en.kasseWocheVoll="The weekly limit is reached. It starts again on Monday.";
+T.fr.kasseWocheVoll="La limite de la semaine est atteinte. Cela repart lundi.";
+T.de.kasseFrueher="Schon ausgezahlt";
+T.en.kasseFrueher="Already paid out";
+T.fr.kasseFrueher="Déjà versé";
+T.de.kasseWoher="Goldmünzen verdienst du in den Minispielen, für jede richtige Antwort, für eine saubere Runde doppelt und für jede Rechnung, die endlich sitzt.";
+T.en.kasseWoher="You earn Gold Coins in the minigames, for every right answer, twice over for a clean round, and for every fact that finally sticks.";
+T.fr.kasseWoher="Tu gagnes des pièces d’or dans les mini-jeux, pour chaque bonne réponse, le double pour une manche sans faute, et pour chaque calcul qui tient enfin.";
+T.de.kasseAdmin="Offene Anträge";
+T.en.kasseAdmin="Open requests";
+T.fr.kasseAdmin="Demandes ouvertes";
+T.de.kasseBestaetigen="Bezahlt";
+T.en.kasseBestaetigen="Paid";
+T.fr.kasseBestaetigen="Versé";
+T.de.kasseAblehnen="Zurückweisen";
+T.en.kasseAblehnen="Decline";
+T.fr.kasseAblehnen="Refuser";
+T.de.malWar="= {n}";
+T.en.malWar="= {n}";
+T.fr.malWar="= {n}";
+T.de.malTeil="{n} von {m} in {s} s.";
+T.en.malTeil="{n} of {m} in {s} s.";
+T.fr.malTeil="{n} sur {m} en {s} s.";
+T.de.malBlitzGut="Blitzrunde! {b}";
+T.en.malBlitzGut="Lightning round! {b}";
+T.fr.malBlitzGut="Manche éclair ! {b}";
+T.de.malPass="Reihen-Pass";
+T.en.malPass="Tables card";
+T.fr.malPass="Carte des tables";
+T.de.malPassText="Ein Feld färbt sich, sobald die Rechnung dreimal nacheinander richtig und jedesmal unter drei Sekunden kam.";
+T.en.malPassText="A square fills in once the fact has come three times in a row, correct and each time under three seconds.";
+T.fr.malPassText="Une case se colore dès que le calcul est venu trois fois de suite, juste et chaque fois en moins de trois secondes.";
+T.de.malPassStand="{n} von {m} Rechnungen sitzen.";
+T.en.malPassStand="{n} of {m} facts are secure.";
+T.fr.malPassStand="{n} calculs sur {m} sont sûrs.";
+T.de.malPassReihe="Reihe {n}";
+T.en.malPassReihe="Table {n}";
+T.fr.malPassReihe="Table de {n}";
 T.de.m_hoeren="Nur Hören";
 T.en.m_hoeren="Audio only";
 T.fr.m_hoeren="Écoute seule";
@@ -1955,6 +2039,30 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V173',de:[
+   {marke:'reihenblitz',wo:'spiel',
+    titel:'Reihenblitz: fünf Rechnungen, eine Runde',
+    text:'Das Einmaleins von 3 bis 12 im Block, mit laufender Uhr und Blitzen für eine flotte Runde. Der Reihen-Pass auf deiner Seite zeigt, welche Rechnung schon sitzt.'},
+   {marke:'kasse',wo:'spieler',
+    titel:'Münzkasse: Goldmünzen werden Taschengeld',
+    text:'1000 Goldmünzen sind 1 Franken. Du stellst den Antrag, Mama oder Papa bestätigt ihn. Je Woche gibt es höchstens einen Franken je Lebensjahr.'},
+   {marke:'lernmuenzen',wo:'spiel',
+    titel:'Münzen auch fürs Lernen',
+    text:'Jede richtige Antwort bringt Goldmünzen, eine saubere Runde das Doppelte, und jede Rechnung, die endlich sitzt, noch einmal extra.'}],
+  en:[
+   {marke:'reihenblitz',wo:'spiel',titel:'Lightning tables: five calculations, one round',
+    text:'The tables from 3 to 12 in one block, with a running clock and lightning bolts for a brisk round. The tables card on your page shows which fact is secure.'},
+   {marke:'kasse',wo:'spieler',titel:'Coin bank: Gold Coins become pocket money',
+    text:'1000 Gold Coins make 1 franc. You ask, Mum or Dad confirms. Each week allows at most one franc per year of your age.'},
+   {marke:'lernmuenzen',wo:'spiel',titel:'Coins for learning too',
+    text:'Every right answer earns Gold Coins, a clean round earns double, and every fact that finally sticks earns extra.'}],
+  fr:[
+   {marke:'reihenblitz',wo:'spiel',titel:'Éclair des tables : cinq calculs, une manche',
+    text:'Les tables de 3 à 12 en un bloc, avec l’horloge qui tourne et des éclairs pour une manche rapide. La carte des tables montre ce qui est sûr.'},
+   {marke:'kasse',wo:'spieler',titel:'Caisse des pièces : l’or devient argent de poche',
+    text:'1000 pièces d’or font 1 franc. Tu demandes, maman ou papa confirme. Chaque semaine, au plus un franc par année d’âge.'},
+   {marke:'lernmuenzen',wo:'spiel',titel:'Des pièces aussi pour apprendre',
+    text:'Chaque bonne réponse rapporte des pièces, une manche sans faute le double, et chaque calcul enfin acquis encore un peu plus.'}]},
  {v:'V172',de:[
    {marke:'entertaste',wo:'spiel',
     titel:'Die Eingabetaste springt nicht mehr',
@@ -2581,7 +2689,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V172';
+const APPVER='V173';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2728,6 +2836,23 @@ async function viewGames(p){
     h('div',{class:'grow'},h('b',{},t('ausw_titel'),neuMarke('auswertung')),
      h('div',{class:'small muted'},t('ausw_knopf'))),
     h('span',{'aria-hidden':'true'},'›')):null,
+  /* Die Muenzkasse steht da, sobald das Profil einen Geburtstag hat:
+     die Wochengrenze haengt am Alter. */
+  kasseDa(p)?h('button',{class:'item',onclick:()=>viewKasse(p,{back:()=>viewGames(p)})},
+   h('span',{style:'font-size:1.6rem'},'🪙'),
+   h('div',{class:'grow'},h('b',{},t('kasseTitel'),neuMarke('kasse')),
+    h('div',{class:'small muted'},(()=>{const st=kasseStand(p);
+     return st.frei+' 🪙 · '+chf(st.frei);})())),
+   h('span',{'aria-hidden':'true'},'›')):null,
+  /* Der Reihen-Pass steht da, sobald der erste Blitz gelaufen ist. */
+  malVersuche(p.id,1).length
+   ?h('button',{class:'item',onclick:()=>viewMalPass(p,{back:()=>viewGames(p)})},
+    h('span',{style:'font-size:1.6rem'},'⚡'),
+    h('div',{class:'grow'},h('b',{},t('malPass')),
+     h('div',{class:'small muted'},(()=>{const k=malKarte(p.id);
+      let n=0,m=0;for(const id in k){m++;if(k[id].sicher)n++;}
+      return t('malPassStand',{n,m});})())),
+    h('span',{'aria-hidden':'true'},'›')):null,
   /* Der Kalender steht nur im Dezember da und nur bis zum 24. */
   adventZeit()?h('button',{class:'item',onclick:()=>adventSchirm(p,()=>viewGames(p))},
    h('span',{style:'font-size:1.6rem'},'\u{1F384}'),
@@ -2751,7 +2876,7 @@ async function viewGames(p){
 /* Eine Zeile der Spielliste: Titel, Umfang, Beherrschung. */
 /* Ein Spiel traegt die Marke, solange etwas Neues darin ungenutzt ist:
    die Spur beginnt in der Spielliste und endet beim Knopf selbst. */
-const NEU_SPIEL={'fr-vocab':['tafel','auswertung']};
+const NEU_SPIEL={'fr-vocab':['tafel','auswertung'],'math-lp21':['reihenblitz']};
 function spielNeu(g){const l=NEU_SPIEL[g&&g.id]||[];return l.find(neuDa)||null;}
 function spielZeile(p,g,m){const pct=masteryPct(g,m);
  const neu=spielNeu(g);
@@ -3203,6 +3328,129 @@ function neuFassungOffen(){
  catch(_){return false;}}
 /* Die Auswertung der Schreibweise. Gerechnet wird aus den
    Laufprotokollen, die ohnehin auf dem Geraet liegen. */
+/* ---------- Die Muenzkasse ----------
+   Die Goldmuenzen hatten kein Ziel, darum verstand sie niemand. Jetzt
+   kaufen sie Taschengeld: tausend Muenzen sind ein Franken. Die Woche
+   ist nach dem Alter gedeckelt, ein Franken je Lebensjahr - Johannes
+   zwoelf, Valentin zehn, Felix sieben. Ohne Geburtstag im Profil gibt
+   es keine Kasse; Ariana ist Gast und bleibt damit aussen vor, ohne
+   dass ein eigener Schalter noetig waere.
+   Ausgezahlt wird nicht von selbst: das Kind stellt den Antrag, ein
+   Elternteil bestaetigt ihn in der Verwaltung. */
+const MUENZ_PRO_FRANKEN=1000;
+const MUENZ_MIN=500;             /* darunter kein Antrag */
+const MUENZ_SCHRITT=100;         /* Auszahlung in Schritten von zehn Rappen */
+const MUENZ_JE_ANTWORT=5;        /* Muenzen je richtiger Antwort */
+const MUENZ_SAUBER=0.9;          /* ab dieser Quote zaehlt die Runde doppelt */
+const MUENZ_JE_FAKT=50;          /* fuer jede neu gesicherte Rechnung */
+function kasseGrenzeFr(p){const j=alterJahre(p);return j&&j>0?j:0;}
+function kasseDa(p){return kasseGrenzeFr(p)>0;}
+/* Der Schluessel der Woche. isoWoche() gibt die Nummer und steht
+   weiter unten beim Spiel der Woche; hier kommt das Jahr davor, sonst
+   traefen sich Woche 50 aus zwei Jahren. */
+function kasseWoche(d){d=d||new Date();
+ return d.getFullYear()+'-W'+('0'+isoWoche(d)).slice(-2);}
+function muenzenVerdient(pid){
+ let n=0;
+ for(const l of uniqLogs())for(const pl of (l.players||[]))if(pl.id===pid)n+=pl.gold||0;
+ return n;}
+function kasseStand(p){
+ const k=p.kasse||{};
+ const verdient=muenzenVerdient(p.id);
+ const bezahlt=(k.bezahlt||[]).reduce((a,x)=>a+(x.muenzen||0),0);
+ const offen=(k.offen&&k.offen.muenzen)||0;
+ const woche=kasseWoche();
+ const dieseWoche=(k.bezahlt||[]).filter(x=>x.w===woche)
+  .reduce((a,x)=>a+(x.muenzen||0),0)+(k.offen&&k.offen.w===woche?offen:0);
+ const grenze=kasseGrenzeFr(p)*MUENZ_PRO_FRANKEN;
+ const frei=Math.max(0,verdient-bezahlt-offen);
+ const wocheFrei=Math.max(0,grenze-dieseWoche);
+ let moeglich=Math.min(frei,wocheFrei);
+ moeglich=Math.floor(moeglich/MUENZ_SCHRITT)*MUENZ_SCHRITT;
+ return {verdient,bezahlt,offen:k.offen||null,frei,woche,dieseWoche,grenze,wocheFrei,
+  moeglich:moeglich>=MUENZ_MIN?moeglich:0};}
+function chf(muenzen){return 'CHF '+(muenzen/MUENZ_PRO_FRANKEN).toFixed(2);}
+async function kasseAntrag(p,muenzen){
+ const prof=S.profiles.find(x=>x.id===p.id);if(!prof)return;
+ prof.kasse=prof.kasse||{};
+ prof.kasse.offen={muenzen,w:kasseWoche(),seit:new Date().toISOString()};
+ await saveProfiles();}
+async function kasseZahlen(p,ja){
+ const prof=S.profiles.find(x=>x.id===p.id);if(!prof||!prof.kasse||!prof.kasse.offen)return;
+ const o=prof.kasse.offen;
+ if(ja){prof.kasse.bezahlt=(prof.kasse.bezahlt||[]).concat([
+  {muenzen:o.muenzen,w:o.w,d:new Date().toISOString().slice(0,10)}]);}
+ prof.kasse.offen=null;
+ await saveProfiles();}
+function viewKasse(p,o){
+ o=o||{};
+ neuBenutzt('kasse');
+ const st=kasseStand(p);
+ const zurueck=o.back||(()=>viewHome());
+ const wieder=()=>viewKasse(p,o);
+ const teile=[h('section',{class:'card'},
+  h('p',{class:'hand',style:'font-size:2rem;margin:0'},'🪙 '+st.frei),
+  h('p',{class:'hand',style:'font-size:1.4rem;margin:2px 0 10px;color:var(--green)'},chf(st.frei)),
+  h('p',{class:'muted',style:'margin:0'},t('kasseKurs',{n:MUENZ_PRO_FRANKEN})),
+  h('p',{class:'muted',style:'margin:6px 0 0'},
+   t('kasseWoche',{a:chf(st.dieseWoche),b:chf(st.grenze)})))];
+ if(st.offen){
+  teile.push(h('section',{class:'card'},
+   h('p',{class:'hand',style:'font-size:1.3rem;margin:0'},
+    t('kasseOffen',{a:chf(st.offen.muenzen)})),
+   h('p',{class:'muted',style:'margin:6px 0 0'},t('kasseOffenText'))));
+ }else if(st.moeglich>=MUENZ_MIN){
+  teile.push(h('section',{class:'card'},
+   h('p',{style:'margin:0 0 10px'},t('kasseFrage',{a:chf(st.moeglich)})),
+   h('button',{class:'btn big',onclick:async()=>{
+    await kasseAntrag(p,st.moeglich);toast(t('kasseGestellt'));wieder();}},
+    t('kasseKnopf'))));
+ }else{
+  teile.push(h('section',{class:'card'},h('p',{class:'muted',style:'margin:0'},
+   st.wocheFrei<MUENZ_MIN?t('kasseWocheVoll'):t('kasseZuWenig',{n:MUENZ_MIN}))));}
+ const bez=((p.kasse&&p.kasse.bezahlt)||[]).slice().reverse().slice(0,8);
+ if(bez.length)teile.push(h('section',{class:'card'},
+  h('h3',{style:'margin-top:0'},t('kasseFrueher')),
+  h('div',{class:'list'},bez.map(x=>h('div',{class:'item'},
+   h('div',{class:'grow'},h('b',{},chf(x.muenzen)),
+    h('div',{class:'small muted'},x.d)))))));
+ teile.push(h('section',{class:'card'},h('p',{class:'muted',style:'margin:0'},t('kasseWoher'))));
+ zeigeSeite(topbar(t('kasseTitel'),{back:zurueck,rerender:wieder}),
+  h('main',{class:'page stack'},teile));
+}
+/* Der Reihen-Pass: ein Feld je Rechnung, gefaerbt, sobald sie sitzt.
+   Die Zahlen darin sind die Produkte, damit das Kind die Karte auch
+   lesen kann, statt nur Farben zu sehen. Beide Felder eines Paares
+   faerben sich zusammen: 7 · 8 und 8 · 7 sind eine Tatsache. */
+function viewMalPass(p,o){
+ o=o||{};
+ const karte=malKarte(p.id);
+ let sicher=0,alle=0;
+ for(const id in karte){alle++;if(karte[id].sicher)sicher++;}
+ const c=34;
+ const n=MAL_BIS-MAL_VON+1;
+ const s=svgBox((n+1)*c+6,(n+1)*c+6);
+ for(let i=0;i<n;i++){
+  const v=MAL_VON+i;
+  s.append(stx((i+1)*c+c/2+3,c*0.68,String(v),{'font-size':13,fill:INK,'font-weight':700}));
+  s.append(stx(c/2+3,(i+1)*c+c*0.68,String(v),{'font-size':13,fill:INK,'font-weight':700}));}
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++){
+  const a=MAL_VON+r,b=MAL_VON+k;const f=karte[malId(a,b)];
+  const x=(k+1)*c+3,y=(r+1)*c+3;
+  s.append(sv('rect',{x:x+1,y:y+1,width:c-2,height:c-2,rx:5,
+   fill:f&&f.sicher?'#BFE3D4':(f&&f.zahl?'#F2E3C6':'#F7F9FC'),
+   stroke:f&&f.sicher?GRN:'#C8D3DE','stroke-width':f&&f.sicher?2:1}));
+  s.append(stx(x+c/2,y+c*0.66,String(a*b),
+   {'font-size':a*b>99?11:12,fill:f&&f.sicher?INK:'#7A8794'}));}
+ const zurueck=o.back||(()=>viewHome());
+ zeigeSeite(topbar(t('malPass'),{back:zurueck,rerender:()=>viewMalPass(p,o)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('p',{class:'hand',style:'font-size:1.3rem;margin:0 0 6px'},t('malPassStand',{n:sicher,m:alle})),
+    h('div',{class:'bar'},h('i',{style:'width:'+Math.round(sicher/Math.max(1,alle)*100)+'%'})),
+    h('p',{class:'muted',style:'margin:10px 0 0'},t('malPassText'))),
+   h('section',{class:'card',style:'overflow-x:auto'},s)));
+}
 function viewSchreibbild(p,g,o){
  o=o||{};
  neuBenutzt('auswertung');
@@ -7323,6 +7571,83 @@ function renderQuestion(R,Q){
    return window.removeEventListener('resize',neuMessen);
    tafelPassen(zeilen);};
   window.addEventListener('resize',neuMessen);
+ }else if(it.type==='malblock'){
+  /* Der Reihenblitz: fuenf Rechnungen auf einem Schirm, zusammen eine
+     Aufgabe. Die Uhr laeuft sichtbar mit, denn auswendig heisst schnell.
+     Jede Rechnung bekommt ihre eigene Zeit - sie entscheidet, ob der
+     Fakt als gesessen gilt -, und falsch Beantwortetes zeigt danach
+     sein Ergebnis. */
+  const zeilen=[];
+  const uhr=h('span',{class:'maluhrzahl'},'0.0 s');
+  const balken=h('i',{});
+  const tabelle=h('div',{class:'malblock'},(it.teile||[]).map(tl=>{
+   const inp=h('input',{type:'text',inputmode:'numeric',autocomplete:'off',
+    autocorrect:'off',autocapitalize:'off',spellcheck:'false',
+    class:'answerbox malfeld','aria-label':plain(tl.frage)});
+   const loesung=h('div',{class:'malloesung'});
+   const z={inp,tl,loesung,ms:0,start:null};
+   zeilen.push(z);
+   inp.addEventListener('focus',()=>{if(z.start==null)z.start=performance.now();});
+   inp.addEventListener('blur',()=>{if(z.start!=null){z.ms+=performance.now()-z.start;z.start=null;}});
+   inp.addEventListener('input',()=>{const v=inp.value.replace(/[^0-9]/g,'').slice(0,4);
+    if(v!==inp.value)inp.value=v;});
+   return h('div',{class:'malzeile'},h('span',{class:'malfrage'},tl.frage),inp,loesung);}));
+  const status=h('p',{class:'small muted',style:'min-height:1.3em;margin:8px 0 0','aria-live':'polite'});
+  const pruefB=h('button',{class:'btn big'},t('check'));
+  const t0=performance.now();
+  /* Drei Blitze fuer eine flotte Runde. Die Grenzen sind grosszuegig:
+     der Blitz soll locken, nicht bestrafen. */
+  const blitzZahl=s=>s<=20?3:s<=35?2:1;
+  const ticker=setInterval(()=>{
+   if(done||R.ended||!tabelle.isConnected){clearInterval(ticker);return;}
+   const s=(performance.now()-t0)/1000;
+   uhr.textContent=s.toFixed(1)+' s';
+   balken.style.width=Math.min(100,s/45*100)+'%';},100);
+  const go=()=>{
+   if(done||R.ended)return;
+   const leer=zeilen.filter(z=>!String(z.inp.value).trim()).length;
+   if(leer){status.textContent=t('kopfOffen',{n:leer});
+    const e=zeilen.find(z=>!String(z.inp.value).trim());if(e)e.inp.focus();return;}
+   zeilen.forEach(z=>{if(z.start!=null){z.ms+=performance.now()-z.start;z.start=null;}});
+   clearInterval(ticker);
+   const sek=Math.round((performance.now()-t0)/100)/10;
+   let richtig=0;const protokoll=[];
+   for(const z of zeilen){
+    const gut=String(z.inp.value).trim()===String(z.tl.loesung);
+    protokoll.push({id:z.tl.id,a:z.tl.a,b:z.tl.b,art:z.tl.art,
+     ist:String(z.inp.value).trim(),richtig:gut,ms:Math.round(z.ms)});
+    z.inp.classList.toggle('ok',gut);z.inp.classList.toggle('bad',!gut);
+    if(!gut){z.inp.value=String(z.tl.loesung);
+     z.loesung.textContent=t('malWar',{n:z.tl.loesung});z.loesung.classList.add('da');}
+    else if(z.ms<=MAL_ZEIT){z.loesung.textContent='⚡';z.loesung.classList.add('da');}
+    if(gut)richtig++;}
+   /* Jede Rechnung, die mit diesem Treffer sitzt, bringt Muenzen. Die
+      Karte wird vor dem Eintrag gelesen: sie kennt den Stand ohne
+      diesen Block. */
+   const spieler=R.players[curIdx(R)];
+   const vorher=malKarte(spieler&&spieler.id);
+   let bonus=0;
+   for(const z of protokoll){
+    if(!z.richtig||z.ms>MAL_ZEIT)continue;
+    const f=vorher[z.id];
+    if(f&&!f.sicher&&f.serie===MAL_SICHER-1)bonus+=MUENZ_JE_FAKT;}
+   if(bonus){if(!Array.isArray(R.gold))R.gold=R.players.map(()=>0);
+    R.gold[curIdx(R)]=(R.gold[curIdx(R)]||0)+bonus;}
+   const ok=richtig===zeilen.length;
+   neuBenutzt('reihenblitz');
+   R.malStand={n:richtig,m:zeilen.length,s:sek,blitze:ok?blitzZahl(sek):0,bonus};
+   R.malZeilen=protokoll;
+   status.textContent='';
+   submit(protokoll.map(x=>x.ist).join(', '),ok,()=>{});};
+  pruefB.addEventListener('click',go);
+  /* Die Eingabetaste gehoert der Zeile: sie schiebt den Schreibzeiger
+     weiter und prueft erst in der letzten. */
+  zeilen.forEach((z,i)=>z.inp.addEventListener('keydown',e=>{
+   if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
+   if(i+1<zeilen.length)zeilen[i+1].inp.focus();else go();}));
+  area.append(h('div',{class:'maluhr'},uhr,h('div',{class:'malbalken'},balken)),
+   tabelle,h('div',{class:'row'},pruefB),status);
+  setTimeout(()=>{if(zeilen[0])zeilen[0].inp.focus({preventScroll:true});},50);
  }else if(it.type==='kopf'){
   /* Fuenf Rechnungen untereinander, je ein Feld. Geprueft wird erst,
      wenn alle fuenf dastehen: beim Kopfrechnen zaehlt die Zeit fuer den
@@ -7698,7 +8023,7 @@ function renderQuestion(R,Q){
     Zwei Aufnahmen auf einem Schirm verwirren mehr, als sie helfen. */
  const fragEl=(it.type==='speak'||it.type==='dialog'||Q.joke||it.joke)?null:fragBox(R,Q,it,()=>R.ended,antwortNehmen);
  /* Kopfrechnen heisst ohne Blatt - sonst waere es Rechnen mit Notizen. */
- const pen=penOn(R.players[curIdx(R)])&&it.type!=='handwrite'&&blattSpiel(R.game)
+ const pen=penOn(R.players[curIdx(R)])&&it.type!=='handwrite'&&it.type!=='malblock'&&blattSpiel(R.game)
   &&!(rechenArt(R)==='kopf'&&rechenSpiel(R.game));
  const pad=pen?scratchPad({height:it.type==='map'?240:300}):null;if(pad)Q.pad=pad;
  const padBox=pad?h('details',{class:'padbox',open:true},h('summary',{},'🖊 '+t('padTitle')),pad.el):null;
@@ -7834,18 +8159,22 @@ function onAnswer(R,Q,given,correct,fb){
  else{R.streak[i]=0;R.down++;R.up=0;if(R.mode==='survival')R.lives--;const pen=R.mode==='learn'?0:5*(it.difficulty||1);const old=R.score[i];R.score[i]=Math.max(0,old-pen);pts=R.score[i]-old;
   /* Die Tafel stellt ihre fuenf Wörter einzeln wieder: der Block als
      Ganzes kommt nicht zurueck, sonst kaemen die gekonnten Wörter mit. */
-  if((Q.retry||0)<2&&it.type!=='tafel')R.retry.push({item:it,due:R.q+4,count:(Q.retry||0)+1,player:i});
+  if((Q.retry||0)<2&&it.type!=='tafel'&&it.type!=='malblock')R.retry.push({item:it,due:R.q+4,count:(Q.retry||0)+1,player:i});
   if((R.mode==='classic'||R.mode==='learn')&&R.extra<(R.mode==='learn'?6:15)){R.target++;R.extra++;}}
  if(R.adaptive&&!joke){if(R.up>=3&&R.level<3){R.level++;R.up=0;}if(R.down>=2&&R.level>1){R.level--;R.down=0;}}
- if(!joke&&it.type!=='tafel'){const gm=(R.masteries[p.id][R.game.id]=R.masteries[p.id][R.game.id]||{});const ms2=gm[it.id]||{box:0,seen:0,right:0};
+ if(!joke&&it.type!=='tafel'&&it.type!=='malblock'){const gm=(R.masteries[p.id][R.game.id]=R.masteries[p.id][R.game.id]||{});const ms2=gm[it.id]||{box:0,seen:0,right:0};
   ms2.seen++;if(correct&&!Q.second){ms2.right++;ms2.box=Math.min(5,ms2.box+1);}else if(!correct)ms2.box=Math.max(0,ms2.box-2);ms2.last=new Date().toISOString();gm[it.id]=ms2;}
  const note=Q.pad?Q.pad.data():null;const noteOk=note&&JSON.stringify(note).length<9000&&(R.noteBytes=(R.noteBytes||0)+JSON.stringify(note).length)<140000;
  R.answers.push({itemId:it.id,type:it.type,topic:it.topic||undefined,lv:it.difficulty||undefined,cons:(Q.board?JSON.stringify(Q.board.data()).slice(0,4000):undefined),prompt:plain(Q.prompt||it.prompt),hints:Q.hintsUsed||undefined,note:noteOk?note:undefined,expected:answerText(it),given,correct,ms,points:pts,player:p.id,
   /* Die Tafel haelt jede Zeile einzeln fest: die Auswertung braucht
      Soll und Ist je Wort, nicht die Summe des Blocks. */
   tafel:(it.type==='tafel'&&R.tafelZeilen)?R.tafelZeilen:undefined,
+  /* Der Reihenblitz ebenso: die Karte braucht jede Rechnung mit ihrer
+     Zeit, nicht das Ergebnis des Blocks. */
+  mal:(it.type==='malblock'&&R.malZeilen)?R.malZeilen:undefined,
   second:Q.second?Q.firstGiven:undefined,joke:joke||undefined,retry:Q.retry||undefined});
  if(it.type==='tafel')R.tafelZeilen=null;
+ if(it.type==='malblock')R.malZeilen=null;
  R.q++;
  pauseSichernLokal(R);
  const over=()=>(R.mode==='classic'||R.mode==='duel'||R.mode==='learn'||R.mode==='hoeren'||R.mode==='sprechen'||R.mode==='tafel')?R.q>=R.target:R.mode==='survival'?R.lives<=0:(R.mode==='timed'&&Date.now()>=R.deadline);
@@ -7855,10 +8184,15 @@ function onAnswer(R,Q,given,correct,fb){
     richtig da, markiert und mit Ton. Ein zweites «Leider falsch» ueber
     den ganzen Block waere unbillig, wo vier von fuenf sassen. */
  const tafelB=it.type==='tafel'&&R.tafelStand;
- const stampTxt=joke?t('jokeTag'):correct?'✓ '+t('correct')+(Q.second?' '+t('secondOk'):'')
+ const malB=it.type==='malblock'&&R.malStand;
+ const stampTxt=joke?t('jokeTag')
+  :malB?(correct?t('malBlitzGut',{b:'⚡'.repeat(R.malStand.blitze||1)}):t('tafelStempel',R.malStand))
+  :correct?'✓ '+t('correct')+(Q.second?' '+t('secondOk'):'')
   :tafelB?t('tafelStempel',R.tafelStand):'✗ '+t('wrong');
  fb.append(...[h('div',{class:'stamp hand '+(correct||joke?'ok':'bad')
-   +(tafelB&&R.tafelStand.n>0?' teil':'')},stampTxt),
+   +((tafelB&&R.tafelStand.n>0)||(malB&&!correct&&R.malStand.n>0)?' teil':'')},stampTxt),
+  malB?h('p',{class:'muted'},t('malTeil',R.malStand)
+   +(R.malStand.bonus?'  🪙 '+t('goldDazu',{n:R.malStand.bonus}):'')):
   tafelB?h('p',{class:'muted'},t('tafelTeil',R.tafelStand)):(!correct||joke)?h('p',{},h('b',{},t('rightAnswer',{a:answerText(it)}))):(it.type==='map'?h('p',{},h('b',{},answerText(it))):null),
   !correct&&(it.type==='input'||it.type==='order'||(it.type==='map'&&it.map.task==='name'))?h('p',{class:'muted'},t('yourAnswer',{a:given})):null,
   pts?h('p',{class:'hand',style:'font-size:1.2rem;color:'+(pts>0?'var(--green)':'var(--red)')},pts>0?t('ptsPlus',{n:pts}):t('ptsMinus',{n:-pts})):null,
@@ -7901,6 +8235,19 @@ async function finishRun(R,aborted){
  if(R.ended)return;R.ended=true;clearInterval(R.timer);S.onEnter=null;
  wachAus();
  if(!R.answers.length)return viewRunSetup(R.players[0],R.game,R.sel);
+ /* Muenzen fuer das Lernen. Bisher kamen sie nur aus den Minispielen,
+    also aus Geschick und Spielzeit; als Grundlage fuer Taschengeld
+    waere das schief. Jede richtige Antwort zaehlt, eine saubere Runde
+    zaehlt doppelt. Der Lernpunktestand bleibt unberuehrt - die
+    Trennung vom 1.12.2026 gilt weiter, sie verbietet den Weg vom
+    Minispiel in die Punkte, nicht den Weg vom Lernen in die Muenzen. */
+ if(!Array.isArray(R.gold))R.gold=R.players.map(()=>0);
+ R.players.forEach((p,i)=>{
+  const a=R.answers.filter(x=>x.player===p.id&&!x.joke);
+  if(!a.length)return;
+  const c=a.filter(x=>x.correct).length;
+  const sauber=a.length>=10&&c/a.length>=MUENZ_SAUBER;
+  R.gold[i]=(R.gold[i]||0)+c*MUENZ_JE_ANTWORT*(sauber?2:1);});
  const results=R.players.map((p,i)=>{const a=R.answers.filter(x=>x.player===p.id&&!x.joke);const c=a.filter(x=>x.correct).length;const lv=levelOf(st(p.id).xp);
   return{p,i,answered:a.length,correct:c,acc:a.length?c/a.length:0,score:R.score[i],gold:(R.gold&&R.gold[i])||0,best:R.best[i],newBadges:[],unlocked:[],levelBefore:lv,levelAfter:lv};});
  let winner=null,draw=false;if(R.mode==='duel'){if(R.score[0]===R.score[1])draw=true;else winner=R.score[0]>R.score[1]?0:1;}
@@ -8815,6 +9162,111 @@ function einmaleinsAufgabe(lv,maxReihe){
  return steps(numItem(b+' · ? = '+pr,q,bild),
   [X('Suche die fehlende Reihenlaenge.','Find the missing row length.','Cherche la longueur de rangée qui manque.'),
    b+' · '+q+' = '+pr]);}
+
+/* ---------- Die Reihen auswendig ----------
+   Felix und Valentin sollen die Reihen 3 bis 12 sicher koennen, und
+   geuebt wird im Block: fuenf Rechnungen auf einem Schirm, zusammen
+   eine Aufgabe. «Sicher» heisst hier nicht «schon einmal richtig
+   gehabt», sondern dreimal nacheinander richtig und jedesmal unter drei
+   Sekunden - auswendig ist eine Frage der Zeit, nicht nur der Antwort.
+   3 · 7 und 7 · 3 sind ein einziger Fakt und tragen eine Kennung;
+   gefragt wird in beiden Richtungen, dazu Teilen und Luecke. */
+const MAL_VON=2,MAL_BIS=12;
+const MAL_ZAHL=5;            /* Rechnungen in einem Block */
+const MAL_SICHER=3;          /* so viele richtige nacheinander */
+const MAL_ZEIT=3000;         /* und jedesmal hoechstens so lange, in ms */
+function malId(a,b){return 'm'+Math.min(a,b)+'x'+Math.max(a,b);}
+function malAlle(){const aus=[];
+ for(let a=MAL_VON;a<=MAL_BIS;a++)for(let b=a;b<=MAL_BIS;b++)aus.push({a,b,id:malId(a,b)});
+ return aus;}
+/* Die Versuche stehen in den Laufprotokollen, neueste zuerst. Der Block
+   haelt jede Rechnung einzeln fest; die Summe des Blocks taugt dafuer
+   nicht. */
+function malVersuche(spielerId,hoechstens){
+ const aus=[];const grenze=hoechstens||4000;
+ const logs=uniqLogs().sort((a,b)=>String(b.started||'').localeCompare(String(a.started||'')));
+ for(const l of logs){
+  for(let i=(l.answers||[]).length-1;i>=0;i--){
+   const x=l.answers[i];
+   if(x.player!==spielerId||x.joke)continue;
+   if(x.type!=='malblock'||!Array.isArray(x.mal))continue;
+   for(let k=x.mal.length-1;k>=0;k--){const z=x.mal[k];
+    aus.push({id:z.id,a:z.a,b:z.b,richtig:!!z.richtig,ms:z.ms==null?99999:z.ms,wann:l.started});
+    if(aus.length>=grenze)return aus;}}}
+ return aus;}
+function malKarte(spielerId){
+ const je={};
+ for(const v of malVersuche(spielerId,4000))(je[v.id]=je[v.id]||[]).push(v);
+ const karte={};
+ for(const f of malAlle()){
+  const l=je[f.id]||[];
+  /* serie: wie viele der juengsten Versuche nacheinander richtig und
+     schnell waren. Daran haengt beides - ob der Fakt sitzt und ob er
+     mit dem naechsten Treffer sitzt. */
+  let serie=0;
+  for(const v of l){if(v.richtig&&v.ms<=MAL_ZEIT)serie++;else break;}
+  karte[f.id]={a:f.a,b:f.b,id:f.id,zahl:l.length,serie,
+   sicher:serie>=MAL_SICHER,
+   letztRichtig:l.length?!!l[0].richtig:null,
+   letztMs:l.length?l[0].ms:null};}
+ return karte;}
+/* Was sitzt, kommt selten; was fehlt oder wackelt, kommt oft. Ein
+   sicherer Fakt bleibt im Topf, damit der Block nicht zur Strafrunde
+   wird. */
+function malGewicht(f){
+ if(!f.zahl)return 3;
+ if(f.letztRichtig===false)return 5;
+ if(f.sicher)return 0.3;
+ if(f.letztMs!=null&&f.letztMs>MAL_ZEIT)return 2.5;
+ return 1.5;}
+function malWahl(karte,reihen,bis,n){
+ const rest=[];
+ for(const id in karte){const f=karte[id];
+  if((reihen.indexOf(f.a)>=0&&f.b<=bis)||(reihen.indexOf(f.b)>=0&&f.a<=bis))rest.push(f);}
+ const aus=[];
+ while(aus.length<n&&rest.length){
+  let summe=0;for(const f of rest)summe+=malGewicht(f);
+  let w=Math.random()*summe,k=0;
+  for(;k<rest.length-1;k++){w-=malGewicht(rest[k]);if(w<=0)break;}
+  aus.push(rest.splice(k,1)[0]);}
+ return aus;}
+/* arten: 'mal' fragt das Produkt, 'teilen' den einen Faktor, 'luecke'
+   den anderen. Alle drei treffen denselben Fakt - das ist der Punkt:
+   7 · 8, 56 : 7 und 7 · ? = 56 sind dieselbe Tatsache. */
+function malTeil(f,arten){
+ const dreh=Math.random()<0.5;
+ const a=dreh?f.b:f.a,b=dreh?f.a:f.b,pr=a*b;
+ const art=arten[Math.floor(Math.random()*arten.length)];
+ if(art==='teilen')return {id:f.id,a,b,art,frage:pr+' : '+a+' =',loesung:b};
+ if(art==='luecke')return {id:f.id,a,b,art,frage:a+' · ? = '+pr,loesung:b};
+ return {id:f.id,a,b,art:'mal',frage:a+' · '+b+' =',loesung:pr};}
+function malBlock(reihen,bis,arten){
+ const R=S.run;const p=(R&&R.players)?R.players[curIdx(R)]:null;
+ const wahl=malWahl(malKarte(p&&p.id),reihen,bis,MAL_ZAHL);
+ if(wahl.length<2)return einmaleinsAufgabe(2,Math.max.apply(null,reihen));
+ const teile=wahl.map(f=>malTeil(f,arten||['mal']));
+ return {type:'malblock',teile,
+  prompt:X('Fünf Rechnungen, eine Runde. Je schneller, desto mehr Blitze.',
+   'Five calculations, one round. The faster you are, the more lightning bolts.',
+   'Cinq calculs, une manche. Plus tu vas vite, plus tu gagnes d’éclairs.'),
+  answer:teile.map(x=>x.frage+' '+x.loesung).join(',  ')};}
+
+const MAL_TEXT=['Die Reihen sitzen erst, wenn die Antwort ohne Nachdenken kommt. Fünf Rechnungen stehen zusammen auf einem Schirm und zählen als eine Aufgabe. Die Uhr läuft mit: drei Blitze gibt es für eine flotte Runde. Wer eine Rechnung sicher kann, bekommt sie seltener; was wackelt, kommt wieder.',
+ 'The tables are learned only when the answer comes without thinking. Five calculations stand together on one screen and count as one task. The clock runs along: three lightning bolts for a brisk round. A fact you know comes up rarely; a shaky one comes back.',
+ 'Les tables sont sues quand la réponse vient sans réfléchir. Cinq calculs tiennent sur un écran et comptent pour un seul exercice. L’horloge tourne : trois éclairs pour une manche rapide. Un calcul sûr revient rarement ; un calcul fragile revient.'];
+
+topic('m3-reihen',3,1,['Reihenblitz 3 bis 6','Lightning tables 3 to 6','Éclair des tables 3 à 6'],
+ MAL_TEXT,['factor','product'],
+ lv=>malBlock([3,4,5,6],lv===1?6:10,['mal']));
+topic('m4-reihen',4,1,['Reihenblitz 3 bis 10','Lightning tables 3 to 10','Éclair des tables 3 à 10'],
+ MAL_TEXT,['factor','product','quotient'],
+ lv=>malBlock([3,4,5,6,7,8,9,10],10,lv===1?['mal']:['mal','mal','teilen']));
+topic('m5-reihen',5,1,['Reihenblitz 3 bis 12','Lightning tables 3 to 12','Éclair des tables 3 à 12'],
+ MAL_TEXT,['factor','product','quotient','dividend'],
+ lv=>malBlock([3,4,5,6,7,8,9,10,11,12],12,lv===1?['mal','teilen']:['mal','teilen','luecke']));
+topic('m6-reihen',6,1,['Reihenblitz gemischt','Lightning tables mixed','Éclair des tables mélangé'],
+ MAL_TEXT,['factor','product','quotient','dividend','divisor'],
+ lv=>malBlock([3,4,5,6,7,8,9,10,11,12],12,['mal','teilen','luecke']));
 
 topic('m2-einmaleins',2,1,['Einmaleins üben','Times table drill','Entraînement des tables'],
  ['Eine Mal-Rechnung ist eine Mauer aus Blöcken: 3 · 4 sind 3 Reihen zu 4 Blöcken, zusammen 12. Teilen dreht die Frage um: 12 Blöcke in Reihen zu 4 geben 3 Reihen. Auf der ersten Stufe steht die Mauer daneben, später rechnest du sie im Kopf.',
@@ -21245,6 +21697,21 @@ function viewAdmin(tab){
 }
 /* players */
 function adminPlayers(body){
+ /* Die Auszahlung der Muenzkasse steht zuoberst: ein Antrag des Kindes
+    wartet auf ein Ja, und wer die Verwaltung oeffnet, soll ihn sehen,
+    ohne zu suchen. */
+ const antraege=S.profiles.filter(p=>p.kasse&&p.kasse.offen&&p.kasse.offen.muenzen);
+ if(antraege.length)body.append(h('section',{class:'card',style:'margin-bottom:14px'},
+  h('h3',{style:'margin-top:0'},'🪙 '+t('kasseAdmin')),
+  h('div',{class:'list'},antraege.map(p=>h('div',{class:'item'},
+   h('span',{style:'font-size:1.6rem'},p.avatar),
+   h('div',{class:'grow'},h('b',{},p.name+' · '+chf(p.kasse.offen.muenzen)),
+    h('div',{class:'small muted'},String(p.kasse.offen.seit||'').slice(0,10)
+     +' · '+t('kasseWoche',{a:chf(kasseStand(p).dieseWoche),b:chf(kasseStand(p).grenze)}))),
+   h('button',{class:'btn small',onclick:async()=>{
+    await kasseZahlen(p,true);computeState();viewAdmin('players');}},t('kasseBestaetigen')),
+   h('button',{class:'btn ghost small',onclick:async()=>{
+    await kasseZahlen(p,false);computeState();viewAdmin('players');}},t('kasseAblehnen')))))));
  body.append(h('div',{class:'row',style:'margin-bottom:14px'},h('button',{class:'btn',onclick:()=>editPlayer(null)},'+ '+t('addPlayer'))),
   h('div',{class:'list'},S.profiles.map(p=>h('div',{class:'item'},h('span',{style:'font-size:2rem'},p.avatar),
    h('div',{class:'grow'},h('b',{},p.name),h('div',{class:'small muted'},t('level',{n:levelOf(st(p.id).xp)})+' · '+st(p.id).xp+' '+t('points')+' · '+st(p.id).badges.length+' 🏅'
