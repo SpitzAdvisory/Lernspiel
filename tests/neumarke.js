@@ -27,12 +27,20 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   window.saveProfiles=async()=>{};
   NEU_WEG.clear();
 
+  /* Die Marke gilt sechs Fassungen lang. Welche Stücke das gerade sind,
+     sagt die App selbst - ein fest eingetragener Name laeuft mit der
+     naechsten Fassung ab und laesst die Pruefung fallen, obwohl nichts
+     kaputt ist. Am 13.12.2026 traf es «tafel» aus V166, sechs Fassungen
+     vor V172. */
+  const jung=(NEUIGKEITEN[0].de||[]).map(x=>x.marke).filter(m=>NEU_SEIT[m]);
+  const offen=(NEU_SPIEL['fr-vocab']||[]).filter(m=>neuDa(m));
+
   /* 1 Die Marke steht, solange das Stück ungenutzt ist. */
-  p('Die Tafel ist markiert',neuDa('tafel')===true);
-  p('Die Auswertung ist markiert',neuDa('auswertung')===true);
+  p('Die neueste Fassung bringt mindestens ein Stück mit',jung.length>0,jung.join(','));
+  p('Jedes davon ist markiert',jung.every(m=>neuDa(m)===true),jung.join(','));
   p('Ein unbekanntes Stück ist nicht markiert',neuDa('gibtesnicht')===false);
-  p('Die Marke trägt das Wort',(neuMarke('tafel')||{}).textContent===t('neuMarke'),
-    (neuMarke('tafel')||{}).textContent);
+  p('Die Marke trägt das Wort',(neuMarke(jung[0])||{}).textContent===t('neuMarke'),
+    (neuMarke(jung[0])||{}).textContent);
 
   /* 2 Im Startschirm steht sie am Knopf. */
   viewRunSetup(TEST_PLAYER,FRV_GAME);
@@ -40,41 +48,50 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   const knopf=[...document.querySelectorAll('main .wahltabelle button')]
    .find(x=>x.textContent.indexOf(t('m_tafel'))===0);
   p('Der Tafelknopf steht da',!!knopf,knopf?knopf.textContent:'');
-  p('Der Tafelknopf trägt die Marke',!!(knopf&&knopf.querySelector('.neumarke')));
-  /* Markiert ist genau das Neue: die Tafel und die Wahl «Von Hand». */
+  p('Der Tafelknopf trägt die Marke genau dann, wenn die Tafel neu ist',
+    !!(knopf&&knopf.querySelector('.neumarke'))===neuDa('tafel'),
+    'Tafel neu: '+neuDa('tafel'));
+  /* Markiert ist genau das, was die App als neu führt. */
   const markiert=[...document.querySelectorAll('main .wahltabelle button')]
    .filter(x=>x.querySelector('.neumarke'))
    .map(x=>x.textContent.trim().replace(t('neuMarke'),'').trim()).sort();
+  const soll=[].concat(neuDa('tafel')?[t('m_tafel')]:[])
+   .concat(neuDa('stiftwahl')?[t('schreibStift')]:[]).sort();
   p('Die Marken stehen am Neuen',
-    JSON.stringify(markiert)===JSON.stringify([t('m_tafel'),t('schreibStift')].sort()),
-    markiert.join('|'));
+    JSON.stringify(markiert)===JSON.stringify(soll),
+    markiert.join('|')+' statt '+soll.join('|'));
 
   /* 3 In der Spielliste steht sie am Spiel. */
-  p('Das Wortschatzspiel ist markiert',spielNeu(FRV_GAME)!==null,String(spielNeu(FRV_GAME)));
+  p('Das Wortschatzspiel ist markiert, solange eines offen ist',
+    (spielNeu(FRV_GAME)!==null)===(offen.length>0),
+    String(spielNeu(FRV_GAME))+' bei '+offen.join(','));
   p('Das Rechnen ist nicht markiert',spielNeu(MATH_GAME)===null,String(spielNeu(MATH_GAME)));
 
   /* 4 Benutzt heisst weg. */
-  await neuBenutzt('tafel');
-  p('Nach dem Benutzen fällt die Marke weg',neuDa('tafel')===false);
-  p('Die Auswertung bleibt bis zu ihrem Gebrauch',neuDa('auswertung')===true);
-  p('Das Spiel bleibt markiert, solange eines offen ist',
-    spielNeu(FRV_GAME)==='auswertung',String(spielNeu(FRV_GAME)));
-  await neuBenutzt('auswertung');
-  p('Danach ist das Spiel nicht mehr markiert',spielNeu(FRV_GAME)===null,
-    String(spielNeu(FRV_GAME)));
+  if(offen.length){
+   await neuBenutzt(offen[0]);
+   p('Nach dem Benutzen fällt die Marke weg',neuDa(offen[0])===false,offen[0]);
+   const rest=offen.slice(1).filter(m=>neuDa(m));
+   p('Das Spiel bleibt markiert, solange eines offen ist',
+     spielNeu(FRV_GAME)===(rest[0]||null),String(spielNeu(FRV_GAME)));
+   for(const m of rest)await neuBenutzt(m);
+   p('Danach ist das Spiel nicht mehr markiert',spielNeu(FRV_GAME)===null,
+     String(spielNeu(FRV_GAME)));
 
-  /* 5 Das Geraet merkt sich das. */
-  const abgelegt=await IDB.get('kv','neuGesehen');
-  p('Der Stand liegt auf dem Gerät',Array.isArray(abgelegt)&&abgelegt.indexOf('tafel')>=0,
-    JSON.stringify(abgelegt));
+   /* 5 Das Geraet merkt sich das. */
+   const abgelegt=await IDB.get('kv','neuGesehen');
+   p('Der Stand liegt auf dem Gerät',
+     Array.isArray(abgelegt)&&abgelegt.indexOf(offen[0])>=0,JSON.stringify(abgelegt));
+  }
 
   /* 6 Nach genug Fassungen ist nichts mehr neu. */
   NEU_WEG.clear();
-  const alt=NEU_SEIT.tafel;
-  NEU_SEIT.tafel='V1';
-  p('Ein altes Stück trägt keine Marke',neuDa('tafel')===false);
-  NEU_SEIT.tafel=alt;
-  p('Das neue Stück wieder schon',neuDa('tafel')===true);
+  const probe=jung[0];
+  const alt=NEU_SEIT[probe];
+  NEU_SEIT[probe]='V1';
+  p('Ein altes Stück trägt keine Marke',neuDa(probe)===false,probe);
+  NEU_SEIT[probe]=alt;
+  p('Das neue Stück wieder schon',neuDa(probe)===true,probe);
   return a;});
  for(const [ok,n,x] of r)pruef(n,ok,x);
 

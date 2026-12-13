@@ -1955,6 +1955,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V172',de:[
+   {marke:'entertaste',wo:'spiel',
+    titel:'Die Eingabetaste springt nicht mehr',
+    text:'In der Tafel schiebt sie den Schreibzeiger eine Zeile weiter. Sonst prüft sie die Aufgabe. Vorwärts geht es erst nach der Antwort.'}],
+  en:[
+   {marke:'entertaste',wo:'spiel',titel:'The Enter key no longer jumps',
+    text:'On the table it moves the cursor one row down. Elsewhere it checks the task. Moving on happens only after the answer.'}],
+  fr:[
+   {marke:'entertaste',wo:'spiel',titel:'La touche Entrée ne saute plus',
+    text:'Au tableau elle descend d’une ligne. Ailleurs elle vérifie l’exercice. On avance seulement après la réponse.'}]},
  {v:'V171',de:[
    {marke:'prisma89',wo:'spiel',
     titel:'Prisma: zwei neue Kapitel',
@@ -2571,7 +2581,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V171';
+const APPVER='V172';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -6882,6 +6892,16 @@ function schreibSchalter(R,Q,it){
 function renderQuestion(R,Q){
  if(R.mode==='hoeren'&&hoerbarItem(Q.item))return renderHoeren(R,Q);
  R.cur=Q;
+ /* Die Eingabetaste bekommt mit jeder Aufgabe einen neuen Griff, und die
+    Aufgabe setzt ihn selbst. Ohne dieses Loeschen blieb der Griff der
+    vorigen Rueckmeldung stehen - also «weiter» -, und zwar bei jeder
+    Aufgabenart, die keinen eigenen setzt: Auswahl, Tafel, Kopfrechnen,
+    Paare, Handschrift, Sprechen und weitere. Johannes meldete am
+    13.12.2026, die App springe beim Schreiben vorwaerts und lasse
+    Aufgaben aus: in der Tafel schob die Eingabetaste den Schreibzeiger
+    eine Zeile weiter und loeste zugleich das stehengebliebene «weiter»
+    aus, der ganze Block ging unbeantwortet vorbei. */
+ S.onEnter=null;
  /* Stift oder Tastatur entscheidet sich erst hier, nicht beim Bauen der
     Aufgabe: dieselbe Aufgabe laesst sich so umschalten, und die
     Grammatik bekommt den Stift, ohne dass ein zweiter Generator
@@ -7291,8 +7311,11 @@ function renderQuestion(R,Q){
       Rueckmeldung und wird danach wieder freigegeben. */
    zeilen.forEach(z=>{z.hoer.disabled=false;});};
   pruefB.addEventListener('click',go);
+  /* Die Eingabetaste gehoert in der Tafel der Zeile: sie schiebt den
+     Schreibzeiger weiter, und am Ende prueft sie. Sie darf darum nicht
+     weiter nach oben laufen. */
   zeilen.forEach((z,i)=>z.inp.addEventListener('keydown',e=>{
-   if(e.key!=='Enter')return;e.preventDefault();
+   if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();
    if(i+1<zeilen.length)zeilen[i+1].inp.focus();else go();}));
   area.append(tabelle,akzente,h('div',{class:'row'},pruefB),status);
   setTimeout(()=>{tafelPassen(zeilen);if(zeilen[0])zeilen[0].inp.focus();},50);
