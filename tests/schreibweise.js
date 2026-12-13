@@ -45,7 +45,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   p('Eine lange nicht',schreibUmschaltbar(lang)===false,String(lang.answer.length));
   p('Eine Auswahlaufgabe nicht',schreibUmschaltbar(wahl)===false);
 
-  /* 3 Die Form entsteht beim Anzeigen. */
+  /* 3 Die Form entsteht beim Anzeigen. «auto» lässt die Aufgabe, wie
+     sie gebaut wurde. */
+  schreibWeiseSetzen('auto');
+  p('Mit auto bleibt die Aufgabe, wie sie gebaut wurde',
+    schreibForm(kurz).type==='input'
+    &&schreibForm({type:'handwrite',fr:true,solution:'le lion',answer:'le lion'}).type==='handwrite');
   schreibWeiseSetzen('tastatur');
   p('Mit Tastatur bleibt es ein Feld',schreibForm(kurz).type==='input',schreibForm(kurz).type);
   schreibWeiseSetzen('stift');
@@ -66,6 +71,12 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    prompt:'Setze die Form ein:\nnous (commencer)'};
   p('Eine Grammatikaufgabe wird von Hand geschrieben',
     schreibForm(gram).type==='handwrite',schreibForm(gram).type);
+  /* Rechnen und Deutsch bleiben aussen vor: dort ist der Vergleich
+     nicht gebaut, und das Rechnen hat seine eigene Rechenart. */
+  p('Eine Rechenaufgabe bleibt getippt',
+    schreibUmschaltbar({type:'input',answer:'42'})===false);
+  p('Eine deutsche Schreibaufgabe bleibt getippt',
+    schreibUmschaltbar({type:'input',answer:'Haus'})===false);
 
   /* 5 Die Liste der Neuerungen. */
   const n=neuigkeiten(APPVER);

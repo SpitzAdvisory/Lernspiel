@@ -6066,11 +6066,23 @@ function schreibUmschaltbar(it){
  if(!it||!SCHRIFTOK)return false;
  if(it.type==='handwrite')return !!(it.answer||it.solution);
  if(it.type!=='input')return false;
+ /* Nur das Franzoesische: dort ist die Erkennung erprobt und der
+    Vergleich auf Akzente eingerichtet. Rechnen hat seine eigene
+    Rechenart, und fuer Deutsch ist der Vergleich nicht gebaut. */
+ if(!it.fr)return false;
  const a=String(it.answer||'').trim();
- return !!a&&a.length<=SCHRIFT_MAX&&a.indexOf('\n')<0;}
-/* Die Aufgabe in der gewaehlten Form. */
+ if(!a||a.length>SCHRIFT_MAX||a.indexOf('\n')>=0)return false;
+ /* Eine Zahl schreibt sich nicht von Hand: dafuer gibt es die
+    Kaestchenaufgaben des Rechnens. */
+ return /[a-zà-ÿ]/i.test(a);}
+/* Die Aufgabe in der gewaehlten Form. «auto» laesst die Aufgabe, wie
+   sie gebaut wurde: der Generator entscheidet dann wie bisher. Erst
+   eine ausdrueckliche Wahl stellt jede Aufgabe um - sonst schriebe ein
+   Kind auf dem iPad ploetzlich alles von Hand. */
 function schreibForm(it){
  if(!schreibUmschaltbar(it))return it;
+ const w=schreibWeise();
+ if(w==='auto')return it;
  const stift=schreibStift();
  if(it.type==='handwrite'&&!stift)
   return Object.assign({},it,{type:'input',
