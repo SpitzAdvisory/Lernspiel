@@ -2108,6 +2108,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V175',de:[
+   {marke:'prismaalle',wo:'spiel',
+    titel:'Prisma: alle Kapitel',
+    text:'Elf weitere Kapitel sind da, von den chemischen Reaktionen über Kräfte, Ernährung, Optik und Evolution bis zur Genetik. Zusammen sind es jetzt zwanzig Kapitel mit rund 1370 Aufgaben zu den Zeichnungen.'}],
+  en:[
+   {marke:'prismaalle',wo:'spiel',titel:'Prisma: every chapter',
+    text:'Eleven more chapters, from chemical reactions through forces, nutrition, optics and evolution to genetics. Twenty chapters in all, with around 1370 tasks on the drawings.'}],
+  fr:[
+   {marke:'prismaalle',wo:'spiel',titel:'Prisma : tous les chapitres',
+    text:'Onze chapitres de plus, des réactions chimiques aux forces, à l’alimentation, à l’optique, à l’évolution et à la génétique. Vingt chapitres en tout, avec environ 1370 exercices sur les dessins.'}]},
  {v:'V174',de:[
    {marke:'noten',wo:'spieler',
     titel:'Meine Noten',
@@ -2782,7 +2792,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V174';
+const APPVER='V175';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},

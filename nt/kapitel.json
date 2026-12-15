@@ -55,6 +55,72 @@
    "titel": "Atombau und Periodensystem",
    "datei": "nt/kapitel-09.enc",
    "aufgaben": 60
+  },
+  {
+   "nummer": 10,
+   "titel": "Chemische Reaktionen",
+   "datei": "nt/kapitel-10.enc",
+   "aufgaben": 55
+  },
+  {
+   "nummer": 12,
+   "titel": "Gesundheit und Krankheit",
+   "datei": "nt/kapitel-12.enc",
+   "aufgaben": 45
+  },
+  {
+   "nummer": 13,
+   "titel": "Kräfte und Bewegung",
+   "datei": "nt/kapitel-13.enc",
+   "aufgaben": 64
+  },
+  {
+   "nummer": 14,
+   "titel": "Ernährung und Verdauung",
+   "datei": "nt/kapitel-14.enc",
+   "aufgaben": 65
+  },
+  {
+   "nummer": 15,
+   "titel": "Nervensystem, Akustik und Optik",
+   "datei": "nt/kapitel-15.enc",
+   "aufgaben": 78
+  },
+  {
+   "nummer": 16,
+   "titel": "Vernetzte Lebensräume",
+   "datei": "nt/kapitel-16.enc",
+   "aufgaben": 60
+  },
+  {
+   "nummer": 17,
+   "titel": "Energieformen und Energieumwandlungen",
+   "datei": "nt/kapitel-17.enc",
+   "aufgaben": 57
+  },
+  {
+   "nummer": 18,
+   "titel": "Natürliche Ressourcen",
+   "datei": "nt/kapitel-18.enc",
+   "aufgaben": 94
+  },
+  {
+   "nummer": 19,
+   "titel": "Evolution",
+   "datei": "nt/kapitel-19.enc",
+   "aufgaben": 61
+  },
+  {
+   "nummer": 20,
+   "titel": "Elektrisch steuern und regeln",
+   "datei": "nt/kapitel-20.enc",
+   "aufgaben": 47
+  },
+  {
+   "nummer": 21,
+   "titel": "Genetik und Gentechnik",
+   "datei": "nt/kapitel-21.enc",
+   "aufgaben": 72
   }
  ]
 }
