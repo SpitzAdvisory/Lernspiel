@@ -1,0 +1,57 @@
+<svg id="bild-befruchtung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" role="img" aria-labelledby="befruchtung-t">
+<title id="befruchtung-t">Von der Befruchtung bis zur Einnistung</title>
+<style>
+ #bild-befruchtung .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-befruchtung .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-befruchtung .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-befruchtung .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-befruchtung .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-befruchtung .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-befruchtung .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-befruchtung .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-befruchtung .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-befruchtung .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="befruchtung-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="befruchtung-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="befruchtung-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Von der Befruchtung bis zur Einnistung</text>
+<path d="M330 430 C330 300 400 250 530 250 C660 250 730 300 730 430 C730 480 660 500 530 500 C400 500 330 480 330 430 Z" fill="#FDF2E8" stroke="#D99A3C" stroke-width="2.4"/>
+<text class="lm" x="530" y="486">Gebärmutter</text>
+<path d="M330 320 C250 250 180 240 140 268" stroke="#D99A3C" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.35"/>
+<path d="M730 320 C810 250 880 240 920 268" stroke="#D99A3C" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.35"/>
+<ellipse cx="126" cy="276" rx="34" ry="24" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.2"/>
+<ellipse cx="934" cy="276" rx="34" ry="24" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.2"/>
+<text class="lm" x="126" y="334">Eierstock</text>
+<text class="lm" x="876" y="222">Eileiter</text>
+<path d="M160 282 C230 268 260 256 286 252" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#befruchtung-s)" stroke-dasharray="7 5"/>
+<path d="M316 256 C360 266 396 276 414 280" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#befruchtung-s)" stroke-dasharray="7 5"/>
+<path d="M446 292 C490 304 520 312 542 316" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#befruchtung-s)" stroke-dasharray="7 5"/>
+<path d="M574 332 C598 356 610 376 616 386" stroke="#0A2D56" stroke-width="2.4" fill="none" marker-end="url(#befruchtung-s)" stroke-dasharray="7 5"/>
+<circle cx="300" cy="250" r="14" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2"/>
+<ellipse cx="282" cy="232" rx="11" ry="8" fill="#DCE8F2" stroke="#5B86B5" stroke-width="1.6"/>
+<circle cx="430" cy="286" r="14" fill="#F4CDB4" stroke="#D99A3C" stroke-width="2"/>
+<path d="M430 272 L430 300" stroke="#D99A3C" stroke-width="1.6"/>
+<circle cx="553" cy="311" r="7" fill="#F4CDB4" stroke="#D99A3C" stroke-width="1.4"/>
+<circle cx="567" cy="311" r="7" fill="#F4CDB4" stroke="#D99A3C" stroke-width="1.4"/>
+<circle cx="553" cy="325" r="7" fill="#F4CDB4" stroke="#D99A3C" stroke-width="1.4"/>
+<circle cx="567" cy="325" r="7" fill="#F4CDB4" stroke="#D99A3C" stroke-width="1.4"/>
+<circle cx="620" cy="400" r="13" fill="#E8C4C4" stroke="#C46060" stroke-width="2"/>
+<circle cx="152" cy="246" r="13" fill="#0A2D56"/>
+<text class="lm" x="152" y="251" style="fill:#FFFFFF">1</text>
+<text class="lm" x="152" y="222">Eisprung</text>
+<circle cx="326" cy="220" r="13" fill="#0A2D56"/>
+<text class="lm" x="326" y="225" style="fill:#FFFFFF">2</text>
+<text class="lm" x="326" y="196">Befruchtung</text>
+<circle cx="456" cy="316" r="13" fill="#0A2D56"/>
+<text class="lm" x="456" y="321" style="fill:#FFFFFF">3</text>
+<text class="lm" x="456" y="346">erste Teilungen</text>
+<circle cx="586" cy="288" r="13" fill="#0A2D56"/>
+<text class="lm" x="586" y="293" style="fill:#FFFFFF">4</text>
+<text class="lm" x="586" y="264">16 Zellen</text>
+<circle cx="646" cy="430" r="13" fill="#0A2D56"/>
+<text class="lm" x="646" y="435" style="fill:#FFFFFF">5</text>
+<text class="lm" x="646" y="460">Einnistung</text>
+<text class="mer" x="530" y="548"><tspan x="530">Befruchtet wird die Eizelle im Eileiter, und nur eine einzige Samenzelle dringt ein.</tspan><tspan x="530" dy="1.64286em">Auf dem Weg zur Gebärmutter teilt sich die Zelle immer weiter. Nach etwa einer Woche nistet sich der Keim</tspan><tspan x="530" dy="1.64286em">in der Schleimhaut ein. Von da an versorgt ihn der Körper der Mutter.</tspan></text>
+</svg>

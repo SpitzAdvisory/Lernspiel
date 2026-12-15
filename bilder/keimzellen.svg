@@ -1,0 +1,46 @@
+<svg id="bild-keimzellen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" role="img" aria-labelledby="keimzellen-t">
+<title id="keimzellen-t">Eizelle und Samenzelle</title>
+<style>
+ #bild-keimzellen .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-keimzellen .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-keimzellen .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-keimzellen .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-keimzellen .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-keimzellen .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-keimzellen .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-keimzellen .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-keimzellen .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-keimzellen .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="keimzellen-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="keimzellen-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="keimzellen-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Eizelle und Samenzelle</text>
+<text class="st" x="265" y="86">Die Eizelle</text>
+<circle cx="265" cy="250" r="118" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.4"/>
+<circle cx="265" cy="250" r="46" fill="#F4CDB4" stroke="#D99A3C" stroke-width="2"/>
+<circle cx="265" cy="250" r="140" fill="none" stroke="#D99A3C" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M120 160 L196 205" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="le" x="116" y="158">Zellhülle</text>
+<path d="M150 362 L230 290" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lb" x="60" y="384">Zellkern mit 23 Chromosomen</text>
+<path d="M420 160 L352 190" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lb" x="424" y="158">Nährstoffe im Zellinneren</text>
+<text class="dm" x="265" y="430"><tspan x="265">Die grösste Zelle des Menschen,</tspan><tspan x="265" dy="1.64286em">rund 0,12 mm, von blossem Auge eben noch sichtbar.</tspan></text>
+<text class="st" x="745" y="86">Die Samenzelle</text>
+<ellipse cx="620" cy="250" rx="52" ry="38" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2.4"/>
+<ellipse cx="614" cy="250" rx="26" ry="20" fill="#BBD2E6" stroke="#5B86B5" stroke-width="1.8"/>
+<rect x="672" y="236" width="56" height="28" rx="10" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2.2"/>
+<path d="M728 250 C790 206 830 296 884 250 C930 212 960 282 1000 250" stroke="#5B86B5" stroke-width="3.2" fill="none"/>
+<path d="M600 140 L616 206" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lm" x="600" y="136">Kopf</text>
+<path d="M724 398 L706 276" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lm" x="760" y="418">Mittelstück mit Kraftwerken</text>
+<path d="M880 150 L880 224" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lm" x="880" y="146">Schwanz zum Schwimmen</text>
+<path d="M566 340 L606 272" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#keimzellen-s)"/>
+<text class="lb" x="470" y="362">Zellkern mit 23 Chromosomen</text>
+<text class="dm" x="760" y="430"><tspan x="760">Rund 0,06 mm lang und nur mit dem Mikroskop zu sehen.</tspan><tspan x="760" dy="1.64286em">Sie trägt kaum Nährstoffe und schwimmt mit dem Schwanz.</tspan></text>
+<text class="mer" x="530" y="512"><tspan x="530">Keimzellen tragen nur den halben Chromosomensatz: 23 statt 46.</tspan><tspan x="530" dy="1.64286em">Bei der Befruchtung kommen beide Hälften zusammen, und die erste Zelle des Kindes hat wieder 46.</tspan><tspan x="530" dy="1.64286em">Das Geschlecht des Kindes entscheidet die Samenzelle: sie trägt ein X oder ein Y.</tspan></text>
+</svg>

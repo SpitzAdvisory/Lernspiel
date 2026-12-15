@@ -2108,6 +2108,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V176',de:[
+   {marke:'prisma11',wo:'spiel',
+    titel:'Prisma: das letzte Kapitel',
+    text:'Kapitel 11, «Ein Mensch entsteht», ist dazugekommen: Keimzellen, Zyklus, Befruchtung, Entwicklung, Zwillinge, Plazenta und Verhütung. Damit sind alle 21 Kapitel da.'}],
+  en:[
+   {marke:'prisma11',wo:'spiel',titel:'Prisma: the last chapter',
+    text:'Chapter 11, «A human being takes shape», has arrived: germ cells, the cycle, fertilisation, development, twins, placenta and contraception. All 21 chapters are now in.'}],
+  fr:[
+   {marke:'prisma11',wo:'spiel',titel:'Prisma : le dernier chapitre',
+    text:'Le chapitre 11, « Un être humain se forme », est arrivé : cellules germinales, cycle, fécondation, développement, jumeaux, placenta et contraception. Les 21 chapitres sont au complet.'}]},
  {v:'V175',de:[
    {marke:'prismaalle',wo:'spiel',
     titel:'Prisma: alle Kapitel',
@@ -2792,7 +2802,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V175';
+const APPVER='V176';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},

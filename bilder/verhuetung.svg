@@ -1,0 +1,36 @@
+<svg id="bild-verhuetung" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" role="img" aria-labelledby="verhuetung-t">
+<title id="verhuetung-t">Die drei Wege der Empfängnisverhütung</title>
+<style>
+ #bild-verhuetung .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verhuetung .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-verhuetung .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-verhuetung .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-verhuetung .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-verhuetung .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-verhuetung .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-verhuetung .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-verhuetung .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-verhuetung .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="verhuetung-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="verhuetung-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="verhuetung-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="560" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Die drei Wege der Empfängnisverhütung</text>
+<rect x="60" y="100" width="280" height="250" rx="16" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="2"/>
+<text class="st" x="200" y="136">Hormone</text>
+<text class="lm" x="200" y="186">Pille, Pflaster, Ring</text>
+<text class="dm" x="200" y="240"><tspan x="200">Sie verhindern den Eisprung.</tspan></text>
+<rect x="390" y="100" width="280" height="250" rx="16" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="2"/>
+<text class="st" x="530" y="136">Barriere</text>
+<text class="lm" x="530" y="186">Kondom, Diaphragma</text>
+<text class="dm" x="530" y="240"><tspan x="530">Sie halten die Samenzellen</tspan><tspan x="530" dy="1.5em">zurück. Das Kondom schützt auch</tspan><tspan x="530" dy="1.5em">vor Krankheiten.</tspan></text>
+<rect x="720" y="100" width="280" height="250" rx="16" fill="#FFFFFF" stroke="#C8D3DE" stroke-width="2"/>
+<text class="st" x="860" y="136">In der Gebärmutter</text>
+<text class="lm" x="860" y="186">Spirale</text>
+<text class="dm" x="860" y="240"><tspan x="860">Sie verhindert die Einnistung.</tspan></text>
+<circle cx="200" cy="312" r="15" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2"/>
+<rect x="514" y="298" width="34" height="26" rx="8" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2"/>
+<path d="M876 300 L908 300 M892 300 L892 328" stroke="#2E7357" stroke-width="3.4" fill="none"/>
+<text class="mer" x="530" y="420"><tspan x="530">Sicher ist keines der Mittel zu hundert Prozent; richtig angewendet schützen sie aber gut.</tspan><tspan x="530" dy="1.64286em">Vor Krankheiten, die beim Geschlechtsverkehr übertragen werden, schützt allein das Kondom.</tspan><tspan x="530" dy="1.64286em">Welches Mittel passt, bespricht man mit der Ärztin oder dem Arzt.</tspan></text>
+</svg>

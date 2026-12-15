@@ -1,0 +1,44 @@
+<svg id="bild-menstruationszyklus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" role="img" aria-labelledby="menstruationszyklus-t">
+<title id="menstruationszyklus-t">Der Menstruationszyklus dauert etwa 28 Tage</title>
+<style>
+ #bild-menstruationszyklus .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-menstruationszyklus .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-menstruationszyklus .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-menstruationszyklus .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-menstruationszyklus .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-menstruationszyklus .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-menstruationszyklus .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-menstruationszyklus .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-menstruationszyklus .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-menstruationszyklus .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="menstruationszyklus-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="menstruationszyklus-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="menstruationszyklus-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="540" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Der Menstruationszyklus dauert etwa 28 Tage</text>
+<path d="M110 300 L1000 300" class="ln"/>
+<path d="M110 300 L110 310" class="ln"/>
+<text class="lm" x="110" y="332">Tag 1</text>
+<path d="M327.5 300 L327.5 310" class="ln"/>
+<text class="lm" x="327.5" y="332">Tag 7</text>
+<path d="M545 300 L545 310" class="ln"/>
+<text class="lm" x="545" y="332">Tag 14</text>
+<path d="M762.5 300 L762.5 310" class="ln"/>
+<text class="lm" x="762.5" y="332">Tag 21</text>
+<path d="M980 300 L980 310" class="ln"/>
+<text class="lm" x="980" y="332">Tag 28</text>
+<path d="M110 300 L110 282 C240 272 250 214 420 196 C600 178 760 186 980 182 L980 300 Z" fill="#F3D9D9" stroke="#C46060" stroke-width="2"/>
+<path d="M110 282 C240 272 250 214 420 196 C600 178 760 186 980 182" stroke="#C46060" stroke-width="2.6" fill="none"/>
+<text class="lb" x="300" y="182">Die Gebärmutterschleimhaut wächst</text>
+<path d="M330 192 L352 224" stroke="#C46060" stroke-width="2" fill="none" marker-end="url(#menstruationszyklus-r)"/>
+<rect x="110" y="196" width="155" height="104" fill="#E8C4C4" opacity="0.75"/>
+<text class="lm" x="188" y="108"><tspan x="188">Tag 1 bis 5:</tspan><tspan x="188" dy="1.64286em">die Menstruation</tspan></text>
+<path d="M188 146 L188 190" stroke="#C46060" stroke-width="2" fill="none" marker-end="url(#menstruationszyklus-r)"/>
+<path d="M545 120 L545 294" class="hil"/>
+<circle cx="545" cy="196" r="13" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.4"/>
+<text class="lm" x="545" y="100"><tspan x="545">Tag 14: der Eisprung</tspan><tspan x="545" dy="1.64286em">Die Eizelle verlässt den Eierstock.</tspan></text>
+<text class="lm" x="790" y="150">Die Schleimhaut bleibt dick und wartet</text>
+<text class="mer" x="530" y="404"><tspan x="530">Die Eizelle ist nach dem Eisprung etwa einen Tag lang befruchtungsfähig.</tspan><tspan x="530" dy="1.64286em">Bleibt die Befruchtung aus, stirbt sie ab, die Schleimhaut löst sich, und der Zyklus beginnt von vorne.</tspan><tspan x="530" dy="1.64286em">Wird die Eizelle befruchtet, bleibt die Schleimhaut erhalten und das Kind nistet sich darin ein.</tspan></text>
+<text class="mer" x="530" y="502"><tspan x="530">Gesteuert wird der Zyklus von Hormonen. Die Länge schwankt von Frau zu Frau und von Monat zu Monat.</tspan></text>
+</svg>

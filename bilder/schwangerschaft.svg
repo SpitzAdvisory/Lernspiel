@@ -1,0 +1,46 @@
+<svg id="bild-schwangerschaft" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" role="img" aria-labelledby="schwangerschaft-t">
+<title id="schwangerschaft-t">Die Entwicklung im Mutterleib</title>
+<style>
+ #bild-schwangerschaft .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-schwangerschaft .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-schwangerschaft .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-schwangerschaft .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-schwangerschaft .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-schwangerschaft .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-schwangerschaft .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-schwangerschaft .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-schwangerschaft .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-schwangerschaft .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="schwangerschaft-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="schwangerschaft-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="schwangerschaft-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="600" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Die Entwicklung im Mutterleib</text>
+<text class="st" x="190" y="96">4. Woche</text>
+<circle cx="190" cy="212" r="26" fill="#FDF2E8" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M182.2 202.9 C201.7 199 203 223.7 184.8 225" stroke="#D99A3C" stroke-width="3.12" fill="none" stroke-linecap="round"/>
+<circle cx="182.2" cy="202.9" r="2.86" fill="#D99A3C"/>
+<text class="lm" x="190" y="334">5 mm</text>
+<text class="dm" x="190" y="360"><tspan x="190">Herz, Gehirn und Rückenmark</tspan><tspan x="190" dy="1.5em">legen sich an.</tspan></text>
+<text class="st" x="430" y="96">9. Woche</text>
+<circle cx="430" cy="212" r="46" fill="#FDF2E8" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M416.2 195.9 C450.7 189 453 232.7 420.8 235" stroke="#D99A3C" stroke-width="5.52" fill="none" stroke-linecap="round"/>
+<circle cx="416.2" cy="195.9" r="5.06" fill="#D99A3C"/>
+<text class="lm" x="430" y="334">3 cm</text>
+<text class="dm" x="430" y="360"><tspan x="430">Arme, Beine, Finger und</tspan><tspan x="430" dy="1.5em">Zehen sind da; ab jetzt</tspan><tspan x="430" dy="1.5em">heisst es Fötus.</tspan></text>
+<text class="st" x="670" y="96">15. Woche</text>
+<circle cx="670" cy="212" r="70" fill="#FDF2E8" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M649 187.5 C701.5 177 705 243.5 656 247" stroke="#D99A3C" stroke-width="8.4" fill="none" stroke-linecap="round"/>
+<circle cx="649" cy="187.5" r="7.7" fill="#D99A3C"/>
+<text class="lm" x="670" y="334">12 cm</text>
+<text class="dm" x="670" y="360"><tspan x="670">Das Kind bewegt sich, Haare</tspan><tspan x="670" dy="1.5em">und Nägel wachsen.</tspan></text>
+<text class="st" x="900" y="96">40. Woche</text>
+<circle cx="900" cy="212" r="100" fill="#FDF2E8" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M870 177 C945 162 950 257 880 262" stroke="#D99A3C" stroke-width="12" fill="none" stroke-linecap="round"/>
+<circle cx="870" cy="177" r="11" fill="#D99A3C"/>
+<text class="lm" x="900" y="334">50 cm</text>
+<text class="dm" x="900" y="360"><tspan x="900">Das Kind ist reif und wird</tspan><tspan x="900" dy="1.5em">geboren.</tspan></text>
+<text class="mer" x="530" y="472"><tspan x="530">Die Schwangerschaft dauert rund 40 Wochen, gerechnet ab dem letzten Zyklusbeginn.</tspan><tspan x="530" dy="1.64286em">In den ersten acht Wochen heisst das werdende Kind Embryo, danach Fötus.</tspan><tspan x="530" dy="1.64286em">Die Kreise zeigen die Verhältnisse, nicht die wahre Grösse.</tspan></text>
+<text class="mer" x="530" y="560"><tspan x="530">Alkohol, Nikotin und viele Medikamente gelangen über das Blut der Mutter zum Kind und schaden ihm.</tspan></text>
+</svg>

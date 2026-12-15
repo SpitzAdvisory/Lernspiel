@@ -1,0 +1,46 @@
+<svg id="bild-zwillinge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="zwillinge-t">
+<title id="zwillinge-t">Zweieiige und eineiige Zwillinge</title>
+<style>
+ #bild-zwillinge .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zwillinge .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-zwillinge .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-zwillinge .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-zwillinge .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-zwillinge .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-zwillinge .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-zwillinge .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-zwillinge .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-zwillinge .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="zwillinge-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="zwillinge-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="zwillinge-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Zweieiige und eineiige Zwillinge</text>
+<text class="st" x="280" y="86">Zweieiige Zwillinge</text>
+<text class="st" x="780" y="86">Eineiige Zwillinge</text>
+<path d="M530 70 L530 470" class="hil"/>
+<text class="lm" x="280" y="124">zwei Eizellen, zwei Samenzellen</text>
+<ellipse cx="200" cy="156" rx="14" ry="10" fill="#DCE8F2" stroke="#5B86B5" stroke-width="1.8"/>
+<ellipse cx="360" cy="156" rx="14" ry="10" fill="#DCE8F2" stroke="#5B86B5" stroke-width="1.8"/>
+<circle cx="200" cy="212" r="26" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.2"/>
+<circle cx="360" cy="212" r="26" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M200 248 L200 300" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#zwillinge-s)"/>
+<path d="M360 248 L360 300" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#zwillinge-s)"/>
+<circle cx="200" cy="342" r="30" fill="#E8C4C4" stroke="#C46060" stroke-width="2.2"/>
+<circle cx="360" cy="342" r="30" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2.2"/>
+<text class="dm" x="280" y="412"><tspan x="280">Die beiden sind Geschwister wie andere auch:</tspan><tspan x="280" dy="1.64286em">ihr Erbgut ist verschieden, und das Geschlecht kann verschieden sein.</tspan></text>
+<text class="lm" x="780" y="124">eine Eizelle, eine Samenzelle</text>
+<ellipse cx="780" cy="156" rx="14" ry="10" fill="#DCE8F2" stroke="#5B86B5" stroke-width="1.8"/>
+<circle cx="780" cy="212" r="26" fill="#FBE9DC" stroke="#D99A3C" stroke-width="2.2"/>
+<path d="M780 248 L780 276" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#zwillinge-s)"/>
+<circle cx="780" cy="296" r="16" fill="#F4CDB4" stroke="#D99A3C" stroke-width="2"/>
+<path d="M780 282 L780 310" stroke="#D99A3C" stroke-width="1.6"/>
+<text class="le" x="744" y="268">die Zelle teilt sich</text>
+<path d="M762 306 L712 326" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#zwillinge-s)"/>
+<path d="M798 306 L848 326" stroke="#0A2D56" stroke-width="2" fill="none" marker-end="url(#zwillinge-s)"/>
+<circle cx="686" cy="348" r="30" fill="#E8C4C4" stroke="#C46060" stroke-width="2.2"/>
+<circle cx="874" cy="348" r="30" fill="#E8C4C4" stroke="#C46060" stroke-width="2.2"/>
+<text class="dm" x="780" y="412"><tspan x="780">Beide stammen aus derselben befruchteten Eizelle:</tspan><tspan x="780" dy="1.64286em">ihr Erbgut ist gleich, und das Geschlecht ist dasselbe.</tspan></text>
+<text class="mer" x="530" y="508"><tspan x="530">Zweieiige Zwillinge entstehen, wenn zwei Eizellen zugleich springen und beide befruchtet werden.</tspan><tspan x="530" dy="1.64286em">Eineiige entstehen, wenn sich die befruchtete Eizelle in den ersten Tagen teilt und beide Hälften weiterwachsen.</tspan><tspan x="530" dy="1.64286em">Rund zwei Drittel aller Zwillinge sind zweieiig.</tspan></text>
+</svg>

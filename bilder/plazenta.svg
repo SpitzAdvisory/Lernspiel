@@ -1,0 +1,34 @@
+<svg id="bild-plazenta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" role="img" aria-labelledby="plazenta-t">
+<title id="plazenta-t">Die Plazenta versorgt das Kind</title>
+<style>
+ #bild-plazenta .k{font:600 21.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-plazenta .st{font:600 16.5px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-plazenta .lb{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56}
+ #bild-plazenta .le{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:end}
+ #bild-plazenta .lm{font:600 14px Montserrat,Helvetica,Arial,sans-serif;fill:#0A2D56;text-anchor:middle}
+ #bild-plazenta .dm{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-plazenta .de{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C}
+ #bild-plazenta .mer{font:14px Montserrat,Helvetica,Arial,sans-serif;fill:#3F4A5C;text-anchor:middle}
+ #bild-plazenta .ln{stroke:#0A2D56;stroke-width:1.6;fill:none}
+ #bild-plazenta .hil{stroke:#C8D3DE;stroke-width:1.4;fill:none;stroke-dasharray:6 5}
+</style>
+<defs><marker id="plazenta-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2D56"/></marker>
+<marker id="plazenta-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C46060"/></marker>
+<marker id="plazenta-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B86B5"/></marker></defs>
+<rect width="1060" height="620" fill="#F7F9FC"/>
+<text class="k" x="24" y="34">Die Plazenta versorgt das Kind</text>
+<rect x="90" y="110" width="400" height="330" rx="18" fill="#F3D9D9" stroke="#C46060" stroke-width="2"/>
+<text class="st" x="290" y="142">Blut der Mutter</text>
+<rect x="570" y="110" width="400" height="330" rx="18" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2"/>
+<text class="st" x="770" y="142">Blut des Kindes</text>
+<rect x="500" y="110" width="60" height="330" fill="#EDE3D6" stroke="#D99A3C" stroke-width="2"/>
+<text class="lm" x="530" y="468">die trennende Wand</text>
+<path d="M440 226 L630 226" stroke="#C46060" stroke-width="2.6" fill="none" marker-end="url(#plazenta-r)"/>
+<text class="lb" x="300" y="214">Sauerstoff und Nährstoffe</text>
+<path d="M630 316 L440 316" stroke="#5B86B5" stroke-width="2.6" fill="none" marker-end="url(#plazenta-b)"/>
+<text class="lb" x="640" y="304">Kohlenstoffdioxid und Abfall</text>
+<path d="M820 360 C860 386 880 404 896 416" stroke="#5B86B5" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
+<circle cx="920" cy="432" r="18" fill="#DCE8F2" stroke="#5B86B5" stroke-width="2.2"/>
+<text class="le" x="800" y="372">Nabelschnur zum Kind</text>
+<text class="mer" x="530" y="520"><tspan x="530">Die beiden Blutkreisläufe berühren sich nie. Ausgetauscht wird allein durch die Wand hindurch.</tspan><tspan x="530" dy="1.64286em">Alkohol, Nikotin und viele Medikamente gehen denselben Weg wie die Nährstoffe und erreichen das Kind.</tspan><tspan x="530" dy="1.64286em">Darum schadet Rauchen in der Schwangerschaft auch dem ungeborenen Kind.</tspan></text>
+</svg>
