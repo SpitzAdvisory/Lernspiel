@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 19. Dezember 2026, Fassung V180.
+Stand: 19. Dezember 2026, Fassung V181.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -47,7 +47,7 @@ Neben `index.html` liegen im Repository:
 |---|---|
 | `nachricht.json` | Die Mitteilung, die beim Start erscheint, mit der Fassungsnummer |
 | `worker/worker.js` | Der Vermittler, ein Cloudflare Worker |
-| `tests/` | 105 Prüfdateien und der Treiber `alles.js` |
+| `tests/` | 106 Prüfdateien und der Treiber `alles.js` |
 | `gen/` | Erzeugungsskripte für die verschlüsselten Datensätze |
 | `nt/`, `bilder/` | Prisma-Kapitel (verschlüsselt) und die Zeichnungen dazu |
 | `*.enc` | Verschlüsselte Wortschätze der Lehrmittel |
@@ -182,7 +182,7 @@ diesen Vermittler.
 | `/stt` | Gesprochenes zu Text |
 | `/ocr` | Bild zu Text, in drei Modi (siehe unten) |
 | `/tts` | Text zu Gesprochenem, über ElevenLabs |
-| `/frage` | Die Begleiterin Luca beantwortet eine Frage zur Aufgabe |
+| `/frage` | Zwei Modi: die Begleiterin Luca hilft bei der Aufgabe, oder eine Frage zur App selbst wird beantwortet |
 | `/agent` | Das Gespräch mit der Begleiterin |
 
 Ein Türsteher prüft die Herkunft. Ein Aufruf ohne erlaubte Herkunft
@@ -199,6 +199,19 @@ Auftrag aus dem Browser wäre ein Auftrag aus fremder Hand.
 | `text` | Handschrift lesen, ohne Korrektur, ohne Erklärung | 200 Zeichen |
 | `ziffern` | Einzelne Ziffern in Kästchen; der Auftrag nennt den Unterschied zwischen Eins und Sieben in Schweizer Handschrift | 200 |
 | `stundenplan` | Einen Stundenplan als JSON zurückgeben, mit Tag, Zeit, Fach, Niveau, Zimmer, Lehrperson; nichts erfinden | 3000 |
+
+### 4.2 Die zwei Modi von `/frage`
+
+| Modus | Auftrag | Platz |
+|---|---|---|
+| (keiner) | `TUTOR_SYSTEM`: Hilfe zur laufenden Aufgabe, auf zwei Sätze gekürzt | 120 |
+| `app` | `APP_SYSTEM`: eine Frage zur Anwendung selbst, auf höchstens vier kurze Sätze | 300 |
+
+`APP_SYSTEM` beschreibt die Anwendung knapp und bindet die Antwort an
+drei Regeln: bei Unkenntnis das Eingeständnis statt einer Erfindung,
+nie eine Zusage über eine künftige Änderung, und kein erfundener Knopf,
+Schirm oder Schalter. Ein Kind soll nicht auf eine Funktion warten, die
+niemand gebaut hat.
 
 ---
 
@@ -502,7 +515,59 @@ einen Knopf, der genau dieses Thema startet.
 
 ---
 
-## 11. Sprache und Ton
+## 11. Fragen, Vorschläge und Meldungen
+
+Drei Wege, auf denen ein Kind zu Wort kommt, auf einem Schirm
+(`viewFragen`).
+
+### 11.1 Die Frage zur App
+
+Getippt oder gesprochen; das Sprechen läuft über `hoerFrei` und `/stt`.
+Die Frage geht an `/frage` im Modus `app`. Mit ihr gehen genau vier
+Angaben: die Frage, der Name des Schirms, das Alter des Kindes und die
+Sprache. **Keine Protokolle, keine Noten, kein Name.** Die Prüfdatei
+`fragen.js` hält die Liste dieser Felder fest; ein fünftes Feld fällt
+auf.
+
+Die Antwort ist Text zum Lesen und, über den Lautsprecherknopf, zum
+Hören. Nichts darin wird ausgeführt, gespeichert oder zu einer
+Einstellung.
+
+### 11.2 Der Vorschlag
+
+Das Kind schreibt, was ihm fehlt. Der Vorschlag landet im Profil
+(`p.vorschlaege`) mit Datum und dem Schirm, auf dem er entstand. **Er
+geht an keinen Dienst.** Ein Vorschlag darf nicht unbemerkt zu einer
+Änderung werden; er landet in der Verwaltung, wo ein Erwachsener ihn
+liest.
+
+### 11.3 Die Fehlermeldung mit Bild
+
+Eine Seite kann sich nicht selbst fotografieren: `getDisplayMedia` gibt
+es auf dem iPhone nicht, und eine fremde Zeichenbibliothek widerspricht
+dem Aufbau aus einer einzigen Datei. Das Kind macht darum ein
+Bildschirmfoto mit den Tasten des Geräts und wählt es hier aus. Eine
+Anleitung in drei Schritten steht daneben.
+
+Das Bild wird auf 1200 Pixel längste Kante verkleinert und als JPEG mit
+Güte 0.6 abgelegt; über 400'000 Zeichen wird es verworfen, mit dem
+Hinweis, ein Bildschirmfoto statt eines Fotos zu nehmen.
+
+Die Meldung geht als eigene Datei nach `meldungen/<id>.json` in die
+Ablage und trägt automatisch mit: Fassung, Schirm, Name des Kindes,
+Datum, Gerätekennung, Fenstergrösse und Sprache. **Bild und Text gehen
+an keinen Dienst** — ein Bildschirmfoto kann alles Mögliche zeigen.
+
+### 11.4 Die Sammelstelle
+
+`adminMeldungen(body)` hängt unter den Spielern in der Verwaltung und
+zeigt beides: die Vorschläge aus allen Profilen und die Meldungen aus
+der Ablage, je mit Kind, Datum, Schirm und Fassung, das Bild
+eingebettet, und einem Knopf zum Löschen.
+
+---
+
+## 12. Sprache und Ton
 
 Die Oberfläche spricht Deutsch, Englisch und Französisch. `T.de`, `T.en`
 und `T.fr` halten die Texte; `t(schluessel, werte)` setzt sie ein,
@@ -515,7 +580,7 @@ Text und Datei einander zu.
 
 ---
 
-## 12. Die Verschlüsselung der Lehrmittel
+## 13. Die Verschlüsselung der Lehrmittel
 
 Das Repository liegt offen. Die Wortschätze der Lehrmittel sind die
 Zusammenstellung ihrer Verlage und stehen darum nicht lesbar darin. Sie
@@ -531,11 +596,11 @@ Der Klartext (`*.json`, `nt/kapitel-*.json`, `*_roh.txt`) steht in
 
 ---
 
-## 13. Prüfung und Auslieferung
+## 14. Prüfung und Auslieferung
 
-### 13.1 Die Prüfungen
+### 14.1 Die Prüfungen
 
-105 Prüfdateien unter `tests/`. Jede startet einen Browser über
+106 Prüfdateien unter `tests/`. Jede startet einen Browser über
 Playwright, lädt `index.html` von einem kleinen Server und prüft gegen
 die laufende Anwendung, nicht gegen eine Nachbildung.
 
@@ -560,7 +625,7 @@ Stehende Prüfungen, die jede Fassung bestehen muss:
   W-Wort, ohne eine Frage zu sein.
 * `vermittler.js` — kein Schlüssel im Klartext, der Türsteher steht.
 
-### 13.2 Der Arbeitslauf
+### 14.2 Der Arbeitslauf
 
 `.github/workflows/pruefen-und-ausliefern.yml`:
 
@@ -571,7 +636,7 @@ Stehende Prüfungen, die jede Fassung bestehen muss:
   Hand. Eine Auslieferung greift in die laufende Anlage ein, die die
   Kinder benutzen.
 
-### 13.3 Eine Fassung ausliefern
+### 14.3 Eine Fassung ausliefern
 
 Eine Auslieferung ist mehr als ein Schub. Sie umfasst **drei Orte**:
 
@@ -590,7 +655,7 @@ auffällt und gefunden wird.
 
 ---
 
-## 14. Die Regeln für den Inhalt
+## 15. Die Regeln für den Inhalt
 
 Diese Regeln gelten für jeden Text, der in der Anwendung erscheint.
 
@@ -614,7 +679,7 @@ Diese Regeln gelten für jeden Text, der in der Anwendung erscheint.
 
 ---
 
-## 15. Neu bauen
+## 16. Neu bauen
 
 Für eine aussenstehende Person, die das Programm nachbauen will:
 
@@ -643,6 +708,7 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 6. Der Vermittler und der Ton.
 7. Die Münzen.
 8. Schule und Coach.
+9. Fragen, Vorschläge und Meldungen.
 
 ---
 
@@ -657,3 +723,4 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V178 | 19.12. | Münzregel korrigiert: Wiederholung allein ist kein Betrug |
 | V179 | 19.12. | Stundenplan per Foto, Prüfungen, Noten mit Niveau |
 | V180 | 19.12. | Der Coach |
+| V181 | 19.12. | Fragen zur App, Vorschläge, Fehlermeldung mit Bild |

@@ -69,6 +69,21 @@ pruef('Der Stundenplan-Auftrag verbietet das Erfinden',
  /Do not invent lessons, rooms or teachers/.test(q));
 pruef('Er nennt die drei Niveaus',/G, M or E/.test(q));
 
+/* Der Weg /frage traegt zwei Auftraege: die Hilfe zur Aufgabe und die
+   Frage zur App. Beide stehen im Vermittler, nicht in der Seite. */
+pruef('Der Auftrag zur App ist da',/const APP_SYSTEM = '/.test(q));
+pruef('Er verbietet jede Zusage ueber Aenderungen',
+ /Never promise a change, a new feature or a fix/.test(q));
+pruef('Er verbietet das Erfinden von Knoepfen und Schirmen',
+ /Never invent a button, a screen or a setting/.test(q));
+pruef('Er verlangt ein Eingestaendnis statt einer Erfindung',
+ /If you do not know, say so/.test(q));
+pruef('Der Modus entscheidet im Vermittler',
+ /const zurApp = \(ein && ein\.modus\) === 'app';/.test(q));
+pruef('Die Frage zur App bekommt mehr Platz',/max_tokens: zurApp \? 300 : 120,/.test(q));
+pruef('Die Hilfe zur Aufgabe bleibt bei zwei Saetzen',
+ /zurApp \? txt\.slice\(0, 700\) : zweiSaetze\(txt\)/.test(q));
+
 /* Eine Stimme fuer alle drei Sprachen, von Johannes ausgesucht. */
 const st=q.match(/const STIMMEN = \{([^}]+)\}/);
 const stimmen=st?(st[1].match(/'([^']+)'/g)||[]).map(x=>x.slice(1,-1)):[];

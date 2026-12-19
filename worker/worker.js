@@ -277,6 +277,27 @@ async function sprechen(request, env, origin) {
 
 /* Lernbegleitung. Die erwartete Antwort wird bewusst nicht mitgeschickt:
    was nicht ankommt, kann auch nicht verraten werden. */
+/* Fragen zur App selbst, nicht zur Aufgabe. Das Kind will wissen, wie
+   etwas funktioniert oder was die App gerade von ihm will. Der Auftrag
+   beschreibt die App knapp und bindet die Antwort an drei Dinge: kurz,
+   wahrheitsgemaess, und keine Zusage ueber kuenftige Aenderungen. Ein
+   Kind soll nicht auf eine Funktion warten, die niemand gebaut hat.
+   Der Auftrag steht hier und nicht in der Seite: ein Auftrag aus dem
+   Browser waere ein Auftrag aus fremder Hand. */
+const APP_SYSTEM = 'You answer a child\'s question about the learning app they are using. '
+  + 'The app is called SPITZ Lernen. It is a practice program for one family, built along the Swiss curriculum Lehrplan 21. '
+  + 'It holds games for mathematics, German, English, French, science (Prisma), media and computing, and geography. '
+  + 'A run asks a series of questions; answers earn points, and gold coins that become pocket money settled on the first of each month. '
+  + 'Coins depend on effort and level: a task already answered four times in seven days earns nothing, an answer under 800 milliseconds earns nothing, weekdays and early hours count more than weekends and late evenings. '
+  + 'A child can photograph their timetable, record grades with their level G, M or E, record exams, and open a coach that says what to practise next. '
+  + 'Grades and the coach sit behind the child\'s own code. '
+  + 'RULES FOR YOUR ANSWER: Answer only what you know from this description and from what the child tells you. '
+  + 'If you do not know, say so in one sentence and suggest they ask their father. '
+  + 'Never promise a change, a new feature or a fix, and never say that something will be added. '
+  + 'Never invent a button, a screen or a setting that is not named above. '
+  + 'Keep it to at most four short sentences, in words a child of that age understands. '
+  + 'Be friendly and plain. Do not lecture.';
+
 async function begleiten(request, env, origin) {
   if (!env.ANTHROPIC_KEY) return antwort({ error: 'ANTHROPIC_KEY fehlt' }, 500, origin);
   const ein = await request.json().catch(() => null);
@@ -284,6 +305,11 @@ async function begleiten(request, env, origin) {
   if (!frage) return antwort({ error: 'keine Frage' }, 400, origin);
   const aufgabe = String((ein && ein.aufgabe) || '').trim().slice(0, 600);
   const spr = SPRNAME[(ein && ein.spr)] || SPRNAME.de;
+  /* Zwei Modi teilen sich diesen Weg: die Hilfe zur Aufgabe und die
+     Frage zur App. Welcher gilt, entscheidet der Vermittler. */
+  const zurApp = (ein && ein.modus) === 'app';
+  const schirm = String((ein && ein.schirm) || '').trim().slice(0, 120);
+  const alter = String((ein && ein.alter) || '').trim().slice(0, 12);
 
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -294,11 +320,13 @@ async function begleiten(request, env, origin) {
     },
     body: JSON.stringify({
       model: (ein && ein.model) || 'claude-sonnet-5',
-      max_tokens: 120,
-      system: TUTOR_SYSTEM + '\n\nThe child works in ' + spr + '. Reply in ' + spr + '.',
-      messages: [{ role: 'user', content:
-        'Exercise the child is working on: ' + (aufgabe || '(not stated)') +
-        '\n\nThe child asks: ' + frage }],
+      max_tokens: zurApp ? 300 : 120,
+      system: (zurApp ? APP_SYSTEM : TUTOR_SYSTEM) + '\n\nThe child works in ' + spr + '. Reply in ' + spr + '.',
+      messages: [{ role: 'user', content: zurApp
+        ? ('The child is ' + (alter || 'of school age') + ' and is looking at this screen of the app: '
+           + (schirm || '(not stated)') + '\n\nThe child asks: ' + frage)
+        : ('Exercise the child is working on: ' + (aufgabe || '(not stated)') +
+           '\n\nThe child asks: ' + frage) }],
     }),
   });
   const data = await r.json().catch(() => null);
@@ -307,7 +335,9 @@ async function begleiten(request, env, origin) {
     return antwort({ error: String(m).slice(0, 200) }, 502, origin);
   }
   const txt = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join(' ').trim();
-  return antwort({ text: zweiSaetze(txt) }, 200, origin);
+  /* Die Hilfe zur Aufgabe bleibt bei zwei Saetzen; eine Frage zur App
+     braucht gelegentlich mehr, aber nie viel mehr. */
+  return antwort({ text: zurApp ? txt.slice(0, 700) : zweiSaetze(txt) }, 200, origin);
 }
 
 /* ---------- Der Schluessel zum Wortschatz ----------
