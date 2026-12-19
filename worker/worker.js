@@ -196,12 +196,30 @@ async function zuhoeren(request, env, origin) {
   return antwort({ error: String(letzter).slice(0, 200) }, 502, origin);
 }
 
+/* Der Stundenplan ist keine Handschrift, sondern eine Tabelle. Der
+   Auftrag verlangt darum eine feste Form und verbietet jede Erfindung:
+   was nicht dasteht, bleibt leer. Das Kind korrigiert die Tabelle in der
+   App, bevor sie gespeichert wird; eine Erkennung wird nie blind
+   uebernommen. Das Niveau wird nur uebernommen, wo der Plan es
+   ausweist. */
+const OCR_STUNDENPLAN = 'You read a school timetable from a photograph and return it as JSON and nothing else. '
+  + 'Return exactly this shape: {"tage":[{"tag":1,"lektionen":[{"von":"08:00","bis":"08:45","fach":"Englisch","niveau":"E","zimmer":"K12","lehrperson":"Meier"}]}]} '
+  + '"tag" is 1 for Monday through 7 for Sunday. Times are 24-hour HH:MM. Leave a field out when the timetable does not show it; never guess one. '
+  + '"niveau" is one of G, M or E and belongs there only where the timetable marks a level for that lesson, for example "Englisch E", "E-Niveau" or a column headed with the letter; G is the lowest level, E the highest. '
+  + 'Write the subject name as it is printed, without the level letter and without abbreviating it further than the timetable does. '
+  + 'Keep German umlauts as written. Do not invent lessons, rooms or teachers, and do not add a lesson that has no subject. '
+  + 'Reply with the JSON object alone: no code fence, no explanation, no trailing text. If the image shows no timetable, reply with {"tage":[]}.';
+
 async function lesen(request, env, origin) {
   if (!env.ANTHROPIC_KEY) return antwort({ error: 'ANTHROPIC_KEY fehlt' }, 500, origin);
   const ein = await request.json().catch(() => null);
   const b64 = ein && ein.image;
   if (!b64) return antwort({ error: 'kein Bild' }, 400, origin);
   const model = (ein && ein.model) || 'claude-sonnet-5';
+  /* Eine Tabelle braucht mehr Platz als eine Zeile Handschrift. */
+  const modus = (ein && ein.modus) || 'text';
+  const plan = modus === 'stundenplan';
+  const auftrag = plan ? OCR_STUNDENPLAN : (modus === 'ziffern' ? OCR_ZIFFERN : OCR_SYSTEM);
 
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -212,11 +230,11 @@ async function lesen(request, env, origin) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: 200,
-      system: (ein && ein.modus === 'ziffern') ? OCR_ZIFFERN : OCR_SYSTEM,
+      max_tokens: plan ? 3000 : 200,
+      system: auftrag,
       messages: [{ role: 'user', content: [
         { type: 'image', source: { type: 'base64', media_type: 'image/png', data: b64 } },
-        { type: 'text', text: (ein && ein.modus === 'ziffern') ? 'Read the digits.' : 'Read the handwriting.' },
+        { type: 'text', text: plan ? 'Read the timetable.' : (modus === 'ziffern' ? 'Read the digits.' : 'Read the handwriting.') },
       ] }],
     }),
   });

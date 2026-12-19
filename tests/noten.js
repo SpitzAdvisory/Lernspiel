@@ -83,8 +83,11 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   /* ---- 5 Loeschen ---- */
   const nachher=(p.noten||[]).length;
   viewNoten(p,{});
+  /* Der Schluessel heisst del; t('delete') gab frueher das Wort roh aus
+     und der Knopf trug darum das englische Wort auf jedem Schirm. */
+  A.loeschKnopf=t('del');
   [...document.querySelectorAll('main button')]
-   .filter(x=>x.textContent===t('delete'))[0].click();
+   .filter(x=>x.textContent===t('del'))[0].click();
   await new Promise(r=>setTimeout(r,40));
   A.geloescht=(p.noten||[]).length===nachher-1;
 
@@ -92,6 +95,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   A.ohneCode=codeGesetzt(p)===false;
   return A;});
 
+ pruef('der Löschknopf trägt ein deutsches Wort',r.loeschKnopf==='Löschen',r.loeschKnopf);
  pruef('der einfache Schnitt stimmt',r.schnittEinfach===4.5,r.schnittEinfach);
  pruef('das Gewicht zählt',r.schnittGewichtet===5,r.schnittGewichtet);
  pruef('ohne Noten gibt es keinen Schnitt',r.schnittLeer);

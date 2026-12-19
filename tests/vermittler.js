@@ -55,10 +55,19 @@ for(const w of WEGE)
   q.indexOf("url.pathname === '"+w+"'")>=0);
 
 pruef('Der Ziffern-Auftrag ist da',/const OCR_ZIFFERN = '/.test(q));
-pruef('Er wird an /ocr benutzt',
- /system: \(ein && ein\.modus === 'ziffern'\) \? OCR_ZIFFERN : OCR_SYSTEM,/.test(q));
-pruef('Auch die Anrede an das Modell unterscheidet die beiden Faelle',
- /\? 'Read the digits\.' : 'Read the handwriting\.'/.test(q));
+pruef('Der Stundenplan-Auftrag ist da',/const OCR_STUNDENPLAN = '/.test(q));
+/* Drei Modi teilen sich /ocr: Handschrift, Ziffern und der Stundenplan.
+   Welcher gilt, entscheidet der Vermittler, nicht die Seite - ein
+   Auftrag aus dem Browser waere ein Auftrag aus fremder Hand. */
+pruef('Der Auftrag wird im Vermittler gewaehlt',
+ /const auftrag = plan \? OCR_STUNDENPLAN : \(modus === 'ziffern' \? OCR_ZIFFERN : OCR_SYSTEM\);/.test(q));
+pruef('Er wird an /ocr benutzt',/system: auftrag,/.test(q));
+pruef('Der Stundenplan bekommt mehr Platz',/max_tokens: plan \? 3000 : 200,/.test(q));
+pruef('Auch die Anrede an das Modell unterscheidet die Faelle',
+ /'Read the timetable\.'/.test(q)&&/'Read the digits\.'/.test(q)&&/'Read the handwriting\.'/.test(q));
+pruef('Der Stundenplan-Auftrag verbietet das Erfinden',
+ /Do not invent lessons, rooms or teachers/.test(q));
+pruef('Er nennt die drei Niveaus',/G, M or E/.test(q));
 
 /* Eine Stimme fuer alle drei Sprachen, von Johannes ausgesucht. */
 const st=q.match(/const STIMMEN = \{([^}]+)\}/);
