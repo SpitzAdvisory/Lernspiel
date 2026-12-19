@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 19. Dezember 2026, Fassung V182.
+Stand: 19. Dezember 2026, Fassung V183.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -474,9 +474,11 @@ Eine Note trägt Datum, Fach, Niveau, Note (1 bis 6 in Viertelschritten)
 und Gewicht (0.25 bis 3). Die Fächerliste kommt aus dem eigenen
 Stundenplan; ohne Plan dient `NOTE_FAECHER` als Rückfall.
 
-Eine fotografierte Prüfung (`quelle:'foto'`) trägt zusätzlich `thema`,
-`praedikat`, `punkte`, `maximum` und `auswertung` — die Bereiche des
-Blattes mit ihren Punkten. Das Feld `note` darf dort leer bleiben.
+Ein Eintrag trägt `note` (1 bis 6), `stufe` (eine der vier
+Erwartungsstufen) oder beides; eines von beiden muss vorliegen. Eine
+fotografierte Prüfung (`quelle:'foto'`) trägt zusätzlich `thema`,
+`praedikat` (der Wortlaut des Blattes), `punkte`, `maximum` und
+`auswertung` — die Bereiche des Blattes mit ihren Punkten.
 
 Ein Eintrag ohne Note zählt im Schnitt nicht mit (`notenSchnitt`
 überspringt ihn, `notenMitNote` zählt die übrigen). Als Null gerechnet
@@ -492,17 +494,40 @@ Angebote zur Vorbereitung mit Datum und Antwort.
 Ab `PRUEF_ALTER` = 10 steht im Notenschirm der Weg über das Foto. Von
 Hand bleibt möglich.
 
-**Die Skala wird nicht umgerechnet.** Die Rückmeldung «Erwartungen
-erfüllt» oder «Lernziele übertroffen» ist die Einschätzung der
-Lehrperson zu den Lernzielen, keine verschlüsselte Note. Eine
-schweizweite Umrechnung gibt es nicht: Bern beschreibt umgekehrt die
-Noten über die Lernziele, der Thurgau nutzt eine dreistufige Skala für
-den Zeugniseintrag, Schwyz führt als einziger eine ausdrückliche Tabelle
-und hält im selben Dokument fest, dass die Zeugnisnote ein
-Ermessensentscheid bleibt. Für St. Gallen wurde keine Umrechnung
-gefunden; Fachleistungen werden dort mit ganzen und halben Noten
-beurteilt. Die Anwendung speichert das Prädikat darum als Prädikat und
-zeigt es als solches.
+**Zwei Skalen, nie ineinander umgerechnet.** Eine Leistung wird in der
+Schweiz auf zwei Arten festgehalten: mit einer Note von 1 bis 6 oder mit
+einer Erwartungsstufe. Die Anwendung kennt beide, speichert jede in
+ihrer eigenen Form und rechnet nie die eine in die andere um. Ein
+Eintrag trägt eine Note, eine Stufe oder beides, wenn beides auf dem
+Blatt steht.
+
+Die vier Stufen stehen in `ERWARTUNG` mit einer Rangfolge von 4 bis 1:
+übertroffen, erfüllt, teilweise erfüllt, nicht erfüllt.
+`stufeAusText` liest aus dem Wortlaut des Blattes, welche der vier
+gemeint ist — «Lernziele übertroffen», «in besonderem Masse erfüllt» und
+«Erwartungen übertroffen» benennen dieselbe Stufe. Ein Wortlaut ohne
+Bezug auf Lernziele, Erwartungen, Anforderungen oder Kompetenzen ergibt
+keine Stufe und bleibt blosser Text.
+
+Der Verzicht auf die Umrechnung hat zwei Gründe. Erstens widersprechen
+sich die verbreiteten Tabellen: eine im Netz geläufige Übersicht setzt
+«erfüllt die Erwartungen» auf die Noten 4.5 bis 5 und «teilweise» auf
+die 4, während die kantonalen Reglemente «Lernziele erreicht» bei der 4
+führen — Zug: «4: Lernziele genügend erreicht, Noten ≥ 4 bedeuten:
+Lernziele erreicht»; Zürich: «4 genügend: die wesentlichen Lernziele
+sind erreicht, 3 ungenügend: nur teilweise erreicht». Die Übersicht
+liegt damit rund eine ganze Note zu hoch. Zweitens führen Luzern und
+Schwyz die vierstufige Skala für das Lern-, Arbeits- und Sozialverhalten
+und für die überfachlichen Kompetenzen, nicht als Ersatz der Fachnote.
+Zwei Skalen, die verschiedene Dinge messen, lassen sich nicht
+ineinander überführen.
+
+Daraus folgt die Darstellung: der Schnitt wird nur aus den Noten
+gebildet (`notenSchnitt`, `notenMitNote`), die Stufen werden gezählt
+und nach Rang aufgeführt (`stufenZaehlen`, `notenMitStufe`). Ein
+gemeinsamer Wert wäre eine Erfindung; die Stufen sind eine Rangfolge,
+keine Zahlen. Beide Masse stehen nebeneinander, im Kopf des Schirms und
+je Fach.
 
 Eine Note entsteht auf genau zwei Wegen: sie steht auf dem Blatt, oder
 das Kind lässt sie aus Punkten und dem üblichen Schlüssel rechnen
@@ -510,7 +535,8 @@ das Kind lässt sie aus Punkten und dem üblichen Schlüssel rechnen
 Der Schlüssel wird angeboten, nie angewandt — manche Lehrpersonen
 rechnen anders, und eine erfundene Note im Notenblatt eines Kindes wäre
 schlimmer als ein leeres Feld. Gesichert wird erst auf ausdrücklichen
-Befehl; bis dahin ist jedes Feld der Maske änderbar.
+Befehl; bis dahin ist jedes Feld der Maske änderbar. Ohne Note und ohne
+Stufe sichert die Maske nicht.
 
 ### 9.5 Das Nachrechnen der Korrektur
 
@@ -575,6 +601,10 @@ Er ist der jüngste Teil der Anwendung und der Grund für diese Fassung.
 | `p.stundenplan` | Welche Fächer überhaupt zählen |
 | `p.pruefungen` | Was zuerst drankommt |
 | `p.noten` mit `quelle:'foto'` | Die Bereiche geschriebener Prüfungen, in denen Punkte fehlten |
+
+Eine Prüfung, die als Ganzes auf «teilweise erfüllt» oder «nicht
+erfüllt» steht, wird ebenfalls ein Befund, gelesen in ihrer eigenen
+Skala und ohne Umweg über eine Note.
 
 Ein Befund aus einer geschriebenen Prüfung (`coachPruefBefunde`) steht
 im Schirm über den Übungsbefunden und bleibt `COACH_PRUEF_TAGE` = 60
@@ -837,3 +867,4 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V180 | 19.12. | Der Coach |
 | V181 | 19.12. | Fragen zur App, Vorschläge, Fehlermeldung mit Bild |
 | V182 | 19.12. | Prüfung fotografieren, Nachrechnen der Korrektur, Vorbereitung im Gespräch |
+| V183 | 19.12. | Note oder Erwartungsstufe, beide Skalen getrennt geführt |

@@ -69,6 +69,75 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Datum nur im Format yyyy-mm-dd',
   lesen.datumFalsch&&lesen.datumFalsch.datum==='',lesen.datumFalsch&&lesen.datumFalsch.datum);
 
+ /* ---------- Die zweite Skala: die Erwartungsstufen ----------
+    Eine Leistung wird in der Skala festgehalten, in der sie auf dem
+    Blatt steht. Umgerechnet wird nie: die im Netz verbreitete Tabelle
+    setzt «erfuellt» auf 4.5 bis 5, die kantonalen Reglemente fuehren
+    «Lernziele erreicht» dagegen bei 4. */
+ const skala=await pg.evaluate(()=>{
+  const f=stufeAusText;
+  return {
+   ueber:f('Erwartungen übertroffen'),
+   ueber2:f('Lernziele bei weitem übertroffen'),
+   ueber3:f('Die Anforderungen werden in besonderem Masse erfüllt'),
+   erf:f('Erwartungen erfüllt'),
+   erf2:f('Lernziele erreicht'),
+   erf3:f('erfüllt die Grundansprüche'),
+   teil:f('Lernziele teilweise erreicht'),
+   teil2:f('erfüllt die Anforderungen teilweise'),
+   nicht:f('Lernziele nicht erreicht'),
+   nicht2:f('Erwartungen nicht erfüllt'),
+   /* Ein Wortlaut ohne Lernziel- oder Erwartungsbezug ergibt nichts. */
+   fremd:f('Sehr schön gemacht'),
+   leer:f(''),
+   note:f('Note 4.5'),
+   /* Die Stufen tragen eine Rangfolge. */
+   raenge:ERWARTUNG.map(e=>e.id+':'+e.rang).join(','),
+   anzahl:ERWARTUNG.length};});
+ pruef('Übertroffen wird erkannt',skala.ueber==='uebertroffen',skala.ueber);
+ pruef('«bei weitem übertroffen» ist dieselbe Stufe',skala.ueber2==='uebertroffen',skala.ueber2);
+ pruef('«in besonderem Masse» ist dieselbe Stufe',skala.ueber3==='uebertroffen',skala.ueber3);
+ pruef('Erfüllt wird erkannt',skala.erf==='erfuellt',skala.erf);
+ pruef('«Lernziele erreicht» ist dieselbe Stufe',skala.erf2==='erfuellt',skala.erf2);
+ pruef('«Grundansprüche erfüllt» ist dieselbe Stufe',skala.erf3==='erfuellt',skala.erf3);
+ pruef('Teilweise wird erkannt',skala.teil==='teilweise',skala.teil);
+ pruef('«teilweise» schlaegt «erfüllt»',skala.teil2==='teilweise',skala.teil2);
+ pruef('Nicht erfüllt wird erkannt',skala.nicht==='nicht',skala.nicht);
+ pruef('«nicht» schlaegt «erfüllt»',skala.nicht2==='nicht',skala.nicht2);
+ pruef('Fremder Wortlaut ergibt keine Stufe',skala.fremd==='',skala.fremd);
+ pruef('Leerer Wortlaut ergibt keine Stufe',skala.leer==='');
+ pruef('Eine Note ergibt keine Stufe',skala.note==='',skala.note);
+ pruef('Vier Stufen mit Rangfolge',skala.anzahl===4
+  &&skala.raenge==='uebertroffen:4,erfuellt:3,teilweise:2,nicht:1',skala.raenge);
+
+ const getrennt=await pg.evaluate(()=>{
+  /* Ein Eintrag mit Stufe und ohne Note geht nicht in den Schnitt, und
+     die Stufen ergeben keinen Mittelwert. */
+  const l=[{note:5,gewicht:1},{note:null,stufe:'erfuellt',gewicht:1},
+   {note:null,stufe:'teilweise',gewicht:1},{note:4,stufe:'erfuellt',gewicht:1}];
+  const z=stufenZaehlen(l);
+  const gelesen=pruefungAusText(JSON.stringify({fach:'Deutsch',
+   praedikat:'Erwartungen übertroffen',bereiche:[]}));
+  const ohne=pruefungAusText(JSON.stringify({fach:'Deutsch',note:4,
+   praedikat:'gut gemacht',bereiche:[]}));
+  return {schnitt:notenSchnitt(l),mitNote:notenMitNote(l).length,
+   mitStufe:notenMitStufe(l).length,stufen:z.n,
+   je:z.liste.map(x=>x.id+':'+x.n).join(','),
+   /* Eine Note erzeugt keine Stufe und eine Stufe keine Note. */
+   gelesenStufe:gelesen&&gelesen.stufe,gelesenNote:gelesen&&gelesen.note,
+   ohneStufe:ohne&&ohne.stufe,ohneNote:ohne&&ohne.note};});
+ pruef('Der Schnitt zaehlt nur die Noten',getrennt.schnitt===4.5,getrennt.schnitt);
+ pruef('Beide Masse werden getrennt gezaehlt',
+  getrennt.mitNote===2&&getrennt.mitStufe===3,getrennt.mitNote+'/'+getrennt.mitStufe);
+ pruef('Die Stufen werden gezaehlt, nicht gemittelt',
+  getrennt.je==='erfuellt:2,teilweise:1',getrennt.je);
+ pruef('Eine gelesene Stufe erzeugt keine Note',
+  getrennt.gelesenStufe==='uebertroffen'&&getrennt.gelesenNote===null,
+  getrennt.gelesenStufe+'/'+getrennt.gelesenNote);
+ pruef('Eine gelesene Note erzeugt keine Stufe',
+  getrennt.ohneNote===4&&getrennt.ohneStufe==='',
+  getrennt.ohneNote+'/'+getrennt.ohneStufe);
+
  /* ---------- Das Nachrechnen ---------- */
  const rechnen=await pg.evaluate(()=>{
   const r=(o)=>pruefRechnung(o).map(x=>x.art).sort();
@@ -237,6 +306,49 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   return {txt,breit,nachher:document.body.innerText,
    absagen:pruefAbsagen(pruefListe(S.profiles[0])[0]),
    ueber:document.documentElement.scrollWidth>document.documentElement.clientWidth+2};});
+ /* ---------- Beide Skalen im Notenschirm ---------- */
+ const nz=await pg.evaluate(async()=>{
+  const p={id:'c1',name:'Probe',avatar:'🐧',geb:'2014-03-14',schule:true,
+   noten:[{id:'n1',d:'2026-12-01',fach:'Mathematik',note:5,gewicht:1},
+    {id:'n2',d:'2026-12-05',fach:'Deutsch',stufe:'erfuellt',note:null,gewicht:1,quelle:'foto'},
+    {id:'n3',d:'2026-12-08',fach:'Deutsch',stufe:'teilweise',note:null,gewicht:1,quelle:'foto'}],
+   pruefungen:[]};
+  S.profiles=[p];S.lang='de';
+  viewNoten(p,{});
+  await new Promise(r=>setTimeout(r,120));
+  const txt=document.body.innerText;
+  const breit=[...document.querySelectorAll('main *')]
+   .filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.tagName+':'+e.scrollWidth+'/'+e.clientWidth);
+  return {txt,breit,ueber:document.documentElement.scrollWidth>document.documentElement.clientWidth+2};});
+ pruef('Notenschirm zeigt den Schnitt der Noten',/Schnitt 5[.,]00/.test(nz.txt),
+  (nz.txt.match(/Schnitt[^\n]*/)||[''])[0]);
+ pruef('Notenschirm zaehlt nur die Noten im Schnitt',!/2 Noten/.test(nz.txt));
+ pruef('Notenschirm zeigt die Stufen getrennt',/Nach Erwartungsstufen/.test(nz.txt));
+ pruef('Notenschirm nennt die Stufe als Wert',/Erwartungen teilweise erfüllt/.test(nz.txt));
+ pruef('Fach ohne Note zeigt keinen Schnitt',/nur Stufen/.test(nz.txt));
+ pruef('Notenschirm bietet beide Skalen zur Eingabe',
+  /Erwartungsstufe/.test(nz.txt)&&/nicht ineinander umgerechnet/.test(nz.txt));
+ pruef('Notenschirm ohne Ueberlauf bei 390 px',nz.breit.length===0&&!nz.ueber,nz.breit.join(' | '));
+
+ /* Eine Prüfung unter der Erwartung wird ein Coach-Befund, ohne Umweg
+    ueber eine Note. */
+ const stufeCoach=await pg.evaluate(()=>{
+  S.lang='de';
+  const heute=new Date().toISOString().slice(0,10);
+  const p={id:'c1',name:'Probe',avatar:'🐧',geb:'2014-03-14',schule:true,
+   noten:[{id:'n1',d:heute,fach:'Deutsch',note:null,stufe:'teilweise',gewicht:1,quelle:'foto'},
+    {id:'n2',d:heute,fach:'Englisch',note:null,stufe:'uebertroffen',gewicht:1,quelle:'foto'}]};
+  S.profiles=[p];
+  const b=coachPruefBefunde(p);
+  return {n:b.length,fach:b[0]&&b[0].fach,stufe:b[0]&&b[0].stufe,
+   satz:b[0]?coachPruefSatz(b[0]):'',
+   gut:b.some(x=>x.stufe==='uebertroffen')};});
+ pruef('Prüfung unter der Erwartung wird Befund',
+  stufeCoach.n===1&&stufeCoach.fach==='Deutsch',stufeCoach.n+'/'+stufeCoach.fach);
+ pruef('Übertroffene Prüfung wird kein Befund',stufeCoach.gut===false);
+ pruef('Der Satz nennt die Stufe, keine Note',
+  /teilweise erfüllt/.test(stufeCoach.satz)&&!/Note/.test(stufeCoach.satz),stufeCoach.satz);
+
  pruef('Spielschirm zeigt das Angebot',/Sollen wir dafür üben/.test(wahl.txt),
   (wahl.txt.match(/.{0,60}üben.{0,20}/)||[''])[0]);
  pruef('Spielschirm bietet Jetzt und Später',
