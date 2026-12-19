@@ -160,7 +160,11 @@ details.card summary{cursor:pointer;font-weight:700}
  border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 14px;white-space:pre-line}
 .hint{font-size:.9rem;color:var(--muted);margin-bottom:16px}
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{border:2px solid var(--ink);border-radius:12px;background:var(--white);padding:12px 16px;text-align:left;font-size:1.1rem;min-height:52px}
+/* Eine Antwort kann ein ganzer Satz sein - beim Lesen und beim Hören ist sie
+   es immer. Der Knopf gibt in der Breite nicht nach, darum bricht hier die
+   Zeile um; sonst liefe der Satz auf dem Telefon über den Rand hinaus. */
+.opt{border:2px solid var(--ink);border-radius:12px;background:var(--white);padding:12px 16px;text-align:left;font-size:1.1rem;min-height:52px;
+ white-space:normal;overflow-wrap:break-word;flex:1 1 auto}
 .opt[aria-pressed="true"]{background:var(--mark)}
 .opt.ok{border-color:var(--green);background:#E3F3E9}
 .opt.bad{border-color:var(--red);background:#FBE5E3}
@@ -1225,6 +1229,7 @@ T.fr.ow_note="Le vocabulaire des sept unités avec prononciation et phrase d’e
 T.de.ow_sources="Wortschatz, unregelmässige Verben und Zahlwörter: «Open World 1», Lehrmittelverlag Zürich; Verben und Zahlen aus dem Language Companion, S. 62-64.";
 T.en.ow_sources="Vocabulary, irregular verbs and number words: «Open World 1», Lehrmittelverlag Zürich; verbs and numbers from the Language Companion, pp. 62-64.";
 T.fr.ow_sources="Vocabulaire, verbes irréguliers et nombres : « Open World 1 », Lehrmittelverlag Zürich ; verbes et nombres du Language Companion, p. 62-64.";
+T.de.enp_title="Englisch (Lehrplan 21)";T.en.enp_title="English (Lehrplan 21)";T.fr.enp_title="Anglais (Plan d’études 21)";
 T.de.dep_title="Deutsch (Lehrplan 21)";T.en.dep_title="German (Lehrplan 21)";T.fr.dep_title="Allemand (Plan d’études 21)";
 T.de.de_title="Deutsch: Verben im Fokus";
 T.en.de_title="German: verbs in focus";
@@ -2108,6 +2113,23 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V177',de:[
+   {marke:'enprimar',wo:'spiel',
+    titel:'Englisch Primarschule',
+    text:'Ein neues Spiel nach dem Lehrplan 21: Aussprache, Wortschatz, Grammatik und Rechtschreibung, dazu Hören, Lesen, Sprechen und Schreiben. Sechsundvierzig Themen von der Vorstufe bis zur 6. Klasse. Die Vorstufe hört und wählt, ohne zu lesen oder zu schreiben.'},
+   {marke:'dehoeren',wo:'spiel',
+    titel:'Deutsch: Hören, Lesen, Schreiben',
+    text:'Deutsch Primarschule hat neun Themen dazubekommen und deckt damit vier Kompetenzbereiche statt einem: ähnliche Wörter und Anweisungen hören, Sachtexte und Geschichten lesen, Sätze bauen und Wortschatz.'}],
+  en:[
+   {marke:'enprimar',wo:'spiel',titel:'English for primary school',
+    text:'A new game along Lehrplan 21: pronunciation, vocabulary, grammar and spelling, plus listening, reading, speaking and writing. Forty-six topics from the pre-stage to year 6. The pre-stage listens and chooses, with no reading or writing.'},
+   {marke:'dehoeren',wo:'spiel',titel:'German: listening, reading, writing',
+    text:'German for primary school has nine more topics and now covers four competence areas instead of one: hearing similar words and instructions, reading factual texts and stories, building sentences and vocabulary.'}],
+  fr:[
+   {marke:'enprimar',wo:'spiel',titel:'Anglais à l’école primaire',
+    text:'Un nouveau jeu selon le Plan d’études 21 : prononciation, vocabulaire, grammaire et orthographe, avec écoute, lecture, expression orale et écriture. Quarante-six thèmes.'},
+   {marke:'dehoeren',wo:'spiel',titel:'Allemand : écouter, lire, écrire',
+    text:'Allemand à l’école primaire compte neuf thèmes de plus et couvre désormais quatre domaines de compétence au lieu d’un.'}]},
  {v:'V176',de:[
    {marke:'prisma11',wo:'spiel',
     titel:'Prisma: das letzte Kapitel',
@@ -2676,7 +2698,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -2802,7 +2824,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V176';
+const APPVER='V177';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -2884,7 +2906,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -3032,7 +3054,8 @@ const SPIEL_BEREICH={
  'it-lp21':'it','lmvz-conn3':'it','lmvz-conn4':'it',
  'de-primar':'de','de-verben':'de','de-pruefung':'de',
  'ds6-deutsch':'de','ds7-deutsch':'de','ds8-deutsch':'de','ds9-deutsch':'de',
- 'ow-english':'en','ow2-english':'en','ow3-english':'en',
+ 'en-primar':'en',
+'ow-english':'en','ow2-english':'en','ow3-english':'en',
  'fr-laute':'fr','fr-vocab':'fr','fr-gram':'fr','sprechen':'fr',
  'disdonc-7':'fr','disdonc-8':'fr','disdonc-9':'fr','fr-pruefung':'fr',
  /* Aus der Ablage: die Geografie von Johannes. Beide Dateien nennen
@@ -19595,7 +19618,7 @@ const PRU_GAME={id:'fr-pruefung',builtin:true,subject:'lang',kind:'lang',items:[
 Object.defineProperty(PRU_GAME,'title',{get:()=>t('pru_title'),enumerable:true});
 
 const MATH_ARITH={id:'arith',y:0,a:1,n:['Freies Rechnen','Free arithmetic','Calcul libre'],c:['Rechnen mit den Zahlen und Rechenarten, die für dieses Spiel eingestellt sind.','Calculating with the numbers and operations set for this game.','Calculer avec les nombres et les opérations choisis pour ce jeu.'],terms:['sum','difference','product','quotient'],g:genArith};
-function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPR!=='undefined'?DPR.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
+function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPR!=='undefined'?DPR.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof ENT!=='undefined'?ENT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
 function genItem(tp,lv,o){let it;for(let k=0;k<6;k++){try{it=tp.g(lv,o||{});break;}catch(e){console.warn(tp.id,e);}}if(!it)return null;
  it.id=tp.id;it.topic=tp.id;it.difficulty=lv;it.gen=true;return it;}
 /* ---------- glossary ---------- */
@@ -20254,7 +20277,7 @@ const lpq=code=>X(' (Lehrplan 21: '+code+'. Die Klasse ist eine Empfehlung; der 
 /* ---------------------------------------------------------- Klasse 1 */
 const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 dptopic('d1-abc',1,1,['Das Alphabet','The alphabet','L’alphabet'],
- ['Die 26 Buchstaben stehen immer in derselben Reihenfolge. Wer sie auswendig kann, findet jedes Wort im Wörterbuch.'+lpq('D.5.E.1.b'),
+ ['Die 26 Buchstaben stehen immer in derselben Reihenfolge. Erst auswendig gelernt machen sie das Wörterbuch brauchbar.'+lpq('D.5.E.1.b'),
   'The 26 letters always come in the same order. Knowing them by heart is what makes a dictionary usable.'+lpq('D.5.E.1.b'),
   'Les 26 lettres sont toujours dans le même ordre. Les connaître par cœur permet d’utiliser le dictionnaire.'+lpq('D.5.E.1.b')],
  ['abc'],
@@ -20302,7 +20325,7 @@ dptopic('d1-reim',1,1,['Reimwörter','Rhyming words','Les rimes'],
 const ANLAUT=['Apfel','Ball','Computer','Dach','Esel','Fisch','Garten','Haus','Igel','Jacke',
  'Katze','Lampe','Maus','Nase','Ofen','Puppe','Rose','Sonne','Tisch','Uhr','Vogel','Wasser','Zebra'];
 dptopic('d1-anlaut',1,1,['Anlaut hören','Hearing the first sound','Entendre le son initial'],
- ['Der Anlaut ist der erste Laut eines Wortes. Bei «Sonne» ist es das S. Wer den Anlaut hört, findet den ersten Buchstaben.'+lpz,
+ ['Der Anlaut ist der erste Laut eines Wortes. Bei «Sonne» ist es das S. Der gehörte Anlaut führt zum ersten Buchstaben.'+lpz,
   'The first sound of a word: in «Sonne» it is the S. Hearing it gives you the first letter.'+lpz,
   'Le premier son d’un mot : dans «Sonne», c’est le S. L’entendre donne la première lettre.'+lpz],
  ['anlaut'],
@@ -20642,7 +20665,7 @@ const NACHMORPHEM=[['frei','Freiheit','-heit'],['entdecken','Entdeckung','-ung']
  ['dunkel','Dunkelheit','-heit'],['bewegen','Bewegung','-ung'],
  ['sauber','Sauberkeit','-keit'],['krank','Krankheit','-heit']];
 dptopic('d6-nachmorphem',6,3,['Endungen, die Nomen machen','Endings that create nouns','Suffixes qui créent des noms'],
- ['Die Endungen -heit, -keit, -ung und -schaft machen aus einem Wort ein Nomen: frei wird zur Freiheit, entdecken zur Entdeckung. Wer die Endung erkennt, weiss, dass gross geschrieben wird.'+lpq('D.5.E.1.e'),
+ ['Die Endungen -heit, -keit, -ung und -schaft machen aus einem Wort ein Nomen: frei wird zur Freiheit, entdecken zur Entdeckung. Die erkannte Endung verlangt darum den grossen Buchstaben.'+lpq('D.5.E.1.e'),
   'The endings -heit, -keit, -ung and -schaft turn a word into a noun: frei becomes Freiheit. Spot the ending and you know it takes a capital.'+lpq('D.5.E.1.e'),
   'Les suffixes -heit, -keit, -ung et -schaft transforment un mot en nom. Reconnaître le suffixe, c’est savoir qu’il faut une majuscule.'+lpq('D.5.E.1.e')],
  ['nachmorphem','gross'],
@@ -20717,6 +20740,227 @@ dptopic('d6-faelle',6,3,['Den Fall bestimmen','Determining the case','Détermine
    f[2],alle.filter(x=>x!==f[2])),
    [D('Stell die passende Frage an den Satz.','Ask the matching question.','Pose la question qui convient.'),
     D('«'+f[0]+'» steht im '+f[2]+'.','«'+f[0]+'» is '+f[2]+'.','«'+f[0]+'» est au '+f[2]+'.')]);});
+
+/* ================ Hören, Lesen, Schreiben ================
+   Die ersten einunddreissig Themen liegen im Kompetenzbereich D.5
+   «Sprache(n) im Fokus» und bei der Rechtschreibung. Vier Bereiche des
+   Lehrplans blieben damit unbesetzt: D.1 Hören, D.2 Lesen, D.4 Schreiben
+   und D.6 Literatur im Fokus. Die folgenden Themen decken die ersten drei
+   ab. Literatur im Fokus bleibt draussen: ein Werk zu besprechen ist
+   Unterricht und keine Übungsaufgabe, und fremde Texte gehören nicht in
+   diese App. Alle Texte hier sind eigene.
+
+   Die Handlungsaspekte stehen im Lehrplan so: D.1 mit A Grundfertigkeiten,
+   B Verstehen in monologischen und C in dialogischen Hörsituationen;
+   D.2 mit A Grundfertigkeiten, B Verstehen von Sachtexten und C Verstehen
+   literarischer Texte; D.4 mit A Grundfertigkeiten, B Schreibprodukte und
+   D Schreibprozess: formulieren. */
+
+/* ---------- Hören: ähnlich klingende Wörter ---------- */
+const DHOER1=[['Haus','Maus','Laus','Klaus'],['Kanne','Tanne','Wanne','Pfanne'],
+ ['Tisch','Fisch','Wisch','Zischen'],['Rose','Hose','Dose','Pose'],
+ ['Wein','Bein','Stein','Schwein'],['Katze','Tatze','Glatze','Fratze'],
+ ['Mund','Hund','Bund','Grund'],['Tor','Chor','Rohr','Moor'],
+ ['Buch','Tuch','Fluch','Bruch'],['Nacht','Macht','Jacht','Pracht'],
+ ['Hand','Band','Sand','Rand'],['Teller','Keller','heller','schneller']];
+dptopic('d1-hoeren',1,1,['Hören: ähnliche Wörter','Listening: similar words','Écouter : mots proches'],
+ ['Haus und Maus unterscheiden sich in einem einzigen Laut. Genau hinzuhören ist die Grundlage des Schreibens: ein Wort, das falsch gehört wird, wird auch falsch geschrieben.'+lpq('D.1.A'),
+  'Haus and Maus differ in a single sound. Careful listening is the foundation of writing: a word heard wrongly is written wrongly.'+lpq('D.1.A'),
+  'Haus et Maus ne diffèrent que par un son. Bien écouter est la base de l’écriture.'+lpq('D.1.A')],
+ ['anlaut'],
+ lv=>{const g=pick(DHOER1);const w=pick(g);
+  const it=choiceItem(X('Hör zu. Welches Wort war es?','Listen. Which word was it?','Écoute. Quel mot était-ce ?'),
+   w,g.filter(x=>x!==w).slice(0,lv===1?2:3));
+  it.sound=w;it.spr='de';it.soundPre=true;it.autoSound=true;
+  return steps(it,[X('Drück noch einmal auf den Lautsprecher und achte auf den ersten Laut.','Press the speaker again and listen to the first sound.','Appuie encore et écoute le premier son.'),
+   w]);});
+
+/* ---------- Hören: eine Anweisung ausführen ---------- */
+const DHOER2=[
+ ['Male einen roten Kreis.','einen roten Kreis malen',['einen blauen Kreis malen','ein rotes Viereck malen','einen roten Kreis ausschneiden']],
+ ['Leg das Buch auf den Tisch.','das Buch auf den Tisch legen',['das Buch unter den Tisch legen','das Heft auf den Tisch legen','das Buch in die Thek legen']],
+ ['Schreib deinen Namen oben rechts.','den Namen oben rechts schreiben',['den Namen oben links schreiben','den Namen unten rechts schreiben','das Datum oben rechts schreiben']],
+ ['Streich das dritte Wort durch.','das dritte Wort durchstreichen',['das zweite Wort durchstreichen','den dritten Satz durchstreichen','das dritte Wort unterstreichen']],
+ ['Zähl die Fenster und schreib die Zahl auf.','die Fenster zählen und die Zahl aufschreiben',['die Türen zählen','die Fenster malen','die Zahl der Fenster sagen']],
+ ['Setz dich neben Ariana und hol dein Etui.','neben Ariana sitzen und das Etui holen',['vor Ariana sitzen','neben Ariana sitzen und das Buch holen','das Etui holen und stehen bleiben']],
+ ['Unterstreiche alle Nomen mit blau.','alle Nomen blau unterstreichen',['alle Verben blau unterstreichen','alle Nomen rot unterstreichen','alle Nomen gross schreiben']],
+ ['Falte das Blatt einmal in der Mitte.','das Blatt einmal in der Mitte falten',['das Blatt zweimal falten','das Blatt in der Ecke falten','das Blatt zerschneiden']]];
+dptopic('d2-hoeren-anweisung',2,2,['Hören: Anweisungen','Listening: instructions','Écouter : consignes'],
+ ['Eine Anweisung trägt mehrere Angaben auf einmal: was, womit und wo. Fällt eine davon weg, stimmt das Ergebnis nicht mehr. Im Unterricht entscheidet diese Fertigkeit über jedes Arbeitsblatt.'+lpq('D.1.C'),
+  'An instruction carries several pieces at once: what, with what and where. Drop one and the result is wrong. In class this skill decides every worksheet.'+lpq('D.1.C'),
+  'Une consigne porte plusieurs informations à la fois : quoi, avec quoi et où.'+lpq('D.1.C')],
+ [],
+ lv=>{const e=pick(DHOER2);
+  const it=choiceItem(X('Hör zu. Was sollst du tun?','Listen. What are you to do?','Écoute. Que dois-tu faire ?'),
+   e[1],lv===1?e[2].slice(0,2):e[2]);
+  it.sound=e[0];it.spr='de';it.soundPre=true;it.autoSound=true;
+  if(lv===1)it.satz=e[0];
+  return steps(it,[X('Hör noch einmal und merke dir zuerst das Verb, dann den Ort.','Listen again: keep the verb first, then the place.','Écoute encore : retiens d’abord le verbe, puis le lieu.'),
+   e[0]]);});
+
+/* ---------- Hören: ein ganzer Satz ---------- */
+const DHOER3=[
+ ['Am Dienstag bringt Valentin seinen Hund in die Schule.',[['An welchem Tag?','am Dienstag',['am Donnerstag','am Montag','am Mittwoch']],['Wen bringt er mit?','seinen Hund',['seine Katze','seinen Bruder','sein Velo']]]],
+ ['Die Bäckerei an der Ecke öffnet um sechs Uhr morgens.',[['Um wie viel Uhr öffnet sie?','um sechs Uhr',['um sieben Uhr','um acht Uhr','um fünf Uhr']],['Was steht an der Ecke?','eine Bäckerei',['ein Laden','eine Kirche','ein Spital']]]],
+ ['Felix hat gestern im Garten drei Schnecken gefunden.',[['Wie viele Schnecken?','drei',['zwei','vier','dreizehn']],['Wo hat er sie gefunden?','im Garten',['im Keller','im Wald','auf der Strasse']]]],
+ ['Weil es den ganzen Tag regnete, blieben wir im Haus.',[['Warum blieben sie im Haus?','weil es regnete',['weil es schneite','weil es kalt war','weil sie krank waren']]]],
+ ['Johannes fährt mit dem Zug nach Zürich und kommt am Abend zurück.',[['Womit fährt er?','mit dem Zug',['mit dem Bus','mit dem Velo','mit dem Auto']],['Wann kommt er zurück?','am Abend',['am Morgen','am Mittag','in der Nacht']]]],
+ ['Die Lehrerin verteilt zuerst die Hefte und erklärt danach die Aufgabe.',[['Was kommt zuerst?','die Hefte verteilen',['die Aufgabe erklären','die Hefte einsammeln','die Pause ansagen']]]]];
+dptopic('d3-hoeren-satz',3,2,['Hören: ganze Sätze','Listening: whole sentences','Écouter : phrases entières'],
+ ['Ein gesprochener Satz lässt sich nicht zurückblättern. Gefragt wird nach einem einzelnen Teil davon; der Lautsprecher lässt sich so oft drücken, wie es braucht.'+lpq('D.1.B'),
+  'A spoken sentence cannot be turned back like a page. The question asks for one part of it; the speaker can be pressed as often as needed.'+lpq('D.1.B'),
+  'Une phrase parlée ne se relit pas. La question porte sur une seule partie.'+lpq('D.1.B')],
+ [],
+ lv=>{const e=pick(DHOER3);const f=pick(e[1]);
+  const it=choiceItem(X('Hör zu. ','Listen. ','Écoute. ')+f[0],f[1],lv===1?f[2].slice(0,2):f[2]);
+  it.sound=e[0];it.spr='de';it.soundPre=true;it.autoSound=true;
+  if(lv===1)it.satz=e[0];
+  return steps(it,[X('Hör noch einmal und achte nur auf den gefragten Teil.','Listen again and follow only the part being asked about.','Écoute encore et suis seulement la partie demandée.'),
+   e[0]]);});
+
+/* ---------- Lesen: ein Wort zu einer Beschreibung ---------- */
+const DLESE1=[['Auto','Es hat vier Räder und fährt auf der Strasse.',['Velo','Zug','Schiff']],
+ ['Apfel','Er wächst am Baum und schmeckt süss.',['Kartoffel','Brot','Stein']],
+ ['Schere','Damit schneidet man Papier.',['Leim','Bleistift','Lineal']],
+ ['Schnee','Er ist weiss, kalt und fällt im Winter.',['Regen','Nebel','Sand']],
+ ['Bäckerei','Dort kauft man Brot.',['Spital','Bibliothek','Bahnhof']],
+ ['Schlüssel','Damit schliesst man eine Türe auf.',['Hammer','Löffel','Pinsel']],
+ ['Spinne','Sie hat acht Beine und webt ein Netz.',['Biene','Ameise','Fliege']],
+ ['Wecker','Er klingelt am Morgen.',['Teller','Spiegel','Kissen']],
+ ['Brunnen','Dort fliesst Wasser auf dem Dorfplatz.',['Keller','Estrich','Trottoir']],
+ ['Lineal','Damit zieht man gerade Striche.',['Radiergummi','Schere','Heft']]];
+dptopic('d1-lesen',1,1,['Lesen: Wort und Bedeutung','Reading: word and meaning','Lire : mot et sens'],
+ ['Zuerst wird gelesen, dann verstanden. Die Beschreibung nennt zwei Merkmale, und nur ein Wort passt zu beiden.'+lpq('D.2.A'),
+  'First read, then understand. The description gives two features, and only one word fits both.'+lpq('D.2.A'),
+  'D’abord lire, ensuite comprendre. La description donne deux indices.'+lpq('D.2.A')],
+ [],
+ lv=>{const e=pick(DLESE1);
+  const it=choiceItem(e[1],e[0],lv===1?e[2].slice(0,2):e[2]);
+  if(lv>=2){it.sound=e[1];it.spr='de';}
+  return steps(it,[X('Lies die Beschreibung zweimal und prüfe jedes Wort daran.','Read the description twice and test each word against it.','Lis la description deux fois et teste chaque mot.'),
+   e[0]]);});
+
+/* ---------- Lesen: Sachtexte ---------- */
+const DSACH=[
+ ['Die Bienen eines Volkes teilen sich die Arbeit. Die jungen Bienen bleiben im Stock und füttern die Larven. Erst nach etwa drei Wochen fliegen sie aus und sammeln Nektar. Eine Arbeiterin lebt im Sommer nur sechs Wochen, im Winter mehrere Monate.',
+  [['Welche Bienen bleiben im Stock?','die jungen',['die alten','alle','die Königin']],
+   ['Nach wie vielen Wochen fliegen sie aus?','nach etwa drei',['nach sechs','nach einer','nach zehn']],
+   ['Wie lange lebt eine Arbeiterin im Sommer?','sechs Wochen',['sechs Monate','drei Wochen','ein Jahr']]]],
+ ['Der Rhein beginnt in Graubünden aus zwei Quellflüssen und fliesst durch den Bodensee. Bei Schaffhausen stürzt er über einen Felsriegel; dieser Rheinfall ist der grösste Wasserfall Europas. Danach bildet der Fluss ein Stück weit die Grenze zu Deutschland.',
+  [['Wo beginnt der Rhein?','in Graubünden',['im Bodensee',	'bei Schaffhausen','in Deutschland']],
+   ['Aus wie vielen Quellflüssen entsteht er?','aus zwei',['aus einem','aus drei','aus vier']],
+   ['Was liegt bei Schaffhausen?','der Rheinfall',['der Bodensee','die Grenze','eine Quelle']]]],
+ ['Ein Gletscher ist Eis, das sich bewegt. Oben fällt mehr Schnee, als im Sommer schmilzt; unter dem eigenen Gewicht fliesst das Eis talwärts, einige Meter im Jahr. Auf seinem Weg schleift es Gestein ab und schiebt es vor sich her. Seit Jahrzehnten werden die Schweizer Gletscher kürzer.',
+  [['Warum fliesst ein Gletscher?','unter seinem eigenen Gewicht',['weil es warm ist','weil Wasser darunter fliesst','weil der Wind drückt']],
+   ['Wie weit fliesst er im Jahr?','einige Meter',['einige Kilometer','einige Zentimeter','gar nicht']],
+   ['Was nimmt der Gletscher mit?','Gestein',['Schnee allein','Wasser allein','Bäume']]]],
+ ['Papier bestand früher aus Lumpen, heute meist aus Holz. Das Holz wird zu Fasern zermahlen, mit viel Wasser vermischt und auf ein Sieb gegossen. Das Wasser läuft ab, die Fasern verfilzen zu einer Schicht, und diese Schicht wird gepresst und getrocknet. Altpapier spart dabei den grössten Teil der Energie.',
+  [['Woraus bestand Papier früher?','aus Lumpen',['aus Holz','aus Stroh','aus Baumwolle']],
+   ['Worauf wird die Mischung gegossen?','auf ein Sieb',['auf eine Walze','auf ein Tuch','auf eine Platte']],
+   ['Was spart Energie?','Altpapier',['frisches Holz','mehr Wasser','längeres Pressen']]]]];
+dptopic('d4-lesen-sachtext',4,2,['Lesen: Sachtexte','Reading: factual texts','Lire : textes documentaires'],
+ ['Ein Sachtext erklärt etwas. Jede Frage zielt auf eine einzelne Stelle darin, und die Antwort steht im Text - geraten werden muss nichts. Die Aufgabe ist gelöst, sobald die Stelle gefunden ist.'+lpq('D.2.B'),
+  'A factual text explains something. Each question aims at one place in it, and the answer is there in the text - nothing has to be guessed.'+lpq('D.2.B'),
+  'Un texte documentaire explique. Chaque question vise un endroit précis du texte.'+lpq('D.2.B')],
+ [],
+ lv=>{const e=pick(DSACH);const f=pick(e[1]);
+  const it=choiceItem(e[0]+'\n\n'+f[0],f[1],lv===1?f[2].slice(0,2):f[2]);
+  if(lv>=3)it.sound=e[0],it.spr='de';
+  return steps(it,[X('Suche im Text die Stelle, an der das gefragte Wort vorkommt.','Find the place in the text where the word in the question appears.','Cherche l’endroit du texte où apparaît le mot de la question.'),
+   f[1]]);});
+
+/* ---------- Lesen: Geschichten ---------- */
+const DGESCH=[
+ ['Der alte Hund lag seit dem Morgen vor der Haustüre und rührte sich nicht. Jonas setzte sich neben ihn und wartete. Erst am Abend, als der Nachbar mit seinem Wagen vorfuhr, hob der Hund den Kopf und lief los. Im Wagen sass der Bauer, der drei Tage fort gewesen war.',
+  [['Worauf hat der Hund gewartet?','auf den Bauern',['auf Jonas','auf den Nachbarn','auf sein Futter']],
+   ['Wie lange war der Bauer fort?','drei Tage',['einen Tag','eine Woche','den ganzen Morgen']],
+   ['Woran merkte Jonas, dass etwas geschah?','der Hund hob den Kopf',['der Wagen hupte','der Nachbar rief','es wurde Abend']]]],
+ ['Mia hatte den Brief drei Mal angefangen und drei Mal zerrissen. Beim vierten Versuch schrieb sie nur zwei Sätze, steckte ihn ein und brachte ihn zur Post, bevor sie es sich anders überlegen konnte. Am nächsten Morgen wartete sie den ganzen Tag auf das Klingeln des Telefons.',
+  [['Wie oft hat Mia den Brief zerrissen?','drei Mal',['zwei Mal','vier Mal','einmal']],
+   ['Warum brachte sie ihn sofort zur Post?','damit sie es sich nicht anders überlegt',['weil die Post bald schloss','weil es regnete','weil der Brief eilte']],
+   ['Worauf wartete sie am nächsten Tag?','auf einen Anruf',['auf die Antwort per Brief','auf einen Besuch','auf die Post']]]],
+ ['Als der Strom ausfiel, war es im Haus auf einmal still. Kein Kühlschrank summte, keine Lampe brannte. Die Kinder holten Kerzen aus dem Estrich, und der Grossvater erzählte von einem Winter, in dem es drei Tage lang keinen Strom gegeben hatte. Später wollte niemand mehr, dass das Licht zurückkam.',
+  [['Was fiel zuerst auf?','die Stille',['die Dunkelheit','die Kälte','der Geruch']],
+   ['Woher kamen die Kerzen?','aus dem Estrich',['aus dem Keller','aus der Küche','vom Nachbarn']],
+   ['Wie endet die Geschichte?','niemand wollte das Licht zurück',['der Strom kam zurück','die Kinder gingen ins Bett','der Grossvater schwieg']]]]];
+dptopic('d5-lesen-geschichte',5,3,['Lesen: Geschichten','Reading: stories','Lire : récits'],
+ ['Eine Geschichte sagt manches nicht gerade heraus. Dass der Hund auf den Bauern wartet, steht nirgends; es ergibt sich aus dem, was geschieht. Solche Stellen heissen im Lehrplan «zwischen den Zeilen lesen».'+lpq('D.2.C'),
+  'A story does not say everything outright. That the dog is waiting for the farmer is nowhere written; it follows from what happens. The curriculum calls this reading between the lines.'+lpq('D.2.C'),
+  'Un récit ne dit pas tout directement. Certaines choses se déduisent de ce qui se passe.'+lpq('D.2.C')],
+ [],
+ lv=>{const e=pick(DGESCH);const f=pick(e[1]);
+  const it=choiceItem(e[0]+'\n\n'+f[0],f[1],lv===1?f[2].slice(0,2):f[2]);
+  return steps(it,[X('Lies die Stelle noch einmal und frage dich, was dort tatsächlich geschieht.','Read the passage again and ask what actually happens there.','Relis le passage et demande-toi ce qui s’y passe vraiment.'),
+   f[1]]);});
+
+/* ---------- Schreiben: ein Satz aus vorgegebenen Wörtern ---------- */
+const DSATZ=[[['Der','Hund','bellt','laut'],'Der Hund bellt laut.'],
+ [['Am','Morgen','esse','ich','Brot'],'Am Morgen esse ich Brot.'],
+ [['Valentin','spielt','mit','seinem','Bruder'],'Valentin spielt mit seinem Bruder.'],
+ [['Die','Katze','schläft','auf','dem','Sofa'],'Die Katze schläft auf dem Sofa.'],
+ [['Gestern','hat','es','geschneit'],'Gestern hat es geschneit.'],
+ [['Wir','gehen','nach','der','Schule','ins','Schwimmbad'],'Wir gehen nach der Schule ins Schwimmbad.'],
+ [['Mein','Grossvater','wohnt','im','Dorf'],'Mein Grossvater wohnt im Dorf.'],
+ [['Die','Kinder','haben','ihre','Thek','vergessen'],'Die Kinder haben ihre Thek vergessen.']];
+dptopic('d2-schreiben-satz',2,2,['Schreiben: Satzbau','Writing: word order','Écrire : ordre des mots'],
+ ['Die Personalform des Verbs steht im Aussagesatz an zweiter Stelle, ganz gleich, was davor kommt: «Der Hund bellt laut» und «Am Morgen esse ich Brot». Diese zweite Stelle ist die Regel, an der sich der ganze deutsche Satzbau aufhängt.'+lpq('D.4.D'),
+  'The finite verb takes second place in a statement, whatever comes before it. That second place is the rule the whole German sentence hangs on.'+lpq('D.4.D'),
+  'Le verbe conjugué occupe la deuxième place dans une phrase déclarative.'+lpq('D.4.D')],
+ ['verb'],
+ lv=>{const e=pick(lv===1?DSATZ.filter(x=>x[0].length<=5):DSATZ);
+  const it={type:'order',prompt:X('Ordne die Wörter zu einem Satz.','Put the words in order to make a sentence.','Range les mots pour faire une phrase.'),
+   order:e[0],sound:e[1],spr:'de'};
+  return steps(it,[X('Suche zuerst die Personalform des Verbs; sie gehört an die zweite Stelle.','Find the finite verb first; it belongs in second place.','Cherche d’abord le verbe conjugué : il va en deuxième position.'),
+   e[1]]);});
+
+/* ---------- Schreiben: ein Satz aus Stichwörtern ---------- */
+const DSCHREIB=[
+ ['Hund · Garten · graben','Der Hund gräbt im Garten.',['der hund gräbt im garten','der hund gräbt im garten.','im garten gräbt der hund','im garten gräbt der hund.']],
+ ['Mutter · Brot · kaufen','Die Mutter kauft Brot.',['die mutter kauft brot','die mutter kauft brot.','brot kauft die mutter']],
+ ['Kinder · Pause · spielen','Die Kinder spielen in der Pause.',['die kinder spielen in der pause','die kinder spielen in der pause.','in der pause spielen die kinder','in der pause spielen die kinder.']],
+ ['gestern · Felix · Velo · fahren','Gestern ist Felix Velo gefahren.',['gestern ist felix velo gefahren','gestern ist felix velo gefahren.','felix ist gestern velo gefahren','felix ist gestern velo gefahren.']],
+ ['Lehrerin · Aufgabe · erklären','Die Lehrerin erklärt die Aufgabe.',['die lehrerin erklärt die aufgabe','die lehrerin erklärt die aufgabe.']],
+ ['morgen · wir · Zürich · fahren','Morgen fahren wir nach Zürich.',['morgen fahren wir nach zürich','morgen fahren wir nach zürich.','wir fahren morgen nach zürich','wir fahren morgen nach zürich.']],
+ ['Schnee · Dach · liegen','Der Schnee liegt auf dem Dach.',['der schnee liegt auf dem dach','der schnee liegt auf dem dach.','auf dem dach liegt der schnee','auf dem dach liegt der schnee.']],
+ ['Johannes · Buch · lesen','Johannes liest ein Buch.',['johannes liest ein buch','johannes liest ein buch.']]];
+dptopic('d5-schreiben-text',5,3,['Schreiben: eigene Sätze','Writing: your own sentences','Écrire : ses propres phrases'],
+ ['Aus Stichwörtern wird ein ganzer Satz. Die Wörter stehen in der Grundform; gesucht ist die Personalform, der Artikel und das Satzzeichen. Mehrere Stellungen gelten, solange das Verb an zweiter Stelle bleibt.'+lpq('D.4.B'),
+  'A whole sentence is built from keywords. The words are given in their base form; the finite form, the article and the full stop have to be added. Several orders count, as long as the verb stays in second place.'+lpq('D.4.B'),
+  'Une phrase entière se construit à partir de mots-clés donnés à l’infinitif.'+lpq('D.4.B')],
+ ['verb'],
+ lv=>{const e=pick(DSCHREIB);
+  const it={type:'input',tippen:true,
+   prompt:X('Schreibe einen ganzen Satz aus diesen Wörtern.','Write a whole sentence from these words.','Écris une phrase entière avec ces mots.')+'\n'+e[0],
+   answer:e[1],accept:e[2],sound:e[1],spr:'de'};
+  return steps(it,[X('Setze das Verb in die Personalform und achte auf die zweite Stelle.','Put the verb in its finite form and mind the second place.','Mets le verbe à la forme conjuguée et respecte la deuxième place.'),
+   e[1]]);});
+
+/* ---------- Wortschatz: Gegenteil und Bedeutungsgleiches ---------- */
+const DGEGEN=[['hell','dunkel'],['laut','leise'],['früh','spät'],['breit','schmal'],
+ ['schwer','leicht'],['nass','trocken'],['scharf','stumpf'],['tief','flach'],
+ ['voll','leer'],['roh','gekocht'],['krumm','gerade'],['fleissig','faul']];
+const DGLEICH=[['rennen','sprinten','gehen'],['sprechen','reden','schweigen'],
+ ['Velo','Fahrrad','Auto'],['anfangen','beginnen','aufhören'],
+ ['schauen','blicken','hören'],['Thek','Schulsack','Etui'],
+ ['müde','erschöpft','wach'],['gewaltig','riesig','winzig'],
+ ['Abwart','Hauswart','Lehrer'],['kaputt','defekt','neu']];
+dptopic('d3-wortschatz',3,2,['Wortschatz: Gegenteil und Bedeutung','Vocabulary: opposites and meaning','Vocabulaire : contraires et sens'],
+ ['Zwei Wörter können dasselbe meinen oder das Gegenteil. Beides zu kennen macht einen Text genauer: wer nur «schön» und «nicht schön» hat, schreibt ärmer als nötig.'+lpq('D.5.B'),
+  'Two words can mean the same thing or the opposite. Knowing both makes a text more precise.'+lpq('D.5.B'),
+  'Deux mots peuvent dire la même chose ou le contraire. Connaître les deux rend un texte plus précis.'+lpq('D.5.B')],
+ [],
+ lv=>{if(lv>=2&&Math.random()<.5){
+   const e=pick(DGLEICH);
+   const it=choiceItem(X('Welches Wort bedeutet dasselbe wie «'+e[0]+'»?','Which word means the same as «'+e[0]+'»?','Quel mot veut dire la même chose que « '+e[0]+' » ?'),
+    e[1],[e[2]].concat(shuffle(DGLEICH.filter(x=>x[0]!==e[0])).slice(0,2).map(x=>x[1])));
+   return steps(it,[X('Setze beide Wörter in denselben Satz und prüfe, ob er gleich bleibt.','Put both words in the same sentence and check whether it stays the same.','Mets les deux mots dans la même phrase.'),
+    e[0]+' = '+e[1]]);}
+  const e=pick(DGEGEN);const umgekehrt=Math.random()<.5;
+  const frage=umgekehrt?e[1]:e[0],loesung=umgekehrt?e[0]:e[1];
+  const it=choiceItem(X('Welches Wort ist das Gegenteil von «'+frage+'»?','Which word is the opposite of «'+frage+'»?','Quel mot est le contraire de « '+frage+' » ?'),
+   loesung,shuffle(DGEGEN.filter(x=>x[0]!==e[0])).slice(0,3).map(x=>Math.random()<.5?x[0]:x[1]));
+  return steps(it,[X('Denk an einen Satz mit dem Wort und drehe ihn um.','Think of a sentence with the word and turn it round.','Pense à une phrase avec le mot et inverse-la.'),
+   e[0]+' ↔ '+e[1]]);});
 
 const DEP_GAME={id:'de-primar',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DPT.map(x=>x.id)}};
 Object.defineProperty(DEP_GAME,'title',{get:()=>t('dep_title'),enumerable:true});
@@ -21589,6 +21833,830 @@ dprtopic('dpr-zeit',
 const DPR_GAME={id:'de-pruefung',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:DPR.map(x=>x.id)}};
 Object.defineProperty(DPR_GAME,'title',{get:()=>t('dpr_title'),enumerable:true});
 
+
+/* ================= Englisch: Primarschule (Lehrplan 21) =================
+   Englisch ist im Kanton St. Gallen ab der 3. Primarklasse Pflichtfach und
+   damit die erste Fremdsprache; Franzoesisch folgt ab der 5. Klasse. Die
+   sechs Kompetenzbereiche heissen Hoeren, Lesen, Sprechen, Schreiben,
+   Sprache(n) im Fokus und Kulturen im Fokus. Die Handlungsaspekte von
+   Sprache(n) im Fokus sind Bewusstheit fuer Sprache, Wortschatz,
+   Aussprache, Grammatik, Rechtschreibung sowie Sprachlernreflexion.
+
+   Eine Kompetenznummer steht an keinem Thema. Die Grundfassung der D-EDK
+   fuehrt Englisch als zweite Fremdsprache und nummeriert sie FS2E; der
+   Kanton St. Gallen unterrichtet sie als erste. Den Wortlaut der
+   kantonalen Nummerierung konnte ich nicht belegen, darum nennt jedes
+   Thema seinen Bereich im Wortlaut statt einer Nummer, die bloss
+   plausibel klaenge. Die Bereichsnamen selbst sind belegt.
+
+   Stufe 1 der Vorstufe kommt ohne Lesen und Schreiben aus: gehoert wird
+   gesprochenes Englisch, geantwortet wird mit Auswahl. Erst ab der
+   3. Klasse wird getippt. Alle Beispielsaetze sind eigene.
+
+   Die Aufgaben sprechen ueber die Stimme der App; die englische Stimme
+   steht ueber denselben Weg bereit wie bei Open World. */
+const ENT=[];
+function entopic(id,y,a,n,c,terms,g){ENT.push({id,y,a,n,c,terms,g,en:true});}
+const EBER={
+ hoeren:['Hören','Listening','Écouter'],
+ lesen:['Lesen','Reading','Lire'],
+ sprechen:['Sprechen','Speaking','Parler'],
+ schreiben:['Schreiben','Writing','Écrire'],
+ wortschatz:['Sprache(n) im Fokus, Wortschatz','Language in focus, vocabulary','Langue(s) en jeu, vocabulaire'],
+ aussprache:['Sprache(n) im Fokus, Aussprache','Language in focus, pronunciation','Langue(s) en jeu, prononciation'],
+ grammatik:['Sprache(n) im Fokus, Grammatik','Language in focus, grammar','Langue(s) en jeu, grammaire'],
+ rechtschreibung:['Sprache(n) im Fokus, Rechtschreibung','Language in focus, spelling','Langue(s) en jeu, orthographe'],
+ bewusstheit:['Sprache(n) im Fokus, Bewusstheit für Sprache','Language in focus, language awareness','Langue(s) en jeu, conscience de la langue']};
+const lpe=k=>X(' (Lehrplan 21, Englisch als erste Fremdsprache: Kompetenzbereich '+EBER[k][0]+'. Eine Kompetenznummer steht hier nicht, weil die kantonale Nummerierung nicht belegt ist. Die Klasse ist eine Empfehlung; der Lehrplan ordnet nach Zyklen.)',
+ ' (Lehrplan 21, English as first foreign language: competence area '+EBER[k][1]+'. No competence number here, because the cantonal numbering is not verified. The class is a recommendation; the curriculum is organised by cycles.)',
+ ' (Plan d’études 21, anglais première langue étrangère : domaine '+EBER[k][2]+'. Aucun numéro ici, la numérotation cantonale n’étant pas vérifiée. La classe est une recommandation ; le plan est organisé par cycles.)');
+
+/* Die englische Stimme an eine Aufgabe haengen. */
+const eGloss=w=>D('deutsch: ','German: ','allemand : ')+w;
+const eGrund=w=>D('Grundform: ','Base form: ','Forme de base : ')+w;
+function enTon(it,text,vor){it.sound=text;it.spr='en';if(vor){it.soundPre=true;it.autoSound=true;}return it;}
+/* Auswahl auf Englisch, Loesung an Stelle 0. */
+function enWahl(frage,richtig,falsch,o){return choiceItem(frage,richtig,falsch,Object.assign({spr:'en'},o||{}));}
+const eMix=(liste,aus,n)=>shuffle(liste.filter(x=>x[0]!==aus[0]&&x[1]!==aus[1])).slice(0,n);
+
+/* ---------------------------------------------------------- Wortfelder
+   Eintrag: [englisch, deutsch]. Die deutschen Woerter in Schweizer
+   Schreibung und mit dem hier ueblichen Wort: Thek, Jupe, Spital. */
+const EW={
+ zahlen:[['one','eins'],['two','zwei'],['three','drei'],['four','vier'],['five','fünf'],
+  ['six','sechs'],['seven','sieben'],['eight','acht'],['nine','neun'],['ten','zehn'],
+  ['eleven','elf'],['twelve','zwölf'],['thirteen','dreizehn'],['fifteen','fünfzehn'],
+  ['twenty','zwanzig'],['thirty','dreissig'],['fifty','fünfzig'],['hundred','hundert']],
+ farben:[['red','rot'],['blue','blau'],['green','grün'],['yellow','gelb'],['black','schwarz'],
+  ['white','weiss'],['brown','braun'],['grey','grau'],['pink','rosa'],['purple','violett']],
+ tiere:[['dog','Hund'],['cat','Katze'],['horse','Pferd'],['cow','Kuh'],['sheep','Schaf'],
+  ['pig','Schwein'],['bird','Vogel'],['fish','Fisch'],['mouse','Maus'],['rabbit','Hase'],
+  ['bear','Bär'],['fox','Fuchs'],['duck','Ente'],['frog','Frosch'],['spider','Spinne']],
+ koerper:[['head','Kopf'],['hand','Hand'],['foot','Fuss'],['arm','Arm'],['leg','Bein'],
+  ['eye','Auge'],['ear','Ohr'],['nose','Nase'],['mouth','Mund'],['hair','Haare'],
+  ['finger','Finger'],['tooth','Zahn'],['knee','Knie'],['shoulder','Schulter']],
+ familie:[['mother','Mutter'],['father','Vater'],['sister','Schwester'],['brother','Bruder'],
+  ['grandmother','Grossmutter'],['grandfather','Grossvater'],['aunt','Tante'],['uncle','Onkel'],
+  ['parents','Eltern'],['son','Sohn'],['daughter','Tochter'],['cousin','Cousin']],
+ essen:[['bread','Brot'],['milk','Milch'],['apple','Apfel'],['cheese','Käse'],['water','Wasser'],
+  ['egg','Ei'],['meat','Fleisch'],['rice','Reis'],['soup','Suppe'],['butter','Butter'],
+  ['honey','Honig'],['cake','Kuchen'],['juice','Saft'],['potato','Kartoffel'],['pear','Birne']],
+ schule:[['book','Buch'],['pencil','Bleistift'],['ruler','Lineal'],['rubber','Radiergummi'],
+  ['school bag','Thek'],['desk','Pult'],['chair','Stuhl'],['board','Wandtafel'],
+  ['classroom','Schulzimmer'],['break','Pause'],['homework','Hausaufgaben'],['pen','Kugelschreiber']],
+ kleider:[['shirt','Hemd'],['trousers','Hose'],['shoes','Schuhe'],['jacket','Jacke'],
+  ['cap','Mütze'],['socks','Socken'],['dress','Kleid'],['skirt','Jupe'],['coat','Mantel'],
+  ['scarf','Schal'],['gloves','Handschuhe'],['boots','Stiefel']],
+ wetter:[['sun','Sonne'],['rain','Regen'],['snow','Schnee'],['wind','Wind'],['cloud','Wolke'],
+  ['fog','Nebel'],['storm','Sturm'],['ice','Eis'],['cold','kalt'],['warm','warm'],
+  ['wet','nass'],['dry','trocken']],
+ zeit:[['Monday','Montag'],['Tuesday','Dienstag'],['Wednesday','Mittwoch'],['Thursday','Donnerstag'],
+  ['Friday','Freitag'],['Saturday','Samstag'],['Sunday','Sonntag'],['morning','Morgen'],
+  ['afternoon','Nachmittag'],['evening','Abend'],['night','Nacht'],['week','Woche'],
+  ['month','Monat'],['year','Jahr'],['today','heute'],['yesterday','gestern']],
+ haus:[['house','Haus'],['room','Zimmer'],['kitchen','Küche'],['bathroom','Badezimmer'],
+  ['bedroom','Schlafzimmer'],['garden','Garten'],['door','Türe'],['window','Fenster'],
+  ['table','Tisch'],['bed','Bett'],['stairs','Treppe'],['roof','Dach'],['cellar','Keller']],
+ stadt:[['street','Strasse'],['shop','Laden'],['church','Kirche'],['station','Bahnhof'],
+  ['bridge','Brücke'],['park','Park'],['hospital','Spital'],['library','Bibliothek'],
+  ['market','Markt'],['bank','Bank'],['bakery','Bäckerei'],['school','Schule']],
+ hobby:[['football','Fussball'],['swimming','Schwimmen'],['reading','Lesen'],['drawing','Zeichnen'],
+  ['singing','Singen'],['dancing','Tanzen'],['skiing','Skifahren'],['riding','Reiten'],
+  ['cooking','Kochen'],['climbing','Klettern'],['painting','Malen']],
+ gefuehle:[['happy','froh'],['sad','traurig'],['angry','wütend'],['tired','müde'],
+  ['hungry','hungrig'],['thirsty','durstig'],['afraid','ängstlich'],['proud','stolz'],
+  ['bored','gelangweilt'],['ill','krank']]};
+
+/* Ein Wortfeld wird zu drei Aufgabenarten: hoeren und waehlen, lesen und
+   waehlen, selber tippen. Die Vorstufe bleibt beim Hoeren. */
+function enFeld(id,y,n,c,feld,vorstufe){
+ entopic(id,y,1,n,c,[],
+  lv=>{const liste=EW[feld];const w=pick(liste);const falsch=eMix(liste,w,3).map(x=>x[1]);
+   if(vorstufe||lv===1){
+    const it=enWahl(D('Hör zu und wähle die Bedeutung.','Listen and choose the meaning.','Écoute et choisis le sens.'),
+     w[1],falsch);
+    enTon(it,w[0],true);
+    return steps(it,[D('Drück noch einmal auf den Lautsprecher und hör genau hin.','Press the speaker again and listen closely.','Appuie encore sur le haut-parleur et écoute bien.'),
+     w[0]+' = '+w[1]]);}
+   if(lv===2){
+    const it=enWahl(D('Was heisst «'+w[0]+'»?','What does «'+w[0]+'» mean?','Que veut dire « '+w[0]+' » ?'),w[1],falsch);
+    enTon(it,w[0]);
+    return steps(it,[D('Sprich das Wort leise mit; der Klang hilft.','Say the word quietly to yourself; the sound helps.','Dis le mot à voix basse ; le son aide.'),
+     w[0]+' = '+w[1]]);}
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe auf Englisch:','Write in English:','Écris en anglais :')+'\n'+w[1],
+    answer:w[0],accept:[w[0].toLowerCase()],sound:w[0]};
+   return steps(it,[D('Der erste Buchstabe ist ','The first letter is ','La première lettre est ')+'«'+w[0][0]+'».',w[1]+' = '+w[0]]);});
+}
+
+enFeld('e1-zahlen',1,['Zahlen auf Englisch','Numbers in English','Les nombres en anglais'],
+ ['Die Zahlen von eins bis zwanzig und die Zehner bis hundert. Dreizehn bis neunzehn enden auf -teen, die Zehner auf -ty: fourteen gegen forty. Die beiden klingen ähnlich, die Betonung unterscheidet sie.'+lpe('wortschatz'),
+  'Numbers one to twenty and the tens up to a hundred. Thirteen to nineteen end in -teen, the tens in -ty: fourteen against forty. The stress tells them apart.'+lpe('wortschatz'),
+  'Les nombres de un à vingt et les dizaines jusqu’à cent. De treize à dix-neuf, la terminaison est -teen, pour les dizaines -ty.'+lpe('wortschatz')],'zahlen',false);
+enFeld('e1-farben',1,['Farben','Colours','Les couleurs'],
+ ['Die Grundfarben. Britisch schreibt man colour und grey, amerikanisch color und gray; in der Schule gilt die britische Schreibung.'+lpe('wortschatz'),
+  'The basic colours. British spelling is colour and grey, American color and gray; school uses the British form.'+lpe('wortschatz'),
+  'Les couleurs de base. L’orthographe britannique écrit colour et grey.'+lpe('wortschatz')],'farben',false);
+enFeld('e1-tiere',1,['Tiere','Animals','Les animaux'],
+ ['Tiere vom Bauernhof, aus dem Wald und aus dem Haus. Vier davon haben eine unregelmässige Mehrzahl: mouse wird mice, sheep und fish bleiben gleich.'+lpe('wortschatz'),
+  'Animals from the farm, the forest and the house. Four have an irregular plural: mouse becomes mice, sheep and fish stay the same.'+lpe('wortschatz'),
+  'Des animaux de la ferme, de la forêt et de la maison. Certains ont un pluriel irrégulier.'+lpe('wortschatz')],'tiere',false);
+enFeld('e1-koerper',1,['Der Körper','The body','Le corps'],
+ ['Die Teile des Körpers. Zwei haben eine unregelmässige Mehrzahl: foot wird feet, tooth wird teeth.'+lpe('wortschatz'),
+  'The parts of the body. Two have an irregular plural: foot becomes feet, tooth becomes teeth.'+lpe('wortschatz'),
+  'Les parties du corps. Deux ont un pluriel irrégulier : foot donne feet, tooth donne teeth.'+lpe('wortschatz')],'koerper',false);
+enFeld('e3-familie',3,['Die Familie','The family','La famille'],
+ ['Die Verwandten. Englisch macht keinen Unterschied zwischen Cousin und Cousine: beide heissen cousin.'+lpe('wortschatz'),
+  'The relatives. English makes no difference between a male and a female cousin: both are cousin.'+lpe('wortschatz'),
+  'Les parents. L’anglais ne distingue pas cousin et cousine : les deux se disent cousin.'+lpe('wortschatz')],'familie',false);
+enFeld('e3-essen',3,['Essen und Trinken','Food and drink','Manger et boire'],
+ ['Essen und Getränke. Manche dieser Wörter haben keine Mehrzahl: man sagt milk, water und rice, nie milks oder rices.'+lpe('wortschatz'),
+  'Food and drink. Some of these words have no plural: milk, water and rice never take an -s.'+lpe('wortschatz'),
+  'Les aliments et les boissons. Certains de ces mots n’ont pas de pluriel.'+lpe('wortschatz')],'essen',false);
+enFeld('e3-schule',3,['In der Schule','At school','À l’école'],
+ ['Die Dinge im Schulzimmer. Ein rubber ist in Grossbritannien der Radiergummi, in Amerika heisst er eraser.'+lpe('wortschatz'),
+  'The things in the classroom. A rubber is an eraser in Britain; Americans say eraser.'+lpe('wortschatz'),
+  'Les objets de la salle de classe.'+lpe('wortschatz')],'schule',false);
+enFeld('e4-kleider',4,['Kleider','Clothes','Les vêtements'],
+ ['Die Kleidungsstücke. Trousers, shoes, socks und gloves stehen immer in der Mehrzahl: a pair of trousers, nie a trouser.'+lpe('wortschatz'),
+  'Clothes. Trousers, shoes, socks and gloves are always plural: a pair of trousers, never a trouser.'+lpe('wortschatz'),
+  'Les vêtements. Trousers, shoes, socks et gloves sont toujours au pluriel.'+lpe('wortschatz')],'kleider',false);
+enFeld('e4-wetter',4,['Das Wetter','The weather','Le temps'],
+ ['Die Wörter fürs Wetter. Der Satz dazu heisst «It is raining» oder «It is cold» - englisch steht dort immer ein it.'+lpe('wortschatz'),
+  'Weather words. The sentence runs «It is raining» or «It is cold» - English always needs that it.'+lpe('wortschatz'),
+  'Les mots du temps. La phrase commence toujours par it.'+lpe('wortschatz')],'wetter',false);
+enFeld('e4-zeit',4,['Tage, Monate, Tageszeiten','Days, months, times of day','Jours, mois, moments'],
+ ['Die Wochentage und die Tageszeiten. Wochentage und Monate schreibt man im Englischen immer gross, auch mitten im Satz.'+lpe('wortschatz'),
+  'The days of the week and the times of day. English always capitalises weekdays and months, even inside a sentence.'+lpe('wortschatz'),
+  'Les jours et les moments de la journée. En anglais, les jours et les mois prennent toujours une majuscule.'+lpe('wortschatz')],'zeit',false);
+enFeld('e5-haus',5,['Haus und Zimmer','House and rooms','Maison et pièces'],
+ ['Das Haus von aussen und von innen. Room heisst Zimmer, a room in a house; ein Platz zum Sitzen ist dagegen space.'+lpe('wortschatz'),
+  'The house inside and out. Room is a room in a house; room to sit is space.'+lpe('wortschatz'),
+  'La maison dedans et dehors.'+lpe('wortschatz')],'haus',false);
+enFeld('e5-stadt',5,['In der Stadt','In town','En ville'],
+ ['Die Gebäude und Plätze einer Stadt. Ein Spital heisst hospital, und man geht to hospital, ohne Artikel.'+lpe('wortschatz'),
+  'The buildings and places of a town. People go to hospital, with no article.'+lpe('wortschatz'),
+  'Les bâtiments et les lieux d’une ville.'+lpe('wortschatz')],'stadt',false);
+enFeld('e6-hobby',6,['Freizeit','Free time','Les loisirs'],
+ ['Die Beschäftigungen der Freizeit. Diese Wörter enden auf -ing und stehen nach «I like»: I like swimming, I like reading.'+lpe('wortschatz'),
+  'What people do in their free time. These words end in -ing and follow «I like»: I like swimming, I like reading.'+lpe('wortschatz'),
+  'Les activités de loisir. Ces mots finissent en -ing après « I like ».'+lpe('wortschatz')],'hobby',false);
+enFeld('e6-gefuehle',6,['Gefühle und Befinden','Feelings','Sentiments'],
+ ['Das eigene Befinden. Englisch sagt «I am hungry» und «I am cold», nicht «I have hunger» - das Gefühl steht mit to be.'+lpe('wortschatz'),
+  'How someone feels. English says «I am hungry» and «I am cold», never «I have hunger» - feelings take to be.'+lpe('wortschatz'),
+  'L’état dans lequel on se trouve. L’anglais dit « I am hungry » avec to be.'+lpe('wortschatz')],'gefuehle',false);
+
+/* ---------------------------------------------------------- Aussprache
+   Die Laute, die im Deutschen fehlen oder anders liegen. Jede Aufgabe
+   spricht, bevor sie fragt. */
+const ETH_STIMMLOS=['think','thank','three','mouth','teeth','bath','north','thin'];
+const ETH_STIMMHAFT=['this','that','mother','brother','father','they','there','other'];
+entopic('e3-th',3,2,['Der th-Laut','The th sound','Le son th'],
+ ['Englisch hat zwei th-Laute, die das Deutsche nicht kennt. Die Zunge liegt zwischen den Zähnen. In think und mouth bleibt die Stimme aus, in this und mother klingt sie mit. Ein deutsches s oder d an dieser Stelle hört man sofort.'+lpe('aussprache'),
+  'English has two th sounds that German does not have. The tongue sits between the teeth. In think and mouth the voice stays off, in this and mother it sounds. A German s or d in that place is heard at once.'+lpe('aussprache'),
+  'L’anglais a deux sons th absents de l’allemand. La langue se place entre les dents.'+lpe('aussprache')],[],
+ lv=>{const stimmhaft=Math.random()<.5;
+  const w=pick(stimmhaft?ETH_STIMMHAFT:ETH_STIMMLOS);
+  if(lv>=3){
+   const a=pick(ETH_STIMMLOS),b=pick(ETH_STIMMHAFT);
+   const it={type:'speak',mode:'repeat',spr:'en',rounds:1,difficulty:lv,
+    prompt:D('Sprich nach: ','Repeat: ','Répète : ')+a+' – '+b,
+    answer:a+' '+b,accept:[a+' '+b],sound:a+'. '+b+'.',autoSound:true,soundPre:true};
+   return steps(it,[D('Die Zunge kommt zwischen die Zähne, sonst wird aus think ein sink.','The tongue comes between the teeth, or think turns into sink.','La langue passe entre les dents.'),
+    a+' – '+b]);}
+  const it=enWahl(D('Klingt die Stimme bei diesem th mit?','Does the voice sound in this th?','La voix sonne-t-elle dans ce th ?'),
+   stimmhaft?D('Ja, mit Stimme - wie in mother','Yes, voiced - as in mother','Oui, sonore - comme dans mother')
+            :D('Nein, ohne Stimme - wie in think','No, voiceless - as in think','Non, sourd - comme dans think'),
+   [stimmhaft?D('Nein, ohne Stimme - wie in think','No, voiceless - as in think','Non, sourd - comme dans think')
+             :D('Ja, mit Stimme - wie in mother','Yes, voiced - as in mother','Oui, sonore - comme dans mother')]);
+  enTon(it,w,true);it.satz=w;
+  return steps(it,[D('Leg die Finger an den Hals. Spürst du ein Brummen, ist die Stimme dabei.','Put your fingers on your throat. A buzz means the voice is on.','Pose les doigts sur la gorge. Un bourdonnement signale la voix.'),
+   w+': '+(stimmhaft?D('mit Stimme','voiced','sonore'):D('ohne Stimme','voiceless','sourd'))]);});
+
+const EWV=[['water','w'],['very','v'],['wine','w'],['village','v'],['west','w'],['visit','v'],
+ ['window','w'],['voice','v'],['winter','w'],['vase','v'],['week','w'],['van','v']];
+entopic('e3-w-v',3,2,['w und v','w and v','w et v'],
+ ['Englisch unterscheidet w und v streng. Bei w bleiben die Lippen rund und berühren die Zähne nicht, bei v liegt die Unterlippe an den oberen Zähnen. Im Deutschen klingt das w wie das englische v; darum wird aus west leicht ein vest.'+lpe('aussprache'),
+  'English keeps w and v apart. For w the lips stay rounded and never touch the teeth; for v the lower lip rests on the upper teeth. The German w sounds like the English v, so west easily turns into vest.'+lpe('aussprache'),
+  'L’anglais distingue nettement w et v. Pour w les lèvres restent arrondies.'+lpe('aussprache')],[],
+ lv=>{const e=pick(EWV);
+  if(lv>=3){
+   const it={type:'speak',mode:'repeat',spr:'en',rounds:1,difficulty:lv,
+    prompt:D('Sprich nach: ','Repeat: ','Répète : ')+'«We visit a very wet village.»',
+    answer:'We visit a very wet village',accept:['we visit a very wet village'],
+    sound:'We visit a very wet village.',autoSound:true,soundPre:true};
+   return steps(it,[D('Bei w runden sich die Lippen, bei v berührt die Unterlippe die Zähne.','For w the lips round; for v the lower lip touches the teeth.','Pour w les lèvres s’arrondissent ; pour v la lèvre touche les dents.'),
+    'We visit a very wet village.']);}
+  const it=enWahl(D('Beginnt das Wort mit w oder mit v?','Does the word start with w or with v?','Le mot commence-t-il par w ou par v ?'),
+   e[1],[e[1]==='w'?'v':'w']);
+  enTon(it,e[0],true);
+  return steps(it,[D('Achte auf die Lippen: berühren sie die Zähne, ist es ein v.','Watch the lips: touching the teeth means v.','Observe les lèvres : si elles touchent les dents, c’est un v.'),
+   e[0]]);});
+
+const EVOK=[['ship','sheep','Schiff','Schaf'],['sit','seat','sitzen','Sitzplatz'],
+ ['bin','bean','Kübel','Bohne'],['chip','cheap','Pommes','billig'],['live','leave','leben','verlassen'],
+ ['fill','feel','füllen','fühlen'],['hit','heat','schlagen','Hitze'],['pill','peel','Pille','schälen']];
+entopic('e4-vokale',4,2,['Kurze und lange Vokale','Short and long vowels','Voyelles brèves et longues'],
+ ['Ein kurzes i und ein langes i sind im Englischen zwei verschiedene Laute, und sie trennen zwei Wörter: ship ist das Schiff, sheep das Schaf. Das deutsche Ohr hört beide als i; die Länge muss man darum bewusst üben.'+lpe('aussprache'),
+  'A short i and a long i are two different sounds in English, and they separate two words: ship is the boat, sheep the animal. A German ear hears both as i, so the length has to be practised on purpose.'+lpe('aussprache'),
+  'En anglais, i bref et i long sont deux sons distincts qui séparent deux mots : ship et sheep.'+lpe('aussprache')],[],
+ lv=>{const p=pick(EVOK);const lang=Math.random()<.5;
+  const w=lang?p[1]:p[0],bed=lang?p[3]:p[2];
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Hör zu und schreibe das Wort.','Listen and write the word.','Écoute et écris le mot.'),
+    answer:w,accept:[w.toLowerCase()],sound:w,soundPre:true,autoSound:true};
+   return steps(it,[D('Der lange Laut klingt gedehnt, der kurze knapp.','The long sound is drawn out, the short one clipped.','Le son long s’étire, le bref est net.'),
+    w+' = '+bed]);}
+  const it=enWahl(D('Welches Wort hörst du?','Which word do you hear?','Quel mot entends-tu ?'),
+   w+' ('+bed+')',[(lang?p[0]:p[1])+' ('+(lang?p[2]:p[3])+')']);
+  enTon(it,w,true);
+  return steps(it,[D('Zähl mit: der lange Laut dauert länger.','Count along: the long sound lasts longer.','Compte : le son long dure plus longtemps.'),
+   p[0]+' = '+p[2]+' · '+p[1]+' = '+p[3]]);});
+
+const ESTUMM=[['knee','k','Knie'],['know','k','wissen'],['knife','k','Messer'],
+ ['write','w','schreiben'],['wrong','w','falsch'],['hour','h','Stunde'],
+ ['lamb','b','Lamm'],['thumb','b','Daumen'],['half','l','halb'],['walk','l','gehen'],
+ ['listen','t','zuhören'],['castle','t','Burg'],['island','s','Insel']];
+entopic('e5-stumm',5,2,['Stumme Buchstaben','Silent letters','Lettres muettes'],
+ ['Manche Buchstaben stehen im Wort und werden nicht gesprochen: das k in knee, das w in write, das b in lamb, das l in walk. Geschrieben werden sie trotzdem, und genau dort entstehen die Fehler.'+lpe('aussprache'),
+  'Some letters are written but not spoken: the k in knee, the w in write, the b in lamb, the l in walk. They still have to be written, and that is where the mistakes happen.'+lpe('aussprache'),
+  'Certaines lettres s’écrivent sans se prononcer : le k de knee, le w de write.'+lpe('aussprache')],[],
+ lv=>{const e=pick(ESTUMM);
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Hör zu und schreibe das Wort mit allen Buchstaben.','Listen and write the word with every letter.','Écoute et écris le mot avec toutes ses lettres.')+'\n'+eGloss(e[2]),
+    answer:e[0],accept:[e[0].toLowerCase()],sound:e[0],soundPre:true,autoSound:true};
+   return steps(it,[D('Ein Buchstabe bleibt stumm, geschrieben wird er dennoch.','One letter stays silent and is written all the same.','Une lettre reste muette mais s’écrit.'),
+    e[0]+' = '+e[2]]);}
+  const it=enWahl(D('Welcher Buchstabe bleibt in «'+e[0]+'» stumm?','Which letter is silent in «'+e[0]+'»?','Quelle lettre est muette dans « '+e[0]+' » ?'),
+   e[1],shuffle(['k','w','b','l','t','h','s'].filter(x=>x!==e[1])).slice(0,3));
+  enTon(it,e[0],true);
+  return steps(it,[D('Sprich das Wort und achte darauf, welcher Buchstabe fehlt.','Say the word and notice which letter is missing.','Dis le mot et repère la lettre absente.'),
+   e[0]+' ('+e[2]+'): '+e[1]+D(' bleibt stumm',' is silent',' est muette')]);});
+
+const EPLS=[['cats','s'],['books','s'],['maps','s'],['cups','s'],['hats','s'],['rockets','s'],
+ ['dogs','z'],['birds','z'],['eyes','z'],['games','z'],['hands','z'],['trees','z']];
+entopic('e5-plural-s',5,2,['Das gesprochene Plural-s','The spoken plural -s','Le -s du pluriel à l’oral'],
+ ['Geschrieben steht immer ein s, gesprochen wird es zweifach: nach einem harten Laut wie t, k oder p klingt es als s, nach einem weichen wie g, d oder einem Vokal als z. Cats endet auf s, dogs auf z.'+lpe('aussprache'),
+  'The letter is always s, but it is spoken in two ways: after a hard sound such as t, k or p it is s, after a soft one such as g, d or a vowel it is z. Cats ends in s, dogs in z.'+lpe('aussprache'),
+  'On écrit toujours s, mais on le prononce de deux façons : s après un son dur, z après un son doux.'+lpe('aussprache')],[],
+ lv=>{const e=pick(EPLS);
+  const it=enWahl(D('Klingt das Schluss-s wie s oder wie z?','Does the final -s sound like s or like z?','Le -s final sonne-t-il s ou z ?'),
+   e[1],[e[1]==='s'?'z':'s']);
+  enTon(it,e[0],true);
+  return steps(it,[D('Hör auf den Laut vor dem s: ist er hart, bleibt das s hart.','Listen to the sound before the s: a hard sound keeps the s hard.','Écoute le son avant le s : un son dur garde le s dur.'),
+   e[0]+' → '+e[1]]);});
+
+const EED=[['worked','t','arbeiten'],['helped','t','helfen'],['asked','t','fragen'],['watched','t','schauen'],
+ ['played','d','spielen'],['lived','d','wohnen'],['opened','d','öffnen'],['called','d','rufen'],
+ ['wanted','id','wollen'],['started','id','beginnen'],['waited','id','warten'],['painted','id','malen']];
+entopic('e6-ed',6,3,['Die Endung -ed','The ending -ed','La terminaison -ed'],
+ ['Die Vergangenheit endet geschrieben immer auf -ed, gesprochen auf dreierlei: worked klingt auf t, played auf d, wanted auf id. Das id kommt nur nach t oder d, sonst entscheidet der Laut davor.'+lpe('aussprache'),
+  'The past tense always ends in -ed in writing, but in three ways in speech: worked ends in t, played in d, wanted in id. The id only comes after t or d.'+lpe('aussprache'),
+  'Le prétérit s’écrit toujours -ed mais se prononce de trois manières : t, d ou id.'+lpe('aussprache')],[],
+ lv=>{const e=pick(EED);
+  const it=enWahl(D('Wie klingt die Endung von «'+e[0]+'»?','How does the ending of «'+e[0]+'» sound?','Comment sonne la terminaison de « '+e[0]+' » ?'),
+   e[1],['t','d','id'].filter(x=>x!==e[1]));
+  enTon(it,e[0],true);
+  return steps(it,[D('Endet der Wortstamm auf t oder d, kommt immer id.','A stem ending in t or d always takes id.','Si le radical finit par t ou d, la terminaison est id.'),
+   e[0]+' ('+e[2]+') → '+e[1]]);});
+
+const EBET=[['apple',1,'Apfel'],['window',1,'Fenster'],['elephant',1,'Elefant'],['sister',1,'Schwester'],
+ ['banana',2,'Banane'],['tomato',2,'Tomate'],['computer',2,'Computer'],['potato',2,'Kartoffel'],
+ ['umbrella',2,'Schirm'],['family',1,'Familie'],['afternoon',3,'Nachmittag'],['understand',3,'verstehen']];
+entopic('e4-betonung',4,2,['Die Betonung im Wort','Word stress','L’accent du mot'],
+ ['Jedes längere englische Wort hat eine betonte Silbe, und sie liegt nicht immer vorn: APple vorn, baNAna in der Mitte, afterNOON hinten. Eine falsche Betonung macht ein Wort schwerer verständlich als ein falscher Laut.'+lpe('aussprache'),
+  'Every longer English word has one stressed syllable, and it is not always the first: APple at the front, baNAna in the middle, afterNOON at the end. Wrong stress hides a word more than a wrong sound does.'+lpe('aussprache'),
+  'Chaque mot anglais long a une syllabe accentuée, pas toujours la première.'+lpe('aussprache')],[],
+ lv=>{const e=pick(EBET);
+  const it=enWahl(D('Welche Silbe wird betont?','Which syllable is stressed?','Quelle syllabe est accentuée ?'),
+   String(e[1])+D('. Silbe','st/nd/rd syllable','e syllabe'),
+   [1,2,3].filter(x=>x!==e[1]).map(x=>String(x)+D('. Silbe','st/nd/rd syllable','e syllabe')));
+  enTon(it,e[0],true);
+  return steps(it,[D('Klatsch die Silben mit und hör, welche lauter kommt.','Clap the syllables and hear which one comes louder.','Frappe les syllabes et repère la plus forte.'),
+   e[0]+' ('+e[2]+')']);});
+
+/* ---------------------------------------------------------- Grammatik */
+const EAAN=[['apple','an','Apfel'],['egg','an','Ei'],['orange','an','Orange'],['umbrella','an','Schirm'],
+ ['eye','an','Auge'],['hour','an','Stunde'],['elephant','an','Elefant'],['island','an','Insel'],
+ ['dog','a','Hund'],['book','a','Buch'],['cat','a','Katze'],['house','a','Haus'],
+ ['pen','a','Kugelschreiber'],['table','a','Tisch'],['uniform','a','Uniform'],['bird','a','Vogel']];
+entopic('e3-a-an',3,1,['a oder an','a or an','a ou an'],
+ ['Vor einem Vokalklang steht an, sonst a: an apple, a dog. Der Klang entscheidet, nicht der Buchstabe - darum heisst es an hour, weil das h stumm bleibt, und a uniform, weil das u wie «ju» klingt.'+lpe('grammatik'),
+  'An comes before a vowel sound, a before the rest: an apple, a dog. The sound decides, not the letter - hence an hour, with its silent h, and a uniform, which starts like «you».'+lpe('grammatik'),
+  'An se place devant un son vocalique, a devant les autres : an apple, a dog. C’est le son qui décide.'+lpe('grammatik')],[],
+ lv=>{const e=pick(lv===1?EAAN.filter(x=>!['hour','uniform','island'].includes(x[0])):EAAN);
+  const it=enWahl(D('a oder an? ','a or an? ','a ou an ? ')+'… '+e[0]+' ('+e[2]+')',e[1],[e[1]==='a'?'an':'a']);
+  enTon(it,e[1]+' '+e[0]);
+  return steps(it,[D('Sprich das Wort aus und hör auf den ersten Laut.','Say the word and listen to its first sound.','Dis le mot et écoute son premier son.'),
+   e[1]+' '+e[0]]);});
+
+const EPLURAL=[['cat','cats','s'],['book','books','s'],['dog','dogs','s'],['tree','trees','s'],
+ ['bus','buses','es'],['box','boxes','es'],['watch','watches','es'],['dish','dishes','es'],
+ ['baby','babies','ies'],['city','cities','ies'],['story','stories','ies'],['party','parties','ies'],
+ ['man','men','unregelmässig'],['child','children','unregelmässig'],['mouse','mice','unregelmässig'],
+ ['foot','feet','unregelmässig'],['tooth','teeth','unregelmässig'],['sheep','sheep','unregelmässig']];
+entopic('e3-plural',3,2,['Die Mehrzahl','The plural','Le pluriel'],
+ ['Die Mehrzahl endet meist auf -s. Nach s, x, ch und sh kommt -es, weil sonst zwei Zischlaute aufeinandertreffen. Ein y nach einem Mitlaut wird zu -ies. Einige Wörter gehen eigene Wege: man wird men, child wird children, sheep bleibt sheep.'+lpe('grammatik'),
+  'The plural usually ends in -s. After s, x, ch and sh it is -es, or two hissing sounds would meet. A y after a consonant becomes -ies. A few words go their own way: man becomes men, child children, sheep stays sheep.'+lpe('grammatik'),
+  'Le pluriel se termine le plus souvent par -s, parfois -es ou -ies. Quelques mots sont irréguliers.'+lpe('grammatik')],[],
+ lv=>{const e=pick(lv===1?EPLURAL.filter(x=>x[2]==='s'||x[2]==='es'):EPLURAL);
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe die Mehrzahl von «'+e[0]+'».','Write the plural of «'+e[0]+'».','Écris le pluriel de « '+e[0]+' ».'),
+    answer:e[1],accept:[e[1].toLowerCase()],sound:e[1]};
+   return steps(it,[D('Achte auf den letzten Buchstaben des Grundworts.','Look at the last letter of the base word.','Regarde la dernière lettre du mot de base.'),
+    e[0]+' → '+e[1]]);}
+  const falsch=[e[0]+'s',e[0]+'es',e[0]].filter(x=>x!==e[1]);
+  const it=enWahl(D('Wie heisst die Mehrzahl von «'+e[0]+'»?','What is the plural of «'+e[0]+'»?','Quel est le pluriel de « '+e[0]+' » ?'),
+   e[1],falsch.slice(0,2));
+  enTon(it,e[1]);
+  return steps(it,[D('Sieh den Wortschluss an: nach s, x, ch und sh kommt -es.','Look at the word ending: after s, x, ch and sh it is -es.','Observe la finale : après s, x, ch et sh on met -es.'),
+   e[0]+' → '+e[1]]);});
+
+const ETHIS=[['this','nah, Einzahl','dieses hier'],['that','weit, Einzahl','jenes dort'],
+ ['these','nah, Mehrzahl','diese hier'],['those','weit, Mehrzahl','jene dort']];
+entopic('e3-this-that',3,2,['this, that, these, those','this, that, these, those','this, that, these, those'],
+ ['Englisch unterscheidet nah und weit: this und these zeigen auf etwas in Reichweite, that und those auf etwas weiter weg. Dazu kommt die Zahl: this und that für eines, these und those für mehrere.'+lpe('grammatik'),
+  'English marks near and far: this and these point to something within reach, that and those to something further away. Number comes on top: this and that for one, these and those for several.'+lpe('grammatik'),
+  'L’anglais distingue proche et lointain, singulier et pluriel.'+lpe('grammatik')],[],
+ lv=>{const e=pick(ETHIS);
+  const satz=e[0]==='this'?'… book is new.':e[0]==='that'?'… house over there is old.':
+   e[0]==='these'?'… apples are green.':'… trees over there are tall.';
+  const it=enWahl(D('Welches Wort passt in die Lücke?','Which word fits the gap?','Quel mot va dans le trou ?'),
+   e[0],ETHIS.filter(x=>x[0]!==e[0]).map(x=>x[0]).slice(0,3));
+  it.satz=satz;enTon(it,satz.replace('…',e[0]));
+  return steps(it,[D('Zähle zuerst: eines oder mehrere? Dann frage: nah oder weit?','Count first: one or several? Then ask: near or far?','Compte d’abord : un ou plusieurs ? Puis : proche ou loin ?'),
+   e[0]+' = '+e[2]+' ('+e[1]+')']);});
+
+const EBE=[['I','am'],['he','is'],['she','is'],['it','is'],['you','are'],['we','are'],['they','are'],
+ ['my brother','is'],['the dogs','are'],['Felix','is'],['my parents','are'],['the cat','is']];
+entopic('e3-to-be',3,1,['to be: am, is, are','to be: am, is, are','to be : am, is, are'],
+ ['Das wichtigste englische Verb heisst to be. Es hat drei Formen in der Gegenwart: I am, he is, we are. Deutsch kommt mit «bin, ist, sind» aufs Gleiche heraus, nur steht im Englischen das Fürwort immer dabei.'+lpe('grammatik'),
+  'The most important English verb is to be. It has three present forms: I am, he is, we are. German manages the same with bin, ist, sind, but English always keeps the pronoun.'+lpe('grammatik'),
+  'Le verbe to be a trois formes au présent : I am, he is, we are.'+lpe('grammatik')],[],
+ lv=>{const e=pick(EBE);
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Setze die richtige Form von to be ein.','Put in the right form of to be.','Mets la bonne forme de to be.'),
+    satz:e[0]+' … happy.',answer:e[1],accept:[e[1]],sound:e[0]+' '+e[1]+' happy.'};
+   return steps(it,[D('I nimmt am, he, she und it nehmen is, der Rest nimmt are.','I takes am; he, she and it take is; the rest take are.','I prend am ; he, she, it prennent is ; le reste are.'),
+    e[0]+' '+e[1]+' happy.']);}
+  const it=enWahl(D('Welche Form passt?','Which form fits?','Quelle forme convient ?'),e[1],['am','is','are'].filter(x=>x!==e[1]));
+  it.satz=e[0]+' … happy.';enTon(it,e[0]+' '+e[1]+' happy.');
+  return steps(it,[D('Frage dich: eine Person oder mehrere? Und ist es ich?','Ask yourself: one person or several? And is it I?','Demande-toi : une personne ou plusieurs ? Et est-ce I ?'),
+   e[0]+' '+e[1]+' happy.']);});
+
+entopic('e4-have-got',4,2,['have got und has got','have got and has got','have got et has got'],
+ ['Besitz drückt Englisch mit have got aus. He, she und it nehmen has got, alle anderen have got. Die Frage dreht die Wörter: «Have you got a pen?» - ein Hilfsverb wie das deutsche «tun» braucht es dafür nicht.'+lpe('grammatik'),
+  'English shows possession with have got. He, she and it take has got, everyone else have got. The question swaps the words: «Have you got a pen?»'+lpe('grammatik'),
+  'La possession s’exprime avec have got. He, she et it prennent has got.'+lpe('grammatik')],[],
+ lv=>{const subj=pick(['I','you','we','they','he','she','my sister','my brothers','Felix','the dog']);
+  const dritte=['he','she','my sister','Felix','the dog'].includes(subj);
+  const form=dritte?'has got':'have got';
+  const ding=pick(EW.schule.concat(EW.tiere)).slice();
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe den ganzen Satz auf Englisch.','Write the whole sentence in English.','Écris la phrase entière en anglais.')+'\n'+
+     subj+' … ('+ding[1]+')',
+    answer:subj+' '+form+' a '+ding[0]+'.',accept:[(subj+' '+form+' a '+ding[0]).toLowerCase(),(subj+' '+form+' a '+ding[0]+'.').toLowerCase()],
+    sound:subj+' '+form+' a '+ding[0]+'.'};
+   return steps(it,[D('He, she und it nehmen has got.','He, she and it take has got.','He, she et it prennent has got.'),
+    subj+' '+form+' a '+ding[0]+'.']);}
+  const it=enWahl(D('Welche Form passt?','Which form fits?','Quelle forme convient ?'),form,[dritte?'have got':'has got']);
+  it.satz=subj+' … a '+ding[0]+'.';enTon(it,subj+' '+form+' a '+ding[0]+'.');
+  return steps(it,[D('Setze he, she oder it ein und prüfe, ob es passt.','Try he, she or it in that place and see whether it fits.','Essaie he, she ou it à cette place.'),
+   subj+' '+form+' a '+ding[0]+'.']);});
+
+const ECAN=[['swim','schwimmen'],['sing','singen'],['read','lesen'],['ski','Ski fahren'],
+ ['cook','kochen'],['draw','zeichnen'],['ride a bike','Velo fahren'],['climb','klettern'],['count','zählen']];
+entopic('e4-can',4,1,['can und cannot','can and cannot','can et cannot'],
+ ['Können heisst can, und can bleibt in jeder Person gleich: I can, he can, they can. Nach can steht das Verb ohne to: «I can swim», nie «I can to swim». Die Verneinung heisst cannot, kurz can’t.'+lpe('grammatik'),
+  'Can means being able to, and it never changes: I can, he can, they can. After can the verb takes no to: «I can swim», never «I can to swim». The negative is cannot, short can’t.'+lpe('grammatik'),
+  'Can ne change jamais de forme et le verbe qui suit n’a pas de to.'+lpe('grammatik')],[],
+ lv=>{const e=pick(ECAN);const subj=pick(['I','he','she','we','they','Felix']);
+  if(lv>=2&&Math.random()<.5){
+   const it=enWahl(D('Welcher Satz ist richtig?','Which sentence is correct?','Quelle phrase est correcte ?'),
+    subj+' can '+e[0]+'.',[subj+' can to '+e[0]+'.',subj+' cans '+e[0]+'.']);
+   enTon(it,subj+' can '+e[0]+'.');
+   return steps(it,[D('Nach can steht das Verb in der Grundform, ohne to und ohne s.','After can the verb is the base form, with no to and no s.','Après can, le verbe reste à la base, sans to ni s.'),
+    subj+' can '+e[0]+'.']);}
+  const it=enWahl(D('Was heisst «'+e[1]+' können»?','How do you say «can '+e[0]+'»?','Comment dit-on « pouvoir '+e[1]+' » ?'),
+   'can '+e[0],['can to '+e[0],'cans '+e[0],'can '+e[0]+'ing']);
+  enTon(it,'I can '+e[0]+'.');
+  return steps(it,[D('Can bleibt immer gleich.','Can never changes.','Can ne change jamais.'),'can '+e[0]]);});
+
+const EVERB=[['play','spielen'],['read','lesen'],['walk','gehen'],['work','arbeiten'],['live','wohnen'],
+ ['like','mögen'],['help','helfen'],['open','öffnen'],['watch','schauen'],['go','gehen'],['do','tun']];
+entopic('e4-praesens',4,2,['Die Gegenwart und ihr -s','The present simple and its -s','Le présent et son -s'],
+ ['In der Gegenwart hängt bei he, she und it ein -s am Verb: I play, he plays. Nach o, s, x, ch und sh kommt -es: he goes, she watches. Dieses eine -s ist die häufigste Fehlerquelle der ganzen Stufe.'+lpe('grammatik'),
+  'In the present simple he, she and it add an -s to the verb: I play, he plays. After o, s, x, ch and sh it is -es: he goes, she watches. That single -s causes more mistakes than anything else at this level.'+lpe('grammatik'),
+  'Au présent, he, she et it ajoutent un -s au verbe.'+lpe('grammatik')],[],
+ lv=>{const v=pick(EVERB);const dritte=Math.random()<.6;
+  const subj=dritte?pick(['he','she','Felix','my sister','the dog']):pick(['I','you','we','they','my friends']);
+  const form=dritte?(/([osxz]|ch|sh)$/.test(v[0])?v[0]+'es':v[0]+'s'):v[0];
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Setze die richtige Form ein.','Put in the right form.','Mets la bonne forme.')+'\n'+eGrund(v[0]),
+    satz:subj+' … every day.',answer:form,accept:[form],sound:subj+' '+form+' every day.'};
+   return steps(it,[D('Steht he, she oder it davor, kommt ein -s dazu.','With he, she or it in front, an -s is added.','Avec he, she ou it, on ajoute un -s.'),
+    subj+' '+form+' every day.']);}
+  const it=enWahl(D('Welche Form passt?','Which form fits?','Quelle forme convient ?'),form,
+   [dritte?v[0]:v[0]+'s',v[0]+'ing'].filter(x=>x!==form).slice(0,2));
+  it.satz=subj+' … every day.';enTon(it,subj+' '+form+' every day.');
+  return steps(it,[D('Ersetze das Subjekt durch he: passt dann ein -s?','Replace the subject with he: does an -s fit then?','Remplace le sujet par he : un -s convient-il ?'),
+   subj+' '+form+' every day.']);});
+
+entopic('e5-verlauf',5,2,['Die Verlaufsform','The present continuous','La forme progressive'],
+ ['Für etwas, das gerade geschieht, nimmt Englisch to be und -ing: «I am reading» heisst «ich lese gerade». Deutsch hat dafür keine eigene Form; darum wird sie leicht vergessen. Bei einer Gewohnheit bleibt es bei der einfachen Gegenwart.'+lpe('grammatik'),
+  'For something happening right now English takes to be plus -ing: «I am reading» means reading at this moment. German has no form of its own for this, so it is easily forgotten. A habit keeps the present simple.'+lpe('grammatik'),
+  'Pour une action en cours, l’anglais prend to be et -ing.'+lpe('grammatik')],[],
+ lv=>{const v=pick(EVERB.filter(x=>!['go','do'].includes(x[0])));
+  const p=pick([['I','am'],['he','is'],['she','is'],['we','are'],['they','are'],['Felix','is']]);
+  const ing=/e$/.test(v[0])&&v[0]!=='see'?v[0].slice(0,-1)+'ing':v[0]+'ing';
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe den Satz in der Verlaufsform.','Write the sentence in the present continuous.','Écris la phrase à la forme progressive.')+'\n'+eGrund(v[0]),
+    satz:p[0]+' … now.',answer:p[1]+' '+ing,accept:[(p[1]+' '+ing).toLowerCase()],sound:p[0]+' '+p[1]+' '+ing+' now.'};
+   return steps(it,[D('Zwei Teile gehören dazu: die Form von to be und das Verb auf -ing.','Two parts belong together: the form of to be and the verb in -ing.','Deux parties : la forme de to be et le verbe en -ing.'),
+    p[0]+' '+p[1]+' '+ing+' now.']);}
+  const it=enWahl(D('Welche Form passt zu «gerade jetzt»?','Which form fits «right now»?','Quelle forme convient à « en ce moment » ?'),
+   p[1]+' '+ing,[v[0],p[1]+' '+v[0],ing]);
+  it.satz=p[0]+' … now.';enTon(it,p[0]+' '+p[1]+' '+ing+' now.');
+  return steps(it,[D('Die Verlaufsform braucht immer beides: to be und -ing.','The continuous always needs both: to be and -ing.','La forme progressive exige to be et -ing.'),
+   p[0]+' '+p[1]+' '+ing+' now.']);});
+
+const EPRAEP=[['in','in','The ball is in the box.'],['on','auf','The book is on the table.'],
+ ['under','unter','The cat is under the chair.'],['behind','hinter','The bike is behind the house.'],
+ ['next to','neben','The shop is next to the bank.'],['between','zwischen','The park is between the school and the church.'],
+ ['in front of','vor','The car is in front of the door.'],['above','über','The lamp is above the table.']];
+entopic('e5-praepositionen',5,2,['Ortsangaben','Prepositions of place','Les prépositions de lieu'],
+ ['Die Ortsangaben decken sich nicht mit den deutschen: on heisst auf, in heisst in, aber at steht beim Ort als Punkt - at school, at home. Zwischen on und in entscheidet, ob etwas aufliegt oder drinnen ist.'+lpe('grammatik'),
+  'The prepositions of place do not match the German ones one to one: on is on top, in is inside, but at marks a place as a point - at school, at home.'+lpe('grammatik'),
+  'Les prépositions de lieu ne correspondent pas une à une à l’allemand.'+lpe('grammatik')],[],
+ lv=>{const e=pick(EPRAEP);
+  const it=enWahl(D('Welche Ortsangabe heisst «'+e[1]+'»?','Which preposition means «'+e[1]+'»?','Quelle préposition veut dire « '+e[1]+' » ?'),
+   e[0],eMix(EPRAEP.map(x=>[x[0],x[1]]),[e[0],e[1]],3).map(x=>x[0]));
+  enTon(it,e[2]);it.satz=e[2].replace(e[0],'…');
+  return steps(it,[D('Stell dir die Lage vor: oben, unten, dahinter oder dazwischen?','Picture the position: on top, below, behind or between?','Imagine la position : dessus, dessous, derrière ou entre ?'),
+   e[2]+' = '+e[1]]);});
+
+const EFRAGE=[['who','wer','… is that boy?'],['what','was','… is your name?'],
+ ['where','wo','… do you live?'],['when','wann','… is your birthday?'],
+ ['why','warum','… are you late?'],['how','wie','… are you today?'],
+ ['how many','wie viele','… brothers have you got?'],['how old','wie alt','… are you?']];
+entopic('e5-fragewoerter',5,2,['Fragewörter','Question words','Les mots interrogatifs'],
+ ['Die Fragewörter beginnen fast alle mit wh: who, what, where, when, why. Nur how fällt heraus, und how bildet Paare: how many, how old, how much. Nach dem Fragewort folgt das Hilfsverb, dann erst das Subjekt.'+lpe('grammatik'),
+  'Almost every question word starts with wh: who, what, where, when, why. Only how falls outside, and how forms pairs: how many, how old, how much. The auxiliary follows the question word, the subject comes after it.'+lpe('grammatik'),
+  'Presque tous les mots interrogatifs commencent par wh ; seul how fait exception.'+lpe('grammatik')],[],
+ lv=>{const e=pick(EFRAGE);
+  const it=enWahl(D('Welches Fragewort passt?','Which question word fits?','Quel mot interrogatif convient ?'),
+   e[0],shuffle(EFRAGE.filter(x=>x[0]!==e[0])).slice(0,3).map(x=>x[0]));
+  it.satz=e[2];enTon(it,e[2].replace('…',e[0]));
+  return steps(it,[D('Lies die Antwort mit, die du erwartest: eine Person, ein Ort, eine Zeit?','Think of the answer you expect: a person, a place, a time?','Pense à la réponse attendue : une personne, un lieu, un moment ?'),
+   e[2].replace('…',e[0])+D(' Das heisst «'+e[1]+'».',' That is «'+e[1]+'».',' Cela veut dire « '+e[1]+' ».')]);});
+
+const EPOSS=[['I','my','mein'],['you','your','dein'],['he','his','sein'],['she','her','ihr'],
+ ['it','its','sein'],['we','our','unser'],['they','their','ihr']];
+entopic('e5-possessiv',5,2,['Besitzanzeigende Wörter','Possessives','Les possessifs'],
+ ['My, your, his, her: diese Wörter zeigen, wem etwas gehört, und sie richten sich nach dem Besitzer, nicht nach dem Ding. Bei Namen hängt ein ’s an: Felix’s book. Vorsicht bei its und it’s - ohne Apostroph heisst es «sein», mit Apostroph «es ist».'+lpe('grammatik'),
+  'My, your, his, her show who owns something, and they follow the owner, not the thing. Names take an ’s: Felix’s book. Mind its and it’s - without the apostrophe it means belonging, with it means it is.'+lpe('grammatik'),
+  'My, your, his, her indiquent le possesseur. Les noms prennent ’s.'+lpe('grammatik')],[],
+ lv=>{const e=pick(EPOSS);const ding=pick(EW.schule);
+  if(lv>=3&&Math.random()<.4){
+   const it=enWahl(D('Welche Schreibung ist richtig?','Which spelling is correct?','Quelle orthographe est correcte ?'),
+    'The dog wags its tail.',['The dog wags it’s tail.','The dog wags its’ tail.']);
+   enTon(it,'The dog wags its tail.');
+   return steps(it,[D('Ohne Apostroph gehört etwas jemandem; mit Apostroph steht «it is».','Without the apostrophe something belongs; with it, the words are it is.','Sans apostrophe : possession. Avec : it is.'),
+    'its = sein · it’s = it is']);}
+  const it=enWahl(D('Welches Wort gehört zu «'+e[0]+'»?','Which word belongs to «'+e[0]+'»?','Quel mot va avec « '+e[0]+' » ?'),
+   e[1],shuffle(EPOSS.filter(x=>x[1]!==e[1])).slice(0,3).map(x=>x[1]));
+  it.satz=e[0]+' have got … '+ding[0]+'.';enTon(it,e[1]+' '+ding[0]);
+  return steps(it,[D('Frage: wem gehört es?','Ask: who does it belong to?','Demande : à qui appartient-il ?'),
+   e[0]+' → '+e[1]+' ('+e[2]+')']);});
+
+entopic('e6-there-is',6,2,['there is und there are','there is and there are','there is et there are'],
+ ['«Es gibt» heisst there is in der Einzahl und there are in der Mehrzahl. Entscheidend ist das Wort gleich danach: «There is a dog», «There are two dogs». Die Verneinung lautet there is no oder there are no.'+lpe('grammatik'),
+  'There is covers the singular and there are the plural. The word right after it decides: «There is a dog», «There are two dogs». The negative is there is no or there are no.'+lpe('grammatik'),
+  'There is au singulier, there are au pluriel. Le mot qui suit décide.'+lpe('grammatik')],[],
+ lv=>{const mehr=Math.random()<.5;const ding=pick(EW.haus.concat(EW.stadt));
+  const n=mehr?ri(2,5):1;
+  const rest=mehr?n+' '+(/[sxz]$|ch$|sh$/.test(ding[0])?ding[0]+'es':ding[0]+'s'):'a '+ding[0];
+  const form=mehr?'there are':'there is';
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe den ganzen Satz auf Englisch.','Write the whole sentence in English.','Écris la phrase entière en anglais.')+'\n'+
+     (mehr?D('Es gibt ','There are ','Il y a ')+n+' '+ding[1]+'.':D('Es gibt ','There is ','Il y a ')+'ein '+ding[1]+'.'),
+    answer:form.charAt(0).toUpperCase()+form.slice(1)+' '+rest+'.',
+    accept:[(form+' '+rest).toLowerCase(),(form+' '+rest+'.').toLowerCase()],sound:form+' '+rest+'.'};
+   return steps(it,[D('Zähle zuerst, dann wähle is oder are.','Count first, then choose is or are.','Compte d’abord, puis choisis is ou are.'),
+    form.charAt(0).toUpperCase()+form.slice(1)+' '+rest+'.']);}
+  const it=enWahl(D('is oder are?','is or are?','is ou are ?'),form,[mehr?'there is':'there are']);
+  it.satz='… '+rest+' in the picture.';enTon(it,form+' '+rest+' in the picture.');
+  return steps(it,[D('Sieh das Wort direkt danach an: eines oder mehrere?','Look at the word right after it: one or several?','Regarde le mot juste après : un ou plusieurs ?'),
+   form+' '+rest+'.']);});
+
+const ESTEIG=[['big','bigger','the biggest','gross'],['small','smaller','the smallest','klein'],
+ ['old','older','the oldest','alt'],['young','younger','the youngest','jung'],
+ ['fast','faster','the fastest','schnell'],['cold','colder','the coldest','kalt'],
+ ['happy','happier','the happiest','froh'],['easy','easier','the easiest','einfach'],
+ ['good','better','the best','gut'],['bad','worse','the worst','schlecht'],
+ ['beautiful','more beautiful','the most beautiful','schön'],['expensive','more expensive','the most expensive','teuer']];
+entopic('e6-steigerung',6,3,['Die Steigerung','Comparative and superlative','Le comparatif et le superlatif'],
+ ['Kurze Wörter steigern mit -er und -est: big, bigger, the biggest. Lange Wörter nehmen more und most: more beautiful, the most beautiful. Good und bad gehen eigene Wege: better und best, worse und worst. Verglichen wird mit than.'+lpe('grammatik'),
+  'Short words take -er and -est: big, bigger, the biggest. Long words take more and most: more beautiful, the most beautiful. Good and bad go their own way: better and best, worse and worst. Comparison uses than.'+lpe('grammatik'),
+  'Les mots courts prennent -er et -est, les longs more et most. Good et bad sont irréguliers.'+lpe('grammatik')],[],
+ lv=>{const e=pick(lv===1?ESTEIG.filter(x=>/er$/.test(x[1])):ESTEIG);
+  const sup=Math.random()<.4;
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:(sup?D('Schreibe die höchste Stufe von «'+e[0]+'».','Write the superlative of «'+e[0]+'».','Écris le superlatif de « '+e[0]+' ».')
+              :D('Schreibe die Vergleichsstufe von «'+e[0]+'».','Write the comparative of «'+e[0]+'».','Écris le comparatif de « '+e[0]+' ».'))+'\n'+eGloss(e[3]),
+    answer:sup?e[2]:e[1],accept:[String(sup?e[2]:e[1]).toLowerCase(),String(sup?e[2]:e[1]).replace(/^the /,'').toLowerCase()],
+    sound:sup?e[2]:e[1]};
+   return steps(it,[D('Zähle die Silben: ein oder zwei Silben nehmen -er, drei und mehr nehmen more.','Count the syllables: one or two take -er, three and more take more.','Compte les syllabes : une ou deux prennent -er.'),
+    e[0]+' – '+e[1]+' – '+e[2]]);}
+  const it=enWahl(sup?D('Wie heisst die höchste Stufe von «'+e[0]+'»?','What is the superlative of «'+e[0]+'»?','Quel est le superlatif de « '+e[0]+' » ?')
+                     :D('Wie heisst die Vergleichsstufe von «'+e[0]+'»?','What is the comparative of «'+e[0]+'»?','Quel est le comparatif de « '+e[0]+' » ?'),
+   sup?e[2]:e[1],sup?['the '+e[0]+'est','most '+e[0],e[1]].filter(x=>x!==e[2]).slice(0,2)
+                   :[e[0]+'er','more '+e[0],e[2]].filter(x=>x!==e[1]).slice(0,2));
+  enTon(it,e[0]+', '+e[1]+', '+e[2]+'.');
+  return steps(it,[D('Ein kurzes Wort hängt an, ein langes stellt more oder most davor.','A short word adds an ending; a long one puts more or most in front.','Un mot court ajoute la terminaison, un long met more ou most devant.'),
+   e[0]+' – '+e[1]+' – '+e[2]]);});
+
+const EPAST=[['play','played','spielen'],['work','worked','arbeiten'],['help','helped','helfen'],
+ ['watch','watched','schauen'],['live','lived','wohnen'],['open','opened','öffnen'],
+ ['go','went','gehen'],['see','saw','sehen'],['eat','ate','essen'],['come','came','kommen'],
+ ['make','made','machen'],['have','had','haben'],['take','took','nehmen'],['write','wrote','schreiben']];
+entopic('e6-vergangenheit',6,3,['Die einfache Vergangenheit','The simple past','Le prétérit'],
+ ['Die Vergangenheit endet regelmässig auf -ed, und sie endet so in jeder Person: I played, he played. Eine Reihe häufiger Verben ist unregelmässig und muss auswendig sitzen: go wird went, see wird saw, eat wird ate. Von to be bleiben zwei Formen: was und were.'+lpe('grammatik'),
+  'The past tense regularly ends in -ed, and it does so in every person: I played, he played. A set of common verbs is irregular and has to be learnt by heart: go becomes went, see saw, eat ate. To be keeps two forms: was and were.'+lpe('grammatik'),
+  'Le prétérit régulier finit en -ed dans toutes les personnes ; les verbes fréquents sont irréguliers.'+lpe('grammatik')],[],
+ lv=>{const e=pick(lv===1?EPAST.filter(x=>/ed$/.test(x[1])):EPAST);
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe die Vergangenheitsform von «'+e[0]+'».','Write the simple past of «'+e[0]+'».','Écris le prétérit de « '+e[0]+' ».')+'\n'+eGloss(e[2]),
+    answer:e[1],accept:[e[1].toLowerCase()],sound:e[1]};
+   return steps(it,[/ed$/.test(e[1])?D('Dieses Verb ist regelmässig.','This verb is regular.','Ce verbe est régulier.')
+     :D('Dieses Verb ist unregelmässig; die Form steht in der Verbenliste.','This verb is irregular; the form is in the verb list.','Ce verbe est irrégulier.'),
+    e[0]+' → '+e[1]]);}
+  const it=enWahl(D('Wie heisst die Vergangenheit von «'+e[0]+'»?','What is the simple past of «'+e[0]+'»?','Quel est le prétérit de « '+e[0]+' » ?'),
+   e[1],[e[0]+'ed',e[0]+'d',e[0]].filter(x=>x!==e[1]).slice(0,2));
+  enTon(it,'Yesterday I '+e[1]+'.');
+  return steps(it,[D('Ein regelmässiges Verb hängt -ed an, ein unregelmässiges ändert den Stamm.','A regular verb adds -ed; an irregular one changes its stem.','Un verbe régulier ajoute -ed ; un irrégulier change de radical.'),
+   e[0]+' → '+e[1]+' ('+e[2]+')']);});
+
+/* ---------------------------------------------------------- Rechtschreibung */
+const ESCHWER=[['because','weil'],['friend','Freund'],['beautiful','schön'],['people','Leute'],
+ ['said','sagte'],['could','könnte'],['many','viele'],['little','klein'],['there','dort'],
+ ['their','ihr'],['which','welches'],['enough','genug'],['through','durch'],['favourite','Lieblings-'],
+ ['Wednesday','Mittwoch'],['February','Februar'],['different','verschieden'],['always','immer']];
+entopic('e4-schreibung',4,2,['Schwierige Schreibungen','Tricky spellings','Orthographes difficiles'],
+ ['Einige häufige Wörter schreibt man anders, als man sie hört: because, friend, beautiful, people, said. Sie kommen täglich vor, und genau darum lohnt es sich, sie einzeln zu üben.'+lpe('rechtschreibung'),
+  'A few common words are not written the way they sound: because, friend, beautiful, people, said. They come up every day, which is why each one is worth practising on its own.'+lpe('rechtschreibung'),
+  'Quelques mots fréquents ne s’écrivent pas comme ils se prononcent.'+lpe('rechtschreibung')],[],
+ lv=>{const e=pick(ESCHWER);
+  if(lv>=2){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Hör zu und schreibe das Wort.','Listen and write the word.','Écoute et écris le mot.')+'\n'+eGloss(e[1]),
+    answer:e[0],accept:[e[0].toLowerCase()],sound:e[0],soundPre:true,autoSound:true};
+   return steps(it,[D('Das Wort hat ','The word has ','Le mot a ')+e[0].length+D(' Buchstaben.',' letters.',' lettres.'),e[0]]);}
+  const falsch=[e[0].replace(/ie/,'ei').replace(/ea/,'ee'),e[0].replace(/ou/,'o').replace(/au/,'a'),
+   e[0].replace(/ea/,'a').replace(/ie/,'e')].filter(x=>x!==e[0]);
+  const it=enWahl(D('Welche Schreibung ist richtig?','Which spelling is correct?','Quelle orthographe est correcte ?'),
+   e[0],[...new Set(falsch)].slice(0,2).concat(e[0]+'e').slice(0,3));
+  enTon(it,e[0],true);
+  return steps(it,[D('Sprich das Wort und prüfe dann Buchstabe für Buchstabe.','Say the word, then check letter by letter.','Dis le mot, puis vérifie lettre par lettre.'),
+   e[0]+' = '+e[1]]);});
+
+const EDOPPEL=[['sit','sitting','ja'],['run','running','ja'],['swim','swimming','ja'],['stop','stopping','ja'],
+ ['shop','shopping','ja'],['get','getting','ja'],['read','reading','nein'],['play','playing','nein'],
+ ['open','opening','nein'],['walk','walking','nein'],['help','helping','nein'],['look','looking','nein']];
+entopic('e6-doppel',6,3,['Verdoppelung vor -ing','Doubling before -ing','Le redoublement devant -ing'],
+ ['Ein kurzes Verb auf einen einzelnen Mitlaut verdoppelt ihn vor -ing: sit wird sitting, run wird running. Steht davor ein langer Vokal oder zwei Mitlaute, bleibt es einfach: read wird reading, help wird helping.'+lpe('rechtschreibung'),
+  'A short verb ending in a single consonant doubles it before -ing: sit becomes sitting, run running. With a long vowel or two consonants in front it stays single: read becomes reading, help helping.'+lpe('rechtschreibung'),
+  'Un verbe court à consonne finale unique la redouble devant -ing.'+lpe('rechtschreibung')],[],
+ lv=>{const e=pick(EDOPPEL);
+  if(lv>=3){
+   const it={type:'input',tippen:true,en:true,spr:'en',
+    prompt:D('Schreibe die -ing-Form von «'+e[0]+'».','Write the -ing form of «'+e[0]+'».','Écris la forme en -ing de « '+e[0]+' ».'),
+    answer:e[1],accept:[e[1].toLowerCase()],sound:e[1]};
+   return steps(it,[D('Prüfe den Vokal: kurz und ein einzelner Mitlaut bedeuten Verdoppelung.','Check the vowel: short, with a single consonant, means doubling.','Vérifie la voyelle : brève avec une seule consonne, on redouble.'),
+    e[0]+' → '+e[1]]);}
+  const it=enWahl(D('Wie heisst die -ing-Form von «'+e[0]+'»?','What is the -ing form of «'+e[0]+'»?','Quelle est la forme en -ing de « '+e[0]+' » ?'),
+   e[1],[e[0]+'ing',e[0].slice(0,-1)+'ing'].filter(x=>x!==e[1]).slice(0,2));
+  enTon(it,e[1]);
+  return steps(it,[D('Ein kurzer Vokal braucht den doppelten Mitlaut, sonst würde er lang gelesen.','A short vowel needs the doubled consonant, or it would be read long.','Une voyelle brève exige la consonne double.'),
+   e[0]+' → '+e[1]]);});
+
+/* ---------------------------------------------------------- Hören */
+const EHOER1=[['Good morning!','Guten Morgen!'],['Good evening!','Guten Abend!'],
+ ['Sit down, please.','Setz dich bitte.'],['Stand up, please.','Steh bitte auf.'],
+ ['Open your book.','Öffne dein Buch.'],['Close the door.','Schliess die Türe.'],
+ ['Thank you very much.','Vielen Dank.'],['See you tomorrow.','Bis morgen.'],
+ ['Listen carefully.','Hör gut zu.'],['Come here, please.','Komm bitte her.'],
+ ['My name is Felix.','Ich heisse Felix.'],['I am seven years old.','Ich bin sieben Jahre alt.']];
+entopic('e1-hoeren',1,1,['Hören: erste Sätze','Listening: first sentences','Écouter : premières phrases'],
+ ['Die Sätze, die im Englischunterricht täglich fallen: Begrüssungen, Anweisungen, der eigene Name. Gehört wird, bevor gelesen oder geschrieben wird; für die Vorstufe genügt das Verstehen.'+lpe('hoeren'),
+  'The sentences that come up every day in an English lesson: greetings, instructions, your own name. Listening comes before reading and writing; understanding is enough at this stage.'+lpe('hoeren'),
+  'Les phrases qui reviennent chaque jour en classe d’anglais : salutations, consignes, son propre nom.'+lpe('hoeren')],[],
+ lv=>{const e=pick(EHOER1);
+  const it=enWahl(D('Hör zu. Was bedeutet der Satz?','Listen. What does the sentence mean?','Écoute. Que veut dire la phrase ?'),
+   e[1],eMix(EHOER1,e,3).map(x=>x[1]));
+  enTon(it,e[0],true);
+  if(lv>=3)it.satz=e[0];
+  return steps(it,[D('Drück noch einmal auf den Lautsprecher und achte auf das erste Wort.','Press the speaker again and listen to the first word.','Appuie encore et écoute le premier mot.'),
+   e[0]+' = '+e[1]]);});
+
+entopic('e3-hoeren-zahl',3,2,['Hören: Zahlen und Uhrzeit','Listening: numbers and time','Écouter : nombres et heure'],
+ ['Zahlen im Flug zu verstehen ist eine eigene Fertigkeit: thirteen und thirty klingen ähnlich, die Betonung trennt sie. Die Uhrzeit kommt mit o’clock, half past und quarter past.'+lpe('hoeren'),
+  'Catching numbers on the fly is a skill of its own: thirteen and thirty sound alike and the stress tells them apart. Time comes with o’clock, half past and quarter past.'+lpe('hoeren'),
+  'Comprendre les nombres à la volée est une compétence en soi : thirteen et thirty se ressemblent.'+lpe('hoeren')],[],
+ lv=>{if(lv>=2&&Math.random()<.5){
+   const h=ri(1,12),m=pick([0,15,30,45]);
+   const gesagt=m===0?h+" o'clock":m===15?'quarter past '+h:m===30?'half past '+h:'quarter to '+(h%12+1);
+   const zeit=m===45?pad(h%12+1)+':00':pad(h)+':'+pad(m);
+   const falsch=[pad(h)+':'+pad(m===0?30:0),pad(h%12+1)+':'+pad(m),pad(h)+':'+pad(m===15?45:15)].filter(x=>x!==zeit);
+   const it=enWahl(D('Hör zu. Wie spät ist es?','Listen. What is the time?','Écoute. Quelle heure est-il ?'),
+    zeit,[...new Set(falsch)].slice(0,3));
+   enTon(it,gesagt+'.',true);
+   return steps(it,[D('Half past heisst halb nach, quarter past Viertel nach, quarter to Viertel vor.','Half past is half an hour on, quarter past a quarter on, quarter to a quarter before.','Half past : et demie ; quarter past : et quart ; quarter to : moins le quart.'),
+    gesagt+' = '+zeit]);}
+  const paare=[[13,30],[14,40],[15,50],[16,60],[17,70],[18,80],[19,90]];
+  const p=pick(paare);const teen=Math.random()<.5;const zahl=teen?p[0]:p[1];
+  const wort=({13:'thirteen',14:'fourteen',15:'fifteen',16:'sixteen',17:'seventeen',18:'eighteen',19:'nineteen',
+   30:'thirty',40:'forty',50:'fifty',60:'sixty',70:'seventy',80:'eighty',90:'ninety'})[zahl];
+  const it=enWahl(D('Hör zu. Welche Zahl ist es?','Listen. Which number is it?','Écoute. Quel nombre est-ce ?'),
+   String(zahl),[String(teen?p[1]:p[0])]);
+  enTon(it,wort+'.',true);
+  return steps(it,[D('Bei -teen liegt die Betonung hinten, bei -ty vorne.','With -teen the stress is at the end, with -ty at the front.','Avec -teen l’accent est à la fin, avec -ty au début.'),
+   wort+' = '+zahl]);});
+
+const EHOER4=[
+ ['My sister has got a red bike.',[['Was hat die Schwester?','ein rotes Velo',['ein rotes Auto','einen roten Schirm','ein blaues Velo']]]],
+ ['We go to school at eight in the morning.',[['Wann geht es in die Schule?','um acht Uhr morgens',['um acht Uhr abends','um neun Uhr morgens','am Mittag']]]],
+ ['The cat is sleeping under the table.',[['Wo schläft die Katze?','unter dem Tisch',['auf dem Tisch','hinter dem Tisch','unter dem Stuhl']]]],
+ ['Felix can swim, but he cannot ski.',[['Was kann Felix?','schwimmen',['Ski fahren','beides','keines von beiden']]]],
+ ['It is raining, so we stay at home.',[['Warum bleiben sie zu Hause?','weil es regnet',['weil es schneit',	'weil es kalt ist','weil sie müde sind']]]],
+ ['There are twelve children in the classroom.',[['Wie viele Kinder sind es?','zwölf',['zwei','zwanzig','zehn']]]],
+ ['My grandfather lives in a small house with a big garden.',[['Was gehört zum Haus?','ein grosser Garten',['ein kleiner Garten','ein Keller','ein Dach aus Holz']]]],
+ ['On Saturday we visit the market in town.',[['Wann geht es auf den Markt?','am Samstag',['am Sonntag','am Freitag','am Mittwoch']]]]];
+entopic('e4-hoeren-satz',4,2,['Hören: ganze Sätze','Listening: whole sentences','Écouter : phrases entières'],
+ ['Ein ganzer Satz bringt mehr als Wörter: wer, was, wo und wann stehen darin. Gefragt wird nach einem einzelnen Stück davon, und das Hören läuft, bis die Antwort sitzt - der Lautsprecher lässt sich beliebig oft drücken.'+lpe('hoeren'),
+  'A whole sentence carries more than words: who, what, where and when are all in it. The question asks for one piece of it, and the speaker can be pressed as often as needed.'+lpe('hoeren'),
+  'Une phrase entière porte plus que des mots : qui, quoi, où et quand.'+lpe('hoeren')],[],
+ lv=>{const e=pick(EHOER4);const f=pick(e[1]);
+  const it=enWahl(D('Hör zu. ','Listen. ','Écoute. ')+f[0],f[1],f[2]);
+  enTon(it,e[0],true);
+  if(lv>=3)it.satz=null;else if(lv===1)it.satz=e[0];
+  return steps(it,[D('Hör noch einmal und achte nur auf den gefragten Teil.','Listen again and follow only the part being asked about.','Écoute encore et suis seulement la partie demandée.'),
+   e[0]]);});
+
+/* ---------------------------------------------------------- Lesen
+   Die Texte sind eigene. Zu jedem stehen zwei bis drei Fragen. */
+const ELESE=[
+ ['Tom is nine years old. He lives in a small town near the river. Every morning he walks to school with his dog Max. Max waits in the garden until school is over.',
+  [['Wie alt ist Tom?','neun',['sieben','zehn','elf']],
+   ['Wie kommt Tom zur Schule?','zu Fuss',['mit dem Velo','mit dem Bus','mit dem Zug']],
+   ['Wo wartet der Hund?','im Garten',['im Schulzimmer','auf der Strasse','am Fluss']]]],
+ ['Anna has got two brothers and one sister. Her sister is a baby, so Anna helps her mother every day. On Sunday the whole family goes to the mountains.',
+  [['Wie viele Geschwister hat Anna?','drei',['zwei','vier','eines']],
+   ['Wem hilft Anna?','ihrer Mutter',['ihrem Vater','ihrem Bruder','der Lehrerin']],
+   ['Wohin geht die Familie am Sonntag?','in die Berge',['an den See','in die Stadt','ins Spital']]]],
+ ['It is winter. The garden is white and the pond is hard as stone. The children take their skis and go up the hill behind the house. In the evening they drink hot milk.',
+  [['Welche Jahreszeit ist es?','Winter',['Sommer','Frühling','Herbst']],
+   ['Was nehmen die Kinder mit?','ihre Skier',['ihre Velos','ihre Bücher','ihre Schlittschuhe']],
+   ['Was trinken sie am Abend?','heisse Milch',['Tee','Saft','Wasser']]]],
+ ['Mr Baker works in a bakery. He starts at four in the morning, when the town is still dark and quiet. At seven the first people come and buy warm bread. Mr Baker likes his work, but he goes to bed early.',
+  [['Wann beginnt die Arbeit?','um vier Uhr morgens',['um sieben Uhr','am Abend','um Mitternacht']],
+   ['Was kaufen die Leute?','warmes Brot',['Kuchen','Milch','Käse']],
+   ['Warum geht Herr Baker früh ins Bett?','weil er früh aufstehen muss',['weil er müde vom Sport ist','weil die Stadt dunkel ist','weil er krank ist']]]],
+ ['Last summer we stayed on a farm. There were twenty cows, four horses and a very old dog. I helped the farmer in the morning and played in the hay in the afternoon. It was the best week of the year.',
+  [['Wo waren sie?','auf einem Bauernhof',['in einer Stadt','am Meer','in den Bergen']],
+   ['Wie viele Pferde gab es?','vier',['zwanzig','zwei','vierzig']],
+   ['Wann half das Kind dem Bauern?','am Morgen',['am Nachmittag','am Abend','in der Nacht']]]]];
+entopic('e5-lesen-text',5,3,['Lesen: kurze Texte','Reading: short texts','Lire : textes courts'],
+ ['Ein kurzer Text, dann eine Frage dazu. Jedes Wort zu verstehen ist nicht nötig; gesucht ist die eine Stelle, auf die die Frage zielt. Diese Fertigkeit trägt später jede Prüfung.'+lpe('lesen'),
+  'A short text, then a question about it. Understanding every word is not needed; the one place the question aims at is what counts. This skill carries every later test.'+lpe('lesen'),
+  'Un texte court, puis une question. Comprendre chaque mot n’est pas nécessaire.'+lpe('lesen')],[],
+ lv=>{const e=pick(ELESE);const f=pick(e[1]);
+  const it=enWahl(f[0],f[1],f[2]);
+  it.prompt=e[0]+'\n\n'+f[0];
+  it.spr='en';
+  if(lv>=2){it.sound=e[0];it.spr='en';}
+  return steps(it,[D('Suche im Text die Stelle, die zur Frage gehört.','Find the place in the text that answers the question.','Cherche dans le texte l’endroit qui répond.'),
+   f[1]]);});
+
+const ELESE3=[['The dog is in the garden.','Der Hund ist im Garten.'],
+ ['My mother works in a shop.','Meine Mutter arbeitet in einem Laden.'],
+ ['We have got a big kitchen.','Wir haben eine grosse Küche.'],
+ ['The children are reading books.','Die Kinder lesen Bücher.'],
+ ['It is cold and the wind is strong.','Es ist kalt und der Wind ist stark.'],
+ ['My brother can ride a bike.','Mein Bruder kann Velo fahren.'],
+ ['There are five apples on the table.','Auf dem Tisch liegen fünf Äpfel.'],
+ ['On Monday we go to the swimming pool.','Am Montag gehen wir ins Schwimmbad.'],
+ ['The cat sleeps under my bed.','Die Katze schläft unter meinem Bett.'],
+ ['Felix is hungry and wants bread.','Felix hat Hunger und möchte Brot.']];
+entopic('e3-lesen-satz',3,2,['Lesen: einfache Sätze','Reading: simple sentences','Lire : phrases simples'],
+ ['Der erste Schritt beim Lesen: ein Satz, eine Bedeutung. Englisch schreibt vieles anders, als es klingt; darum wird hier gelesen und nicht gehört.'+lpe('lesen'),
+  'The first step in reading: one sentence, one meaning. English writes much differently from how it sounds, so here the sentence is read and not heard.'+lpe('lesen'),
+  'Premier pas de la lecture : une phrase, un sens.'+lpe('lesen')],[],
+ lv=>{const e=pick(ELESE3);
+  const it=enWahl(D('Was bedeutet dieser Satz?','What does this sentence mean?','Que veut dire cette phrase ?'),
+   e[1],eMix(ELESE3,e,3).map(x=>x[1]));
+  it.satz=e[0];it.spr='en';
+  if(lv>=3)it.sound=e[0];
+  return steps(it,[D('Suche zuerst das Verb, dann das Subjekt.','Find the verb first, then the subject.','Cherche d’abord le verbe, puis le sujet.'),
+   e[0]+' = '+e[1]]);});
+
+/* ---------------------------------------------------------- Sprechen */
+const ESPRECH=[['Good morning. My name is Felix.','Guten Morgen. Ich heisse Felix.'],
+ ['I am nine years old.','Ich bin neun Jahre alt.'],
+ ['I live in St. Gallen.','Ich wohne in St. Gallen.'],
+ ['I have got a brother and a sister.','Ich habe einen Bruder und eine Schwester.'],
+ ['My favourite colour is blue.','Meine Lieblingsfarbe ist blau.'],
+ ['I like football and swimming.','Ich mag Fussball und Schwimmen.'],
+ ['Today is Monday and it is cold.','Heute ist Montag und es ist kalt.'],
+ ['Can I have some water, please?','Kann ich bitte Wasser haben?'],
+ ['This is my school bag.','Das ist mein Thek.'],
+ ['The weather is fine today.','Das Wetter ist heute schön.']];
+entopic('e3-sprechen',3,2,['Sprechen: nachsprechen','Speaking: repeating aloud','Parler : répéter à voix haute'],
+ ['Gehört, dann gesprochen. Der Satz kommt über die Stimme der App, danach wird er laut wiederholt. Lautes Sprechen bringt die Aussprache weiter als jede Erklärung.'+lpe('sprechen'),
+  'Heard, then spoken. The sentence comes through the app and is then repeated aloud. Speaking out loud does more for pronunciation than any explanation.'+lpe('sprechen'),
+  'Entendu, puis prononcé. La phrase est répétée à voix haute.'+lpe('sprechen')],[],
+ lv=>{const e=pick(ESPRECH);
+  const it={type:'speak',mode:'repeat',spr:'en',rounds:1,difficulty:lv,
+   prompt:D('Hör zu und sprich den Satz nach.','Listen and repeat the sentence.','Écoute et répète la phrase.')+'\n'+eGloss(e[1]),
+   answer:e[0],accept:[e[0].toLowerCase().replace(/[.,?!]/g,'')],
+   sound:e[0],autoSound:true,soundPre:true};
+  return steps(it,[D('Sprich langsam und deutlich; die Länge zählt nicht, die Laute zählen.','Speak slowly and clearly; length does not count, the sounds do.','Parle lentement et clairement.'),
+   e[0]+' = '+e[1]]);});
+
+/* ---------------------------------------------------------- Schreiben */
+const ESATZ=[[['I','like','apples'],'Ich mag Äpfel.'],
+ [['She','has','got','a','cat'],'Sie hat eine Katze.'],
+ [['We','go','to','school'],'Wir gehen zur Schule.'],
+ [['My','brother','plays','football'],'Mein Bruder spielt Fussball.'],
+ [['The','dog','is','in','the','garden'],'Der Hund ist im Garten.'],
+ [['They','are','reading','a','book'],'Sie lesen ein Buch.'],
+ [['He','can','swim','very','well'],'Er kann sehr gut schwimmen.'],
+ [['There','are','two','birds','in','the','tree'],'Im Baum sind zwei Vögel.'],
+ [['I','have','got','a','new','bike'],'Ich habe ein neues Velo.'],
+ [['Our','teacher','lives','in','town'],'Unsere Lehrerin wohnt in der Stadt.']];
+entopic('e4-schreiben-satz',4,2,['Schreiben: Satzbau','Writing: word order','Écrire : l’ordre des mots'],
+ ['Englisch stellt die Wörter fester als Deutsch: zuerst das Subjekt, dann das Verb, dann der Rest. «Heute gehe ich» lässt sich nicht nachbauen; auf Englisch heisst es «I go today».'+lpe('schreiben'),
+  'English fixes word order more tightly than German: subject first, then verb, then the rest. The German inversion has no copy here; English says «I go today».'+lpe('schreiben'),
+  'L’anglais fixe l’ordre des mots plus strictement que l’allemand : sujet, verbe, reste.'+lpe('schreiben')],[],
+ lv=>{const e=pick(lv===1?ESATZ.filter(x=>x[0].length<=5):ESATZ);
+  const it={type:'order',spr:'en',
+   prompt:D('Ordne die Wörter zu einem Satz.','Put the words in the right order.','Range les mots pour faire une phrase.')+'\n'+eGloss(e[1]),
+   order:e[0],sound:e[0].join(' ')+'.'};
+  return steps(it,[D('Das Subjekt steht zuerst, das Verb gleich danach.','The subject comes first, the verb right after it.','Le sujet d’abord, le verbe juste après.'),
+   e[0].join(' ')+'.']);});
+
+const EFRAGESATZ=[[['Have','you','got','a','pen'],'Hast du einen Kugelschreiber?'],
+ [['Where','do','you','live'],'Wo wohnst du?'],
+ [['Can','she','swim'],'Kann sie schwimmen?'],
+ [['What','is','your','name'],'Wie heisst du?'],
+ [['Do','they','like','football'],'Mögen sie Fussball?'],
+ [['How','old','is','your','brother'],'Wie alt ist dein Bruder?'],
+ [['Is','there','a','shop','near','here'],'Gibt es hier in der Nähe einen Laden?'],
+ [['When','does','the','train','leave'],'Wann fährt der Zug ab?']];
+entopic('e5-schreiben-frage',5,3,['Schreiben: Fragen bauen','Writing: building questions','Écrire : construire des questions'],
+ ['Eine englische Frage dreht nicht einfach Subjekt und Verb. Bei to be, have got und can rückt die Form nach vorn; bei allen anderen Verben tritt do oder does dazu: «Do you like football?» Das deutsche «Magst du» hat hier kein Gegenstück.'+lpe('schreiben'),
+  'An English question does not simply swap subject and verb. With to be, have got and can the form moves to the front; every other verb brings in do or does: «Do you like football?»'+lpe('schreiben'),
+  'Une question anglaise n’inverse pas simplement sujet et verbe : do ou does intervient.'+lpe('schreiben')],[],
+ lv=>{const e=pick(EFRAGESATZ);
+  const it={type:'order',spr:'en',
+   prompt:D('Ordne die Wörter zu einer Frage.','Put the words in the right order to make a question.','Range les mots pour faire une question.')+'\n'+eGloss(e[1]),
+   order:e[0],sound:e[0].join(' ')+'?'};
+  return steps(it,[D('Ein Fragewort steht ganz vorn, danach folgt das Hilfsverb.','A question word comes first, the auxiliary follows it.','Le mot interrogatif vient en tête, puis l’auxiliaire.'),
+   e[0].join(' ')+'?']);});
+
+const ESCHREIB6=[['Ich habe zwei Schwestern.','I have got two sisters.',['i have got two sisters','i have two sisters']],
+ ['Mein Vater arbeitet in einem Spital.','My father works in a hospital.',['my father works in a hospital']],
+ ['Wir gehen am Samstag in die Stadt.','We go to town on Saturday.',['we go to town on saturday','on saturday we go to town']],
+ ['Sie kann sehr gut zeichnen.','She can draw very well.',['she can draw very well']],
+ ['Es regnet und ich bleibe zu Hause.','It is raining and I stay at home.',['it is raining and i stay at home']],
+ ['Im Garten sind drei Bäume.','There are three trees in the garden.',['there are three trees in the garden']],
+ ['Gestern habe ich Fussball gespielt.','Yesterday I played football.',['yesterday i played football','i played football yesterday']],
+ ['Mein Bruder ist älter als ich.','My brother is older than me.',['my brother is older than me','my brother is older than i am']],
+ ['Die Katze schläft unter dem Tisch.','The cat is sleeping under the table.',['the cat is sleeping under the table','the cat sleeps under the table']],
+ ['Wir haben ein neues Haus.','We have got a new house.',['we have got a new house','we have a new house']]];
+entopic('e6-schreiben-text',6,3,['Schreiben: eigene Sätze','Writing: your own sentences','Écrire : ses propres phrases'],
+ ['Der ganze Satz wird selber geschrieben, vom deutschen Satz aus. Mehrere Fassungen gelten, solange der Satzbau stimmt; eine Übersetzung Wort für Wort geht hier meist schief.'+lpe('schreiben'),
+  'The whole sentence is written from scratch, starting from the German one. Several versions count, as long as the word order holds; a word-for-word translation usually fails here.'+lpe('schreiben'),
+  'La phrase entière est écrite à partir de l’allemand. Plusieurs versions sont acceptées.'+lpe('schreiben')],[],
+ lv=>{const e=pick(ESCHREIB6);
+  const it={type:'input',tippen:true,en:true,spr:'en',
+   prompt:D('Schreibe den Satz auf Englisch.','Write the sentence in English.','Écris la phrase en anglais.')+'\n'+e[0],
+   answer:e[1],accept:e[2].concat(e[2].map(x=>x+'.')),sound:e[1]};
+  return steps(it,[D('Beginne mit dem Subjekt und prüfe am Schluss das Verb.','Start with the subject and check the verb at the end.','Commence par le sujet et vérifie le verbe à la fin.'),
+   e[1]]);});
+
+const EN_GAME={id:'en-primar',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:ENT.map(x=>x.id)}};
+Object.defineProperty(EN_GAME,'title',{get:()=>t('enp_title'),enumerable:true});
 
 /* ================= Englisch: Open World 1 =================
    Wortschatz der sieben Units, dazu die unregelmaessigen Verben und die

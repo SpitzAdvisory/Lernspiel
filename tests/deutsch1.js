@@ -25,7 +25,7 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   titelDa:['de','en','fr'].every(l=>T[l]&&T[l].dep_title),
   gefunden:DPT.every(x=>!!mtopic(x.id)),
   inListe:S.lang&&typeof builtinGames==='function'?true:null}));
- pruef('Einunddreissig Themen sind eingetragen',bau.anzahl===31,bau.anzahl);
+ pruef('Vierzig Themen sind eingetragen',bau.anzahl===40,bau.anzahl);
  pruef('Alle sechs Klassen sind besetzt',
   JSON.stringify(bau.jahre)==='[1,2,3,4,5,6]',JSON.stringify(bau.jahre));
  pruef('Alle Themen sind über mtopic auffindbar',bau.gefunden===true);
@@ -197,6 +197,37 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   return [...new Set(mitSZ)];});
  pruef('Nirgends ein scharfes s',ch.length===0,ch.join(' | '));
 
+ /* ---------- Kein Satz beginnt mit einem W-Wort, ausser er fragt ----------
+    Drei Themen bleiben draussen, weil das W-Wort dort der Lernstoff selbst
+    ist: d2-zeichen legt einen Satz vor, dem das Fragezeichen noch fehlt,
+    d3-trennen trennt «Was-ser», und d5-faelle nennt die vier Fallfragen. */
+ const wwort=await pg.evaluate(()=>{
+  const WW=['warum','wenn','was','wer','wo','wie','wann','welche','welcher','welches',
+   'welchen','welchem','worum','weshalb','wem','wen','wobei','womit','wodurch','woraus','wofür'];
+  const aus=['d2-zeichen','d3-trennen','d5-faelle'];
+  const schlecht=[];
+  const pruefeText=(id,was,text)=>{
+   for(const satz of String(text).split(/(?<=[.!?])\s+|\n/)){
+    const t=satz.trim();if(!t)continue;
+    const erstes=(t.match(/^[«»"'(\s]*([A-Za-zÄÖÜäöü]+)/)||[])[1];
+    if(!erstes)continue;
+    if(WW.includes(erstes.toLowerCase())&&!/\?[»")'\]\s]*$/.test(t))
+     schlecht.push(id+' ('+was+'): '+t.slice(0,60));}};
+  for(const tp of DPT){
+   if(aus.includes(tp.id))continue;
+   pruefeText(tp.id,'Titel',tp.n[0]);
+   pruefeText(tp.id,'Erklärung',tp.c[0]);
+   for(let lv=1;lv<=3;lv++)for(let k=0;k<10;k++){
+    const it=tp.g(lv);
+    pruefeText(tp.id,'Frage',it.prompt);
+    for(const x of (it.steps||[]))pruefeText(tp.id,'Weg',x);
+    for(const o of (it.options||[]))pruefeText(tp.id,'Antwort',o);}}
+  return [...new Set(schlecht)];});
+ pruef('Kein Satz beginnt mit einem W-Wort, ohne zu fragen',
+  wwort.length===0,wwort.slice(0,4).join(' | '));
+ pruef('Kein Titel ist eine Frage',
+  await pg.evaluate(()=>DPT.every(tp=>!/\?/.test(tp.n[0]))));
+
  /* ---------- Der Lehrplan-Code steht an jedem Thema ---------- */
  const lp=await pg.evaluate(()=>{
   const ohne=DPT.filter(tp=>!/Lehrplan 21: D\.\d/.test(String(tp.c[0]))).map(tp=>tp.id);
@@ -207,9 +238,18 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
     stammt aus der Recherche zum St. Galler Lehrplan; alles andere muss
     den Zyklus nennen statt einer Nummer. */
  const belegt=await pg.evaluate(()=>{
+  /* Die Kompetenzstufen stammen aus der Recherche zum St. Galler Lehrplan.
+     Dazu kommen die Bereiche samt Handlungsaspekt, deren Wortlaut im
+     Fachbereichslehrplan Sprachen steht: D.1 Hoeren mit A Grundfertigkeiten,
+     B Verstehen in monologischen und C in dialogischen Hoersituationen;
+     D.2 Lesen mit A Grundfertigkeiten, B Verstehen von Sachtexten und
+     C Verstehen literarischer Texte; D.4 Schreiben mit A Grundfertigkeiten,
+     B Schreibprodukte und D Schreibprozess: formulieren; D.5 mit
+     B Sprachgebrauch untersuchen. */
   const erlaubt=['D.5.E.1.a','D.5.E.1.b','D.5.E.1.c','D.5.E.1.d','D.5.E.1.e',
    'D.5.D.1.a','D.5.D.1.b','D.5.D.1.c','D.5.D.1.d','D.5.D.1.e',
-   'D.4.F.1.a','D.4.F.1.b','D.4.F.1.c','D.4.F.1.d','D.5.A.1'];
+   'D.4.F.1.a','D.4.F.1.b','D.4.F.1.c','D.4.F.1.d','D.5.A.1',
+   'D.1.A','D.1.B','D.1.C','D.2.A','D.2.B','D.2.C','D.4.A','D.4.B','D.4.D','D.5.B'];
   const schlecht=[];
   for(const tp of DPT){
    const m=/Lehrplan 21: (D(?:\.[0-9A-Za-z]+)+)\./.exec(String(tp.c[0]));
