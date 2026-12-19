@@ -2297,6 +2297,23 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V184',de:[
+   {marke:'akzent',wo:'spiel',
+    titel:'Das Dach wird gelesen',
+    text:'Ein Dach kommt auf zwei Wegen in das Feld. Die Tastatur der App setzt «ê» als ein Zeichen, die Tastatur deines iPads setzt beim langen Drücken «e» und ein Dach darauf, also zwei Zeichen. Auf dem Schirm sieht beides gleich aus, für die App war es verschieden, und «être» bekam ein Kreuz. Danke, Johannes. Beide Schreibweisen zählen jetzt gleich, bei allen Akzenten und beim Trema. Ein fehlendes Dach bleibt ein Fehler.'},
+   {marke:'meldbild',wo:'spieler',
+    titel:'Das Bildschirmfoto geht durch',
+    text:'Ein Bildschirmfoto eines iPads ist hoch und schmal und war oft zu gross für die Meldung. Jetzt verkleinert die App es so weit, bis es passt, statt es abzulehnen.'}],
+  en:[
+   {marke:'akzent',wo:'spiel',titel:'The circumflex is read',
+    text:'A circumflex reaches the field in two ways. The app keyboard writes "ê" as one character; your iPad writes "e" plus a separate circumflex, two characters. Both look the same on screen but were different to the app, and "être" got a cross. Both spellings now count the same, for every accent and the diaeresis. A missing circumflex stays a mistake.'},
+   {marke:'meldbild',wo:'spieler',titel:'Screenshots get through',
+    text:'A screenshot from an iPad is tall and narrow and was often too large for a report. The app now shrinks it until it fits instead of refusing it.'}],
+  fr:[
+   {marke:'akzent',wo:'spiel',titel:'L’accent circonflexe est lu',
+    text:'Un accent circonflexe arrive de deux façons. Le clavier de l’app écrit «ê» en un seul caractère ; ton iPad écrit «e» puis un accent séparé, deux caractères. À l’écran ils sont identiques, pour l’app ils étaient différents. Les deux comptent désormais pareil. Un accent manquant reste une faute.'},
+   {marke:'meldbild',wo:'spieler',titel:'La capture d’écran passe',
+    text:'Une capture d’écran d’iPad est haute et étroite et dépassait souvent la limite. L’app la réduit maintenant jusqu’à ce qu’elle passe.'}]},
  {v:'V183',de:[
    {marke:'erwartungsstufen',wo:'spieler',
     titel:'Note oder Erwartungsstufe',
@@ -3089,7 +3106,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V183';
+const APPVER='V184';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -4292,10 +4309,27 @@ function planLektionen(p){
   out.push(Object.assign({tag:+t.tag||0},l));
  return out.sort((a,b)=>(a.tag-b.tag)||String(a.von||'').localeCompare(String(b.von||'')));}
 /* Die Faecher des eigenen Plans, je Fach das Niveau, das dort steht. */
+/* Woerter, die auf einem Stundenplan stehen, aber kein Fach benennen.
+   «alle» heisst auf den Plaenen der Stadt St. Gallen: die ganze Klasse
+   bei der Klassenlehrperson. Das Blatt nennt dort kein Fach, und die
+   Kernfaecher stecken samt und sonders darin. Als Fach gefuehrt wuerde
+   «alle» in der Notenliste zur Auswahl stehen und beim Coach als Fach
+   ohne Uebungsdaten erscheinen - beides falsch. Die Lektionen bleiben
+   im Wochenplan stehen, wie sie auf dem Blatt stehen; nur die
+   Faecherliste laesst sie aus.
+
+   Die Liste wird von Hand gepflegt. «Schule» und «Wald» auf den
+   Grundstufenplaenen sind derselbe Fall und stehen erst darin, wenn Urs
+   es sagt. */
+const KEIN_FACH=['alle'];
+function istFach(f){
+ const k=String(f||'').trim().toLowerCase();
+ return !!k&&KEIN_FACH.indexOf(k)<0;}
+
 function planFaecher(p){
  const m=new Map();
  for(const l of planLektionen(p)){
-  const f=String(l.fach||'').trim();if(!f)continue;
+  const f=String(l.fach||'').trim();if(!istFach(f))continue;
   const nv=String(l.niveau||'').toUpperCase().replace(/[^GME]/g,'');
   if(!m.has(f)||(!m.get(f)&&nv))m.set(f,nv);}
  return [...m.entries()].map(([fach,niveau])=>({fach,niveau}))
@@ -9976,13 +10010,13 @@ function renderQuestion(R,Q){
   else if(task==='number'){area.append(h('div',{class:'row'},Q.nopts.map(n=>{const b=h('button',{class:'opt',style:'min-width:64px;text-align:center;font-weight:700',onclick:()=>{const ok=n===Q.num[tg.id];
     attempt(String(n),ok,Q.nopts.length,()=>{b.classList.add('bad');b.disabled=true;},()=>{b.classList.add(ok?'ok':'bad');area.querySelectorAll('.opt').forEach((x,k)=>{if(Q.nopts[k]===Q.num[tg.id])x.classList.add('ok');});reveal(ok,null);});}},String(n));return b;})));}
   else if(task==='label'&&R.diff==='hard'){const inp=h('input',{type:'text',class:'answerbox',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false','aria-label':t('hint_map_name')});
-   const go=()=>{const v=inp.value.trim();if(!v)return;const ok=[tg.n.de,tg.n.en,tg.n.fr].concat(it.accept||[]).filter(Boolean).some(a=>String(a).trim()===v);
+   const go=()=>{const v=inp.value.trim();if(!v)return;const ok=[tg.n.de,tg.n.en,tg.n.fr].concat(it.accept||[]).filter(Boolean).some(a=>akzentGleich(String(a).trim(),v));
     submit(v,ok,()=>{inp.style.borderColor=ok?'var(--green)':'var(--red)';reveal(ok,null);});};
    area.append(inp,h('div',{style:'margin-top:14px'},h('button',{class:'btn',onclick:go},t('check'))));S.onEnter=go;setTimeout(()=>inp.focus(),30);}
   else if(task==='choose'||task==='label'){area.append(h('div',{class:'opts'},Q.mopts.map(id=>{const b=h('button',{class:'opt',onclick:()=>{const ok=id===tg.id;
     attempt(fname(P.byId[id]),ok,Q.mopts.length,()=>{b.classList.add('bad');b.disabled=true;},()=>{b.classList.add(ok?'ok':'bad');area.querySelectorAll('.opt').forEach((x,k)=>{if(Q.mopts[k]===tg.id)x.classList.add('ok');});reveal(ok,id);});}},fname(P.byId[id]));return b;})));}
   else{const inp=h('input',{type:'text',class:'answerbox',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false','aria-label':t('hint_map_name')});
-   const go=()=>{const v=inp.value.trim();if(!v)return;const ok=[it.answer,tg.n.de,tg.n.en,tg.n.fr].concat(it.accept||[]).filter(Boolean).some(a=>String(a).trim()===v);
+   const go=()=>{const v=inp.value.trim();if(!v)return;const ok=[it.answer,tg.n.de,tg.n.en,tg.n.fr].concat(it.accept||[]).filter(Boolean).some(a=>akzentGleich(String(a).trim(),v));
     submit(v,ok,()=>{inp.style.borderColor=ok?'var(--green)':'var(--red)';reveal(ok,null);});};
    area.append(inp,h('div',{style:'margin-top:14px'},h('button',{class:'btn',onclick:go},t('check'))));S.onEnter=go;setTimeout(()=>inp.focus(),30);}}
  if(it.image&&it.image.path){const im=lazyImg(it.image.path,{draggable:'false'});figEl=h('div',{class:'figwrap'},im);
@@ -17232,6 +17266,10 @@ function accentRow(inp){return h('div',{class:'keypad accents'},ACC.map(c=>h('bu
   inp.value=inp.value.slice(0,s)+c+inp.value.slice(inp.selectionEnd==null?s:inp.selectionEnd);
   const p=s+c.length;inp.focus();try{inp.setSelectionRange(p,p);}catch(_){}}},c)));}
 function normFr(s){return normApo(String(s)).toLowerCase().replace(/'/g,'’').replace(/\s+/g,' ').trim();}
+/* Auch die Tafel und die freie Eingabe sollen die beiden Schreibweisen
+   nicht unterscheiden. */
+function akzentGleich(a,b){
+ return String(a||'').normalize('NFC')===String(b||'').normalize('NFC');}
 /* Ein Satz aus dem Wortschatz des Verlags traegt seinen Punkt mit: «J'ouvre
    la porte.» Ein Kind, das den Satz richtig schreibt und den Punkt weglaesst,
    hat die Sprache getroffen und nicht die Zeichensetzung verfehlt. Verglichen
@@ -17246,7 +17284,15 @@ function ohneSchlusszeichen(s){const k=String(s).replace(/[\s.!?\u2026]+$/,'');r
    Apostrophformen auf eine gebracht. Im Franzoesischen galt das schon,
    dort aber als einzige Sprache. */
 const APOSTROPHE=/[\u2018\u2019\u02BC\u02B9\u00B4\u0060']/g;
-function normApo(s){return String(s).replace(APOSTROPHE,"'");}
+/* Ein Akzent kommt auf zwei Wegen in das Feld. Die Tastatur der App
+   setzt das fertige Zeichen «ê» (ein Zeichen, U+00EA). Die Tastatur von
+   iOS und die Tottaste eines Rechners setzen beim langen Druecken
+   dagegen «e» und darauf ein verbindendes Dach (zwei Zeichen, U+0065
+   U+0302). Auf dem Schirm sehen beide gleich aus, als Zeichenketten sind
+   sie verschieden - und ein Kind, das «être» richtig schrieb, bekam ein
+   Kreuz. Die Zusammenfuehrung auf die fertige Form (NFC) raeumt das aus
+   und aendert an keiner richtigen Antwort etwas. */
+function normApo(s){return String(s).normalize('NFC').replace(APOSTROPHE,"'");}
 function frAccept(e){const w=frWord(e);const out=[w,e[0]];
  if(e[3]&&e[3]!=='pl'&&e[3]!=='mv'&&e[3]!=='fv')out.push(indefOf(e[3])+' '+e[0]);
  return [...new Set(out)];}
@@ -24559,7 +24605,7 @@ const FEHLERARTEN=['akzent','cedille','doppel','stumm','apostroph','artikel','la
 /* Geuebt wird nur, was sich ueben laesst: «Übriges» ist keine Stelle,
    und «Mit Hilfe» ist eine Zaehlweise, keine Fehlerart. */
 const FEHLER_UEBBAR=new Set(['akzent','cedille','doppel','stumm','apostroph','artikel','laut']);
-function fehlerNorm(s){return String(s||'').toLowerCase().replace(APOSTROPHE,"'")
+function fehlerNorm(s){return String(s||'').normalize('NFC').toLowerCase().replace(APOSTROPHE,"'")
  .replace(/\s+/g,' ').trim();}
 function fehlerOhneAkzent(s){
  return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ç/gi,'c');}
@@ -24840,7 +24886,26 @@ function bildAlsJpeg(datei){
     const g=c.getContext('2d');
     g.fillStyle='#FFFFFF';g.fillRect(0,0,c.width,c.height);
     g.drawImage(bild,0,0,c.width,c.height);
-    fertig({bild:c.toDataURL('image/jpeg',MELD_GUETE),breite:c.width,hoehe:c.height});};
+    /* Ein Bildschirmfoto eines iPads ist hoch und schmal und bleibt
+       auch auf 1200 Punkte verkleinert gross. Statt es abzulehnen,
+       wird die Guete schrittweise gesenkt und zuletzt die Kante: ein
+       graues Bild sagt mehr als gar keines. Erst wenn auch das nicht
+       reicht, kommt die Absage. */
+    let d=c.toDataURL('image/jpeg',MELD_GUETE);
+    for(const g2 of [0.45,0.3,0.2]){
+     if(d.length<=MELD_MAX)break;
+     d=c.toDataURL('image/jpeg',g2);}
+    if(d.length>MELD_MAX){
+     const f2=Math.min(1,800/Math.max(c.width,c.height));
+     const c2=document.createElement('canvas');
+     c2.width=Math.max(1,Math.round(c.width*f2));
+     c2.height=Math.max(1,Math.round(c.height*f2));
+     const g3=c2.getContext('2d');
+     g3.fillStyle='#FFFFFF';g3.fillRect(0,0,c2.width,c2.height);
+     g3.drawImage(c,0,0,c2.width,c2.height);
+     d=c2.toDataURL('image/jpeg',0.4);
+     return fertig({bild:d,breite:c2.width,hoehe:c2.height});}
+    fertig({bild:d,breite:c.width,hoehe:c.height});};
    bild.src=leser.result;};
   leser.readAsDataURL(datei);});}
 
@@ -25299,7 +25364,7 @@ async function leseHandschrift(dataUrl,modus){
    Englisch braucht ueber den Apostroph hinaus nichts Eigenes. */
 function schriftGleich(gelesen,ziel,sprache){
  const de=sprache==='de';
- const norm=x=>{let s=String(x||'').toLowerCase()
+ const norm=x=>{let s=String(x||'').normalize('NFC').toLowerCase()
    .replace(/[\u2018\u2019\u02bc]/g,"'")
    .replace(/[.,;:!?]+$/g,'')
    .replace(/\s+/g,' ').trim();

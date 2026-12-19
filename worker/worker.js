@@ -59,7 +59,7 @@ function zweiSaetze(s) {
   return zwei.length >= 12 ? zwei : t;
 }
 
-const OCR_SYSTEM = 'You read handwriting from an image. Reply with the handwritten text and nothing else: no quotes, no explanation, no correction of spelling or grammar. Keep accents exactly as written. If several lines are written, separate them with a single newline. If the image holds no readable handwriting, reply with the single word EMPTY.';
+const OCR_SYSTEM = 'You read handwriting from an image. Reply with the handwritten text and nothing else: no quotes, no explanation, no correction of spelling or grammar. Keep accents exactly as written, and write every accented letter as a single precomposed character (e.g. U+00EA for e-circumflex), never as a base letter followed by a combining mark. If several lines are written, separate them with a single newline. If the image holds no readable handwriting, reply with the single word EMPTY.';
 /* Ziffern sind kein Text. Die Kaestchenrechnung schickt modus:'ziffern'
    und bekommt diesen Auftrag; alles andere bleibt beim bisherigen. Die
    Eins und die Sieben werden verwechselt, darum steht der Unterschied

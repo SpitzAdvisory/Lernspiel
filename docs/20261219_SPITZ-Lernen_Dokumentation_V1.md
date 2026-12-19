@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 19. Dezember 2026, Fassung V183.
+Stand: 19. Dezember 2026, Fassung V184.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -450,6 +450,21 @@ Das Ergebnis erscheint als bearbeitbare Wochenansicht. **Gesichert wird
 erst auf ausdrücklichen Befehl**; eine Erkennung wird nie blind
 übernommen.
 
+### 9.1a Lektionen ohne Fach
+
+Die Pläne der Stadt St. Gallen schreiben für den Unterricht der ganzen
+Klasse «alle» und nennen dort kein Fach. Bei Valentin betrifft das 17
+von 27 Lektionen, bei Felix 14 von 24; die Kernfächer Mathematik,
+Deutsch und NMG stecken samt und sonders darin und lassen sich aus dem
+Blatt nicht herauslesen.
+
+`KEIN_FACH` führt die Wörter, die auf einem Plan stehen, aber kein Fach
+benennen; `istFach` prüft dagegen, und `planFaecher` lässt sie aus. Die
+Lektionen selbst bleiben im Wochenplan stehen, wie sie auf dem Blatt
+stehen. Die Liste wird von Hand gepflegt und enthält zurzeit nur
+«alle». «Schule» und «Wald» auf den Grundstufenplänen sind derselbe
+Fall und kommen erst auf Weisung hinzu.
+
 ### 9.2 Die Niveaus
 
 Die Oberstufe im Kanton St. Gallen führt Niveaufächer in drei
@@ -709,6 +724,34 @@ eingebettet, und einem Knopf zum Löschen.
 
 ---
 
+### 11.5 Der Akzent in zwei Schreibweisen
+
+Ein Akzent erreicht das Eingabefeld auf zwei Wegen. Die Akzenttastatur
+der Anwendung (`ACC`) setzt das fertige Zeichen «ê» (U+00EA, ein
+Zeichen). Die Tastatur von iOS und die Tottaste eines Rechners setzen
+beim langen Drücken «e» und darauf ein verbindendes Dach (U+0065
+U+0302, zwei Zeichen). Auf dem Schirm sehen beide gleich aus, als
+Zeichenketten sind sie verschieden.
+
+Johannes meldete das am 19. Dezember 2026 mit den Worten «Es liest das
+Dach nicht»: er hatte «être» richtig geschrieben und ein Kreuz bekommen.
+
+Jeder Vergleich führt die beiden Formen darum auf die fertige Form
+zusammen (`String.prototype.normalize('NFC')`): `normApo` für die
+getippte Antwort, `normFr` für das Französische, `schriftGleich` für
+die Handschrift, `fehlerNorm` für die Fehlerarten, `wortFolge` für das
+Gesprochene, und `akzentGleich` für die Karte und die freie Eingabe.
+Ein fehlendes oder falsches Dach bleibt ein Fehler; die
+Zusammenführung macht keine falsche Antwort richtig.
+
+### 11.6 Das Bildschirmfoto einer Meldung
+
+Ein Bildschirmfoto eines iPads ist hoch und schmal und überschritt auch
+auf `MELD_KANTE` = 1200 Punkte verkleinert die Grenze `MELD_MAX` =
+400'000 Zeichen. `bildAlsJpeg` senkt darum die Güte schrittweise (0.6,
+0.45, 0.3, 0.2) und erst danach die Kante auf 800 Punkte, statt das
+Bild abzulehnen. Ein graues Bild sagt mehr als gar keines.
+
 ## 12. Sprache und Ton
 
 Die Oberfläche spricht Deutsch, Englisch und Französisch. `T.de`, `T.en`
@@ -868,3 +911,4 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V181 | 19.12. | Fragen zur App, Vorschläge, Fehlermeldung mit Bild |
 | V182 | 19.12. | Prüfung fotografieren, Nachrechnen der Korrektur, Vorbereitung im Gespräch |
 | V183 | 19.12. | Note oder Erwartungsstufe, beide Skalen getrennt geführt |
+| V184 | 19.12. | «alle» ist kein Fach; der Akzent in zerlegter Form; Bildschirmfoto der Meldung |

@@ -199,6 +199,32 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   return schlecht;});
  pruef('Kein Satz beginnt mit einem W-Wort, ohne zu fragen',w.length===0,w.slice(0,3).join(' | '));
 
+ /* «alle» steht auf den Plaenen der Stadt St. Gallen fuer den
+    Unterricht der ganzen Klasse und benennt kein Fach. Die Lektion
+    bleibt im Wochenplan stehen, die Faecherliste laesst sie aus. */
+ const ohneAlle=await pg.evaluate(async()=>{
+  const R=[['08:00','08:50'],['08:50','09:40'],['10:00','10:50'],['13:40','14:30']];
+  const L=(i,f)=>({von:R[i][0],bis:R[i][1],fach:f,niveau:'',zimmer:'',lehrperson:''});
+  const p={id:'v1',name:'Probe',avatar:'🦊',geb:'2016-09-28',schule:true,noten:[],pruefungen:[],
+   stundenplan:{erfasst:'x',tage:[{tag:1,lektionen:[
+    L(0,'alle'),L(1,'Alle'),L(2,'Musik'),L(3,'alle')]}]}};
+  S.profiles=[p];S.lang='de';
+  viewStundenplan(p,{});
+  await new Promise(r=>setTimeout(r,150));
+  return {faecher:planFaecher(p).map(x=>x.fach),
+   lektionen:planLektionen(p).length,
+   schul:schulFaecher(p).map(x=>x.fach),
+   imPlan:/alle/i.test(document.body.innerText),
+   istFach:[istFach('alle'),istFach('Alle'),istFach(' ALLE '),istFach('Musik'),istFach('')]};});
+ pruef('«alle» steht nicht in der Faecherliste',
+  ohneAlle.faecher.join(',')==='Musik',ohneAlle.faecher.join(','));
+ pruef('Gross- und Kleinschreibung aendern nichts',
+  ohneAlle.istFach.join(',')==='false,false,false,true,false',ohneAlle.istFach.join(','));
+ pruef('Die Lektionen bleiben im Plan',ohneAlle.lektionen===4,ohneAlle.lektionen);
+ pruef('Der Wochenplan zeigt sie weiterhin',ohneAlle.imPlan===true);
+ pruef('Die Notenliste erbt die Ausnahme',
+  ohneAlle.schul.join(',')==='Musik',ohneAlle.schul.join(','));
+
  for(const [s,n,x] of aus)console.log(s,n,x);
  if(perr.length)console.log('SEITENFEHLER:',perr.slice(0,3).join(' | '));
  const f=aus.filter(x=>x[0]==='FAIL').length;

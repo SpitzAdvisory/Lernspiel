@@ -208,6 +208,29 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   texte.schlecht.length===0,texte.schlecht.slice(0,3).join(' | '));
  pruef('Die Texte sind vollzählig',texte.anzahl>=35,texte.anzahl);
 
+ /* Ein Bildschirmfoto eines iPads ist hoch und schmal und bleibt auch
+    verkleinert gross. Statt es abzulehnen, senkt die App die Guete und
+    zuletzt die Kante: ein graues Bild sagt mehr als gar keines. */
+ const foto=await pg.evaluate(async()=>{
+  const mach=(b,h2)=>{const c=document.createElement('canvas');
+   c.width=b;c.height=h2;const g=c.getContext('2d');
+   /* Rauschen, damit das Bild sich nicht wegkomprimieren laesst. */
+   const d=g.createImageData(b,h2);
+   for(let i=0;i<d.data.length;i+=4){
+    d.data[i]=(i*7)%256;d.data[i+1]=(i*13)%256;d.data[i+2]=(i*29)%256;d.data[i+3]=255;}
+   g.putImageData(d,0,0);
+   return new Promise(r=>c.toBlob(x=>r(new File([x],'p.png',{type:'image/png'})),'image/png'));};
+  const gross=await bildAlsJpeg(await mach(1668,2388));
+  const klein=await bildAlsJpeg(await mach(300,200));
+  return {grossLen:gross.bild.length,grossKante:Math.max(gross.breite,gross.hoehe),
+   kleinLen:klein.bild.length,kleinKante:Math.max(klein.breite,klein.hoehe),
+   max:MELD_MAX};});
+ pruef('Ein grosses Bildschirmfoto bleibt unter der Grenze',
+  foto.grossLen<=foto.max,foto.grossLen+' / '+foto.max);
+ pruef('Es bleibt ein brauchbares Bild',foto.grossKante>=800,foto.grossKante);
+ pruef('Ein kleines Bild wird nicht unnoetig verkleinert',
+  foto.kleinKante===300&&foto.kleinLen<foto.max,foto.kleinKante+' / '+foto.kleinLen);
+
  for(const [s,n,x] of aus)console.log(s,n,x);
  if(perr.length)console.log('SEITENFEHLER:',perr.slice(0,3).join(' | '));
  const f=aus.filter(x=>x[0]==='FAIL').length;

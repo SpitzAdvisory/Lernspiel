@@ -108,6 +108,11 @@ pruef('Die leere Liste ist die normale Antwort',
  /An empty list is the normal answer and the correct one/.test(q));
 
 /* Das Uebungsmaterial und die Vorbereitung. */
+/* Die Handschrift-Erkennung muss den Akzent als fertiges Zeichen
+   liefern. Johannes schrieb «être» von Hand und bekam ein Kreuz. */
+pruef('Der Akzent kommt als fertiges Zeichen zurueck',
+ /write every accented letter as a single precomposed character/.test(q));
+
 pruef('Der Auftrag zum Material ist da',/const OCR_MATERIAL = '/.test(q));
 pruef('Das Material wird abgeschrieben, nicht geloest',
  /Do not solve the exercises/.test(q));
