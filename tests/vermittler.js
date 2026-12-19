@@ -56,13 +56,15 @@ for(const w of WEGE)
 
 pruef('Der Ziffern-Auftrag ist da',/const OCR_ZIFFERN = '/.test(q));
 pruef('Der Stundenplan-Auftrag ist da',/const OCR_STUNDENPLAN = '/.test(q));
-/* Drei Modi teilen sich /ocr: Handschrift, Ziffern und der Stundenplan.
-   Welcher gilt, entscheidet der Vermittler, nicht die Seite - ein
-   Auftrag aus dem Browser waere ein Auftrag aus fremder Hand. */
+/* Fuenf Modi teilen sich /ocr: Handschrift, Ziffern, der Stundenplan,
+   die Pruefung und das Uebungsmaterial. Welcher gilt, entscheidet der
+   Vermittler, nicht die Seite - ein Auftrag aus dem Browser waere ein
+   Auftrag aus fremder Hand. */
 pruef('Der Auftrag wird im Vermittler gewaehlt',
- /const auftrag = plan \? OCR_STUNDENPLAN : \(modus === 'ziffern' \? OCR_ZIFFERN : OCR_SYSTEM\);/.test(q));
+ /const auftrag = plan \? OCR_STUNDENPLAN/.test(q)
+ &&/\(modus === 'ziffern' \? OCR_ZIFFERN : OCR_SYSTEM\);/.test(q));
 pruef('Er wird an /ocr benutzt',/system: auftrag,/.test(q));
-pruef('Der Stundenplan bekommt mehr Platz',/max_tokens: plan \? 3000 : 200,/.test(q));
+pruef('Die langen Antworten bekommen mehr Platz',/max_tokens: gross \? 3000 : 200,/.test(q));
 pruef('Auch die Anrede an das Modell unterscheidet die Faelle',
  /'Read the timetable\.'/.test(q)&&/'Read the digits\.'/.test(q)&&/'Read the handwriting\.'/.test(q));
 pruef('Der Stundenplan-Auftrag verbietet das Erfinden',
@@ -80,9 +82,49 @@ pruef('Er verlangt ein Eingestaendnis statt einer Erfindung',
  /If you do not know, say so/.test(q));
 pruef('Der Modus entscheidet im Vermittler',
  /const zurApp = \(ein && ein\.modus\) === 'app';/.test(q));
-pruef('Die Frage zur App bekommt mehr Platz',/max_tokens: zurApp \? 300 : 120,/.test(q));
+pruef('Die Frage zur App bekommt mehr Platz',
+ /max_tokens: zurUebung \? 400 : zurApp \? 300 : 120,/.test(q));
 pruef('Die Hilfe zur Aufgabe bleibt bei zwei Saetzen',
- /zurApp \? txt\.slice\(0, 700\) : zweiSaetze\(txt\)/.test(q));
+ /\(zurApp \|\| zurUebung\) \? txt\.slice\(0, 700\) : zweiSaetze\(txt\)/.test(q));
+
+/* Die fotografierte Pruefung. Der Auftrag muss das Rechnen und das
+   Umdeuten ausdruecklich verbieten: eine erfundene Note im Notenblatt
+   eines Kindes waere schlimmer als ein leeres Feld. */
+pruef('Der Auftrag zur Pruefung ist da',/const OCR_PRUEFUNG = '/.test(q));
+pruef('Er verbietet das Rechnen einer Note',/NEVER compute a grade/.test(q));
+pruef('Er verbietet das Umrechnen eines Praedikats',
+ /NEVER convert a predicate such as "Erwartungen erfuellt"/.test(q));
+pruef('Er verlangt das leere Feld statt einer Schaetzung',
+ /An empty field is correct; a guessed one is not/.test(q));
+pruef('Er nennt die Bereiche mit ihren Punkten',/"bereiche" are the parts of the test/.test(q));
+
+/* Das Nachrechnen der Korrektur. Es darf nur auf Sichtbares bauen und
+   nie auf Grosszuegigkeit. */
+pruef('Er verlangt Zweifel nur auf Belege',
+ /Put an entry here only on evidence visible on the sheet/.test(q));
+pruef('Er verbietet den Zweifel aus Grosszuegigkeit',
+ /Never add an entry because you would have marked more generously/.test(q));
+pruef('Die leere Liste ist die normale Antwort',
+ /An empty list is the normal answer and the correct one/.test(q));
+
+/* Das Uebungsmaterial und die Vorbereitung. */
+pruef('Der Auftrag zum Material ist da',/const OCR_MATERIAL = '/.test(q));
+pruef('Das Material wird abgeschrieben, nicht geloest',
+ /Do not solve the exercises/.test(q));
+pruef('Unleserliches bleibt unleserlich',
+ /write \[unleserlich\] in its place rather than guessing/.test(q));
+pruef('Der Auftrag zur Vorbereitung ist da',/const UEBUNG_SYSTEM = '/.test(q));
+pruef('Geuebt wird nur am eigenen Stoff',
+ /You work ONLY from the material the child gives you/.test(q));
+pruef('Kein erfundener Stoff',
+ /Never invent content that is not in that material/.test(q));
+pruef('Eine Frage nach der anderen',/Ask ONE question at a time/.test(q));
+pruef('Ein Tipp vor der Antwort',
+ /do not give the answer at once: give one hint/.test(q));
+pruef('Kein Spott und kein Vergleich',
+ /Never mock, never compare the child to anyone/.test(q));
+pruef('Die vier Modi des Lesens sind getrennt',
+ /material \? OCR_MATERIAL/.test(q)&&/pruefung \? OCR_PRUEFUNG/.test(q));
 
 /* Eine Stimme fuer alle drei Sprachen, von Johannes ausgesucht. */
 const st=q.match(/const STIMMEN = \{([^}]+)\}/);

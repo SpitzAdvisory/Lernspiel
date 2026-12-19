@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 19. Dezember 2026, Fassung V181.
+Stand: 19. Dezember 2026, Fassung V182.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -189,7 +189,7 @@ Ein Türsteher prüft die Herkunft. Ein Aufruf ohne erlaubte Herkunft
 bekommt 403, ein GET auf einen Weg, der POST erwartet, 405. Diese beiden
 Antworten werden bei jeder Auslieferung nachgemessen.
 
-### 4.1 Die drei Modi von `/ocr`
+### 4.1 Die fünf Modi von `/ocr`
 
 Der Auftrag an das Modell steht **im Vermittler**, nie in der Seite. Ein
 Auftrag aus dem Browser wäre ein Auftrag aus fremder Hand.
@@ -199,13 +199,35 @@ Auftrag aus dem Browser wäre ein Auftrag aus fremder Hand.
 | `text` | Handschrift lesen, ohne Korrektur, ohne Erklärung | 200 Zeichen |
 | `ziffern` | Einzelne Ziffern in Kästchen; der Auftrag nennt den Unterschied zwischen Eins und Sieben in Schweizer Handschrift | 200 |
 | `stundenplan` | Einen Stundenplan als JSON zurückgeben, mit Tag, Zeit, Fach, Niveau, Zimmer, Lehrperson; nichts erfinden | 3000 |
+| `pruefung` | Eine fotografierte Prüfung als JSON: Fach, Datum, Thema, Note, Punkte, Maximum, Prädikat, Bereiche mit Punkten, Zweifel an der Korrektur | 3000 |
+| `material` | Ein Übungsblatt wörtlich abschreiben, nichts lösen, nichts erklären, Unleserliches als `[unleserlich]` | 3000 |
 
-### 4.2 Die zwei Modi von `/frage`
+Der Auftrag `pruefung` verbietet ausdrücklich dreierlei: eine Note zu
+rechnen, ein Prädikat wie «Erwartungen erfüllt» in eine Zahl zu
+übersetzen, und einen Wert zu schätzen, der nicht auf dem Blatt steht.
+Ein leeres Feld ist die richtige Antwort, ein geratenes nicht. Kapitel
+9.4 nennt den Grund.
+
+Die Liste `zweifel` nimmt nur Stellen auf, für die auf dem Blatt ein
+Beleg sichtbar ist: eine als falsch markierte richtige Antwort, eine
+richtige Antwort ohne Punkte, ein Bereich mit mehr Punkten als möglich,
+zwei gleichwertige Antworten verschieden bewertet. Grosszügigkeit,
+schlechte Handschrift und ein nicht erkennbares Zeichen begründen
+keinen Eintrag; die leere Liste ist der Normalfall.
+
+### 4.2 Die drei Modi von `/frage`
 
 | Modus | Auftrag | Platz |
 |---|---|---|
 | (keiner) | `TUTOR_SYSTEM`: Hilfe zur laufenden Aufgabe, auf zwei Sätze gekürzt | 120 |
 | `app` | `APP_SYSTEM`: eine Frage zur Anwendung selbst, auf höchstens vier kurze Sätze | 300 |
+| `uebung` | `UEBUNG_SYSTEM`: Abfrage zur angekündigten Prüfung, ausschliesslich aus dem Stoff des Kindes | 400 |
+
+`UEBUNG_SYSTEM` bekommt den Stoff (Thema und abgeschriebene
+Arbeitsblätter) und die letzten acht Züge des Gesprächs. Er stellt eine
+Frage auf einmal, gibt bei einer falschen Antwort zuerst einen Tipp und
+erst nach dem zweiten Versuch die Lösung, erfindet keinen Stoff über das
+Gegebene hinaus und vergleicht das Kind mit niemandem.
 
 `APP_SYSTEM` beschreibt die Anwendung knapp und bindet die Antwort an
 drei Regeln: bei Unkenntnis das Eingeständnis statt einer Erfindung,
@@ -452,8 +474,90 @@ Eine Note trägt Datum, Fach, Niveau, Note (1 bis 6 in Viertelschritten)
 und Gewicht (0.25 bis 3). Die Fächerliste kommt aus dem eigenen
 Stundenplan; ohne Plan dient `NOTE_FAECHER` als Rückfall.
 
+Eine fotografierte Prüfung (`quelle:'foto'`) trägt zusätzlich `thema`,
+`praedikat`, `punkte`, `maximum` und `auswertung` — die Bereiche des
+Blattes mit ihren Punkten. Das Feld `note` darf dort leer bleiben.
+
+Ein Eintrag ohne Note zählt im Schnitt nicht mit (`notenSchnitt`
+überspringt ihn, `notenMitNote` zählt die übrigen). Als Null gerechnet
+würde ein Prädikat den Schnitt verfälschen.
+
 Eine Prüfung trägt Datum, Fach, Niveau und Stoff. Drei Tage davor
-erscheint sie rot.
+erscheint sie rot. Dazu kommen `stoffText` (bis 6000 Zeichen
+abgeschriebenes Übungsmaterial) und `angebote` — die letzten zwölf
+Angebote zur Vorbereitung mit Datum und Antwort.
+
+### 9.4 Die Prüfung als Foto, ab zehn Jahren
+
+Ab `PRUEF_ALTER` = 10 steht im Notenschirm der Weg über das Foto. Von
+Hand bleibt möglich.
+
+**Die Skala wird nicht umgerechnet.** Die Rückmeldung «Erwartungen
+erfüllt» oder «Lernziele übertroffen» ist die Einschätzung der
+Lehrperson zu den Lernzielen, keine verschlüsselte Note. Eine
+schweizweite Umrechnung gibt es nicht: Bern beschreibt umgekehrt die
+Noten über die Lernziele, der Thurgau nutzt eine dreistufige Skala für
+den Zeugniseintrag, Schwyz führt als einziger eine ausdrückliche Tabelle
+und hält im selben Dokument fest, dass die Zeugnisnote ein
+Ermessensentscheid bleibt. Für St. Gallen wurde keine Umrechnung
+gefunden; Fachleistungen werden dort mit ganzen und halben Noten
+beurteilt. Die Anwendung speichert das Prädikat darum als Prädikat und
+zeigt es als solches.
+
+Eine Note entsteht auf genau zwei Wegen: sie steht auf dem Blatt, oder
+das Kind lässt sie aus Punkten und dem üblichen Schlüssel rechnen
+(`notenSchluessel`: 1 + 5 · Punkte / Maximum, auf Viertel gerundet).
+Der Schlüssel wird angeboten, nie angewandt — manche Lehrpersonen
+rechnen anders, und eine erfundene Note im Notenblatt eines Kindes wäre
+schlimmer als ein leeres Feld. Gesichert wird erst auf ausdrücklichen
+Befehl; bis dahin ist jedes Feld der Maske änderbar.
+
+### 9.5 Das Nachrechnen der Korrektur
+
+Lehrpersonen verrechnen sich, und ein gefundener Fehler hebt die Note.
+Zwei Arten von Befund werden darum streng getrennt.
+
+**Eine Rechnung ist sicher.** `pruefRechnung` prüft in der Seite, ohne
+Modell: ob ein Bereich mehr Punkte trägt als möglich, ob die Maxima der
+Bereiche die Gesamtpunktzahl ergeben, ob die erreichten Punkte der
+Bereiche die Gesamtpunktzahl ergeben. Eine Summe wird nur gebildet, wenn
+mindestens zwei Bereiche vorliegen und bei keinem eine Punktzahl fehlt.
+Das Ergebnis stimmt oder stimmt nicht, und das Kind geht damit zur
+Lehrperson.
+
+**Eine Bewertung ist es nicht.** Die Liste `zweifel` aus dem Vermittler
+erscheint unter «Zum Nachfragen», mit dem Hinweis, dass die Anwendung
+nur das Foto sieht und die Aufgabe nicht kennt wie die Lehrperson. Das
+Kind fragt nach, statt die Note selbst zu ändern.
+
+### 9.6 Die Vorbereitung auf eine angekündigte Prüfung
+
+`viewVorbereitung` nimmt das Thema und Fotos der Arbeitsblätter
+(`/ocr` im Modus `material`, bis `MATERIAL_MAX` = 6000 Zeichen je
+Prüfung) und übt daran im Gespräch, getippt oder gesprochen
+(`hoerFrei` für die Stimme, `sndBtn` für das Vorlesen). Ohne Thema und
+ohne Material beginnt kein Gespräch.
+
+Die Vorbereitung bringt keine Goldmünzen. Ein Durchgang zählt in die
+Münzrechnung, und ein Gespräch mit frei erzeugten Fragen lässt sich
+nicht prüfen wie eine Aufgabe aus den Tabellen. Die Vorbereitung bringt
+die Note, nicht die Münze.
+
+### 9.7 Das Dranbleiben
+
+Ein abgelehntes Angebot kommt wieder, aber mit Abstand: nicht in
+derselben Sitzung, dann nach einem Tag, dann nach zwei
+(`ANGEBOT_ABSTAND = [0, 1, 2]`). Nach `ANGEBOT_MAX` = 3 Absagen schweigt
+die Anwendung bis zum Vortag. Ein zugesagtes Angebot kommt nicht wieder.
+
+Der Ton bleibt konkret und wird mit jeder Absage knapper statt
+eindringlicher. Eine Anwendung, die nachbohrt, erzeugt Ausweichen statt
+Üben.
+
+Die Eskalation liegt nicht bei der Anwendung. `adminAngebote` zeigt in
+der Verwaltung, welches Kind welches Angebot wie oft abgelehnt hat, vor
+welcher Prüfung und ob Material vorliegt. Das Nachfassen bleibt bei den
+Eltern.
 
 ---
 
@@ -470,6 +574,14 @@ Er ist der jüngste Teil der Anwendung und der Grund für diese Fassung.
 | `p.geb` | Die erwartete Stufe des Kindes |
 | `p.stundenplan` | Welche Fächer überhaupt zählen |
 | `p.pruefungen` | Was zuerst drankommt |
+| `p.noten` mit `quelle:'foto'` | Die Bereiche geschriebener Prüfungen, in denen Punkte fehlten |
+
+Ein Befund aus einer geschriebenen Prüfung (`coachPruefBefunde`) steht
+im Schirm über den Übungsbefunden und bleibt `COACH_PRUEF_TAGE` = 60
+Tage stehen. Eine Prüfung sagt mehr über das Können als eine
+Übungsrunde, bei der ein Kind raten, abbrechen oder mehrmals dasselbe
+ziehen kann. Dieselbe Stelle in zwei Prüfungen zählt einmal, die jüngere
+gilt.
 
 Gezählt werden nur Antworten der letzten `COACH_FENSTER` = 60 Tage.
 Spassfragen und zweite Versuche zählen nicht: die einen sind keine
@@ -724,3 +836,4 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V179 | 19.12. | Stundenplan per Foto, Prüfungen, Noten mit Niveau |
 | V180 | 19.12. | Der Coach |
 | V181 | 19.12. | Fragen zur App, Vorschläge, Fehlermeldung mit Bild |
+| V182 | 19.12. | Prüfung fotografieren, Nachrechnen der Korrektur, Vorbereitung im Gespräch |

@@ -210,6 +210,41 @@ const OCR_STUNDENPLAN = 'You read a school timetable from a photograph and retur
   + 'Keep German umlauts as written. Do not invent lessons, rooms or teachers, and do not add a lesson that has no subject. '
   + 'Reply with the JSON object alone: no code fence, no explanation, no trailing text. If the image shows no timetable, reply with {"tage":[]}.';
 
+/* Eine fotografierte Pruefung. Gelesen wird, was auf dem Blatt steht,
+   und nichts sonst. Eine Note wird nie gerechnet und ein Praedikat nie
+   in eine Zahl uebersetzt: die Skala «Erwartungen erfuellt / uebertroffen»
+   ist die Rueckmeldung der Lehrperson zu den Lernzielen, keine
+   verschluesselte Note, und eine schweizweite Umrechnung gibt es nicht.
+   Eine erfundene Note im Notenblatt eines Kindes waere schlimmer als ein
+   leeres Feld. Die Bereiche mit ihren Punkten tragen die Auswertung: dort
+   steht, wo Punkte fehlten, und davon lebt der Coach. */
+const OCR_PRUEFUNG = 'You read a photographed school test and return JSON and nothing else. '
+  + 'Return exactly this shape: {"fach":"","datum":"","thema":"","note":null,"punkte":null,"maximum":null,"praedikat":"","bereiche":[{"name":"","punkte":null,"maximum":null}]} '
+  + 'Read only what is printed or written on the sheet. '
+  + 'NEVER compute a grade. NEVER convert a predicate such as "Erwartungen erfuellt" or "Lernziele uebertroffen" into a number. NEVER estimate a value. '
+  + 'Leave a field null or empty whenever the sheet does not show it. An empty field is correct; a guessed one is not. '
+  + '"fach" is the subject as printed, for example Mathematik, Deutsch, Englisch. '
+  + '"datum" as yyyy-mm-dd, only if a date is printed. '
+  + '"thema" is the topic of the test as printed, for example "Bruchrechnen" or "Unit 3". '
+  + '"note" only if a grade is printed as a number between 1 and 6, for example 4.5 or 5. '
+  + '"punkte" and "maximum" only if a total score is printed, for example "23/30" or "23 von 30 Punkten". '
+  + '"praedikat" is the wording about expectations or learning goals, copied verbatim as printed, for example "Erwartungen erfuellt", "Erwartungen uebertroffen", "Lernziele teilweise erreicht". Keep German umlauts as written. '
+  + '"bereiche" are the parts of the test that carry their own score: the heading as printed, with the points reached and the points possible for that part. Leave the list empty when the sheet shows no parts. '
+  + 'Add "zweifel": a list of places where the marking itself looks questionable, each {"aufgabe":"","geschrieben":"","grund":""}. '
+  + 'Teachers make mistakes, and finding one can improve a grade. Put an entry here only on evidence visible on the sheet: an answer marked wrong that is in fact correct, a correct answer that received no points, a part whose points exceed its maximum, or two equivalent answers marked differently. '
+  + '"aufgabe" names the task as printed, "geschrieben" quotes what the pupil wrote, "grund" says in one sentence, in the language of the sheet, why the marking may be wrong. '
+  + 'Never add an entry because you would have marked more generously, because the handwriting is hard to read, or because you cannot see the mark at all. An empty list is the normal answer and the correct one whenever the marking looks sound. '
+  + 'Reply with the JSON object alone: no code fence, no explanation. If the image shows no test, reply with {"fach":"","bereiche":[]}.';
+
+/* Ein fotografiertes Uebungsblatt. Gebraucht wird der Inhalt, damit die
+   Vorbereitung am eigenen Stoff geschieht und nicht an erfundenem.
+   Gelesen wird darum der Text, nicht eine Deutung davon. */
+const OCR_MATERIAL = 'You read a photographed school worksheet, textbook page or set of notes and return its content as plain text. '
+  + 'Transcribe what is on the page: headings, instructions, exercises, vocabulary lists, rules, examples. Keep the order of the page and keep each exercise with its number. '
+  + 'Do not solve the exercises, do not explain anything, do not add a summary and do not add anything that is not on the page. '
+  + 'Where handwriting cannot be read, write [unleserlich] in its place rather than guessing. '
+  + 'Reply with the transcription alone.';
+
 async function lesen(request, env, origin) {
   if (!env.ANTHROPIC_KEY) return antwort({ error: 'ANTHROPIC_KEY fehlt' }, 500, origin);
   const ein = await request.json().catch(() => null);
@@ -219,7 +254,13 @@ async function lesen(request, env, origin) {
   /* Eine Tabelle braucht mehr Platz als eine Zeile Handschrift. */
   const modus = (ein && ein.modus) || 'text';
   const plan = modus === 'stundenplan';
-  const auftrag = plan ? OCR_STUNDENPLAN : (modus === 'ziffern' ? OCR_ZIFFERN : OCR_SYSTEM);
+  const pruefung = modus === 'pruefung';
+  const material = modus === 'material';
+  const gross = plan || pruefung || material;
+  const auftrag = plan ? OCR_STUNDENPLAN
+    : pruefung ? OCR_PRUEFUNG
+    : material ? OCR_MATERIAL
+    : (modus === 'ziffern' ? OCR_ZIFFERN : OCR_SYSTEM);
 
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -230,11 +271,14 @@ async function lesen(request, env, origin) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: plan ? 3000 : 200,
+      max_tokens: gross ? 3000 : 200,
       system: auftrag,
       messages: [{ role: 'user', content: [
         { type: 'image', source: { type: 'base64', media_type: 'image/png', data: b64 } },
-        { type: 'text', text: plan ? 'Read the timetable.' : (modus === 'ziffern' ? 'Read the digits.' : 'Read the handwriting.') },
+        { type: 'text', text: plan ? 'Read the timetable.'
+          : pruefung ? 'Read the test sheet.'
+          : material ? 'Read the worksheet.'
+          : (modus === 'ziffern' ? 'Read the digits.' : 'Read the handwriting.') },
       ] }],
     }),
   });
@@ -284,6 +328,18 @@ async function sprechen(request, env, origin) {
    Kind soll nicht auf eine Funktion warten, die niemand gebaut hat.
    Der Auftrag steht hier und nicht in der Seite: ein Auftrag aus dem
    Browser waere ein Auftrag aus fremder Hand. */
+/* Die Vorbereitung auf eine angekuendigte Pruefung. Der Stoff kommt vom
+   Kind: das Thema, das es eintraegt, und der Text der fotografierten
+   Uebungsblaetter. Geuebt wird nur daran. Erfundener Stoff waere
+   schlimmer als keiner, weil das Kind dann das Falsche lernt. */
+const UEBUNG_SYSTEM = 'You help a child prepare for an announced school test. '
+  + 'You work ONLY from the material the child gives you: the topic they entered and the text of their own worksheets. '
+  + 'Never invent content that is not in that material, and never widen the topic. If the material does not cover something, say so and ask the child to photograph the page that does. '
+  + 'Ask ONE question at a time, at the level of the child\'s age, then wait. '
+  + 'When the answer is right, say so in a few words and ask the next one. When it is wrong, do not give the answer at once: give one hint and let the child try again. Give the answer only after the second attempt, and explain it in one or two sentences. '
+  + 'Never mock, never compare the child to anyone, and never say the test will be hard. '
+  + 'Keep every reply under 60 words. Write it to be read aloud: plain sentences, no lists, no formatting marks, no emoji.';
+
 const APP_SYSTEM = 'You answer a child\'s question about the learning app they are using. '
   + 'The app is called SPITZ Lernen. It is a practice program for one family, built along the Swiss curriculum Lehrplan 21. '
   + 'It holds games for mathematics, German, English, French, science (Prisma), media and computing, and geography. '
@@ -308,6 +364,9 @@ async function begleiten(request, env, origin) {
   /* Zwei Modi teilen sich diesen Weg: die Hilfe zur Aufgabe und die
      Frage zur App. Welcher gilt, entscheidet der Vermittler. */
   const zurApp = (ein && ein.modus) === 'app';
+  const zurUebung = (ein && ein.modus) === 'uebung';
+  const stoff = String((ein && ein.stoff) || '').trim().slice(0, 4000);
+  const verlauf = Array.isArray(ein && ein.verlauf) ? ein.verlauf.slice(-8) : [];
   const schirm = String((ein && ein.schirm) || '').trim().slice(0, 120);
   const alter = String((ein && ein.alter) || '').trim().slice(0, 12);
 
@@ -320,9 +379,18 @@ async function begleiten(request, env, origin) {
     },
     body: JSON.stringify({
       model: (ein && ein.model) || 'claude-sonnet-5',
-      max_tokens: zurApp ? 300 : 120,
-      system: (zurApp ? APP_SYSTEM : TUTOR_SYSTEM) + '\n\nThe child works in ' + spr + '. Reply in ' + spr + '.',
-      messages: [{ role: 'user', content: zurApp
+      max_tokens: zurUebung ? 400 : zurApp ? 300 : 120,
+      system: (zurUebung ? UEBUNG_SYSTEM : zurApp ? APP_SYSTEM : TUTOR_SYSTEM) + '\n\nThe child works in ' + spr + '. Reply in ' + spr + '.',
+      messages: zurUebung
+        ? [{ role: 'user', content: 'The child is ' + (alter || 'of school age')
+             + '. The test is in ' + (schirm || '(subject not stated)')
+             + '.\n\nThe material the child gave, and the only material to work from:\n'
+             + (stoff || '(none yet)')
+             + '\n\nWhat has been said so far:\n'
+             + (verlauf.map(x => (x && x.wer === 'kind' ? 'Child: ' : 'You: ')
+                 + String((x && x.text) || '').slice(0, 400)).join('\n') || '(nothing yet)')
+             + '\n\nThe child now says: ' + frage }]
+        : [{ role: 'user', content: zurApp
         ? ('The child is ' + (alter || 'of school age') + ' and is looking at this screen of the app: '
            + (schirm || '(not stated)') + '\n\nThe child asks: ' + frage)
         : ('Exercise the child is working on: ' + (aufgabe || '(not stated)') +
@@ -337,7 +405,7 @@ async function begleiten(request, env, origin) {
   const txt = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join(' ').trim();
   /* Die Hilfe zur Aufgabe bleibt bei zwei Saetzen; eine Frage zur App
      braucht gelegentlich mehr, aber nie viel mehr. */
-  return antwort({ text: zurApp ? txt.slice(0, 700) : zweiSaetze(txt) }, 200, origin);
+  return antwort({ text: (zurApp || zurUebung) ? txt.slice(0, 700) : zweiSaetze(txt) }, 200, origin);
 }
 
 /* ---------- Der Schluessel zum Wortschatz ----------
