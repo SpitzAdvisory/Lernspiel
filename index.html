@@ -1631,9 +1631,9 @@ T.fr.muenzDeckel="{n} au-dessus du plafond du jour";
 T.de.muenzUhr="Uhr des Geräts nicht stimmig";
 T.en.muenzUhr="Device clock out of order";
 T.fr.muenzUhr="Horloge de l’appareil incohérente";
-T.de.muenzBetrug="Diese Runde bringt keine Münzen: zu viele Wiederholungen oder zu schnelle Antworten.";
-T.en.muenzBetrug="This round earns no coins: too many repeats or answers too fast.";
-T.fr.muenzBetrug="Cette manche ne rapporte rien : trop de répétitions ou de réponses trop rapides.";
+T.de.muenzBetrug="Diese Runde bringt keine Münzen: zu viele Antworten kamen zu schnell.";
+T.en.muenzBetrug="This round earns no coins: too many answers came too fast.";
+T.fr.muenzBetrug="Cette manche ne rapporte rien : trop de réponses sont venues trop vite.";
 T.de.muenzBetrugStrafe="Schon wieder: diese Runde kostet {n} Münzen.";
 T.en.muenzBetrugStrafe="Again: this round costs {n} coins.";
 T.fr.muenzBetrugStrafe="Encore une fois : cette manche coûte {n} pièces.";
@@ -2113,6 +2113,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V178',de:[
+   {marke:'muenzfair',wo:'spiel',
+    titel:'Münzen: Üben ist kein Schummeln',
+    text:'Eine Aufgabe, die zum vierten Mal kommt, bringt weiterhin nichts - ein Thema hat endlich viele Aufgaben. Als Schummeln gilt sie aber nur noch, wenn sie auch im Sekundentakt beantwortet wird. Wer dasselbe Thema mehrmals übt und sich dabei Zeit lässt, verliert keine Münzen mehr.'}],
+  en:[
+   {marke:'muenzfair',wo:'spiel',titel:'Coins: practice is not cheating',
+    text:'A task on its fourth appearance still earns nothing - a topic holds only so many tasks. It counts as cheating only when it is also answered within seconds. Practising one topic several times at a steady pace no longer costs coins.'}],
+  fr:[
+   {marke:'muenzfair',wo:'spiel',titel:'Pièces : s’exercer n’est pas tricher',
+    text:'Un exercice qui revient pour la quatrième fois ne rapporte toujours rien. Il ne compte comme tricherie que s’il est aussi résolu en quelques secondes.'}]},
  {v:'V177',de:[
    {marke:'enprimar',wo:'spiel',
     titel:'Englisch Primarschule',
@@ -2824,7 +2834,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V177';
+const APPVER='V178';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3508,6 +3518,15 @@ const MUENZ_HILFE=0.5;
 const MUENZ_WIEDER=4;            /* ab dem vierten Mal derselben Aufgabe in 7 Tagen zaehlt sie nicht */
 const MUENZ_WIEDER_TAGE=7;
 const MUENZ_ZU_SCHNELL=800;      /* ms: darunter ist die richtige Antwort nicht gerechnet */
+/* Eine Wiederholung allein ist kein Betrug, sondern ein erschoepfter
+   Vorrat: eine Unit hat endlich viele Woerter, und wer sie an einem
+   Morgen siebenmal uebt, trifft zwangslaeufig auf dieselben. Am
+   19.12.2026 kostete das Johannes 500 Muenzen, obwohl er alle 25
+   Aufgaben richtig loeste, auf der schwersten Stufe, mit keiner
+   Antwort unter 5 Sekunden. Gezaehlt wird darum nur noch, was wirklich
+   nach Abkuerzung aussieht: eine schon viermal gestellte Aufgabe, die
+   richtig und in weniger als dieser Zeit beantwortet wird. */
+const MUENZ_WIEDER_SCHNELL=2500; /* ms: so rasch wird eine bekannte Aufgabe nur aus dem Gedaechtnis beantwortet */
 const MUENZ_STRAFE=500;          /* zweiter Betrug innert einer Woche kostet so viel */
 const MUENZ_SERIE_JE_TAG=0.1, MUENZ_SERIE_MAX=1.5;
 /* Der Tagesdeckel ist ein Viertel der Wochengrenze: alles auf einen Tag
@@ -3559,7 +3578,7 @@ function muenzenFuerLauf(R,p,i){
  const a=R.answers.filter(x=>x.player===p.id&&!x.joke);
  const jetzt=new Date();
  const bild={roh:0,spiel:(R.gold&&R.gold[i])||0,aufgaben:a.length,
-  stufe:0,leicht:false,wieder:0,schnell:0,betrug:false,uhr:false,
+  stufe:0,leicht:false,wieder:0,wiederSchnell:0,schnell:0,betrug:false,uhr:false,
   wochentag:muenzWochentag(jetzt),tageszeit:muenzTageszeit(jetzt),
   serie:1,deckel:0,summe:0,strafe:0};
  if(!a.length){R.gold[i]=0;return bild;}
@@ -3581,7 +3600,8 @@ function muenzenFuerLauf(R,p,i){
   let f=MUENZ_STUFE[lv]||1;
   stufeSumme+=f;
   if(zuLeicht)f*=MUENZ_LEICHT_FAKTOR;
-  if(wie>=MUENZ_WIEDER){f=0;bild.wieder++;}
+  if(wie>=MUENZ_WIEDER){f=0;bild.wieder++;
+   if(x.correct&&x.ms!=null&&x.ms<MUENZ_WIEDER_SCHNELL)bild.wiederSchnell++;}
   if(x.hints)f*=MUENZ_HILFE;
   /* Eine richtige Antwort in weniger als einer Lesezeit ist keine
      Leistung: sie zaehlt nicht und faellt auf. */
@@ -3591,8 +3611,10 @@ function muenzenFuerLauf(R,p,i){
  bild.roh=Math.round(bild.roh);
  bild.serie=Math.min(MUENZ_SERIE_MAX,1+MUENZ_SERIE_JE_TAG*Math.max(0,
   muenzSerie(Object.assign({},V.tage,{[MUENZ_TAG(jetzt)]:true}),jetzt)-1));
- /* Betrug: zu viele Wiederholungen oder zu viele Blitzantworten. */
- bild.betrug=(bild.wieder+bild.schnell)>a.length/2;
+ /* Betrug: zu viele Blitzantworten, dazu die Wiederholungen, die
+    ebenfalls aus dem Gedaechtnis kamen. Eine Wiederholung, die richtig
+    und in Ruhe beantwortet wird, zaehlt nicht mehr mit. */
+ bild.betrug=(bild.schnell+bild.wiederSchnell)>a.length/2;
  let summe=bild.roh*bild.wochentag*bild.tageszeit*bild.serie+bild.spiel;
  if(bild.betrug){summe=0;
   if(V.betrug>0){bild.strafe=MUENZ_STRAFE;summe=-MUENZ_STRAFE;}}

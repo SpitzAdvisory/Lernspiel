@@ -80,6 +80,19 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
   A.wiederholt=b4.wieder;                         /* ab dem vierten Mal */
   A.wiederholtRoh=b4.roh;                         /* nur die ersten drei zaehlen */
 
+  /* ---- 4b Wiederholung in Ruhe ist kein Betrug ----
+     Eine Unit hat endlich viele Aufgaben. Wer sie an einem Morgen
+     mehrfach uebt, trifft zwangslaeufig auf dieselben; richtig und in
+     Ruhe beantwortet, bleibt das Ueben. Erst dieselbe Aufgabe im
+     Sekundentakt sieht nach Abkuerzung aus. */
+  const b4b=bild({n:20,lv:3,gleich:true},di);     /* 3000 ms je Antwort */
+  A.wiederRuhigKeinBetrug=b4b.betrug===false;
+  A.wiederRuhigGezaehlt=b4b.wieder===17;          /* abgewertet bleiben sie */
+  A.wiederRuhigNullSchnell=b4b.wiederSchnell===0;
+  const b4c=bild({n:20,lv:3,gleich:true,ms:1200},di);
+  A.wiederHastigBetrug=b4c.betrug===true;
+  A.wiederHastigGezaehlt=b4c.wiederSchnell===17;
+
   /* ---- 5 Hilfe halbiert ---- */
   A.mitHilfe=bild({n:10,lv:2,hilfe:true},di).roh;
 
@@ -142,6 +155,11 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('und bringt fast nichts',r.zuLeichtWenig===9,r.zuLeichtWenig);
  pruef('ab dem vierten Mal zählt dieselbe Aufgabe nicht',r.wiederholt===7,r.wiederholt);
  pruef('nur die ersten drei bringen Münzen',r.wiederholtRoh===15,r.wiederholtRoh);
+ pruef('Wiederholung in Ruhe ist kein Betrug',r.wiederRuhigKeinBetrug);
+ pruef('abgewertet werden die Wiederholungen trotzdem',r.wiederRuhigGezaehlt,r.wiederRuhigGezaehlt);
+ pruef('ruhige Wiederholungen zählen nicht als hastig',r.wiederRuhigNullSchnell);
+ pruef('dieselbe Aufgabe im Sekundentakt gilt als Betrug',r.wiederHastigBetrug);
+ pruef('und wird als hastige Wiederholung gezählt',r.wiederHastigGezaehlt,r.wiederHastigGezaehlt);
  pruef('ein Hinweis halbiert die Aufgabe',r.mitHilfe===25,r.mitHilfe);
  pruef('zu schnelle Treffer zählen nicht',r.schnell&&r.schnellNichts);
  pruef('und gelten als Betrug',r.schnellBetrug);

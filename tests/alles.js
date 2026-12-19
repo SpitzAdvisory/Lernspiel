@@ -56,7 +56,19 @@ for(const f of dateien){
    (e.status!==undefined&&e.status!==null)?'Code '+e.status:null,
    e.code?String(e.code):null,
    (e.message||'').split('\n')[0].slice(0,80)||null].filter(Boolean).join(', ');
-  ausgabe=(e.stdout||'')+(e.stderr||'')+'\n[Abbruch] '+grund;}
+  /* Die Pruefdatei meldet ihren eigenen Grund auf stderr, meist als
+     "Abbruch: ...". Der ging bisher verloren: er stand zwar in der
+     Ausgabe, traf aber keines der Fehlermuster weiter unten und wurde
+     darum nie gezeigt. Am 19.12. meldete frag.js so nur "[Abbruch]
+     Code 1, Command failed", und ob die Fassung oder der Laeufer schuld
+     war, liess sich erst durch einen zweiten Lauf entscheiden. Die
+     letzten Zeilen von stderr gehoeren darum in die Ausgabe; die
+     Zeilen eines Stapelabzugs ("at ...") bleiben draussen, sie sagen
+     hier nichts. */
+  const eigen=(e.stderr||'').split('\n').map(z=>z.trim())
+   .filter(z=>z&&!/^at\s/.test(z)&&!/^[\^~]+$/.test(z)&&!/^Node\.js v/.test(z)).slice(-4);
+  ausgabe=(e.stdout||'')+(e.stderr||'')+'\n[Abbruch] '+grund
+   +eigen.map(z=>'\n[Grund] '+z.slice(0,400)).join('');}
  if(wiederholt&&!/\[Abbruch\]/.test(ausgabe))ausgabe+='\n[wiederholt] der erste Versuch kam nicht hoch';
  const zeilen=ausgabe.trim().split('\n');
  const fehler=zeilen.filter(z=>/^FAIL|NICHT BESTANDEN|SEITENFEHLER|\[Abbruch\]/.test(z));
@@ -65,6 +77,11 @@ for(const f of dateien){
  console.log((ok?(wiederholt?'  bestanden* ':'  bestanden  '):'  GEFALLEN   ')+f.padEnd(18)+
   (ok?zeilen.filter(z=>/^\s*OK/.test(z)).length+' Pruefungen'+(wiederholt?'  (zweiter Versuch)':'')
      :fehler.slice(0,2).join(' / ').slice(0,140)));
+ /* Ein Abbruch bekommt seine Begruendung darunter, ungekuerzt auf 400
+    Zeichen je Zeile. Die Zusammenfassung oben bleibt eine Zeile je
+    Datei, damit die Tabelle lesbar bleibt. */
+ if(!ok)for(const g of zeilen.filter(z=>/^\[Grund\]/.test(z)))
+  console.log('             '+g);
 }
 console.log('\n'+(schlecht?schlecht+' Datei(en) gefallen':'Alles bestanden'));
 process.exit(schlecht?1:0);
