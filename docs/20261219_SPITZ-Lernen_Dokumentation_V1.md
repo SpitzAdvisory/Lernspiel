@@ -1,0 +1,659 @@
+# SPITZ Lernen — vollständige Dokumentation
+
+Stand: 19. Dezember 2026, Fassung V180.
+Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
+Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
+31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
+sind.
+
+---
+
+## 1. Zweck und Rahmen
+
+SPITZ Lernen ist ein Lern- und Übungsprogramm für die vier Kinder, die
+es benutzen: Johannes (Sekundarstufe I), Valentin und Felix
+(Primarstufe) sowie Ariana, eine Klassenkameradin von Felix. Es läuft
+auf dem iPhone, dem iPad und im Browser am Rechner und arbeitet auch
+ohne Netz weiter.
+
+Das Programm ist Lehr- und Lernsoftware, kein Kinderspiel. Der Stoff
+wird durchgehend am Lehrplan 21 ausgerichtet, damit das Niveau zur Stufe
+passt. Die Marke ist SPITZ; der Name der Anwendung lautet «SPITZ
+Lernen».
+
+Der Gebrauch ist auf die Familie beschränkt.
+
+---
+
+## 2. Die Anwendung besteht aus einer einzigen Datei
+
+`index.html` ist das ganze Programm: Auszeichnung, Gestaltung und
+Programmtext in einer Datei, rund 24'400 Zeilen und 2.7 MB. Es gibt
+keinen Bauschritt, kein Paketverzeichnis, keine Abhängigkeit zur
+Laufzeit. Die Datei lässt sich mit einem Doppelklick öffnen.
+
+Dieser Entscheid trägt den ganzen Entwurf. Er bedeutet:
+
+* Eine Auslieferung ist das Kopieren einer Datei.
+* Eine Fassung lässt sich vollständig archivieren, indem man die Datei
+  aufbewahrt. Jede alte Fassung läuft weiterhin.
+* Jede Funktion steht im selben Namensraum. Namen müssen darum eindeutig
+  sein, und der Programmtext ist nach Themen geordnet, nicht nach
+  Modulen.
+
+Neben `index.html` liegen im Repository:
+
+| Pfad | Inhalt |
+|---|---|
+| `nachricht.json` | Die Mitteilung, die beim Start erscheint, mit der Fassungsnummer |
+| `worker/worker.js` | Der Vermittler, ein Cloudflare Worker |
+| `tests/` | 105 Prüfdateien und der Treiber `alles.js` |
+| `gen/` | Erzeugungsskripte für die verschlüsselten Datensätze |
+| `nt/`, `bilder/` | Prisma-Kapitel (verschlüsselt) und die Zeichnungen dazu |
+| `*.enc` | Verschlüsselte Wortschätze der Lehrmittel |
+| `*_audio_manifest.json` | Zuordnung von Text zu Tondatei |
+| `docs/` | Diese Unterlage und die Zeichnungen dazu |
+
+---
+
+## 3. Die Ablage
+
+Die Anwendung hält keine eigene Datenbank. Sie schreibt in einen Ordner,
+den sie «Ablage» nennt. Drei Wege stehen zur Wahl, und die Anwendung
+wählt den ersten verfügbaren:
+
+1. **Dropbox** (`DbxStore`): der App-Ordner
+   `Apps/Lernspiel-Spitz`. Das ist der Normalfall auf dem iPhone und
+   dem iPad. Die Anmeldung läuft über OAuth mit PKCE; die Seite erhält
+   nur Zugriff auf ihren eigenen Ordner.
+2. **Ein Ordner im Dateisystem** (`FsStore`): über die File System
+   Access API, nur in Chrome am Rechner.
+3. **Der Speicher des Browsers** (`IdbStore`): IndexedDB, als Rückfall.
+
+Die Daten liegen an zwei Orten, nicht an drei: einer in Dropbox, einer
+im Repository als archivierte Fassung.
+
+### 3.1 `profiles.json`
+
+Eine Liste von Profilen, eines je Kind.
+
+```jsonc
+{
+  "id": "mu8cq6u5r90wk",          // unveränderlich
+  "name": "Johannes",
+  "avatar": "🐧",
+  "geb": "2014-03-14",            // steuert Stufe und Wochengrenze
+  "createdAt": "2026-09-19T12:16:26.909Z",
+  "unlockAll": false,             // alle Schwierigkeiten frei
+  "pen": true,                    // Stift erlaubt (iPhone: nie)
+  "minis": false,                 // Minispiele im Durchgang
+  "schule": true,                 // Stundenplan, Noten, Prüfungen frei
+  "spielStufe": 4,                // Stufe der Minispiele
+  "spielStufen": { "drache": 3 }, // je Minispiel
+  "spielPatzer": { "drache": true },
+  "kraefte": { "schild": 0, "muenzregen": 0 },
+  "advent": { "2026": { "1": true } },
+  "code": { "salt": "…", "hash": "…" },   // PBKDF2, schützt Noten
+  "noten": [ { "id": "n1", "d": "2026-12-01", "fach": "Englisch",
+               "niveau": "E", "note": 5, "gewicht": 1 } ],
+  "pruefungen": [ { "id": "p1", "d": "2026-12-22", "fach": "Englisch",
+                    "niveau": "E", "stoff": "Unit 3" } ],
+  "stundenplan": { "erfasst": "2026-12-19T11:00:00Z",
+                   "tage": [ { "tag": 1, "lektionen": [
+                     { "von": "08:00", "bis": "08:45", "fach": "Englisch",
+                       "niveau": "E", "zimmer": "K12",
+                       "lehrperson": "Meier" } ] } ] },
+  "kasse": { "offen": { "m": "2026-11", "muenzen": 16646,
+                        "seit": "2026-12-19T09:36:09.945Z" },
+             "monate": [ { "m": "2026-10", "muenzen": 12000 } ] },
+  "gespraeche": [ { "d": "…", "t": "E: Hoi Johannes …" } ],
+  "resetAt": "…"                  // alles davor zählt nicht mehr
+}
+```
+
+### 3.2 `logs/*.json`
+
+Ein Protokoll je Durchgang. Der Dateiname lautet
+`yyyymmdd_Name_Spiel_hhmmss_kuerzel.json`. Die Protokolle sind die
+einzige Wahrheit über das Gespielte; alles Abgeleitete wird daraus neu
+gerechnet.
+
+```jsonc
+{
+  "id": "mxu83fj491uch",
+  "started": "2026-12-19T09:36:49.504Z",
+  "game": { "id": "ow-english", "title": "Englisch: Open World 1" },
+  "mode": "learn",                 // classic, timed, survival, duel, learn, …
+  "difficulty": "medium",
+  "players": [ {
+    "id": "mu8cq6u5r90wk", "name": "Johannes",
+    "score": 970, "gold": 0, "answered": 25, "correct": 25,
+    "accuracy": 100, "bestStreak": 25,
+    "betrug": false,               // Betrugsbefund der Münzregel
+    "muenz": { "roh": 20, "spiel": 0, "aufgaben": 25, "stufe": 1.5,
+               "leicht": true, "wieder": 16, "wiederSchnell": 0,
+               "schnell": 0, "betrug": false, "uhr": false,
+               "wochentag": 0.6, "tageszeit": 1.15, "serie": 1.1,
+               "deckel": 0, "summe": 0, "strafe": 0 },
+    "badgesEarned": [], "unlocked": []
+  } ],
+  "answers": [ {
+    "player": "mu8cq6u5r90wk",
+    "itemId": "x", "topic": "ow-u3",
+    "lv": 3,                       // Stufe der Aufgabe, 1 bis 3
+    "correct": true,
+    "second": false,               // zweiter Versuch
+    "joke": false,                 // Spassfrage
+    "ms": 20006,                   // Zeit bis zur Antwort
+    "hints": 1,                    // benutzte Hinweise
+    "prompt": "…"
+  } ]
+}
+```
+
+`uniqLogs()` liest alle Protokolle und entfernt Doppelte über `id`.
+Mehrere Geräte schreiben in denselben Ordner; dieselbe Runde kann darum
+zweimal ankommen.
+
+### 3.3 Die übrigen Dateien im App-Ordner
+
+| Datei | Inhalt |
+|---|---|
+| `schluessel.json` | Der Schlüssel des Wortschatzes, im Klartext — der Ordner ist privat |
+| `nt/kapitel.json`, `nt/kapitel-NN.json.enc` | Prisma: Verzeichnis und verschlüsselte Kapitel |
+| `bilder/*.svg`, `bilder/_index.json` | Die Zeichnungen zu Prisma |
+| `games/*.json` | Von Hand angelegte Spiele |
+| `maps/*.json` | Kartenpakete für Geografie |
+| `audio/` | Vorgesprochene Tondateien |
+| `nt/`, `pause/`, `material/` | Stoff und Pausenbilder |
+
+---
+
+## 4. Der Vermittler
+
+Ein Cloudflare Worker unter `spitz-lernen.urs-409.workers.dev`,
+Quelltext in `worker/worker.js`. Er hält die Schlüssel. **Ein
+API-Schlüssel darf nie im Browser liegen**; jeder Dienst läuft über
+diesen Vermittler.
+
+| Weg | Zweck |
+|---|---|
+| `/wortschatz` | Gibt den Schlüssel des verschlüsselten Wortschatzes heraus, gegen das Familienkennwort |
+| `/stt` | Gesprochenes zu Text |
+| `/ocr` | Bild zu Text, in drei Modi (siehe unten) |
+| `/tts` | Text zu Gesprochenem, über ElevenLabs |
+| `/frage` | Die Begleiterin Luca beantwortet eine Frage zur Aufgabe |
+| `/agent` | Das Gespräch mit der Begleiterin |
+
+Ein Türsteher prüft die Herkunft. Ein Aufruf ohne erlaubte Herkunft
+bekommt 403, ein GET auf einen Weg, der POST erwartet, 405. Diese beiden
+Antworten werden bei jeder Auslieferung nachgemessen.
+
+### 4.1 Die drei Modi von `/ocr`
+
+Der Auftrag an das Modell steht **im Vermittler**, nie in der Seite. Ein
+Auftrag aus dem Browser wäre ein Auftrag aus fremder Hand.
+
+| Modus | Auftrag | Platz |
+|---|---|---|
+| `text` | Handschrift lesen, ohne Korrektur, ohne Erklärung | 200 Zeichen |
+| `ziffern` | Einzelne Ziffern in Kästchen; der Auftrag nennt den Unterschied zwischen Eins und Sieben in Schweizer Handschrift | 200 |
+| `stundenplan` | Einen Stundenplan als JSON zurückgeben, mit Tag, Zeit, Fach, Niveau, Zimmer, Lehrperson; nichts erfinden | 3000 |
+
+---
+
+## 5. Die Spiele
+
+### 5.1 Ordnung der Spielliste
+
+Zwei Tabellen ordnen jedes Spiel ein:
+
+* `SPIEL_BEREICH` nennt die Fachrichtung: `math`, `nt`, `it`, `rz`,
+  `de`, `en`, `fr`, `eigen`, `other`.
+* `SPIEL_ART` nennt die Art des Lehrmittels: `lp21` (nach Lehrplan,
+  Vorgabe), `lehrmittel` (ein offizielles Lehrmittel), `klasse`
+  (klassenspezifisch), `pruefung` (Vorbereitung auf eine Prüfung).
+
+Deutsch, Englisch und Französisch stehen auf der obersten Ebene;
+Geografie gehört zu Raum und Zeit; Prisma bleibt ein Spiel unter Natur
+und Technik, ohne Aufteilung in Biologie, Chemie und Physik.
+
+### 5.2 Die zweiundzwanzig eingebauten Spiele
+
+| Kennung | Fach | Art |
+|---|---|---|
+| `math-lp21` | Mathematik | Lehrplan |
+| `lmvz-math1`, `-math2`, `-math3` | Mathematik | Lehrmittel |
+| `geo-kongruenz` | Mathematik | Lehrplan |
+| `nt-prisma` | Natur und Technik | Lehrmittel |
+| `it-lp21`, `lmvz-conn3`, `lmvz-conn4` | Medien und Informatik | Lehrplan, Lehrmittel |
+| `de-primar`, `de-verben`, `de-pruefung` | Deutsch | Lehrplan, Prüfung |
+| `ds6`–`ds9` | Deutsch | Lehrmittel |
+| `en-primar` | Englisch | Lehrplan |
+| `ow-english`, `ow2-`, `ow3-` | Englisch | Lehrmittel |
+| `fr-laute`, `fr-vocab`, `fr-gram`, `fr-pruefung`, `sprechen` | Französisch | Lehrmittel, Prüfung |
+| `disdonc-7`, `-8`, `-9` | Französisch | Lehrmittel |
+| `g72erde`, `g72beide` | Raum und Zeit | Prüfung, Klasse |
+
+### 5.3 Zwei Arten von Spiel
+
+**Aufgabenspiele** tragen eine feste Liste von Aufgaben (`items`). Sie
+kommen aus einer Datei in `games/`.
+
+**Erzeugende Spiele** tragen `gen:{topics:[…]}` und erzeugen jede
+Aufgabe neu. Das ist die Regel für alles, was selbst geschrieben wurde.
+Ein Thema sieht so aus:
+
+```js
+dptopic('d2-gross', 2, 1,
+ ['Nomen gross schreiben','Capitalising nouns','Majuscule aux noms'],
+ ['Nomen schreibt man gross. …' + lpq('D.4.F.1.a'), '…', '…'],
+ ['nomen','gross'],
+ lv => { … return steps(choiceItem(frage, richtig, falsch), [hinweis, loesung]); });
+```
+
+Die Felder: Kennung, Schuljahr, Schwierigkeit, drei Namen (de, en, fr),
+drei Erklärungen, Fachbegriffe fürs Glossar, und eine Funktion, die aus
+der Stufe `lv` (1 bis 3) eine Aufgabe baut.
+
+`lpq('D.4.F.1.a')` hängt den Lehrplan-Code an. **Ein Code steht nur
+dort, wo sein Wortlaut belegt ist.** Fehlt der Beleg, nennt die
+Erklärung den Zyklus statt einer Nummer. Bei Englisch steht gar keine
+Nummer: die Grundfassung der D-EDK führt Englisch als zweite
+Fremdsprache und nummeriert FS2E, der Kanton St. Gallen unterrichtet es
+als erste; die kantonale Nummerierung ist nicht belegt. Jedes englische
+Thema nennt darum seinen Kompetenzbereich im Wortlaut.
+
+### 5.4 Die Themenzahlen
+
+| Tabelle | Themen |
+|---|---|
+| `MT` (Mathematik, Jahre 1–9) | 201 |
+| `DPT` (Deutsch Primarschule, Jahre 1–6) | 40 |
+| `ENT` (Englisch Primarschule, Vorstufe und 3–6) | 46 |
+| `NTT` (Prisma, 21 Kapitel) | 166 Blätter, 1428 Aufgaben |
+
+---
+
+## 6. Die Aufgabentypen
+
+Ein Element (`item`) trägt immer `type`, `prompt` und die Lösung. Der
+Zeichner `renderQuestion(R,Q)` kennt diese Typen:
+
+| Typ | Antwort |
+|---|---|
+| `single` | Eine aus mehreren Möglichkeiten; die Lösung steht immer an Stelle 0 und wird beim Zeichnen gemischt |
+| `multi` | Mehrere richtige |
+| `input` | Getippter Text, mit `accept` für zulässige Fassungen |
+| `num` | Eine Zahl, auch komplex (`{re,im}`) |
+| `order` | Eine Reihenfolge |
+| `pairs` | Zuordnung zweier Listen |
+| `spot` | Ein Punkt in einem Bild, mit Radius |
+| `map` | Ein Ort auf einer Karte |
+| `speak` | Gesprochene Antwort, über `/stt` geprüft |
+| `dialog` | Gespräch mit der Begleiterin |
+| `handwrite` | Von Hand geschrieben, über `/ocr` gelesen |
+| `stellen`, `kopf`, `expr`, `grid`, `numline`, `clockset`, `shade`, `coord`, `tafel`, `malblock`, `build`, `construct`, `tapfig`, `coins`, `audio` | Fachspezifische Eingaben für Mathematik, Sprache und Musik |
+
+Gemeinsame Felder: `satz` (ein Beispielsatz über der Frage), `sound`
+plus `spr` (gesprochener Text und Sprache), `soundPre` und `autoSound`
+(zuerst hören, dann sehen), `steps` (Lösungsweg; alle bis auf den
+letzten sind Hinweise), `difficulty`, `topic`.
+
+---
+
+## 7. Der Ablauf eines Durchgangs
+
+```
+viewGames(p) → viewSetup() → startRun(o)
+                                 ↓
+                         nextQuestion(R) → renderQuestion(R,Q)
+                                 ↓               ↓ Antwort
+                            submit(given, ok) → R.answers.push(…)
+                                 ↓
+                            endRun(R) → Protokoll schreiben
+                                 ↓
+                            applyLog(state, l) → Punkte, Boxen, Abzeichen
+```
+
+`startRun({players, game, mode, diff, adaptive, topics})` baut den
+Vorrat. Bei einem erzeugenden Spiel ist jeder Eintrag ein Platzhalter,
+der beim Ziehen zur Aufgabe wird; `genItem(tp, lv)` ruft die Funktion
+des Themas und versucht es bis zu sechsmal, falls sie einmal scheitert.
+
+Die Zielzahl hängt am Modus: 25 Aufgaben im klassischen Lauf, 26 im
+Duell, 12 beim Lernen, 3 beim Sprechen, unbegrenzt gegen die Uhr.
+
+### 7.1 Lernstand
+
+`applyLog` führt je Spiel und Aufgabe eine Leitner-Box von 0 bis 5. Eine
+richtige Antwort im ersten Versuch hebt sie um eins, eine falsche senkt
+sie um zwei. Ab Box 3 gilt eine Aufgabe als sitzend; `masteryPct`
+rechnet daraus den Anteil für die Spielliste.
+
+---
+
+## 8. Die Goldmünzen
+
+Die Münzen sind Taschengeld, nicht Bildschirmzeit. Sie werden am ersten
+Tag jedes Monats abgerechnet.
+
+### 8.1 Die Rechnung je Durchgang
+
+`muenzenFuerLauf(R, p, i)` liefert ein Bild, das dem Kind gezeigt wird.
+Unsichtbare Regeln fühlen sich willkürlich an; darum ist die ganze
+Rechnung lesbar.
+
+| Grösse | Wert | Bedeutung |
+|---|---|---|
+| `MUENZ_VERSUCH` | 2 | für jede beantwortete Aufgabe |
+| `MUENZ_TREFFER` | 3 | zusätzlich für jede richtige |
+| `MUENZ_STUFE` | 0.6 / 1.0 / 1.5 | Faktor je Stufe |
+| `MUENZ_ZU_LEICHT` | 0.92 | Trefferquote, ab der die Stufe zu leicht ist |
+| `MUENZ_LEICHT_FAKTOR` | 0.3 | Faktor für eine zu leichte Stufe |
+| `MUENZ_HILFE` | 0.5 | Faktor, wenn ein Hinweis benutzt wurde |
+| `MUENZ_WIEDER` | 4 | ab dem vierten Mal in 7 Tagen zählt dieselbe Aufgabe nicht |
+| `MUENZ_WIEDER_SCHNELL` | 2500 ms | so rasch beantwortet, gilt eine bekannte Aufgabe als auswendig |
+| `MUENZ_ZU_SCHNELL` | 800 ms | darunter ist eine richtige Antwort nicht gerechnet |
+| `MUENZ_SERIE_JE_TAG` | 0.1 (max 1.5) | Zuschlag je Tag in Folge |
+| Wochentag | 1.0 / 0.6 | Werktag gegen Wochenende |
+| Tageszeit | 1.15 / 1.0 / 0.8 / 0.5 | vor 16 / 18 / 20 Uhr / danach |
+| `MUENZ_TAG_ANTEIL` | 0.25 | Tagesdeckel: ein Viertel der Wochengrenze |
+| `MUENZ_STRAFE` | 500 | zweiter Betrugsbefund in einer Woche |
+
+Summe = Rohwert × Wochentag × Tageszeit × Serie + Minispielpunkte,
+gedeckelt auf den Tagesrest.
+
+### 8.2 Der Betrugsbefund
+
+```js
+bild.betrug = (bild.schnell + bild.wiederSchnell) > a.length/2;
+```
+
+Eine Wiederholung allein ist **kein** Betrug, sondern ein erschöpfter
+Vorrat: ein Thema hat endlich viele Aufgaben. Gezählt wird nur, was nach
+Abkürzung aussieht — eine Antwort unter 800 ms, oder eine schon viermal
+gestellte Aufgabe, die in weniger als 2500 ms richtig beantwortet wird.
+
+Diese Regel wurde am 19. Dezember 2026 korrigiert. Vorher zählte
+`wieder + schnell`, und ein Kind, das eine Unit siebenmal an einem
+Morgen übte, verlor 500 Münzen, obwohl es 25 von 25 Aufgaben richtig
+löste, auf der schwersten Stufe, mit keiner Antwort unter 5 Sekunden.
+
+### 8.3 Die Kasse
+
+Die Wochengrenze folgt dem Alter: ein Franken je Lebensjahr und Woche
+(`kasseGrenzeFr`). 1000 Münzen sind ein Franken (`MUENZ_PRO_FRANKEN`).
+Die Monatsgrenze ist das Vierfache.
+
+`kasseStand(p)` rechnet `verdient` aus der Summe aller `gold` in den
+Protokollen, zieht `bezahlt` ab und schlägt den Rest als Abrechnung vor.
+`tools/abrechnung.js` macht dasselbe ausserhalb der Anwendung und
+erzeugt den Text der Monatsmail.
+
+---
+
+## 9. Schule: Stundenplan, Noten, Prüfungen
+
+Der ganze Bereich hängt an einem Schalter je Profil (`p.schule`) und am
+Code des Kindes. Ein Profil, das schon Noten trägt, behält sie auch ohne
+Schalter.
+
+### 9.1 Der Stundenplan
+
+Das Kind fotografiert den Plan. Das Bild wird auf 1600 Pixel längste
+Kante gebracht und als PNG an `/ocr` im Modus `stundenplan` geschickt.
+`planAusText(txt)` prüft die Antwort, bevor sie ein Plan wird:
+
+* Ein Codezaun und Text um die Antwort herum werden entfernt.
+* Ein Tag ausserhalb von 1 bis 7 fällt heraus.
+* Eine Lektion ohne Fach fällt heraus.
+* Eine Uhrzeit wird auf `HH:MM` normiert oder verworfen.
+* Ein Niveau ausserhalb von G, M, E fällt heraus.
+
+Das Ergebnis erscheint als bearbeitbare Wochenansicht. **Gesichert wird
+erst auf ausdrücklichen Befehl**; eine Erkennung wird nie blind
+übernommen.
+
+### 9.2 Die Niveaus
+
+Die Oberstufe im Kanton St. Gallen führt Niveaufächer in drei
+Anforderungsstufen: G für die Grundanforderungen, M für die mittleren,
+E für die erhöhten. An der Flade ist Englisch das einzige Niveaufach.
+
+**Eine Umrechnung zwischen den Niveaus gibt es nicht.** Das Zeugnis
+weist das Niveau neben dem Fach aus; das Reglement über Beurteilung,
+Promotion und Übertritt vom 19. Juni 2019 nennt in Art. 9 Abs. 3 die
+unterschiedlichen Leistungsanforderungen als etwas, das im Zeugnis
+ausgewiesen wird, und in Art. 19 den Leistungsstand im Fach als
+Grundlage für einen Wechsel der Niveaugruppe — ohne Notenschwelle und
+ohne Umrechnung.
+
+Die Anwendung hält sich daran: `notenNachFach` gruppiert nach Fach
+**und** Niveau. Englisch (E) und Englisch (G) sind zwei Gruppen mit zwei
+Schnitten.
+
+### 9.3 Noten und Prüfungen
+
+Eine Note trägt Datum, Fach, Niveau, Note (1 bis 6 in Viertelschritten)
+und Gewicht (0.25 bis 3). Die Fächerliste kommt aus dem eigenen
+Stundenplan; ohne Plan dient `NOTE_FAECHER` als Rückfall.
+
+Eine Prüfung trägt Datum, Fach, Niveau und Stoff. Drei Tage davor
+erscheint sie rot.
+
+---
+
+## 10. Der Coach
+
+Der Coach liest die Protokolle und sagt, was als Nächstes zu üben ist.
+Er ist der jüngste Teil der Anwendung und der Grund für diese Fassung.
+
+### 10.1 Die Quellen
+
+| Quelle | Beitrag |
+|---|---|
+| `uniqLogs()` | Jede Antwort mit Thema, Stufe, richtig, Dauer, Hilfe |
+| `p.geb` | Die erwartete Stufe des Kindes |
+| `p.stundenplan` | Welche Fächer überhaupt zählen |
+| `p.pruefungen` | Was zuerst drankommt |
+
+Gezählt werden nur Antworten der letzten `COACH_FENSTER` = 60 Tage.
+Spassfragen und zweite Versuche zählen nicht: die einen sind keine
+Leistung, die anderen hängen am ersten Versuch.
+
+### 10.2 Die Befunde
+
+Je Spiel und Thema wird die Quote `richtig / beantwortet` gebildet, dazu
+die mittlere Stufe, die mittlere Zeit und der Verlauf über die beiden
+Hälften des Fensters.
+
+| Befund | Bedingung |
+|---|---|
+| `duenn` | weniger als 6 Antworten — **kein Urteil** |
+| `schwach` | Quote unter 0.60 |
+| `wackelig` | Quote unter 0.80 |
+| `sitzt` | Quote ab 0.90 bei mindestens 10 Antworten |
+| `verfallen` | sitzt, aber die letzte Übung liegt über 21 Tage zurück |
+| `zuleicht` | Quote ab 0.92 auf einer Stufe unter der eigenen |
+
+### 10.3 Die Rangfolge
+
+1. Eine Prüfung im selben Fach innert 7 Tagen — schlägt alles.
+2. Das Schwache, das Schwächste zuerst.
+3. Das Verfallene, das Älteste zuerst.
+4. Das zu leicht Gewählte.
+
+Höchstens fünf Vorschläge, höchstens zwei aus demselben Fach. Jeder
+Vorschlag trägt den Satz, aus dem er folgt, mit den Zahlen darin, und
+einen Knopf, der genau dieses Thema startet.
+
+### 10.4 Die Grenzen des Coachs
+
+* Kein Urteil über das Kind, nur über ein Thema. «Die Bruchrechnung
+  sitzt noch nicht» statt «du kannst keine Brüche».
+* Kein Schnitt über zwei Niveaus hinweg.
+* Keine Aussage aus dünnen Daten. Themen unter der Mindestzahl stehen
+  unter «Dafür reichen die Daten noch nicht» — ausdrücklich, damit sie
+  nicht als Schwäche gelten, bevor sie geübt sind.
+* Kein Lob ohne Zahl dahinter. Ein sitzendes Thema steht mit seiner Quote da.
+* Kein Wochenplan ohne Termin. Ohne eine Prüfung in Reichweite wäre er
+  eine Erfindung.
+
+---
+
+## 11. Sprache und Ton
+
+Die Oberfläche spricht Deutsch, Englisch und Französisch. `T.de`, `T.en`
+und `T.fr` halten die Texte; `t(schluessel, werte)` setzt sie ein,
+`X(de,en,fr)` und `D(de,en,fr)` wählen im Programmtext.
+
+Gesprochen wird über `/tts` (ElevenLabs). Die Begleiterin heisst in
+allen drei Sprachen Luca; die Stimme hat Johannes aus drei Entwürfen
+ausgesucht. Häufige Sätze liegen als Tondatei vor; die Manifeste ordnen
+Text und Datei einander zu.
+
+---
+
+## 12. Die Verschlüsselung der Lehrmittel
+
+Das Repository liegt offen. Die Wortschätze der Lehrmittel sind die
+Zusammenstellung ihrer Verlage und stehen darum nicht lesbar darin. Sie
+reisen als `*.enc` mit, AES-256-GCM, und werden im Gerät entschlüsselt.
+
+Den Schlüssel hält der Vermittler. Das Familienkennwort wird **einmal
+für die ganze Familie** eingegeben; die Anwendung holt den Schlüssel
+über `/wortschatz`, legt ihn lokal ab und schreibt ihn als
+`schluessel.json` in die Ablage. Jedes weitere Gerät findet ihn dort.
+
+Der Klartext (`*.json`, `nt/kapitel-*.json`, `*_roh.txt`) steht in
+`.gitignore` und bleibt auf dem Rechner.
+
+---
+
+## 13. Prüfung und Auslieferung
+
+### 13.1 Die Prüfungen
+
+105 Prüfdateien unter `tests/`. Jede startet einen Browser über
+Playwright, lädt `index.html` von einem kleinen Server und prüft gegen
+die laufende Anwendung, nicht gegen eine Nachbildung.
+
+```
+node tests/alles.js            # alle Dateien
+node tests/alles.js stundenplan  # nur passende
+```
+
+`alles.js` kopiert die aktuelle `index.html` nach `/tmp/claude-0/wtest`
+und weist die Prüfsumme nach: eine alte Kopie daneben hätte sonst alle
+Prüfungen bestehen lassen, gegen die falsche Datei. Eine Datei, die ohne
+Ausgabe abbricht, wird einmal wiederholt — über hundert Browser
+nacheinander, und gelegentlich kommt einer nicht hoch. Der Abbruchgrund
+der Prüfdatei erscheint unter der Zeile.
+
+Stehende Prüfungen, die jede Fassung bestehen muss:
+
+* `band.js` — die Fassungsnummer in `index.html` und in `nachricht.json`
+  stimmen überein.
+* `schreibweise.js` — Schweizer Schreibung: nie das scharfe s.
+* `deutsch1.js`, `englisch.js`, `coach.js` — kein Satz beginnt mit einem
+  W-Wort, ohne eine Frage zu sein.
+* `vermittler.js` — kein Schlüssel im Klartext, der Türsteher steht.
+
+### 13.2 Der Arbeitslauf
+
+`.github/workflows/pruefen-und-ausliefern.yml`:
+
+* **Prüfen** läuft bei jedem Schub auf `main`, auf `ubuntu-24.04`
+  (festgeheftet: Playwright 1.56 richtet auf Ubuntu 26.04 keine
+  Abhängigkeiten ein).
+* **Vermittler ausliefern** läuft nur auf ausdrückliches Auslösen von
+  Hand. Eine Auslieferung greift in die laufende Anlage ein, die die
+  Kinder benutzen.
+
+### 13.3 Eine Fassung ausliefern
+
+Eine Auslieferung ist mehr als ein Schub. Sie umfasst **drei Orte**:
+
+1. `git push origin main` — GitHub Pages liefert unter
+   `https://spitzadvisory.github.io/Lernspiel/`.
+2. Der Dropbox-App-Ordner `Apps\Lernspiel-Spitz`: `index.html` und
+   `nachricht.json`.
+3. Das Repository: `20261219_SPITZ-Lernen_Master_V180.html` unter
+   `7_Private\4_IT_and_Systems\Lernspiel`. Die vorige Fassung wird
+   zuerst ins Archiv kopiert, byteweise mit `cmp` geprüft und erst
+   danach aus dem Arbeitsbaum entfernt.
+
+Jede Fassung bringt Release Notes mit (`NEUIGKEITEN`), und jede neue
+Funktion ist in der Anwendung selbst markiert (`neuMarke`), damit sie
+auffällt und gefunden wird.
+
+---
+
+## 14. Die Regeln für den Inhalt
+
+Diese Regeln gelten für jeden Text, der in der Anwendung erscheint.
+
+1. **Lehrplan 21.** Das Niveau wird am Lehrplan abgeglichen. Ein
+   Kompetenzcode steht nur dort, wo sein Wortlaut belegt ist; sonst
+   nennt die Erklärung den Zyklus. Die Klasse ist immer eine Empfehlung,
+   da der Lehrplan nach Zyklen ordnet.
+2. **Schweizer Schreibung.** Nie das scharfe s, immer ss. Guillemets
+   « » statt der deutschen Anführungszeichen. Schweizer Wortwahl:
+   Primarschule, Prüfung, Thek, Jupe, Spital, Velo.
+3. **Satzanfang.** Kein Satz beginnt mit einem W-Wort (Warum, Wenn, Was,
+   Wer, Wo, Wie, Wann, Welche …), es sei denn, er ist eine echte Frage
+   und endet mit einem Fragezeichen. Titel und Überschriften sind
+   Substantivbezeichnungen, nie Fragen.
+4. **Eigene Formulierungen.** Der Wortlaut der Verlage wird nicht
+   abgeschrieben. Aufgaben und Texte sind eigene; die Zeichnungen folgen
+   der eigenen Bildsprache, nicht derjenigen des Lehrmittels.
+5. **Die Rechnung ist lesbar.** Münzen, Noten und Coach zeigen, woraus
+   ihr Ergebnis folgt.
+6. **Text passt in seine Karte.** Geprüft bei 390, 768 und 1280 Pixeln.
+
+---
+
+## 15. Neu bauen
+
+Für eine aussenstehende Person, die das Programm nachbauen will:
+
+1. **Die Datei.** Eine `index.html` mit einem `<style>`- und einem
+   `<script>`-Block. Keine Werkzeugkette.
+2. **Die Ablage.** Drei austauschbare Speicher hinter einer gemeinsamen
+   Schnittstelle (`list`, `read`, `write`, `remove`). Alles Abgeleitete
+   wird aus den Protokollen neu gerechnet; nichts wird doppelt gehalten.
+3. **Der Vermittler.** Ein Worker, der die Schlüssel hält und die
+   Herkunft prüft. Ohne ihn läuft alles ausser Ton, Spracherkennung und
+   Bilderkennung.
+4. **Die Themen.** Eine Funktion je Thema, die aus einer Stufe eine
+   Aufgabe baut, mit Lösungsweg und Lehrplan-Hinweis. Das ist die
+   eigentliche Arbeit; der Rahmen darum ist klein.
+5. **Die Prüfungen zuerst.** Jede Regel, die stimmen muss, wird zur
+   Prüfdatei, bevor sie gilt. Die Sammlung ist das, was eine Änderung an
+   zweiundzwanzig Spielen überhaupt zulässt.
+
+### Reihenfolge, die sich bewährt hat
+
+1. Ablage und Profile.
+2. Ein erzeugendes Spiel mit drei Themen und dem Typ `single`.
+3. Der Durchgang: Vorrat, Frage, Antwort, Protokoll.
+4. Der Lernstand aus den Protokollen.
+5. Die Oberfläche in drei Sprachen.
+6. Der Vermittler und der Ton.
+7. Die Münzen.
+8. Schule und Coach.
+
+---
+
+## Anhang: Fassungen dieses Jahres
+
+| Fassung | Datum | Inhalt |
+|---|---|---|
+| V174 | 15.12. | Noten, Münzregel, Monatsabrechnung |
+| V175 | 15.12. | Prisma: elf weitere Kapitel |
+| V176 | 15.12. | Prisma Kapitel 11 mit eigenen Zeichnungen |
+| V177 | 19.12. | Englisch Primarschule, Deutsch um Hören, Lesen, Schreiben |
+| V178 | 19.12. | Münzregel korrigiert: Wiederholung allein ist kein Betrug |
+| V179 | 19.12. | Stundenplan per Foto, Prüfungen, Noten mit Niveau |
+| V180 | 19.12. | Der Coach |

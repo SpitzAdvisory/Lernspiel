@@ -4,6 +4,13 @@ Lern- und Übungsprogramm für die Kinder der Familie Spitz. Eine einzige
 HTML-Datei ohne Bauschritt: `index.html` öffnet sich auf dem iPhone, auf
 dem iPad und im Browser und läuft auch ohne Netz.
 
+## Die vollständige Dokumentation
+
+`docs/20261219_SPITZ-Lernen_Dokumentation_V1.md` beschreibt die
+Anwendung so, dass eine aussenstehende Person sie verstehen und neu
+bauen kann: Ablage, Vermittler, Spiele, Aufgabentypen, Durchgang,
+Münzregel, Schule und Coach, dazu Prüfung und Auslieferung.
+
 ## Der Wortschatz liegt verschlüsselt bei
 
 Dieses Repository liegt offen und wird über GitHub Pages ausgeliefert.

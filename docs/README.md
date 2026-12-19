@@ -7,10 +7,15 @@ Dieser Ordner sammelt die Dokumente zur App. Dateien nach dem Schema
 
 | Datei | Inhalt |
 |---|---|
+| `20261219_SPITZ-Lernen_Dokumentation_V1.md` | **Die vollständige Dokumentation, Stand V180.** Zweck, Ablage, Vermittler, Spiele, Aufgabentypen, Durchgang, Münzen, Schule, Coach, Prüfung und Auslieferung, dazu eine Anleitung zum Neubau |
 | `20261031_SPITZ-Lernen_Stand-und-Sicherung_V1.md` | Bestand, die vier Sicherungsorte, Tabelle aller 54 Fassungen, Befehl zum Zurückholen |
 | `20261031_SPITZ-Lernen_Architektur-heute_V1.md` | Aufbau der App heute, in gewöhnlichen Worten, mit fünf Bildern |
 | `20261031_SPITZ-Lernen_Architektur-kuenftig_V1.md` | Die fünf geplanten Änderungen, mit zwei Bildern |
 | `20261031_SPITZ-Lernen_Unterlagen_V1.html` | Alle drei Dokumente in einer Datei, Bilder eingebettet, ohne Netz lesbar |
+
+Die drei Dokumente vom 31. Oktober 2026 beschreiben den Stand V85 und
+sind überholt. Sie bleiben als Zeitbild liegen; was heute gilt, steht in
+der Dokumentation vom 19. Dezember.
 
 ## Bilder
 

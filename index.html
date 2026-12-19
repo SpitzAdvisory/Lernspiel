@@ -1582,6 +1582,19 @@ T.de.kamSchritt4="Tipp auf «Kamera» und wähle «Erlauben» oder «Fragen».";
 T.de.kamAlt="Auf älteren iPhones steht Safari nicht unter «Apps», sondern direkt in der Liste der Einstellungen: Einstellungen, Safari, Kamera.";T.en.kamAlt="On older iPhones Safari is not under «Apps» but directly in the settings list: Settings, Safari, Camera.";T.fr.kamAlt="Sur les anciens iPhone : Réglages, Safari, Caméra.";
 T.de.kamSeite="Nur für diese Seite geht es auch so: tipp in Safari oben links in der Adresszeile auf das Symbol, dann auf «Website-Einstellungen» und dort auf «Kamera».";T.en.kamSeite="For this page alone: in Safari tap the symbol at the left of the address bar, then «Website Settings», then «Camera».";T.fr.kamSeite="Pour cette page seulement : touche le symbole dans la barre d’adresse, puis « Réglages du site », puis « Caméra ».";
 T.de.kamAndere="Dasselbe gilt fürs Mikrofon, das die App beim Sprechen braucht. Es steht im selben Fenster gleich unter der Kamera.";T.en.kamAndere="The same holds for the microphone the app needs for speaking tasks. It sits in the same screen just below the camera.";T.fr.kamAndere="Il en va de même pour le micro, juste en dessous.";
+T.de.coachTitel="Mein Coach";T.en.coachTitel="My coach";T.fr.coachTitel="Mon coach";
+T.de.coachGrundlage="Die Grundlage";T.en.coachGrundlage="What this rests on";T.fr.coachGrundlage="Sur quoi cela repose";
+T.de.coachGrundlageText="Gelesen wurden {a} Durchgänge mit {b} Antworten aus den letzten {c} Tagen. Alles unten folgt aus diesen Zahlen; es ist ein Schluss daraus, keine Messung deiner Person.";T.en.coachGrundlageText="Read were {a} runs with {b} answers from the last {c} days. Everything below follows from those figures; it is a conclusion drawn from them, not a measurement of you.";T.fr.coachGrundlageText="Lus : {a} parties avec {b} réponses des {c} derniers jours. Tout ce qui suit découle de ces chiffres.";
+T.de.coachNaechstes="Als Nächstes";T.en.coachNaechstes="Next up";T.fr.coachNaechstes="La suite";
+T.de.coachUeben="Üben";T.en.coachUeben="Practise";T.fr.coachUeben="S’entraîner";
+T.de.coachWoche="Bis zur Prüfung";T.en.coachWoche="Until the exam";T.fr.coachWoche="Jusqu’à l’examen";
+T.de.coachWocheText="Ein Vorschlag, wie du die Tage bis zur Prüfung in {a} am {b} aufteilst.";T.en.coachWocheText="A suggestion for dividing the days until the {a} exam on {b}.";T.fr.coachWocheText="Une proposition pour répartir les jours jusqu’à l’examen de {a} du {b}.";
+T.de.coachSitzt="Das sitzt";T.en.coachSitzt="This is secure";T.fr.coachSitzt="C’est acquis";
+T.de.coachDuenn="Dafür reichen die Daten noch nicht";T.en.coachDuenn="Not enough data yet";T.fr.coachDuenn="Pas encore assez de données";
+T.de.coachDuennText="Unter {n} Antworten sagt eine Quote nichts. Diese Themen stehen hier, damit sie nicht als Schwäche gelten, bevor sie geübt sind.";T.en.coachDuennText="Below {n} answers a rate says nothing. These topics stand here so that they do not count as a weakness before they have been practised.";T.fr.coachDuennText="En dessous de {n} réponses, un taux ne dit rien.";
+T.de.coachOhneDaten="Ganz ohne Daten:";T.en.coachOhneDaten="With no data at all:";T.fr.coachOhneDaten="Sans aucune donnée :";
+T.de.coachNochNichts="Noch keine Durchgänge in diesem Zeitraum. Spiel ein paar Runden, dann steht hier etwas.";T.en.coachNochNichts="No runs in this period yet. Play a few rounds and something will stand here.";T.fr.coachNochNichts="Pas encore de parties dans cette période.";
+T.de.coachSchluss="Die Reihenfolge entsteht aus den Zahlen: eine nahe Prüfung zuerst, danach die schwächste Stelle, dann was lange zurückliegt. Höchstens zwei Vorschläge aus demselben Fach.";T.en.coachSchluss="The order follows the figures: a near exam first, then the weakest spot, then what lies furthest back. At most two suggestions from the same subject.";T.fr.coachSchluss="L’ordre découle des chiffres : d’abord un examen proche, puis le point le plus faible.";
 T.de.planTitel="Mein Stundenplan";T.en.planTitel="My timetable";T.fr.planTitel="Mon horaire";
 T.de.planNeu="Stundenplan fotografieren";T.en.planNeu="Photograph the timetable";T.fr.planNeu="Photographier l’horaire";
 T.de.planFoto="Foto aufnehmen";T.en.planFoto="Take a photo";T.fr.planFoto="Prendre une photo";
@@ -2174,6 +2187,16 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V180',de:[
+   {marke:'coach',wo:'spieler',
+    titel:'Mein Coach',
+    text:'Der Coach liest deine Durchgänge der letzten 60 Tage und sagt dir, was als Nächstes dran ist: höchstens fünf Vorschläge, jeder mit der Zahl, aus der er folgt, und einem Knopf, der genau dieses Thema startet. Eine nahe Prüfung kommt zuerst, danach die schwächste Stelle, dann was lange zurückliegt. Aus weniger als sechs Antworten schliesst er nichts.'}],
+  en:[
+   {marke:'coach',wo:'spieler',titel:'My coach',
+    text:'The coach reads your runs of the last 60 days and tells you what comes next: at most five suggestions, each with the figure it follows from and a button that starts exactly that topic. A near exam comes first, then the weakest spot, then what lies furthest back. From fewer than six answers it concludes nothing.'}],
+  fr:[
+   {marke:'coach',wo:'spieler',titel:'Mon coach',
+    text:'Le coach lit tes parties des 60 derniers jours et te dit quoi travailler : au plus cinq propositions, chacune avec le chiffre dont elle découle. Un examen proche passe en premier.'}]},
  {v:'V179',de:[
    {marke:'stundenplan',wo:'spieler',
     titel:'Mein Stundenplan',
@@ -2919,7 +2942,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V179';
+const APPVER='V180';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3079,6 +3102,18 @@ async function viewGames(p){
      return l.length?anzahlText(l.length,'notenZahl')+' · '+t('notenSchnitt')+' '+s.toFixed(2)
       :t('notenKeine');})())),
    h('span',{'aria-hidden':'true'},'›')):null,
+  /* Der Coach steht ueber dem Stundenplan: er ist das, was das Kind
+     zuerst sehen soll. Er braucht keinen Stundenplan, wird mit einem
+     aber genauer. */
+  h('button',{class:'item',onclick:()=>viewCoach(p,{back:()=>viewGames(p)})},
+   h('span',{style:'font-size:1.6rem'},'🎯'),
+   h('div',{class:'grow'},h('b',{},t('coachTitel'),neuMarke('coach')),
+    h('div',{class:'small muted'},(()=>{
+     const e=coachMassnahmen(p);
+     if(!e.zahlen.antworten)return t('coachNochNichts').split('.')[0]+'.';
+     const m=e.massnahmen[0];
+     return m?m.fach+': '+m.name:t('coachSitzt');})())),
+   h('span',{'aria-hidden':'true'},'›')),
   /* Der Stundenplan steht neben den Noten: aus seinen Faechern speist
      sich die Auswahl bei den Noten und den Pruefungen. */
   schuleAn(p)?h('button',{class:'item',onclick:()=>{
@@ -4265,6 +4300,265 @@ function viewStundenplan(p,o){
      await planSichern(p,null);delete o.entwurf;viewStundenplan(p,o);}},t('planWeg'))));
  }
  zeigeSeite(topbar(t('planTitel'),{back:zurueck,rerender:wieder}),
+  h('main',{class:'page stack'},teile));
+}
+
+/* ================= Der Coach =================
+   Der Coach liest die Protokolle und sagt, was als Naechstes zu ueben
+   ist. Er erfindet nichts: jede Massnahme nennt die Zahlen, aus denen
+   sie folgt, und jede Beurteilung ist als Schluss gekennzeichnet.
+
+   Woher die Zahlen kommen:
+   - uniqLogs(): jede Antwort mit Thema, Stufe, richtig, Dauer, Hilfe.
+   - Das Profil: Geburtstag fuer die erwartete Stufe, Stundenplan fuer
+     die Faecher, die ueberhaupt zaehlen, Pruefungen fuer das, was
+     zuerst drankommt, Noten fuer die Stelle, an der es wehtut.
+
+   Was der Coach nicht tut:
+   - Kein Urteil ueber das Kind, nur ueber ein Thema. «Die Bruchrechnung
+     sitzt noch nicht» statt «du kannst keine Brueche».
+   - Kein Schnitt ueber zwei Niveaus hinweg, wie bei den Noten.
+   - Keine Aussage aus weniger als COACH_MINDEST Antworten. Duenne Daten
+     werden als duenn benannt, nicht als Schwaeche gedeutet.
+   - Kein Lob ohne Zahl dahinter. */
+
+const COACH_FENSTER=60;      /* Tage, die der Coach zurueckschaut */
+const COACH_MINDEST=6;       /* so viele Antworten braucht ein Urteil */
+const COACH_SICHER=10;       /* so viele braucht ein «sitzt» */
+const COACH_SCHWACH=0.60;    /* darunter gilt ein Thema als schwach */
+const COACH_WACKELT=0.80;    /* darunter als wackelig */
+const COACH_SITZT=0.90;      /* darueber als sitzend */
+const COACH_ZU_LEICHT=0.92;  /* darueber und unter der eigenen Stufe: zu leicht */
+const COACH_VERFALL=21;      /* Tage ohne Wiederholung, nach denen ein sitzendes Thema zurueckfaellt */
+const COACH_PRUEFUNG_NAH=7;  /* Tage bis zur Pruefung, ab denen sie alles andere schlaegt */
+const COACH_MASSNAHMEN=5;    /* so viele Vorschlaege stehen da */
+const COACH_JE_FACH=2;       /* so viele davon hoechstens aus demselben Fach */
+
+/* Das Gebiet eines Spiels in Worten - der Coach ordnet nach Fach, nicht
+   nach Spiel. Ein Kind denkt in Faechern. */
+function coachFach(spielId){
+ const b=SPIEL_BEREICH[spielId]||bereichVon(S.games.find(g=>g.id===spielId));
+ return {math:X('Mathematik','Mathematics','Mathématiques'),
+  de:X('Deutsch','German','Allemand'),en:X('Englisch','English','Anglais'),
+  fr:X('Französisch','French','Français'),nt:X('Natur und Technik','Science','Sciences'),
+  it:X('Medien und Informatik','Media and computing','Médias et informatique'),
+  rz:X('Räume, Zeiten, Gesellschaften','Spaces, times, societies','Espaces, temps, sociétés')}[b]
+  ||X('Übriges','Other','Autres');}
+
+/* Alle Antworten eines Kindes im Fenster, nach Spiel und Thema gebuendelt.
+   Spassfragen und zweite Versuche zaehlen nicht: die einen sind keine
+   Leistung, die anderen haengen am ersten. */
+function coachZahlen(p,jetzt){
+ const bis=jetzt?new Date(jetzt):new Date();
+ const grenze=new Date(bis.getTime()-COACH_FENSTER*86400000).toISOString();
+ const themen={};
+ let laeufe=0,antworten=0;
+ for(const l of uniqLogs()){
+  const start=String(l.started||'');
+  if(start<grenze)continue;
+  if(!(l.players||[]).some(x=>x.id===p.id))continue;
+  laeufe++;
+  for(const a of (l.answers||[])){
+   if(!a||a.player!==p.id||a.joke||a.second)continue;
+   const spiel=(l.game&&l.game.id)||'';
+   const thema=a.topic||a.itemId||'';
+   if(!thema)continue;
+   const k=spiel+'|'+thema;
+   const z=themen[k]||(themen[k]={spiel,thema,n:0,r:0,stufen:0,zeiten:[],hilfen:0,
+    zuletzt:'',frueh:{n:0,r:0},spaet:{n:0,r:0}});
+   z.n++;antworten++;
+   if(a.correct)z.r++;
+   z.stufen+=(a.lv||2);
+   if(a.ms!=null)z.zeiten.push(a.ms);
+   if(a.hints)z.hilfen++;
+   if(start>z.zuletzt)z.zuletzt=start;
+   /* Fuer den Verlauf: die erste und die letzte Haelfte des Fensters. */
+   const halb=new Date(bis.getTime()-COACH_FENSTER/2*86400000).toISOString();
+   const teil=start<halb?z.frueh:z.spaet;
+   teil.n++;if(a.correct)teil.r++;}}
+ return {themen,laeufe,antworten,von:grenze.slice(0,10),bis:bis.toISOString().slice(0,10)};}
+
+/* Aus den Zahlen wird ein Befund. Jeder Befund ist ein Schluss aus der
+   Quote, nicht eine Eigenschaft des Kindes. */
+function coachBefund(z,p,jetzt){
+ const quote=z.n?z.r/z.n:0;
+ const stufe=z.n?z.stufen/z.n:0;
+ const eigene=altersStufe(p)||3;
+ const tage=z.zuletzt?Math.round(((jetzt?new Date(jetzt):new Date())-new Date(z.zuletzt))/86400000):null;
+ const verlauf=(z.frueh.n>=4&&z.spaet.n>=4)?(z.spaet.r/z.spaet.n-z.frueh.r/z.frueh.n):null;
+ let art='duenn';
+ if(z.n>=COACH_MINDEST){
+  if(quote<COACH_SCHWACH)art='schwach';
+  else if(quote<COACH_WACKELT)art='wackelig';
+  else if(quote>=COACH_SITZT&&z.n>=COACH_SICHER)art=(tage!=null&&tage>COACH_VERFALL)?'verfallen':'sitzt';
+  else art='wackelig';
+  /* Zu leicht gewaehlt: hohe Quote auf einer Stufe unter der eigenen.
+     Das ist kein Koennen, das ist eine zu kleine Aufgabe. */
+  if(quote>=COACH_ZU_LEICHT&&stufe<Math.min(3,eigene>=5?3:2))art='zuleicht';}
+ return {quote,stufe,tage,verlauf,art,
+  tempo:z.zeiten.length?z.zeiten.slice().sort((a,b)=>a-b)[Math.floor(z.zeiten.length/2)]:null,
+  hilfquote:z.n?z.hilfen/z.n:0};}
+
+/* Die Rangfolge. Eine nahe Pruefung schlaegt alles; danach kommt, was
+   schwach ist, dann was verfaellt, dann was zu leicht war. */
+const COACH_RANG={pruefung:0,schwach:1,wackelig:2,verfallen:3,zuleicht:4,duenn:5,sitzt:9};
+function coachMassnahmen(p,jetzt){
+ const zahlen=coachZahlen(p,jetzt);
+ const pruefungen=pruefOffen(p,jetzt);
+ const planFach=new Set(planFaecher(p).map(x=>x.fach));
+ const eintraege=[];
+ for(const k in zahlen.themen){
+  const z=zahlen.themen[k];
+  const b=coachBefund(z,p,jetzt);
+  const tp=mtopic(z.thema);
+  const fach=coachFach(z.spiel);
+  /* Eine Pruefung in diesem Fach zieht das Thema nach vorn. */
+  const pr=pruefungen.find(x=>{
+   const tage=pruefTageBis(x,jetzt);
+   return tage!=null&&tage<=COACH_PRUEFUNG_NAH&&coachFachGleich(x.fach,fach);});
+  eintraege.push({spiel:z.spiel,thema:z.thema,name:tp?tName(tp):z.thema,
+   fach,zahl:z,befund:b,pruefung:pr||null,
+   rang:pr?COACH_RANG.pruefung:COACH_RANG[b.art],
+   /* Innerhalb eines Rangs entscheidet die Quote, bei Verfall das Alter. */
+   zweit:b.art==='verfallen'?-(b.tage||0):b.quote});}
+ eintraege.sort((a,b)=>(a.rang-b.rang)||(a.zweit-b.zweit));
+ /* Hoechstens zwei aus demselben Fach, damit ein Fach nicht den ganzen
+    Schirm fuellt. */
+ const aus=[],jeFach={};
+ for(const e of eintraege){
+  if(e.rang>=COACH_RANG.duenn)continue;
+  jeFach[e.fach]=(jeFach[e.fach]||0);
+  if(jeFach[e.fach]>=COACH_JE_FACH)continue;
+  jeFach[e.fach]++;aus.push(e);
+  if(aus.length>=COACH_MASSNAHMEN)break;}
+ const sitzt=eintraege.filter(e=>e.befund.art==='sitzt').slice(0,5);
+ const duenn=eintraege.filter(e=>e.befund.art==='duenn').slice(0,5);
+ /* Faecher aus dem Stundenplan, zu denen gar nichts vorliegt. */
+ const gehabt=new Set(eintraege.map(e=>e.fach));
+ const offenFach=[...planFach].filter(f=>![...gehabt].some(g=>coachFachGleich(f,g)));
+ return {zahlen,massnahmen:aus,sitzt,duenn,offenFach,pruefungen};}
+
+/* Das Fach aus dem Stundenplan und das Gebiet eines Spiels treffen sich
+   nicht immer im Wortlaut. Verglichen wird darum auf den ersten vier
+   Buchstaben, klein geschrieben - «Englisch» und «Englisch (E)» sind
+   dasselbe Fach, «Mathematik» und «Mathe» auch. */
+function coachFachGleich(a,b){
+ const k=s=>String(s||'').toLowerCase().replace(/[^a-zäöü]/g,'').slice(0,4);
+ return !!k(a)&&k(a)===k(b);}
+
+/* Der Satz zur Massnahme. Er nennt die Zahl, aus der er folgt. */
+function coachSatz(e){
+ const q=Math.round(e.befund.quote*100);
+ const n=e.zahl.n;
+ if(e.pruefung){
+  const tage=pruefTageBis(e.pruefung);
+  return X('Prüfung in '+e.fach+(tage===0?' heute':tage===1?' morgen':' in '+tage+' Tagen')
+    +'. Hier sitzen '+q+' von 100 Antworten.',
+   'Exam in '+e.fach+(tage===0?' today':tage===1?' tomorrow':' in '+tage+' days')
+    +'. Here '+q+' out of 100 answers are right.',
+   'Examen en '+e.fach+(tage===0?' aujourd’hui':' dans '+tage+' jours')
+    +'. Ici '+q+' réponses sur 100 sont justes.');}
+ if(e.befund.art==='schwach')
+  return X('Von '+n+' Antworten waren '+q+' von 100 richtig. Das ist die schwächste Stelle.',
+   'Out of '+n+' answers '+q+' per 100 were right. That is the weakest spot.',
+   'Sur '+n+' réponses, '+q+' sur 100 étaient justes. C’est le point le plus faible.');
+ if(e.befund.art==='wackelig')
+  return X('Von '+n+' Antworten waren '+q+' von 100 richtig. Sicher ist das noch nicht.',
+   'Out of '+n+' answers '+q+' per 100 were right. That is not secure yet.',
+   'Sur '+n+' réponses, '+q+' sur 100 étaient justes. Ce n’est pas encore sûr.');
+ if(e.befund.art==='verfallen')
+  return X('Das sass schon einmal, die letzte Übung liegt aber '+e.befund.tage+' Tage zurück.',
+   'This was secure once, but the last practice was '+e.befund.tage+' days ago.',
+   'C’était acquis, mais la dernière fois remonte à '+e.befund.tage+' jours.');
+ if(e.befund.art==='zuleicht')
+  return X(q+' von 100 richtig, und zwar auf einer leichten Stufe. Eine Stufe höher bringt mehr.',
+   q+' out of 100 right, and on an easy level. One level up brings more.',
+   q+' sur 100 justes, et à un niveau facile. Un niveau plus haut apporte davantage.');
+ return '';}
+
+/* Der Wochenplan bis zur naechsten Pruefung: je Tag ein Fach, der Reihe
+   nach aus den Massnahmen. Er erscheint nur, wenn eine Pruefung ansteht;
+   ohne Termin waere er eine Erfindung. */
+function coachWoche(e,jetzt){
+ const pr=(e.pruefungen||[])[0];
+ if(!pr)return null;
+ const tage=pruefTageBis(pr,jetzt);
+ if(tage==null||tage<1||tage>14)return null;
+ const quellen=e.massnahmen.length?e.massnahmen:e.duenn;
+ if(!quellen.length)return null;
+ const heute=jetzt?new Date(jetzt):new Date();
+ const plan=[];
+ for(let i=0;i<tage;i++){
+  const d=new Date(heute.getTime()+i*86400000);
+  const m=quellen[i%quellen.length];
+  plan.push({datum:d.toISOString().slice(0,10),wochentag:d.getDay()||7,
+   fach:m.fach,thema:m.name,eintrag:m});}
+ return {pruefung:pr,tage,plan};}
+
+/* ---------- Der Schirm ---------- */
+function viewCoach(p,o){
+ o=o||{};
+ const zurueck=o.back||(()=>viewHome());
+ const wieder=()=>viewCoach(p,o);
+ const e=coachMassnahmen(p);
+ const teile=[];
+
+ /* Zuerst: worauf der Coach schaut. Ohne diese Angabe waere jede Zahl
+    darunter eine Behauptung. */
+ teile.push(h('section',{class:'card'},
+  h('h3',{style:'margin-top:0'},t('coachGrundlage')),
+  h('p',{class:'small muted',style:'margin:0'},
+   t('coachGrundlageText',{a:e.zahlen.laeufe,b:e.zahlen.antworten,c:COACH_FENSTER}))));
+
+ if(!e.zahlen.antworten){
+  teile.push(h('section',{class:'card'},
+   h('p',{style:'margin:0'},t('coachNochNichts'))));
+  return zeigeSeite(topbar(t('coachTitel'),{back:zurueck,rerender:wieder}),
+   h('main',{class:'page stack'},teile));}
+
+ /* Die Massnahmen. Jede mit dem Knopf, der genau dieses Thema startet. */
+ if(e.massnahmen.length){
+  teile.push(h('section',{class:'card'},
+   h('h3',{style:'margin-top:0'},t('coachNaechstes')),
+   h('div',{class:'list'},e.massnahmen.map((m,i)=>{
+    const spiel=spielAusId(m.spiel);
+    return h('div',{class:'item',style:'flex-wrap:wrap;align-items:flex-start'},
+     h('div',{class:'grow',style:'min-width:0;flex-basis:60%;overflow-wrap:anywhere'},
+      h('b',{},(i+1)+'. '+m.fach+': '+m.name),
+      h('div',{class:'small muted'},coachSatz(m))),
+     spiel?h('button',{class:'btn small',onclick:()=>startRun({players:[p],game:spiel,
+       mode:'learn',diff:'medium',adaptive:true,topics:[m.thema]})},t('coachUeben')):null);}))));}
+
+ /* Der Wochenplan, nur wenn ein Termin dahintersteht. */
+ const woche=coachWoche(e);
+ if(woche){
+  teile.push(h('section',{class:'card'},
+   h('h3',{style:'margin-top:0'},t('coachWoche')),
+   h('p',{class:'small muted'},t('coachWocheText',{a:woche.pruefung.fach,b:woche.pruefung.d})),
+   h('div',{class:'list'},woche.plan.map(x=>h('div',{class:'item'},
+    h('div',{class:'grow'},h('b',{},tagName(x.wochentag)+', '+x.datum.slice(8)+'.'+x.datum.slice(5,7)+'.'),
+     h('div',{class:'small muted'},x.fach+': '+x.thema)))))));}
+
+ /* Das Gegengewicht: was sitzt. Ohne das liest sich ein Coach wie eine
+    Mängelliste, und ein Kind hoert nur noch das Mangelhafte. */
+ if(e.sitzt.length){
+  teile.push(h('section',{class:'card'},
+   h('h3',{style:'margin-top:0'},t('coachSitzt')),
+   h('p',{style:'margin:0'},e.sitzt.map(x=>x.name+' ('+Math.round(x.befund.quote*100)+')').join(' · '))));}
+
+ /* Duenne Daten werden als duenn benannt. */
+ if(e.duenn.length||e.offenFach.length){
+  teile.push(h('section',{class:'card'},
+   h('h3',{style:'margin-top:0'},t('coachDuenn')),
+   h('p',{class:'small muted'},t('coachDuennText',{n:COACH_MINDEST})),
+   e.duenn.length?h('p',{style:'margin:0'},e.duenn.map(x=>x.name+' ('+x.zahl.n+')').join(' · ')):null,
+   e.offenFach.length?h('p',{class:'small',style:'margin:6px 0 0'},
+    t('coachOhneDaten')+' '+e.offenFach.join(' · ')):null));}
+
+ teile.push(h('section',{class:'card'},
+  h('p',{class:'small muted',style:'margin:0'},t('coachSchluss'))));
+
+ zeigeSeite(topbar(t('coachTitel'),{back:zurueck,rerender:wieder}),
   h('main',{class:'page stack'},teile));
 }
 
