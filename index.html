@@ -205,6 +205,21 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--grid);vertical-a
 .thumbs img,.thumbs .pdf{width:84px;height:84px;object-fit:cover;border-radius:8px;border:2px solid var(--grid);background:var(--white);display:grid;place-items:center;font-size:.8rem}
 dialog{border:2px solid var(--ink);border-radius:14px;max-width:680px;width:92vw;padding:20px}
 dialog::backdrop{background:rgba(31,58,147,.25)}
+/* Der Hinweis auf mehr Inhalt weiter unten. Er sitzt ueber dem Rand,
+   laesst sich antippen und nimmt keinen Platz im Fluss der Seite weg.
+   Unsichtbar bleibt er anklickbar nur, solange er sichtbar ist. */
+#mehr{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);
+ width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#d8d8d8);
+ background:var(--white,#fff);color:var(--graphite,#333);
+ font-size:1.4rem;line-height:1;cursor:pointer;z-index:40;
+ box-shadow:0 2px 10px rgba(0,0,0,.18);
+ display:flex;align-items:center;justify-content:center;
+ opacity:0;pointer-events:none;transition:opacity .18s ease}
+#mehr[data-an="1"]{opacity:.92;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){
+ #mehr[data-an="1"]{animation:mehrWink 2.4s ease-in-out infinite}}
+@keyframes mehrWink{0%,70%,100%{transform:translateX(-50%) translateY(0)}
+ 82%{transform:translateX(-50%) translateY(3px)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--graphite);color:var(--white);padding:10px 18px;border-radius:10px;z-index:50;max-width:90vw}
 /* Das Band fuer neue Fassungen und Nachrichten. Es faehrt von oben ein,
    nimmt die ganze Breite und bleibt stehen, bis es weggetippt wird. */
@@ -2247,7 +2262,43 @@ function knopfText(b,name,text){
    Fenstergroesse statt der Bildschirmgroesse. Der Name ist frei
    gemacht, damit das keinem mehr passiert. */
 function zeigeSeite(...kids){const keep=S.keepScroll?window.scrollY:0;S.keepScroll=false;S.sid=(S.sid||0)+1;$('#app').replaceChildren(...kids);
- window.scrollTo(0,keep);if(keep)requestAnimationFrame(()=>{if(Math.abs(window.scrollY-keep)>2)window.scrollTo(0,keep);});S.onEnter=null;}
+ window.scrollTo(0,keep);if(keep)requestAnimationFrame(()=>{if(Math.abs(window.scrollY-keep)>2)window.scrollTo(0,keep);});S.onEnter=null;
+ mehrUnten();}
+
+/* ---------- Der Hinweis, dass unten weitergeht ----------
+   Auf einem schmalen Schirm endet eine Karte oft genau am unteren Rand,
+   und nichts sagt, dass darunter noch etwas steht. Ein Kind, das den
+   Knopf nicht sieht, haelt die Seite fuer fertig. Unten faehrt darum ein
+   kleiner Pfeil ein, solange noch etwas kommt; er verschwindet am Ende
+   der Seite und fuehrt bei einem Druck eine Bildschirmhoehe weiter. */
+const MEHR_RAND=24;       /* so nah am Ende gilt die Seite als zu Ende */
+let MEHR_KNOPF=null;
+function mehrUnten(){
+ if(!MEHR_KNOPF){
+  MEHR_KNOPF=h('button',{id:'mehr',type:'button','aria-hidden':'true',tabindex:'-1',
+   onclick:()=>{
+    const el=document.scrollingElement||document.documentElement;
+    const schritt=Math.max(120,Math.round(window.innerHeight*0.8));
+    el.scrollTo({top:Math.min(el.scrollHeight,el.scrollTop+schritt),behavior:'smooth'});}},'⌄');
+  document.body.appendChild(MEHR_KNOPF);
+  const nach=()=>requestAnimationFrame(mehrPruefen);
+  window.addEventListener('scroll',nach,{passive:true});
+  window.addEventListener('resize',nach);
+  if(window.ResizeObserver){
+   try{new ResizeObserver(nach).observe(document.body);}catch(_){}}}
+ /* Nach einem Seitenwechsel kennt der Browser die neue Hoehe erst im
+    naechsten Bild. */
+ requestAnimationFrame(mehrPruefen);
+ setTimeout(mehrPruefen,120);}
+function mehrPruefen(){
+ if(!MEHR_KNOPF)return;
+ const el=document.scrollingElement||document.documentElement;
+ const rest=el.scrollHeight-el.scrollTop-el.clientHeight;
+ const zeigen=rest>MEHR_RAND;
+ if(zeigen!==(MEHR_KNOPF.dataset.an==='1')){
+  MEHR_KNOPF.dataset.an=zeigen?'1':'0';
+  MEHR_KNOPF.setAttribute('aria-hidden',zeigen?'false':'true');
+  MEHR_KNOPF.tabIndex=zeigen?0:-1;}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function slug(s){return String(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss')
@@ -2297,6 +2348,23 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V185',de:[
+   {marke:'mehrunten',wo:'spieler',
+    titel:'Pfeil für mehr',
+    text:'Endet eine Seite genau am unteren Rand, siehst du nicht, dass darunter noch etwas steht. Unten erscheint jetzt ein kleiner Pfeil, solange noch etwas kommt. Ein Druck darauf führt eine Bildschirmhöhe weiter; am Ende der Seite verschwindet er.'},
+   {marke:'lucaneu',wo:'spieler',
+    titel:'Luca kennt dich',
+    text:'Luca stellt sich nicht mehr bei jedem Gespräch neu vor: einmal genügt. Dafür bietet Luca dir von sich aus etwas an, wenn gerade Platz ist – zu erklären, was die App neu kann, mit dir anzuschauen, wie es läuft, oder dir einen Tipp zum Lernen zu geben. Höchstens ein Angebot je Gespräch, und ein Nein gilt.'}],
+  en:[
+   {marke:'mehrunten',wo:'spieler',titel:'Arrow for more',
+    text:'Where a page ends right at the bottom edge, you cannot see that something follows. A small arrow now appears while there is more below. A press on it moves you one screen further; at the end of the page it disappears.'},
+   {marke:'lucaneu',wo:'spieler',titel:'Luca knows you',
+    text:'Luca no longer introduces himself at every conversation: once is enough. Instead Luca offers you something when there is room - to explain what the app has learnt to do, to look at how you are getting on, or to give you a tip for learning. At most one offer per conversation, and a no is a no.'}],
+  fr:[
+   {marke:'mehrunten',wo:'spieler',titel:'Flèche vers la suite',
+    text:'Quand une page se termine juste au bord, rien ne montre qu’il y a une suite. Une petite flèche apparaît désormais tant qu’il reste quelque chose en dessous.'},
+   {marke:'lucaneu',wo:'spieler',titel:'Luca te connaît',
+    text:'Luca ne se présente plus à chaque conversation : une fois suffit. En échange, Luca te propose quelque chose quand il y a de la place – expliquer une nouveauté, regarder où tu en es, ou te donner un conseil pour apprendre.'}]},
  {v:'V184',de:[
    {marke:'akzent',wo:'spiel',
     titel:'Das Dach wird gelesen',
@@ -3106,7 +3174,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V184';
+const APPVER='V185';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3505,7 +3573,7 @@ const ANLEITUNG={
  'fr-pruefung':['Übung für die Prüfung. Dieselbe Form wie im Test, dieselben Themen, und am Ende siehst du, wo es noch hakt.',
   'Practice for the test. The same form as the test, the same topics, and at the end you see where it still catches.',
   'Préparation à l’épreuve. Même forme, mêmes thèmes, et à la fin tu vois ce qui coince encore.'],
- 'sprechen':['Gespräch mit Luca. Sie fragt auf Französisch, du antwortest laut. Gezählt wird, wie oft du etwas sagst, nicht wie fehlerfrei; korrigiert wird im Gespräch.',
+ 'sprechen':['Gespräch mit Luca. Die Fragen kommen auf Französisch, du antwortest laut. Gezählt wird, wie oft du etwas sagst, nicht wie fehlerfrei; korrigiert wird im Gespräch.',
   'A conversation with Luca. She asks in French, you answer aloud. What counts is how often you speak, not how faultlessly; corrections come in the conversation.',
   'Une conversation avec Luca. Elle demande en français, tu réponds à voix haute. Ce qui compte, c’est combien de fois tu parles, pas sans faute ; les corrections viennent dans l’échange.'],
  'disdonc-7':['Grammatik aus dis donc! 7, Unité 1: rückbezügliche Verben, hörbare Endungen, dazu die Wörter der Einheit im ganzen Satz.',
@@ -7856,6 +7924,40 @@ async function signierteAdresse(agent){
    Vater und nicht unbefristet beim Anbieter. */
 const ERINN_ZAHL=2;       /* so viele Gespraeche */
 const ERINN_ZEICHEN=420;  /* so lang je Gespraech */
+/* ---------- Was Luca von sich aus anbieten kann ----------
+   Zwei Dinge, die er bisher nicht wusste. Beide kommen aus der App, nicht
+   aus ihm: eine erfundene Funktion oder eine erfundene Zahl waere
+   schlimmer als gar kein Angebot.
+
+   «neues» traegt, was die laufende Fassung gebracht hat - Wort fuer Wort
+   die Eintraege der Neuigkeiten, in der Sprache des Kindes.
+   «fortschritt» traegt die Zahlen des Coachs: Antworten im Fenster, was
+   sitzt und was wackelt. */
+const LUCA_NEUES=700, LUCA_FORT=400;
+function lucaNeues(){
+ const f=NEUIGKEITEN.find(x=>x.v===APPVER);
+ if(!f)return '';
+ const liste=f[S.lang]||f.de||[];
+ return liste.map(x=>x.titel+': '+String(x.text||'').replace(/\s+/g,' '))
+  .join('\n').slice(0,LUCA_NEUES);}
+function lucaFortschritt(p){
+ let e=null;
+ try{e=coachBefund(p);}catch(_){return '';}
+ if(!e||!e.zahlen)return '';
+ const z=e.zahlen;
+ const n=z.antworten||0;
+ if(n<COACH_MINDEST)return '';
+ const teile=[X(n+' Antworten in den letzten '+COACH_FENSTER+' Tagen',
+   n+' answers in the last '+COACH_FENSTER+' days',
+   n+' réponses ces '+COACH_FENSTER+' derniers jours')];
+ const nam=x=>x&&(x.name||x.fach||'');
+ const sitzt=(e.sitzt||[]).map(nam).filter(Boolean).slice(0,3);
+ const wackelt=(e.massnahmen||[]).filter(x=>x&&(x.art==='schwach'||x.art==='wackelig'))
+  .map(nam).filter(Boolean).slice(0,3);
+ if(sitzt.length)teile.push(X('sitzt: ','solid: ','acquis : ')+sitzt.join(', '));
+ if(wackelt.length)teile.push(X('wackelt: ','shaky: ','fragile : ')+wackelt.join(', '));
+ return teile.join(' · ').slice(0,LUCA_FORT);}
+
 function erinnerungText(p){
  const g=(p&&Array.isArray(p.gespraeche))?p.gespraeche:[];
  if(!g.length)return '';
@@ -8107,7 +8209,8 @@ function fragestelleBox(kontext){
     sprache:S.lang==='en'?'en':S.lang==='fr'?'fr':'de',
     modus:'hilfe',zielsprache:'',wortschatz:'',
     tutorname:TUTORNAME[S.lang]||TUTORNAME.de,
-    erinnerung:erinnerungText(wer).slice(0,900)},melde,
+    erinnerung:erinnerungText(wer).slice(0,900),
+    neues:lucaNeues(),fortschritt:lucaFortschritt(wer)},melde,
     (wer&&wer.id&&!wer.builtin)?('spitz-'+wer.id):null,wer);
   }catch(e){
    const f=String((e&&e.message)||e);
@@ -9964,7 +10067,8 @@ function renderQuestion(R,Q){
       modus:'sprechen',zielsprache:it.spr||'fr',
       wortschatz:String(it.woerter||'').slice(0,1200),
       tutorname:TUTORNAME[S.lang]||TUTORNAME.de,
-      erinnerung:erinnerungText(wer).slice(0,900)},melde,
+      erinnerung:erinnerungText(wer).slice(0,900),
+    neues:lucaNeues(),fortschritt:lucaFortschritt(wer)},melde,
       (wer&&wer.id&&!wer.builtin)?('spitz-'+wer.id):null,wer,
       {spr:it.spr||'fr',ersterSatz:gruss});
     }catch(e){
@@ -17943,7 +18047,7 @@ function sprechAufgabe(tp,lv){
  const zielName=ziel==='fr'?X('Französisch','French','français'):X('Englisch','English','anglais');
  const it={type:'dialog',spr:ziel,min:min,woerter:sprechWortschatz(tp),
   unite:tName(tp),
-  prompt:X('Sprich mit Luca auf '+zielName+'. Sie fragt, Du antwortest – mindestens '+min+' Mal.',
+  prompt:X('Sprich mit Luca auf '+zielName+'. Luca fragt, Du antwortest – mindestens '+min+' Mal.',
            'Talk with Luca in '+zielName+'. She asks, you answer – at least '+min+' times.',
            'Parle avec Luca en '+zielName+'. Elle demande, tu réponds – au moins '+min+' fois.'),
   answer:''};

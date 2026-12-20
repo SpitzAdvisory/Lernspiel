@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 19. Dezember 2026, Fassung V184.
+Stand: 20. Dezember 2026, Fassung V185.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -752,6 +752,42 @@ auf `MELD_KANTE` = 1200 Punkte verkleinert die Grenze `MELD_MAX` =
 0.45, 0.3, 0.2) und erst danach die Kante auf 800 Punkte, statt das
 Bild abzulehnen. Ein graues Bild sagt mehr als gar keines.
 
+### 11.7 Der Hinweis auf mehr Inhalt
+
+Auf einem schmalen Schirm endet eine Karte oft genau am unteren Rand, und
+nichts sagt, dass darunter noch ein Knopf steht. `mehrUnten` haengt einmal
+einen Pfeil an `document.body` und meldet ihn auf `scroll`, `resize` und
+einen `ResizeObserver` an; `zeigeSeite` ruft ihn nach jedem Seitenwechsel
+auf. `mehrPruefen` zeigt ihn, solange mehr als `MEHR_RAND` = 24 Punkte
+unter dem Rand liegen, und blendet ihn am Ende der Seite aus, samt
+`pointer-events` und `tabindex`. Ein Druck fuehrt vier Fuenftel einer
+Bildschirmhoehe weiter, nicht an das Ende: das Kind soll lesen koennen,
+was dazwischen steht.
+
+### 11.8 Was Luca von sich aus anbieten kann
+
+Die Begleitung laeuft als Agent bei ElevenLabs
+(`LERNHILFE_AGENT`), und ihr Auftrag liegt dort, nicht in dieser Datei.
+Zwei Dinge gibt die App ihr seit V185 mit:
+
+| Variable | Inhalt | Quelle |
+|---|---|---|
+| `neues` | Was die laufende Fassung gebracht hat, Wort fuer Wort | `lucaNeues()` aus `NEUIGKEITEN` |
+| `fortschritt` | Antworten im Fenster, was sitzt, was wackelt | `lucaFortschritt()` aus `coachBefund()` |
+
+Beide kommen aus der App, nicht aus dem Modell. Eine erfundene Funktion
+oder eine erfundene Zahl waere schlimmer als gar kein Angebot, und der
+Auftrag des Agenten verbietet beides ausdruecklich. `fortschritt` bleibt
+leer, solange weniger als `COACH_MINDEST` Antworten vorliegen.
+
+Luca stellt sich seit V185 nur noch beim ersten Mal vor. Die Unterscheidung
+trifft `erinnerung`: steht dort etwas, haben die beiden schon gesprochen.
+Auf die Frage, was Luca sei, kommt weiterhin jedes Mal die Antwort.
+
+Der Name traegt kein Geschlecht, seit dem Namensentscheid vom 16.11.2026.
+Zwei deutsche Texte sprachen bis V185 von «sie» und sind auf eine Form
+ohne Pronomen umgestellt.
+
 ## 12. Sprache und Ton
 
 Die Oberfläche spricht Deutsch, Englisch und Französisch. `T.de`, `T.en`
@@ -912,3 +948,4 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V182 | 19.12. | Prüfung fotografieren, Nachrechnen der Korrektur, Vorbereitung im Gespräch |
 | V183 | 19.12. | Note oder Erwartungsstufe, beide Skalen getrennt geführt |
 | V184 | 19.12. | «alle» ist kein Fach; der Akzent in zerlegter Form; Bildschirmfoto der Meldung |
+| V185 | 20.12. | Pfeil für mehr Inhalt unten; Luca stellt sich einmal vor und bietet von sich aus an |
