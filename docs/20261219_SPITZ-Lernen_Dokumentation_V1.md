@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 20. Dezember 2026, Fassung V185.
+Stand: 22. Dezember 2026, Fassung V186.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -253,7 +253,7 @@ Deutsch, Englisch und Französisch stehen auf der obersten Ebene;
 Geografie gehört zu Raum und Zeit; Prisma bleibt ein Spiel unter Natur
 und Technik, ohne Aufteilung in Biologie, Chemie und Physik.
 
-### 5.2 Die zweiundzwanzig eingebauten Spiele
+### 5.2 Die dreiundzwanzig eingebauten Spiele
 
 | Kennung | Fach | Art |
 |---|---|---|
@@ -269,6 +269,7 @@ und Technik, ohne Aufteilung in Biologie, Chemie und Physik.
 | `fr-laute`, `fr-vocab`, `fr-gram`, `fr-pruefung`, `sprechen` | Französisch | Lehrmittel, Prüfung |
 | `disdonc-7`, `-8`, `-9` | Französisch | Lehrmittel |
 | `g72erde`, `g72beide` | Raum und Zeit | Prüfung, Klasse |
+| `rz-erde` | Raum und Zeit | Prüfung |
 
 ### 5.3 Zwei Arten von Spiel
 
@@ -307,6 +308,139 @@ Thema nennt darum seinen Kompetenzbereich im Wortlaut.
 | `DPT` (Deutsch Primarschule, Jahre 1–6) | 40 |
 | `ENT` (Englisch Primarschule, Vorstufe und 3–6) | 46 |
 | `NTT` (Prisma, 21 Kapitel) | 166 Blätter, 1428 Aufgaben |
+| `RZT` (Die Erde, Gestalt und Orientierung) | 14 |
+
+### 5.5 Das Gewicht eines Themas
+
+Ein Thema darf `gewicht` tragen, eine ganze Zahl von 1 bis 5. Der
+Vorrat eines Durchgangs nimmt es dann entsprechend oft auf, und das Kind
+bekommt es entsprechend häufiger. Ohne Angabe gilt 1. So richtet sich
+ein Durchgang auf die Lücken, ohne dass der übrige Stoff wegfällt.
+Zuständig ist `startRun`; sie liest `mtopic(id).gewicht` und begrenzt
+den Wert auf 1 bis 5. Die Beherrschung wird weiterhin je Thema
+verbucht, nicht je Platz im Vorrat: `genItem` setzt `it.id = tp.id`.
+
+### 5.6 Die Erde: Gestalt und Orientierung (`rz-erde`)
+
+Das Spiel gehört zur Prüfung von Johannes vom 8. Januar 2027 und bildet
+die zehn Lernziele der Arbeitsblätter 6 bis 9 ab. Die Arbeitsblätter
+sind um eins verschoben benannt: `AB_7.pdf` ist Blatt 6, `AB_10.pdf`
+ist Blatt 9.
+
+**Die vierzehn Themen.** Zehn tragen `lz` mit der Nummer ihres
+Lernziels, vier nicht.
+
+| Kennung | Lernziel | Inhalt |
+|---|---|---|
+| `rz-gradnetz` | 1 | Verlauf, Richtung, Länge, Abstände und Anzahl von Breitenkreisen und Meridianen |
+| `rz-koord-lesen` | 2 | Koordinaten eines markierten Ortes ablesen |
+| `rz-koord-finden` | 3 | Den Ort zu gegebenen Koordinaten finden |
+| `rz-tagnacht` | 4 | Rotation, beleuchtete Hälfte, scheinbarer Sonnenlauf |
+| `rz-zeitzonen` | 5 | 15 Grad je Stunde, 24 Zonen, MEZ als UTC +1 |
+| `rz-zeitversch` | 6 | Zeitverschiebung rechnen, über Mitternacht hinaus |
+| `rz-flugdauer` | 7 | Wirkliche Flugdauer aus zwei Ortszeiten |
+| `rz-bewegungen` | 8 | Rotation und Revolution, Schaltjahr, Neigung |
+| `rz-jahreszeiten` | 9 | Geneigte Achse, Südhalbkugel, senkrechte Achse |
+| `rz-taglaenge` | 10 | Tag- und Nachtlängen nach Breite und Datum |
+| `rz-wendekreise` | — | Wendekreise, Zenitstand, Polartag und Polarnacht (vom Blatt 9, nicht auf der Prüfungsliste) |
+| `rz-karten` | — | Karte und Verzerrung, Flächentreue, Genauigkeit |
+| `rz-allgemein` | — | Geografisches Allgemeinwissen aus den Kartenpaketen |
+| `rz-repetition` | — | Die Grundlagen der früheren Teile |
+
+**Die fünf Stufen.** Stufe 1 und 2 fragen die Begriffe ab, mit zwei oder
+drei Möglichkeiten. Stufe 3 und 4 rechnen mit frischen Zahlen, meist als
+Eingabe statt als Auswahl. Stufe 5 verlangt die Wahl zwischen einer
+vollständigen und einer knapp danebenliegenden Erklärung, und auf der
+Karte die engste Schranke.
+
+**Die Repetition.** `rztopic` legt eine Hülle um die Aufgabenfunktion:
+mit der Wahrscheinlichkeit `RZ_REPETITION` (0.10) kommt die Aufgabe aus
+`RZ_REP_G` statt aus dem Thema. Themen mit `keineRep` sind ausgenommen,
+darunter die Repetition selbst. Gemessen über 6000 Aufgaben liegt der
+Anteil bei rund einem Zehntel.
+
+Der Stoff der früheren Teile (Blätter 1 bis 5, Teil 1 bis 3) liegt nicht
+vor. Gesucht wurde an vier Stellen: im Index `Repository\_Scripts\index
+\ablage_index.csv`, im Arbeitsbaum, in `_Archive` und `_Inbox` und in
+Outlook. **Die Repetition enthält darum das, was die Blätter 6 bis 9
+ausdrücklich voraussetzen** — Gestalt der Erde, Pole, Äquator,
+Halbkugeln, Himmelsrichtungen — und nicht den belegten Stoff der
+früheren Prüfung. Kommen die Blätter nach, tritt ihr Stoff an diese
+Stelle.
+
+**Das Gewicht.** `RZ_GEWICHT` hebt sieben Themen an: Koordinaten
+ablesen, Zeitzonen und Wendekreise auf 3, Koordinaten finden,
+Zeitverschiebung, Flugdauer und Taglängen auf 2. Die Zahlen kommen aus
+den Arbeitsblättern: keine einzige Koordinate auf Blatt 6 ist mit
+Himmelsrichtung geschrieben, die Zeitzonen der USA standen zuerst mit 6
+und dann mit «4 für das Festland» da, die Fragen 5 und 6 zu Wendekreisen
+und Polarkreis blieben leer, und die Begründung unter den Sätzen zur
+Taglänge trägt nicht.
+
+### 5.7 Die Rechnung auf der Karte
+
+Die Aufgaben zu den Koordinaten laufen auf den echten Kartenpaketen,
+nicht auf einer Ersatzliste. Dafür muss die App aus einem Punkt auf der
+Karte die Koordinaten rechnen können und umgekehrt.
+
+**Die Weltkarte ist eine Equal-Earth-Projektion.** Gemessen wurde das:
+dreissig Hauptstädte mit bekannten Koordinaten wurden gegen ihren
+gespeicherten Punkt in `world.json` ausgeglichen, einmal je Projektion.
+Grösster Rest, in Pixeln:
+
+| Projektion | grösster Rest |
+|---|---|
+| Equal Earth | **0.18** |
+| Robinson | 10 |
+| Plattkarte | 13 |
+| Winkel Tripel | 18 |
+| Miller | 29 |
+| Mercator | 42 |
+
+Die Ausgleichung ergibt Massstab 183.73150, Nullpunkt (497.69055 /
+244.63549). Die Umkehrung läuft über ein Newton-Verfahren und
+reproduziert alle dreissig Städte besser als 0.07 Grad; die
+Rundrechnung über ein Gitter von −80 bis 80 Grad Breite schliesst auf
+8.5·10⁻¹⁴ Grad. Zuständig sind `eqeXY`, `eqeLL`, `eqeTh` und
+`eqeNenner`, die Konstanten stehen in `EQE`.
+
+**Die Schweizkarte ist in Breite und Länge linear.** Zwölf Städte des
+Pakets mit bekannten Koordinaten (Zürich, Genf, Basel, Bern, St. Gallen,
+Lugano, Chur, Lausanne, Schaffhausen, Sion, Bellinzona, Luzern) ergeben
+205.7024 Pixel je Grad Länge und 300.3603 je Grad Breite, grösster Rest
+3.5 Pixel, also rund eine Bogenminute. Die Konstanten stehen in `CHK`.
+`chKal` prüft sie bei der ersten Benutzung gegen die gespeicherten
+Punkte von Zürich und Genf: weicht einer um mehr als 8 Pixel ab, fällt
+die Rechnung aus, statt falsch zu antworten.
+
+`kartenOrt(P,x,y)` und `ortKarte(P,lat,lon)` wählen nach `P.id` das
+Verfahren. `kartenGenau(P)` gibt die gemessene Genauigkeit in Grad
+zurück; sie begrenzt, wie fein eine Frage sein darf.
+
+**Das Gradnetz.** `mapView(P,{gitter:true})` zeichnet alle 2 Grad eine
+Linie (`GITTER_SCHRITT`), Äquator und Nullmeridian als `.wichtig`,
+Wendekreise und Polarkreise als `.sonder`. Die Beschriftung kommt aus
+`gradText`. `gitterPfad` folgt der Projektion, darum sind die Meridiane
+der Weltkarte gebogen.
+
+**Die Schreibweise.** `ortText(lat,lon,minuten)` schreibt zuerst die
+Breite, dann die Länge, beide mit Himmelsrichtung: `47° 24′ N / 9° 24′
+E`. Zahl und Zeichen hängen an einem festen Leerzeichen. `gradLesen(txt,
+achse)` liest eine Eingabe und meldet `{fehler:'richtung'}`, wenn N, S,
+E oder W fehlt oder nicht zur Achse passt, und `{fehler:'bereich'}` bei
+einer Breite über 90 oder einer Länge über 180.
+
+### 5.8 Was die App über Karten erklärt
+
+Das Thema `rz-karten` erklärt die Grenzen der Karte, statt sie zu
+verschweigen: dass eine Kugel sich nicht ohne Verzerrung auf ein Blatt
+bringen lässt, dass diese Weltkarte flächentreu ist und dafür gebogene
+Meridiane hat, dass eine Mercatorkarte Grönland so gross zeichnet wie
+Afrika, obwohl Afrika rund vierzehnmal grösser ist, und wie genau die
+Koordinaten in dieser App sind. Die Erklärung zu `rz-taglaenge` nennt,
+dass die Zahlen ohne Lichtbrechung gerechnet sind, die den Tag um rund
+sieben Minuten verlängert. Die Erklärung zu `rz-zeitzonen` nennt, dass
+überall die Zonenzeit ohne Sommerzeit gilt.
 
 ---
 
@@ -324,7 +458,7 @@ Zeichner `renderQuestion(R,Q)` kennt diese Typen:
 | `order` | Eine Reihenfolge |
 | `pairs` | Zuordnung zweier Listen |
 | `spot` | Ein Punkt in einem Bild, mit Radius |
-| `map` | Ein Ort auf einer Karte |
+| `map` | Ein Ort auf einer Karte; mit `task:'koord'` eine Stelle zu gegebener Breite und Länge, geprüft über den Abstand `tol` in Grad statt über ein Zielobjekt |
 | `speak` | Gesprochene Antwort, über `/stt` geprüft |
 | `dialog` | Gespräch mit der Begleiterin |
 | `handwrite` | Von Hand geschrieben, über `/ocr` gelesen |
@@ -334,6 +468,12 @@ Gemeinsame Felder: `satz` (ein Beispielsatz über der Frage), `sound`
 plus `spr` (gesprochener Text und Sprache), `soundPre` und `autoSound`
 (zuerst hören, dann sehen), `steps` (Lösungsweg; alle bis auf den
 letzten sind Hinweise), `difficulty`, `topic`.
+
+Eine Aufgabe vom Typ `input` darf `pruefe(v)` mitbringen und die Prüfung
+damit selbst übernehmen. Die Liste `accept` trifft nur, was als
+Zeichenkette gleich ist; eine Koordinate hat viele richtige
+Schreibweisen und eine Schranke statt eines genauen Werts. Steht
+`pruefe`, entscheidet allein diese Funktion.
 
 ---
 

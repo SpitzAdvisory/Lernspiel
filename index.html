@@ -282,6 +282,14 @@ svg.map circle.hl{fill:#f6c343;stroke:#c8322b;stroke-width:2.5}
 svg.map circle.badge{fill:#1F3A93;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 svg.map text.badge{fill:#fff;font-weight:700;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;pointer-events:none}
 svg.map circle.tapdot{stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+/* Das Gradnetz. Duenn und zurueckhaltend, damit die Karte darunter
+   lesbar bleibt; der Aequator und der Nullmeridian kraeftiger, die
+   Wendekreise und Polarkreise gestrichelt wie auf dem Arbeitsblatt. */
+svg.map path.m-gitter{fill:none;stroke:#5b7a99;stroke-width:.7;opacity:.55;
+ vector-effect:non-scaling-stroke;pointer-events:none}
+svg.map path.m-gitter.wichtig{stroke:#b3402f;stroke-width:1.5;opacity:.85}
+svg.map path.m-gitter.sonder{stroke:#b3402f;stroke-width:1.1;opacity:.7;stroke-dasharray:6 4}
+svg.map text.m-gt{fill:#3d556e;font-size:9px;opacity:.8;pointer-events:none}
 .maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .mfig{display:block;width:100%;max-width:520px;height:auto;margin:6px 0 14px;-webkit-user-select:none;user-select:none}
 .mfig.clock{max-width:230px}.mfig.tap{cursor:pointer;touch-action:manipulation}
@@ -1421,6 +1429,7 @@ T.en.geo_title="Geometry: reflections and constructions";
 T.fr.geo_title="Géométrie : symétries et constructions";
 T.de.dd7_title="dis donc! 7";T.en.dd7_title="dis donc! 7";T.fr.dd7_title="dis donc! 7";
 T.de.dd8_title="dis donc! 8";T.en.dd8_title="dis donc! 8";T.fr.dd8_title="dis donc! 8";
+T.de.rz_title="Die Erde: Gestalt und Orientierung";T.en.rz_title="The Earth: shape and orientation";T.fr.rz_title="La Terre : forme et orientation";
 T.de.dd9_title="dis donc! 9";T.en.dd9_title="dis donc! 9";T.fr.dd9_title="dis donc! 9";
 T.de.wsTitel="Wortschatz freischalten";T.en.wsTitel="Unlock vocabulary";T.fr.wsTitel="Débloquer le vocabulaire";
 T.de.wsNote="Der Wortschatz von dis donc! gehört dem Lehrmittelverlag. Er reist verschlüsselt mit. Das Kennwort der Familie wird einmal eingegeben, auf einem beliebigen Gerät; alle anderen Geräte holen den Schlüssel danach selbst aus der Ablage.";
@@ -2348,6 +2357,23 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V186',de:[
+   {marke:'rzerde',wo:'spieler',
+    titel:'Die Erde: Gestalt und Orientierung',
+    text:'Unter «Raum und Zeit» steht ein neues Spiel zu den zehn Lernzielen der Prüfung vom 8. Januar: Gradnetz, Koordinaten lesen und finden, Tag und Nacht, Zeitzonen, Zeitverschiebung, Flugdauer, die zwei Bewegungen der Erde, Jahreszeiten und Taglängen. Dazu Wendekreise und Polarkreis vom Arbeitsblatt und etwas geografisches Allgemeinwissen. Jede zehnte Aufgabe ist Repetition.'},
+   {marke:'rzkarte',wo:'spieler',
+    titel:'Gradnetz auf der Karte',
+    text:'Die Weltkarte und die Schweizkarte tragen jetzt ein Gradnetz. Du kannst Koordinaten ablesen und, umgekehrt, die Stelle zu einer Angabe selbst antippen. Unter «Karten und ihre Grenzen» steht, warum die Meridiane gebogen sind und wie genau die Karte ist.'}],
+  en:[
+   {marke:'rzerde',wo:'spieler',titel:'The Earth: shape and orientation',
+    text:'Under "Space and time" there is a new game on the ten learning goals of the test on 8 January: the grid, reading and finding coordinates, day and night, time zones, time difference, flight duration, the two movements of the Earth, seasons and the length of day. Tropics and polar circle from the worksheet come with it, and some general geography. Every tenth task is revision.'},
+   {marke:'rzkarte',wo:'spieler',titel:'The grid on the map',
+    text:'The world map and the map of Switzerland now carry a graticule. You can read coordinates off, and tap the place for a given pair yourself. Under "Maps and their limits" you find why the meridians are curved and how accurate the map is.'}],
+  fr:[
+   {marke:'rzerde',wo:'spieler',titel:'La Terre : forme et orientation',
+    text:'Sous « Espace et temps » se trouve un nouveau jeu sur les dix objectifs du test du 8 janvier : le quadrillage, lire et trouver des coordonnées, le jour et la nuit, les fuseaux horaires, le décalage, la durée de vol, les deux mouvements de la Terre, les saisons et la durée du jour.'},
+   {marke:'rzkarte',wo:'spieler',titel:'Le quadrillage sur la carte',
+    text:'La carte du monde et la carte de la Suisse portent maintenant un quadrillage. Tu peux lire des coordonnées et toucher toi-même l’endroit correspondant.'}]},
  {v:'V185',de:[
    {marke:'mehrunten',wo:'spieler',
     titel:'Pfeil für mehr',
@@ -3048,7 +3074,7 @@ async function loadGames(){const out=[];for(const n of(await S.store.list('games
  /* Was heute nicht passt, bleibt aus der Liste - es ist nicht fort,
     sondern ruht. Der Schalter in der Verwaltung zeigt alles. */
  const nurPassend=l=>l.filter(g=>g&&anlassAktiv(g.anlass));
- return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME]).concat(nurPassend(out));}
+ return nurPassend([MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME,RZ_GAME]).concat(nurPassend(out));}
 /* Eine Sammelmappe traegt keine eigenen Aufgaben, sondern nennt unter
    `include` die Spiele, aus denen sie besteht. So kann Johannes
    Geography 7.1, 7.2 oder beide zusammen waehlen, ohne dass eine
@@ -3174,7 +3200,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V185';
+const APPVER='V186';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3256,7 +3282,7 @@ function badgeSticker(id){return h('div',{class:'sticker'},h('i',{'aria-hidden':
    eine Pause darf nicht an einer Ladereihenfolge scheitern. */
 function spielAusId(id){
  return (S.games||[]).find(g=>g.id===id)
-  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME].find(g=>g&&g.id===id)
+  ||[MATH_GAME,NT_GAME,LM1_GAME,LM2_GAME,LM3_GAME,DEP_GAME,DE_GAME,DPR_GAME,DS6_GAME,DS7_GAME,DS8_GAME,DS9_GAME,EN_GAME,OW_GAME,OW2_GAME,OW3_GAME,GEO_GAME,FRV_GAME,LAUT_GAME,FRG_GAME,PRU_GAME,SPR_GAME,IT_GAME,CN3_GAME,CN4_GAME,DD7_GAME,DD8_GAME,DD9_GAME,RZ_GAME].find(g=>g&&g.id===id)
   ||null;}
 
 function pauseKarte(p,d,re){
@@ -3478,7 +3504,8 @@ const SPIEL_BEREICH={
  'disdonc-7':'fr','disdonc-8':'fr','disdonc-9':'fr','fr-pruefung':'fr',
  /* Aus der Ablage: die Geografie von Johannes. Beide Dateien nennen
     science als Gebiet, gehoeren aber zu Raum und Zeit. */
- 'g72erde':'rz','g72beide':'rz'};
+ 'g72erde':'rz','g72beide':'rz',
+ 'rz-erde':'rz'};
 const SPIEL_ART={
  'lmvz-math1':'lehrmittel','lmvz-math2':'lehrmittel','lmvz-math3':'lehrmittel',
  'nt-prisma':'lehrmittel','lmvz-conn3':'lehrmittel','lmvz-conn4':'lehrmittel',
@@ -3487,7 +3514,8 @@ const SPIEL_ART={
  'ow-english':'lehrmittel','ow2-english':'lehrmittel','ow3-english':'lehrmittel',
  'disdonc-7':'lehrmittel','disdonc-8':'lehrmittel','disdonc-9':'lehrmittel',
  'fr-pruefung':'pruefung','de-pruefung':'pruefung',
- 'g72erde':'pruefung','g72beide':'klasse'};
+ 'g72erde':'pruefung','g72beide':'klasse',
+ 'rz-erde':'pruefung'};
 /* Ein Spiel darf seine Einordnung selbst mitbringen. Sonst entscheidet
    die Tabelle, danach das Gebiet, das in der Spieldatei steht:
    Geografie und Geschichte gehoeren zu Raum und Zeit. Erst wenn beides
@@ -5688,9 +5716,23 @@ function pauseWacht(){
 
 async function startRun(o){
  const masteries={};for(const p of o.players)masteries[p.id]=JSON.parse(JSON.stringify(st(p.id).mastery));
- for(const pk of new Set(o.game.items.filter(i=>i.type==='map'&&i.map).map(i=>i.map.pack)))await loadPack(pk).catch(e=>toast(e.message,true));
- const okItem=i=>!i.joke&&(i.type!=='map'||(i.map&&PACKS[i.map.pack]&&PACKS[i.map.pack].byId[i.map.target]));
- const pool0=o.game.gen?(o.topics||gameUnits(o.game)).map(id=>({id,topic:id,difficulty:2,slot:true}))
+ /* Ein Spiel mit festen Aufgaben nennt seine Karten in den Aufgaben.
+    Ein erzeugendes Spiel kann sie noch nicht kennen und nennt sie darum
+    in «packs»: ohne geladene Karte entsteht keine Kartenaufgabe. */
+ const noetig=new Set(o.game.items.filter(i=>i.type==='map'&&i.map).map(i=>i.map.pack));
+ for(const pk of (o.game.packs||[]))noetig.add(pk);
+ for(const pk of noetig)await loadPack(pk).catch(e=>toast(e.message,true));
+ /* Eine Koordinatenaufgabe hat kein Zielobjekt, sondern Breite und
+    Laenge; geprueft wird der Abstand, nicht der Treffer. */
+ const okItem=i=>!i.joke&&(i.type!=='map'||(i.map&&PACKS[i.map.pack]&&(i.map.task==='koord'||PACKS[i.map.pack].byId[i.map.target])));
+ /* Ein Thema darf schwerer wiegen als die anderen. Der Vorrat nimmt es
+    dann mehrfach auf, und das Kind bekommt es entsprechend oefter. So
+    richtet sich ein Durchgang auf die Luecken, ohne dass der Rest
+    wegfaellt. */
+ const gewicht=id=>{const tp=mtopic(id);const w=tp&&+tp.gewicht;return (w>=1&&w<=5)?Math.round(w):1;};
+ const poolGen=()=>{const a=[];for(const id of (o.topics||gameUnits(o.game)))
+  for(let k=0;k<gewicht(id);k++)a.push({id:id+(k?'#'+k:''),topic:id,difficulty:2,slot:true});return a;};
+ const pool0=o.game.gen?poolGen()
   :poolFor(Object.assign({},o.game,{items:o.game.items.filter(okItem)}),o.diff);
  const pool=rechenVorrat(pool0,o.rechenart,o.game);if(!pool.length)return toast(t(o.game.gen?'pickTopic':'noItems'),true);
  const R={id:uid(),players:o.players,game:o.game,mode:o.mode,diff:o.diff,adaptive:o.adaptive,sel:o.sel,started:new Date(),pool,used:new Set(),answers:[],
@@ -5771,7 +5813,9 @@ function prepare(item,diff){
  return Q;
 }
 function answerText(it){switch(it.type){case'single':return it.options[it.correct[0]];case'multi':return it.correct.map(i=>it.options[i]).join(', ');
- case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'tafel':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
+ case'order':return it.order.join(' → ');case'input':return it.answer;case'spot':return t('spotAnswer');case'num':case'numline':case'build':case'coins':case'clockset':case'grid':case'shade':case'coord':case'expr':case'tapfig':case'pairs':case'tafel':case'handwrite':case'construct':case'speak':case'dialog':case'kopf':case'stellen':return it.answer||'';case'map':{if(it.map&&it.map.task==='koord'){const P=PACKS[it.map.pack];const f=P&&it.map.nameId&&P.byId[it.map.nameId];
+  return ortText(it.map.lat,it.map.lon,false)+(f?' ('+fname(f)+')':'');}
+ const P=PACKS[it.map&&it.map.pack];const f=P&&P.byId[it.map.target];return f?fname(f):(it.answer||it.map.target);}default:return'';}}
 const IMG_URLS={};
 async function imgURL(path){if(IMG_URLS[path])return IMG_URLS[path];
  /* Die Zeichnungen zu Natur und Technik liegen neben der App im Netz und
@@ -5807,6 +5851,172 @@ function mapHits(P,layerId,x,y,ppu,diff){const L=P.layers.find(l=>l.id===layerId
   else{const inb=x>=g.b[0]&&x<=g.b[2]&&y>=g.b[1]&&y<=g.b[3];if(inb&&inPolys(x,y,g.polys))out.push([0,f.id]);
    else if(f.c&&(f.a||0)*ppu*ppu<600){const d=Math.hypot(f.c[0]-x,f.c[1]-y)*ppu;if(d<=16)out.push([1+d,f.id]);}}}
  return out.sort((a,b)=>a[0]-b[0]).map(v=>v[1]);}
+/* ================= Das Gradnetz auf den vorhandenen Karten =================
+
+   Die Kartenpakete tragen Bildpunkte, keine Koordinaten, und nennen ihre
+   Projektion nicht. Sie wurde darum gemessen: dreissig Hauptstaedte mit
+   ihren Koordinaten gegen ihre Bildpunkte, und fuenf Projektionen
+   durchgerechnet. Plattkarte, Mercator und Miller liegen 13 bis 42
+   Bildpunkte daneben, Winkel Tripel 18, Robinson 10. Equal Earth trifft
+   auf 0.18 Bildpunkte genau, im Mittel auf 0.07. Dreissig falsche
+   Koordinaten koennten nicht alle gleichzeitig so genau fallen; die
+   Rechnung belegt damit die Projektion und die Eingangswerte zugleich.
+
+   Equal Earth ist flaechentreu: jedes Land erscheint im richtigen
+   Groessenverhaeltnis, dafuer sind die Meridiane gebogen. Genau das
+   erklaert die App dem Kind, statt es zu verschweigen - eine Karte kann
+   die Kugel nicht ohne Verzerrung auf das Papier bringen, und welche
+   Verzerrung man waehlt, ist ein Entscheid.
+
+   Die Schweizkarte verhaelt sich in Breite und Laenge linear, mit einem
+   groessten Fehler von 3.5 Bildpunkten ueber das ganze Land, also rund
+   0.7 Bogenminuten. Aufgaben auf ihr gehen darum nur bis auf fuenf
+   Bogenminuten. */
+
+/* Die Beiwerte der Projektion, aus der Ausgleichung. */
+const EQE={a1:1.340264,a2:-0.081106,a3:0.000893,a4:0.003796,
+ r3:Math.sqrt(3)/2,S:183.73150,x0:497.69055,y0:244.63549,
+ /* gemessene Restfehler, fuer die Erklaerung in der App */
+ restPx:0.18,restGrad:0.07};
+
+function eqeTh(lat){return Math.asin(EQE.r3*Math.sin(lat*Math.PI/180));}
+function eqeNenner(th){
+ const t2=th*th,t6=t2*t2*t2;
+ return EQE.a1+3*EQE.a2*t2+t6*(7*EQE.a3+9*EQE.a4*t2);}
+/* Koordinaten auf die Weltkarte. */
+function eqeXY(lat,lon){
+ const th=eqeTh(lat),t2=th*th,t6=t2*t2*t2;
+ const xx=(lon*Math.PI/180)*Math.cos(th)/(EQE.r3*eqeNenner(th));
+ const yy=th*(EQE.a1+EQE.a2*t2+t6*(EQE.a3+EQE.a4*t2));
+ return [EQE.S*xx+EQE.x0, EQE.y0-EQE.S*yy];}
+/* Und zurueck. Die Umkehrung der Breite laeuft ueber Newton; sechs
+   Schritte genuegen, zehn sind reichlich. */
+function eqeLL(x,y){
+ const xx=(x-EQE.x0)/EQE.S, yy=(EQE.y0-y)/EQE.S;
+ let th=yy;
+ for(let i=0;i<10;i++){
+  const t2=th*th,t6=t2*t2*t2;
+  const f=th*(EQE.a1+EQE.a2*t2+t6*(EQE.a3+EQE.a4*t2))-yy;
+  const d=eqeNenner(th);
+  if(!isFinite(d)||Math.abs(d)<1e-12)break;
+  const s=f/d; th-=s;
+  if(Math.abs(s)<1e-12)break;}
+ const si=Math.sin(th)/EQE.r3;
+ if(!(si>=-1&&si<=1))return null;
+ const lat=Math.asin(si)*180/Math.PI;
+ const lon=EQE.r3*xx*eqeNenner(th)/Math.cos(th)*180/Math.PI;
+ if(!isFinite(lat)||!isFinite(lon)||Math.abs(lon)>180.5)return null;
+ return [lat,lon];}
+
+/* Die Schweizkarte. Die Stuetzwerte stammen aus denselben dreizehn
+   Staedten; der Versatz wird beim ersten Gebrauch aus zwei bekannten
+   Orten bestimmt, damit keine Zahl doppelt gepflegt wird. */
+/* Die Schweizkarte ist in Breite und Laenge linear. Gemessen an zwoelf
+   Staedten des Pakets, deren Koordinaten bekannt sind (Zuerich, Genf,
+   Basel, Bern, St. Gallen, Lugano, Chur, Lausanne, Schaffhausen, Sion,
+   Bellinzona, Luzern): 205.7024 px je Grad Laenge, 300.3603 px je Grad
+   Breite, groesster Rest 3.5 px, also rund 0.012 Grad oder eine
+   Bogenminute. Zwei dieser Staedte dienen als Probe: verschiebt sich das
+   Kartenpaket, faellt die Rechnung aus, statt falsch zu antworten. */
+const CHK={bereit:false,px:205.7024,py:300.3603,x0:-1191.6372,y0:14381.2754,
+ geprueft:false,restPx:3.5,restMin:0.7};
+const CH_PROBE=[['cities:Q72',47.3769,8.5417],['cities:Q71',46.2044,6.1432]];
+function chKal(P){
+ if(CHK.geprueft)return CHK.bereit;
+ CHK.geprueft=true;
+ for(const [id,lat,lon] of CH_PROBE){
+  const f=P&&P.byId&&P.byId[id];
+  if(!f||f.x==null||f.y==null)return (CHK.bereit=false);
+  const dx=CHK.x0+CHK.px*lon-f.x, dy=CHK.y0-CHK.py*lat-f.y;
+  if(Math.hypot(dx,dy)>8)return (CHK.bereit=false);}
+ return (CHK.bereit=true);}
+function chXY(lat,lon){return [CHK.x0+CHK.px*lon, CHK.y0-CHK.py*lat];}
+function chLL(x,y){return [(CHK.y0-y)/CHK.py, (x-CHK.x0)/CHK.px];}
+
+/* Welche Karte welche Rechnung braucht. */
+function kartenOrt(P,x,y){
+ if(!P)return null;
+ if(P.id==='world')return eqeLL(x,y);
+ if(P.id==='ch'){if(!chKal(P))return null;return chLL(x,y);}
+ return null;}
+function ortKarte(P,lat,lon){
+ if(!P)return null;
+ if(P.id==='world')return eqeXY(lat,lon);
+ if(P.id==='ch'){if(!chKal(P))return null;return chXY(lat,lon);}
+ return null;}
+/* Die Genauigkeit der jeweiligen Karte, in Grad. Sie begrenzt, wie fein
+   eine Aufgabe fragen darf. */
+function kartenGenau(P){
+ if(!P)return 1;
+ if(P.id==='world')return EQE.restGrad;
+ if(P.id==='ch')return CHK.restMin/60;
+ return 1;}
+
+/* ---------- Das Netz zeichnen ----------
+   Ein Meridian ist auf einer flaechentreuen Karte eine Kurve, kein
+   Strich. Gezeichnet wird er darum aus Stuetzpunkten alle zwei Grad. */
+const GITTER_SCHRITT=2;
+function gitterPfad(P,fest,von,bis,istBreite){
+ const pts=[];
+ for(let v=von;v<=bis+1e-9;v+=GITTER_SCHRITT){
+  const p=istBreite?ortKarte(P,fest,v):ortKarte(P,v,fest);
+  if(!p)continue;
+  pts.push((pts.length?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2));}
+ return pts.length>1?pts.join(' '):'';}
+
+/* Die Linien einer Karte, als fertige Pfade mit Beschriftung.
+   «wichtig» kennzeichnet die Linien, die auf dem Arbeitsblatt eine
+   eigene Farbe tragen: Aequator, Nullmeridian, Wendekreise, Polarkreise. */
+const WICHTIG={0:'aequator',23.4:'wendekreis-n','-23.4':'wendekreis-s',
+ 66.6:'polarkreis-n','-66.6':'polarkreis-s'};
+function gitterLinien(P,o){
+ o=o||{};
+ const dB=o.breite||15, dL=o.laenge||15;
+ const bMax=o.bisBreite||80, lMax=180;
+ const aus={breiten:[],laengen:[]};
+ for(let b=-Math.floor(bMax/dB)*dB;b<=bMax+1e-9;b+=dB){
+  const d=gitterPfad(P,b,-lMax,lMax,true);
+  if(d)aus.breiten.push({wert:b,d,wichtig:b===0});}
+ if(o.sonder!==false)for(const w of [23.4,-23.4,66.6,-66.6]){
+  const d=gitterPfad(P,w,-lMax,lMax,true);
+  if(d)aus.breiten.push({wert:w,d,wichtig:true,sonder:WICHTIG[String(w)]});}
+ for(let l=-180;l<=180-1e-9;l+=dL){
+  const d=gitterPfad(P,l,-bMax,bMax,false);
+  if(d)aus.laengen.push({wert:l,d,wichtig:l===0});}
+ return aus;}
+
+/* ---------- Koordinaten lesen und schreiben ---------- */
+function gradText(v,posZ,negZ,minuten){
+ const z=v<0?negZ:posZ, a=Math.abs(v);
+ if(!minuten)return Math.round(a)+'°\u00a0'+z;
+ const g=Math.floor(a+1e-9), m=Math.round((a-g)*60);
+ return (m===60?(g+1):g)+'°\u00a0'+(m===60?0:m)+'′\u00a0'+z;}
+function breiteText(v,minuten){return gradText(v,'N','S',minuten);}
+function laengeText(v,minuten){return gradText(v,'E','W',minuten);}
+function ortText(lat,lon,minuten){
+ return breiteText(lat,minuten)+' / '+laengeText(lon,minuten);}
+
+/* Was ein Kind tippt, auf Breite oder Laenge zurueckfuehren. Erlaubt
+   sind «47 N», «47°N», «47° 23′ N», «47.5N» und die Kleinschreibung;
+   der Buchstabe darf vorne oder hinten stehen. Ohne Buchstaben gilt die
+   Angabe als unvollstaendig - gerade das fehlt auf Johannes' Blatt. */
+function gradLesen(txt,achse){
+ const s=String(txt||'').trim().toUpperCase().replace(/\s+/g,' ');
+ if(!s)return null;
+ const zeichen=achse==='b'?/[NS]/:/[EWO]/;
+ const z=(s.match(zeichen)||[])[0];
+ if(!z)return {fehler:'richtung'};
+ const zahlen=s.replace(/[^\d.,′'″"°\- ]/g,' ').match(/\d+(?:[.,]\d+)?/g);
+ if(!zahlen||!zahlen.length)return {fehler:'zahl'};
+ let v=parseFloat(zahlen[0].replace(',','.'));
+ if(zahlen.length>1&&/[′'°\s]/.test(s))v+=parseFloat(zahlen[1].replace(',','.'))/60;
+ if(zahlen.length>2)v+=parseFloat(zahlen[2].replace(',','.'))/3600;
+ if(!isFinite(v))return {fehler:'zahl'};
+ const neg=(z==='S'||z==='W');
+ const max=achse==='b'?90:180;
+ if(v>max)return {fehler:'bereich',max};
+ return {wert:neg?-v:v,richtung:z==='O'?'E':z};}
+
 function mapView(P,o){o=o||{};const show=new Set(o.show||[]),hl=new Set(o.highlight||[]),lab=new Set((o.labels||[]).map(l=>l.id));
  const wrap=h('div',{class:'mapwrap'+(o.faint?' showfaint':'')});const svg=sv('svg',{viewBox:`0 0 ${P.w} ${P.h}`,class:'map',preserveAspectRatio:'xMidYMid meet'});
  svg.style.aspectRatio=P.w+'/'+P.h;svg.style.background=P.id==='ch'?'#ece6d6':'#cfe3f3';const root=sv('g');svg.append(root);const els={};
@@ -5816,6 +6026,29 @@ function mapView(P,o){o=o||{};const show=new Set(o.show||[]),hl=new Set(o.highli
    if(L.kind==='point'){if(!show.has(L.id)&&!hl.has(f.id)&&!lab.has(f.id))continue;el=sv('circle',{cx:f.x,cy:f.y,r:3,class:'m-pt'});}
    else{el=sv('path',{d:f.d,class:'m-'+L.style+(f.bg?' m-bg':'')+(L.kind==='line'?' line':'')});if(L.style==='hist')el.style.fill=HPAL[(f.k||0)%HPAL.length];}
    el.dataset.id=f.id;if(hl.has(f.id))el.classList.add('hl');lg.append(el);els[f.id]=el;}}
+ /* Das Gradnetz, auf Wunsch. Es liegt ueber den Flaechen und unter den
+    Marken, damit ein angetippter Punkt sichtbar bleibt. */
+ if(o.gitter){
+  const gg=sv('g',{class:'gitter'});root.append(gg);
+  const L=gitterLinien(P,o.gitter===true?{}:o.gitter);
+  for(const art of ['breiten','laengen'])for(const li of L[art]){
+   const cls='m-gitter'+(li.wichtig?' wichtig':'')+(li.sonder?' sonder':'');
+   gg.append(sv('path',{d:li.d,class:cls}));}
+  /* Beschriftet wird am linken und am unteren Rand, und nur die
+     groben Linien: ein zugeschriebenes Netz liest sich nicht mehr. */
+  if(o.gitter===true||o.gitter.text!==false){
+   const txt=sv('g',{class:'gittertext'});root.append(txt);
+   for(const li of L.breiten){
+    if(li.sonder)continue;
+    const pt=ortKarte(P,li.wert,P.id==='ch'?6.0:-176);
+    if(!pt)continue;
+    const e=sv('text',{x:pt[0],y:pt[1],class:'m-gt'});
+    e.textContent=breiteText(li.wert,false);txt.append(e);}
+   for(const li of L.laengen){
+    const pt=ortKarte(P,P.id==='ch'?45.9:-78,li.wert);
+    if(!pt)continue;
+    const e=sv('text',{x:pt[0],y:pt[1],class:'m-gt','text-anchor':'middle'});
+    e.textContent=laengeText(li.wert,false);txt.append(e);}}}
  const marks=sv('g');root.append(marks);const badges=sv('g');
  for(const l of o.labels||[]){const f=P.byId[l.id];if(!f)continue;const pt=f.x!=null?[f.x,f.y]:(f.c||[0,0]);
   const g=sv('g',{class:'badgeg'});g.dataset.x=pt[0];g.dataset.y=pt[1];g.dataset.pt=f.x!=null?1:0;
@@ -9335,7 +9568,12 @@ function renderQuestion(R,Q){
   const go=()=>{const v=inp.value.trim();if(!v)return;
    const vk=ohneSchlusszeichen(v);
    const va=normApo(v), vka=normApo(vk);
-   const ok=[it.answer].concat(it.accept||[]).some(a=>normApo(String(a).trim())===va||normApo(ohneSchlusszeichen(String(a)).trim())===vka||(it.fr&&normFr(a)===normFr(v))||(it.fr&&normFr(ohneSchlusszeichen(a))===normFr(vk))||(/^[\d\s'.,\/+−-]+$/.test(String(a))&&sameNum(parseAns(a),parseAns(v))));
+   /* Eine Aufgabe darf ihre eigene Pruefung mitbringen. Koordinaten
+      zum Beispiel kennen viele richtige Schreibweisen und eine
+      Schranke statt eines genauen Werts; eine Liste erlaubter
+      Zeichenketten traefe das nicht. */
+   const ok=(typeof it.pruefe==='function')?!!it.pruefe(v)
+    :[it.answer].concat(it.accept||[]).some(a=>normApo(String(a).trim())===va||normApo(ohneSchlusszeichen(String(a)).trim())===vka||(it.fr&&normFr(a)===normFr(v))||(it.fr&&normFr(ohneSchlusszeichen(a))===normFr(vk))||(/^[\d\s'.,\/+−-]+$/.test(String(a))&&sameNum(parseAns(a),parseAns(v))));
    submit(v,ok,()=>{inp.style.borderColor=ok?'var(--green)':'var(--red)';});};
   const tast=tastatur(inp,go);
   const umschalter=h('button',{class:'btn ghost small',type:'button'},'');
@@ -10101,7 +10339,25 @@ function renderQuestion(R,Q){
   const go=()=>submit(on.size+'/'+it.n,on.size===it.k);area.append(h('div',{style:'margin-top:4px'},h('button',{class:'btn',onclick:go},t('check'))));S.onEnter=go;
  }else if(it.type==='coord'){let cg;cg=figCoord(Object.assign({},it.grid,{onTap:(x,y)=>{if(done||R.ended)return;const ok=x===it.tx&&y===it.ty;
    attempt('('+x+' | '+y+')',ok,99,()=>cg.mark(x,y,false),()=>{cg.mark(x,y,ok);if(!ok)cg.mark(it.tx,it.ty,true);});}}));figEl=cg.el;}
- if(it.type==='map'){const P=PACKS[it.map.pack];const tg=P.byId[it.map.target];const task=it.map.task;
+ if(it.type==='map'&&it.map.task==='koord'){
+  /* Die Stelle zu gegebenen Koordinaten antippen. Richtig ist, was nahe
+     genug liegt; die Schranke steht in der Aufgabe und haengt an der
+     Stufe. Gezeigt wird danach die wahre Stelle, damit der Abstand
+     sichtbar wird. */
+  const P=PACKS[it.map.pack];
+  const mv=mapView(P,{faint:true,gitter:true});figEl=mv.el;
+  const ziel=ortKarte(P,it.map.lat,it.map.lon);
+  mv.onTap=(x,y)=>{
+   if(done||R.ended)return;
+   const ll=kartenOrt(P,x,y);
+   const weit=ll?Math.hypot(ll[0]-it.map.lat,(ll[1]-it.map.lon)*Math.cos(it.map.lat*Math.PI/180)):999;
+   const ok=weit<=(it.map.tol||8);
+   const gesagt=ll?ortText(ll[0],ll[1],false):'—';
+   attempt(gesagt,ok,99,()=>{mv.dot(x,y,false);},()=>{
+    mv.dot(x,y,ok);
+    if(ziel)mv.el.querySelector('svg g').append(
+     sv('circle',{cx:ziel[0],cy:ziel[1],r:6,class:'tapdot',fill:'#2E7D4F'}));});};}
+ else if(it.type==='map'){const P=PACKS[it.map.pack];const tg=P.byId[it.map.target];const task=it.map.task;
   const TL=P.layers.find(l=>l.id===tg.layer);
   const showL=TL&&TL.opt?[tg.layer]:(task==='tap'?((tg.kind==='point'&&R.diff!=='hard')||(['landscapes','continents','regions'].includes(tg.layer)&&R.diff==='easy')?[tg.layer]:[]):[]);
   const numbered=task==='label'||task==='number';
@@ -21417,7 +21673,7 @@ const PRU_GAME={id:'fr-pruefung',builtin:true,subject:'lang',kind:'lang',items:[
 Object.defineProperty(PRU_GAME,'title',{get:()=>t('pru_title'),enumerable:true});
 
 const MATH_ARITH={id:'arith',y:0,a:1,n:['Freies Rechnen','Free arithmetic','Calcul libre'],c:['Rechnen mit den Zahlen und Rechenarten, die für dieses Spiel eingestellt sind.','Calculating with the numbers and operations set for this game.','Calculer avec les nombres et les opérations choisis pour ce jeu.'],terms:['sum','difference','product','quotient'],g:genArith};
-function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPR!=='undefined'?DPR.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof ENT!=='undefined'?ENT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null));}
+function mtopic(id){return id==='arith'?MATH_ARITH:(MT.find(x=>x.id===id)||ITT.find(x=>x.id===id)||FRTOPICS.find(x=>x.id===id)||(typeof SPT!=='undefined'?SPT.find(x=>x.id===id):null)||FRG.find(x=>x.id===id)||(typeof PRU!=='undefined'?PRU.find(x=>x.id===id):null)||(typeof DET!=='undefined'?DET.find(x=>x.id===id):null)||(typeof DPR!=='undefined'?DPR.find(x=>x.id===id):null)||(typeof DPT!=='undefined'?DPT.find(x=>x.id===id):null)||(typeof OWT!=='undefined'?OWT.find(x=>x.id===id):null)||(typeof ENT!=='undefined'?ENT.find(x=>x.id===id):null)||(typeof DS7T!=='undefined'?DS7T.find(x=>x.id===id):null)||(typeof NTT!=='undefined'?NTT.find(x=>x.id===id):null)||(typeof RZT!=='undefined'?RZT.find(x=>x.id===id):null));}
 function genItem(tp,lv,o){let it;for(let k=0;k<6;k++){try{it=tp.g(lv,o||{});break;}catch(e){console.warn(tp.id,e);}}if(!it)return null;
  it.id=tp.id;it.topic=tp.id;it.difficulty=lv;it.gen=true;return it;}
 /* ---------- glossary ---------- */
@@ -24453,6 +24709,764 @@ entopic('e6-schreiben-text',6,3,['Schreiben: eigene Sätze','Writing: your own s
    answer:e[1],accept:e[2].concat(e[2].map(x=>x+'.')),sound:e[1]};
   return steps(it,[D('Beginne mit dem Subjekt und prüfe am Schluss das Verb.','Start with the subject and check the verb at the end.','Commence par le sujet et vérifie le verbe à la fin.'),
    e[1]]);});
+
+/* ================= Räume und Zeiten: Die Erde =================
+   Gebaut zu den zehn Lernzielen der RZ-Pruefung vom 8. Januar 2027
+   (S1d, «Die Erde: Gestalt und Orientierung, Teil 4»), Arbeitsblaetter
+   6 bis 9. Die Nummern der Blaetter stehen in ihren Fusszeilen; die
+   Dateinamen der Abgabe sind durchwegs um eins verschoben.
+
+   Dazu zwei Themen, die nicht auf der Pruefungsliste stehen und darum
+   als solche gekennzeichnet sind: die Wendekreise und der Polarkreis
+   vom Blatt 9, und die Karte selbst - Projektion, Flaechentreue und die
+   Grenzen einer jeden Karte.
+
+   Die Aufgaben werden erzeugt und nicht fest hinterlegt. Ein
+   erschoepfter Vorrat kostete Johannes im Dezember 500 Muenzen, weil
+   die Muenzregel wiederholte Aufgaben fuer Schummeln hielt. */
+
+const RZT=[];
+/* Wird weiter unten belegt; die Umhuellung liest sie erst beim Spielen. */
+var RZ_REP_G=null;
+/* Jede zehnte Aufgabe ist Repetition aus den frueheren Teilen. So
+   verlangt es Urs, und so bleibt der Stoff von Teil 1 bis 3 wach,
+   ohne dass das Kind ein eigenes Spiel dafuer waehlen muss. */
+const RZ_REPETITION=0.10;
+function rztopic(id,lz,n,c,g,o){
+ o=o||{};
+ const gg=o.keineRep?g:(lv,x)=>(Math.random()<RZ_REPETITION&&RZ_REP_G)?RZ_REP_G(lv,x):g(lv,x);
+ RZT.push(Object.assign({id,y:8,a:1,n,c,terms:[],g:gg,lz:lz||0},o));}
+/* Der Hinweis unter jeder Erklaerung: woher das Lernziel stammt. */
+const rzq=(lz,ab)=>X(' (Lernziel '+lz+' der Prüfung vom 8. Januar 2027, Arbeitsblatt '+ab+'.)',
+ ' (Learning goal '+lz+' of the test on 8 January 2027, worksheet '+ab+'.)',
+ ' (Objectif '+lz+' du test du 8 janvier 2027, fiche '+ab+'.)');
+const rzzusatz=X(' (Nicht auf der Prüfungsliste; es steht auf deinem Arbeitsblatt und gehört zum Stoff.)',
+ ' (Not on the test list; it is on your worksheet and belongs to the material.)',
+ ' (Pas sur la liste du test ; cela figure sur ta fiche.)');
+
+/* ---------- Die Karte, aus der die Aufgaben kommen ---------- */
+function rzPack(id){return (typeof PACKS!=='undefined'&&PACKS[id])||null;}
+function rzFeld(packId,layer,filter){
+ const P=rzPack(packId);if(!P)return null;
+ const L=P.layers.find(x=>x.id===layer);if(!L||!L.f.length)return null;
+ const f=L.f.filter(x=>x.x!=null&&(!filter||filter(x)));
+ return f.length?{P,L,f}:null;}
+/* Ein Ort mit seinen gerechneten Koordinaten. */
+function rzOrt(packId,layer,filter){
+ const q=rzFeld(packId,layer,filter);if(!q)return null;
+ const f=pick(q.f);
+ const ll=kartenOrt(q.P,f.x,f.y);if(!ll)return null;
+ return {P:q.P,f,lat:ll[0],lon:ll[1]};}
+/* Eine Karte als Bild unter der Frage. */
+function rzKarte(P,o){
+ o=o||{};
+ const mv=mapView(P,Object.assign({faint:true,gitter:o.gitter!==false?(o.gitter||true):false},o.view||{}));
+ if(o.marke){const g=sv('g');
+  const pt=ortKarte(P,o.marke[0],o.marke[1]);
+  if(pt){const c=sv('circle',{cx:pt[0],cy:pt[1],r:5,class:'tapdot',fill:'#C8322B'});
+   mv.el.querySelector('svg g').append(c);}}
+ return mv.el;}
+
+/* ---------- Zonenzeiten ----------
+   Standardzeit ohne Sommerzeit, so wie der Atlas und das Arbeitsblatt
+   sie fuehren. Die Sommerzeit bleibt bewusst draussen: das Blatt
+   rechnet mit der Zonenzeit, und zwei Regeln auf einmal verwirren.
+   Halbe Stunden sind eigens aufgenommen, weil Teheran und Indien auf
+   dem Blatt vorkommen. */
+const RZ_ZONEN=[
+ ['Bern',1],['Zürich',1],['Berlin',1],['Paris',1],['Madrid',1],['Rom',1],['Wien',1],
+ ['Oslo',1],['Stockholm',1],['Warschau',1],['Prag',1],['Amsterdam',1],
+ ['London',0],['Dublin',0],['Lissabon',0],['Reykjavík',0],
+ ['Athen',2],['Helsinki',2],['Kairo',2],['Kapstadt',2],['Johannesburg',2],
+ ['Moskau',3],['Nairobi',3],['Teheran',3.5],
+ ['Dubai',4],['Neu-Delhi',5.5],['Dhaka',6],['Bangkok',7],['Jakarta',7],
+ ['Peking',8],['Schanghai',8],['Singapur',8],['Manila',8],['Perth',8],
+ ['Tokio',9],['Seoul',9],['Sydney',10],['Canberra',10],['Melbourne',10],
+ ['Wellington',12],['Apia',13],
+ ['New York',-5],['Washington',-5],['Toronto',-5],['Ottawa',-5],['Havanna',-5],
+ ['Chicago',-6],['Mexiko-Stadt',-6],['Denver',-7],['Los Angeles',-8],
+ ['San Francisco',-8],['Vancouver',-8],['Anchorage',-9],['Honolulu',-10],
+ ['Lima',-5],['Bogotá',-5],['Santiago de Chile',-4],['Buenos Aires',-3],
+ ['São Paulo',-3],['Brasília',-3],['Montevideo',-3]];
+function rzZone(){return pick(RZ_ZONEN);}
+function rzZonePaar(){
+ let a=rzZone(),b=rzZone(),k=0;
+ while((b[1]===a[1])&&k++<30)b=rzZone();
+ return [a,b];}
+const rzOff=v=>(v>=0?'+':'−')+(Number.isInteger(v)?Math.abs(v):Math.floor(Math.abs(v))+':'+pad(Math.round((Math.abs(v)%1)*60)));
+const rzUtc=v=>'UTC '+rzOff(v);
+function rzUhr(h,m){h=((h%24)+24)%24;return pad(h)+':'+pad(m||0);}
+/* Eine Zeit um Stunden verschieben, mit dem Tag dazu. */
+function rzSchieben(h,m,d){
+ const t=h*60+m+Math.round(d*60);
+ const tag=Math.floor(t/1440);
+ const r=((t%1440)+1440)%1440;
+ return {h:Math.floor(r/60),m:r%60,tag};}
+const rzTagText=t=>t===0?'':t>0?X(' (am nächsten Tag)',' (next day)',' (le lendemain)')
+ :X(' (am Vortag)',' (previous day)',' (la veille)');
+
+/* ---------- Tageslänge ----------
+   Gerechnet, nicht abgeschrieben: die Stundenwinkelgleichung
+   cos(w) = −tan(Breite)·tan(Deklination). Das ist die geometrische
+   Tageslaenge ohne Lichtbrechung und ohne die Scheibe der Sonne; die
+   beiden verlaengern den Tag um rund sieben Minuten. Gerundet wird auf
+   eine Viertelstunde, damit die Zahl nicht genauer tut als sie ist. */
+const RZ_SCHIEF=23.44;
+function rzDekl(tag){
+ /* Naeherung nach dem Tag im Jahr; am Sonnenwende- und Tagundnachtgleiche-
+    Datum trifft sie auf Zehntelgrad. */
+ return -RZ_SCHIEF*Math.cos(2*Math.PI*(tag+10)/365.24);}
+function rzTagLaenge(breite,dekl){
+ const b=breite*Math.PI/180, d=dekl*Math.PI/180;
+ const c=-Math.tan(b)*Math.tan(d);
+ if(c<=-1)return 24; if(c>=1)return 0;
+ return 2*Math.acos(c)*180/Math.PI/15;}
+const RZ_DATEN=[['21.6.',172,RZ_SCHIEF],['21.12.',355,-RZ_SCHIEF],
+ ['21.3.',80,0],['23.9.',266,0]];
+const rzStd=v=>{const q=Math.round(v*4)/4;const h=Math.floor(q);const m=Math.round((q-h)*60);
+ return m?h+' h '+m+' min':h+' h';};
+
+/* ---------- Was jede Stufe fragt ----------
+   Stufe 1 und 2 pruefen die Begriffe, Stufe 3 und 4 rechnen mit frischen
+   Zahlen, Stufe 5 unterscheidet eine vollstaendige Erklaerung von einer
+   fast richtigen. Ein freier Erklaertext liesse sich nicht zuverlaessig
+   bewerten; die Auswahl zwingt zum Lesen des Unterschieds. */
+function rzWahl(frage,richtig,falsch,o){return choiceItem(frage,richtig,falsch,o||{});}
+
+/* ---- Lernziel 1: Das Gradnetz beschreiben (Blatt 6) ---- */
+rztopic('rz-gradnetz',1,['Das Gradnetz','The grid of the Earth','Le quadrillage de la Terre'],
+ ['Breitenkreise laufen parallel zum Äquator, von West nach Ost. Sie werden gegen die Pole hin kleiner, und der Äquator ist der längste. Meridiane laufen vom Nordpol zum Südpol, alle gleich lang, am Äquator am weitesten voneinander entfernt. Der Nullmeridian läuft durch Greenwich.'+rzq(1,6),
+  'Parallels run parallel to the equator, west to east. They get smaller towards the poles, and the equator is the longest. Meridians run from the North Pole to the South Pole, all the same length, furthest apart at the equator. The prime meridian runs through Greenwich.'+rzq(1,6),
+  'Les parallèles suivent l’équateur, d’ouest en est, et rétrécissent vers les pôles. Les méridiens vont du pôle Nord au pôle Sud, tous de même longueur.'+rzq(1,6)],
+ lv=>{
+  const F=[
+   [X('Wie verlaufen die Breitenkreise?','How do the parallels run?','Comment vont les parallèles ?'),
+    X('Parallel zum Äquator, von West nach Ost.','Parallel to the equator, west to east.','Parallèlement à l’équateur, d’ouest en est.'),
+    [X('Vom Nordpol zum Südpol.','From the North Pole to the South Pole.','Du pôle Nord au pôle Sud.'),
+     X('Von Greenwich aus sternförmig.','Radiating out from Greenwich.','En étoile depuis Greenwich.'),
+     X('Schräg über die Wendekreise.','Slanting across the tropics.','En biais sur les tropiques.')]],
+   [X('Wie verlaufen die Meridiane?','How do the meridians run?','Comment vont les méridiens ?'),
+    X('Vom Nordpol zum Südpol, von Nord nach Süd.','From the North Pole to the South Pole, north to south.','Du pôle Nord au pôle Sud.'),
+    [X('Parallel zum Äquator.','Parallel to the equator.','Parallèlement à l’équateur.'),
+     X('Rund um den Polarkreis.','Around the polar circle.','Autour du cercle polaire.'),
+     X('Von Ost nach West, immer gleich weit entfernt.','East to west, always the same distance apart.','D’est en ouest, toujours à la même distance.')]],
+   [X('Wie lang sind die Breitenkreise?','How long are the parallels?','Quelle est la longueur des parallèles ?'),
+    X('Unterschiedlich lang; der Äquator ist der längste.','Different lengths; the equator is the longest.','De longueurs différentes ; l’équateur est le plus long.'),
+    [X('Alle gleich lang.','All the same length.','Tous de même longueur.'),
+     X('Unterschiedlich lang; der Polarkreis ist der längste.','Different lengths; the polar circle is the longest.','De longueurs différentes ; le cercle polaire est le plus long.'),
+     X('Am Pol am längsten, am Äquator am kürzesten.','Longest at the pole, shortest at the equator.','Les plus longs au pôle.')]],
+   [X('Wie lang sind die Meridiane?','How long are the meridians?','Quelle est la longueur des méridiens ?'),
+    X('Alle gleich lang.','All the same length.','Tous de même longueur.'),
+    [X('Unterschiedlich lang; der Nullmeridian ist der längste.','Different lengths; the prime meridian is the longest.','De longueurs différentes.'),
+     X('Gegen die Pole hin kürzer.','Shorter towards the poles.','Plus courts vers les pôles.'),
+     X('Am Äquator am längsten.','Longest at the equator.','Les plus longs à l’équateur.')]],
+   [X('Wie weit sind die Breitenkreise voneinander entfernt?','How far apart are the parallels?','À quelle distance sont les parallèles ?'),
+    X('Alle gleich weit voneinander entfernt.','All the same distance apart.','Tous à la même distance.'),
+    [X('Gegen die Pole hin immer weiter.','Further apart towards the poles.','De plus en plus loin vers les pôles.'),
+     X('Gegen die Pole hin immer enger.','Closer together towards the poles.','De plus en plus proches vers les pôles.'),
+     X('Am Nullmeridian am engsten.','Closest at the prime meridian.','Les plus proches au méridien zéro.')]],
+   [X('Wie weit sind die Meridiane voneinander entfernt?','How far apart are the meridians?','À quelle distance sont les méridiens ?'),
+    X('Am Äquator am weitesten, an den Polen treffen sie sich.','Furthest apart at the equator, meeting at the poles.','Au plus loin à l’équateur, ils se rejoignent aux pôles.'),
+    [X('Überall gleich weit.','The same everywhere.','Partout la même.'),
+     X('An den Polen am weitesten.','Furthest apart at the poles.','Au plus loin aux pôles.'),
+     X('Am Nullmeridian am weitesten.','Furthest apart at the prime meridian.','Au plus loin au méridien zéro.')]],
+   [X('Wie viele Meridiane zählt man im Gradnetz?','How many meridians does the grid count?','Combien de méridiens compte le quadrillage ?'),
+    X('360, also je 180 östlich und westlich von Greenwich.','360, that is 180 east and 180 west of Greenwich.','360, soit 180 à l’est et 180 à l’ouest.'),
+    [X('180, also je 90 östlich und westlich.','180, that is 90 east and 90 west.','180, soit 90 de chaque côté.'),
+     X('90 östlich und 90 westlich, zusammen 180.','90 east and 90 west, 180 in all.','90 à l’est et 90 à l’ouest.'),
+     X('24, einer für jede Stunde.','24, one for every hour.','24, un par heure.')]],
+   [X('Bis zu welcher Zahl zählen die Breitengrade?','To which number do the degrees of latitude count?','Jusqu’à quel nombre vont les degrés de latitude ?'),
+    X('Bis 90: vom Äquator mit 0° bis zum Pol mit 90°.','To 90: from the equator at 0° to the pole at 90°.','Jusqu’à 90 : de l’équateur à 0° au pôle à 90°.'),
+    [X('Bis 180, wie bei den Längengraden.','To 180, like the degrees of longitude.','Jusqu’à 180, comme les longitudes.'),
+     X('Bis 360, einmal um die Erde.','To 360, once around the Earth.','Jusqu’à 360.'),
+     X('Bis 60, wie die Minuten.','To 60, like the minutes.','Jusqu’à 60.')]],
+   [X('Wo liegt der Nullmeridian?','Where does the prime meridian run?','Où passe le méridien zéro ?'),
+    X('Durch Greenwich bei London.','Through Greenwich near London.','Par Greenwich, près de Londres.'),
+    [X('Durch Paris.','Through Paris.','Par Paris.'),
+     X('Durch den Nordpol und Rom.','Through the North Pole and Rome.','Par le pôle Nord et Rome.'),
+     X('Mitten durch den Pazifik.','Right across the Pacific.','En plein Pacifique.')]],
+   [X('Was trennt der Äquator?','What does the equator separate?','Que sépare l’équateur ?'),
+    X('Die Nordhalbkugel von der Südhalbkugel.','The northern from the southern hemisphere.','L’hémisphère nord de l’hémisphère sud.'),
+    [X('Die Osthalbkugel von der Westhalbkugel.','The eastern from the western hemisphere.','L’hémisphère est de l’hémisphère ouest.'),
+     X('Die Wendekreise voneinander.','The two tropics from each other.','Les deux tropiques.'),
+     X('Die alte von der neuen Welt.','The old world from the new.','L’ancien monde du nouveau.')]]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Denk an die Zeichnung auf deinem Blatt: die Kreise liegen waagrecht, die Halbkreise senkrecht.',
+    'Think of the drawing on your sheet: the circles lie flat, the half-circles stand upright.',
+    'Pense au dessin de ta fiche.'),q[1]]);});
+
+/* ---- Lernziel 2: Koordinaten zu einem Ort bestimmen (Blatt 6 und 7) ---- */
+rztopic('rz-koord-lesen',2,['Koordinaten ablesen','Reading coordinates','Lire des coordonnées'],
+ ['Zuerst die Breite, dann die Länge, und beide immer mit der Himmelsrichtung: 47° N / 9° E. Ohne N, S, E oder W ist die Angabe unvollständig, denn 47° Nord und 47° Süd liegen weit auseinander. Feiner als ein Grad misst man in Bogenminuten: 1° hat 60′.'+rzq(2,'6 und 7'),
+  'Latitude first, then longitude, and both always with the direction: 47° N / 9° E. Without N, S, E or W the reading is incomplete, because 47° north and 47° south are far apart. Finer than a degree, you measure in minutes: 1° has 60′.'+rzq(2,'6 and 7'),
+  'D’abord la latitude, puis la longitude, toujours avec la direction : 47° N / 9° E.'+rzq(2,'6 et 7')],
+ lv=>{
+  const welt=lv<=3||!rzPack('ch');
+  const o=welt?rzOrt('world','cities',f=>f.capital||((f.pop||0)>2e6))
+   :rzOrt('ch','cities',null);
+  if(!o)return rzGradWahl(lv);
+  const min=!welt&&lv>=4;
+  const soll=ortText(o.lat,o.lon,min);
+  const nah=(v,d)=>v+d;
+  if(lv<=2){
+   const f1=ortText(nah(o.lat,0),-o.lon,min);
+   const f2=ortText(-o.lat,o.lon,min);
+   const f3=ortText(o.lon,o.lat,min);
+   const it=rzWahl(X('Lies die Koordinaten von ','Read the coordinates of ','Lis les coordonnées de ')
+     +fname(o.f)+'.',soll,[f1,f2,f3].filter(x=>x!==soll),
+    {fig:()=>rzKarte(o.P,{marke:[o.lat,o.lon]})});
+   return steps(it,[X('Zuerst die Breite nach Norden oder Süden, dann die Länge nach Osten oder Westen.',
+     'Latitude north or south first, then longitude east or west.','D’abord la latitude, puis la longitude.'),
+    fname(o.f)+': '+soll]);}
+  const it={type:'input',tippen:true,
+   prompt:X('Lies die Koordinaten ab und schreibe sie auf. Zuerst die Breite, dann die Länge.',
+    'Read off the coordinates and write them down. Latitude first, then longitude.',
+    'Lis les coordonnées et écris-les.')+'\n'+fname(o.f),
+   answer:soll,accept:rzKoordFormen(o.lat,o.lon,min),
+   fig:()=>rzKarte(o.P,{marke:[o.lat,o.lon]}),
+   pruefe:v=>rzKoordPruef(v,o.lat,o.lon,min?0.1:0.75)};
+  return steps(it,[X('Vergiss die Himmelsrichtung nicht: N oder S, E oder W.',
+    'Do not forget the direction: N or S, E or W.','N’oublie pas la direction.'),
+   X('Die Breite steht zuerst.','Latitude comes first.','La latitude vient en premier.'),
+   fname(o.f)+': '+soll]);});
+
+/* Ohne geladene Karte bleibt die Schreibweise selbst die Aufgabe. */
+function rzGradWahl(lv){
+ const b=ri(5,70)*(Math.random()<0.5?1:-1), l=ri(5,170)*(Math.random()<0.5?1:-1);
+ const soll=ortText(b,l,false);
+ const it=rzWahl(X('Welche Schreibweise ist richtig für den Punkt ','Which notation is correct for the point ','Quelle notation est correcte pour le point ')
+   +Math.abs(b)+'° '+(b<0?X('südlicher Breite','south','de latitude sud'):X('nördlicher Breite','north','de latitude nord'))
+   +' und '+Math.abs(l)+'° '+(l<0?X('westlicher Länge','west','de longitude ouest'):X('östlicher Länge','east','de longitude est'))+'?',
+  soll,[Math.abs(b)+'° / '+Math.abs(l)+'°',ortText(l,b,false),ortText(-b,-l,false)]);
+ return steps(it,[X('Breite zuerst, und immer mit der Himmelsrichtung.','Latitude first, always with the direction.','La latitude d’abord.'),soll]);}
+/* Erlaubte Schreibweisen derselben Angabe. */
+function rzKoordFormen(lat,lon,min){
+ const a=[];
+ for(const m of [false,true]){
+  const b=breiteText(lat,m),l=laengeText(lon,m);
+  for(const tr of [' / ','/',' ',', ']){
+   a.push(b+tr+l);a.push((b+tr+l).replace(/\u00a0/g,' '));a.push((b+tr+l).replace(/\u00a0/g,''));}}
+ return [...new Set(a)];}
+/* Geprueft wird der Wert, nicht das Zeichen: «47 N 9 E» gilt wie «47° N / 9° E». */
+function rzKoordPruef(v,lat,lon,tol){
+ const s=String(v||'').trim();
+ const teile=s.split(/[\/,;]| {2,}/).map(x=>x.trim()).filter(Boolean);
+ let bTxt=teile[0]||'',lTxt=teile[1]||'';
+ if(teile.length===1){
+  const m=s.match(/^(.*?[NSns])\s*(.*)$/);
+  if(m){bTxt=m[1];lTxt=m[2];}}
+ const b=gradLesen(bTxt,'b'), l=gradLesen(lTxt,'l');
+ if(!b||b.fehler||!l||l.fehler)return false;
+ return Math.abs(b.wert-lat)<=tol&&Math.abs(l.wert-lon)<=tol;}
+
+/* ---- Lernziel 3: Den Ort zu Koordinaten finden (Blatt 7) ---- */
+rztopic('rz-koord-finden',3,['Den Ort zu Koordinaten finden','Finding the place from coordinates','Trouver le lieu d’après les coordonnées'],
+ ['Gegeben sind Breite und Länge, gesucht ist der Ort. Zuerst den Breitenkreis suchen, dann den Meridian, und am Kreuzungspunkt nachsehen. Auf der Weltkarte der App sind die Meridiane gebogen, weil die Karte flächentreu ist; im Atlas siehst du dasselbe.'+rzq(3,7),
+  'Latitude and longitude are given, the place is wanted. Find the parallel first, then the meridian, and look where they cross. On the app’s world map the meridians are curved, because the map is equal-area; an atlas shows the same.'+rzq(3,7),
+  'La latitude et la longitude sont données, le lieu est cherché. Cherche d’abord le parallèle, puis le méridien.'+rzq(3,7)],
+ lv=>{
+  const o=rzOrt('world','cities',f=>f.capital||((f.pop||0)>3e6));
+  if(!o)return rzGradWahl(lv);
+  const P=o.P;
+  if(lv>=4){
+   /* Antippen: die Stelle auf der Karte selbst finden. Gefragt wird nach
+      ganzen Graden, und geprueft wird gegen genau diese - sonst stimmt
+      die Frage nicht mit dem Ziel ueberein. */
+   const tol=lv===5?6:9;
+   const bz=Math.round(o.lat), lz=Math.round(o.lon);
+   return steps({type:'map',map:{pack:'world',task:'koord',lat:bz,lon:lz,tol,
+     nameId:o.f.id},
+    prompt:X('Tippe auf die Stelle ','Tap the point ','Touche l’endroit ')+ortText(bz,lz,false)+'.'},
+    [X('Zuerst den Breitenkreis suchen, dann den Meridian.','Find the parallel first, then the meridian.','Cherche d’abord le parallèle.'),
+     X('Dort liegt ','There lies ','Là se trouve ')+fname(o.f)+'.']);}
+  /* Auswaehlen: welcher Ort liegt dort. */
+  const q=rzFeld('world','cities',f=>f.capital||((f.pop||0)>3e6));
+  const falsch=shuffle(q.f.filter(f=>f.id!==o.f.id)).slice(0,lv<=2?2:3).map(fname);
+  const it=rzWahl(X('Welcher Ort liegt bei ','Which place lies at ','Quel lieu se trouve à ')+ortText(o.lat,o.lon,false)+'?',
+   fname(o.f),falsch,{fig:()=>rzKarte(P,{marke:[o.lat,o.lon]})});
+  return steps(it,[X('Der rote Punkt steht auf den gesuchten Koordinaten.','The red dot sits on the coordinates asked for.','Le point rouge est sur les coordonnées.'),
+   fname(o.f)+': '+ortText(o.lat,o.lon,false)]);});
+
+/* ---- Lernziel 4: Warum es Tag und Nacht gibt (Blatt 8) ---- */
+rztopic('rz-tagnacht',4,['Tag und Nacht','Day and night','Le jour et la nuit'],
+ ['Die Erde dreht sich in 24 Stunden einmal um ihre eigene Achse, von West nach Ost. Die Sonne bestrahlt immer die eine Hälfte: dort ist Tag, auf der abgewandten Seite Nacht. Die Sonne wandert nicht; sie steht still, und die Erde dreht sich unter ihr durch. Darum geht sie uns im Osten auf und im Westen unter.'+rzq(4,8),
+  'The Earth turns once on its own axis in 24 hours, from west to east. The Sun lights one half: there it is day, on the far side night. The Sun does not travel; it stands still and the Earth turns beneath it. That is why it rises in the east and sets in the west.'+rzq(4,8),
+  'La Terre tourne sur elle-même en 24 heures, d’ouest en est. Le Soleil éclaire une moitié : c’est le jour.'+rzq(4,8)],
+ lv=>{
+  const F=[
+   [X('Warum gibt es auf der Erde Tag und Nacht?','Why are there day and night on Earth?','Pourquoi y a-t-il le jour et la nuit ?'),
+    X('Die Erde dreht sich in 24 Stunden einmal um ihre Achse; die Sonne bestrahlt immer nur eine Hälfte.',
+     'The Earth turns on its axis once in 24 hours; the Sun lights only one half at a time.',
+     'La Terre tourne sur son axe en 24 heures ; le Soleil n’éclaire qu’une moitié.'),
+    [X('Die Sonne wandert in 24 Stunden einmal um die Erde.','The Sun travels around the Earth once in 24 hours.','Le Soleil fait le tour de la Terre en 24 heures.'),
+     X('Die Erde zieht in einem Jahr einmal um die Sonne.','The Earth goes around the Sun once a year.','La Terre fait le tour du Soleil en un an.'),
+     X('Die Erdachse ist um 23,4° geneigt.','The axis is tilted by 23.4°.','L’axe est incliné de 23,4°.')]],
+   [X('In welche Richtung dreht sich die Erde?','In which direction does the Earth turn?','Dans quel sens tourne la Terre ?'),
+    X('Von West nach Ost.','From west to east.','D’ouest en est.'),
+    [X('Von Ost nach West.','From east to west.','D’est en ouest.'),
+     X('Von Nord nach Süd.','From north to south.','Du nord au sud.'),
+     X('Einmal so, einmal anders, je nach Jahreszeit.','One way, then the other, depending on the season.','Dans un sens puis dans l’autre.')]],
+   [X('Die Sonne geht im Osten auf. Was geschieht wirklich?','The Sun rises in the east. What really happens?','Le Soleil se lève à l’est. Que se passe-t-il vraiment ?'),
+    X('Die Sonne steht still; die Erde dreht sich nach Osten, und darum kommt die Sonne im Osten in Sicht.',
+     'The Sun stands still; the Earth turns eastwards, so the Sun comes into view in the east.',
+     'Le Soleil ne bouge pas ; la Terre tourne vers l’est.'),
+    [X('Die Sonne wandert am Himmel von Osten nach Westen.','The Sun travels across the sky from east to west.','Le Soleil traverse le ciel d’est en ouest.'),
+     X('Die Erde kippt am Morgen nach vorn.','The Earth tips forward in the morning.','La Terre bascule le matin.'),
+     X('Die Sonne wird am Morgen angezündet.','The Sun is lit in the morning.','Le Soleil s’allume le matin.')]],
+   [X('Wie nennt man die Drehung der Erde um sich selbst?','What is the Earth’s turn on its own axis called?','Comment s’appelle la rotation de la Terre sur elle-même ?'),
+    X('Erdrotation.','Rotation.','La rotation.'),
+    [X('Erdrevolution.','Revolution.','La révolution.'),
+     X('Erdneigung.','Tilt.','L’inclinaison.'),
+     X('Erdumlauf.','Orbit.','L’orbite.')]]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Denk daran, was sich bewegt und was stillsteht.','Think about what moves and what stands still.','Pense à ce qui bouge et ce qui ne bouge pas.'),q[1]]);});
+
+/* ---- Lernziel 5: Zeitzonen (Blatt 8) ---- */
+rztopic('rz-zeitzonen',5,['Zeitzonen','Time zones','Les fuseaux horaires'],
+ ['Die Erde dreht sich in 24 Stunden um 360°, also in einer Stunde um 15°. Darum ist die Erde in 24 Zonen zu je 15° geteilt. Die Schweiz gehört zur MEZ, das ist UTC +1. Einige Zonen gehen um eine halbe Stunde daneben, zum Beispiel Teheran mit +3:30 und Indien mit +5:30. Hier gilt immer die Zonenzeit ohne Sommerzeit, so wie im Atlas.'+rzq(5,8),
+  'The Earth turns 360° in 24 hours, so 15° in one hour. The Earth is divided into 24 zones of 15° each. Switzerland belongs to CET, that is UTC +1. A few zones are offset by half an hour, for example Tehran at +3:30 and India at +5:30. Standard zone time applies here, without summer time, as in the atlas.'+rzq(5,8),
+  'La Terre tourne de 360° en 24 heures, donc de 15° par heure. Il y a 24 fuseaux de 15°. La Suisse est à UTC +1.'+rzq(5,8)],
+ lv=>{
+  if(lv<=2){
+   const F=[
+    [X('Um wie viele Grad dreht sich die Erde in einer Stunde?','How many degrees does the Earth turn in one hour?','De combien de degrés la Terre tourne-t-elle en une heure ?'),
+     '15°',['24°','30°','60°']],
+    [X('In wie viele Zeitzonen ist die Erde geteilt?','Into how many time zones is the Earth divided?','En combien de fuseaux la Terre est-elle divisée ?'),
+     '24',['12','15','360']],
+    [X('Zu welcher Zonenzeit gehört die Schweiz?','Which zone time does Switzerland use?','Quel fuseau utilise la Suisse ?'),
+     'UTC +1 (MEZ)',['UTC ±0','UTC +2','UTC −1']],
+    [X('Um wie viel ist die MEZ von der Weltzeit in London verschoben?','By how much does CET differ from world time in London?','De combien l’heure d’Europe centrale diffère-t-elle de Londres ?'),
+     X('Um eine Stunde voraus.','One hour ahead.','D’une heure en avance.'),
+     [X('Um eine Stunde zurück.','One hour behind.','D’une heure en retard.'),
+      X('Gar nicht.','Not at all.','Pas du tout.'),
+      X('Um zwei Stunden voraus.','Two hours ahead.','De deux heures en avance.')]]];
+   const q=pick(F);
+   return steps(rzWahl(q[0],q[1],q[2]),[X('Rechne: 360° in 24 Stunden.','Work it out: 360° in 24 hours.','Calcule : 360° en 24 heures.'),q[1]]);}
+  const z=rzZone();
+  if(lv===3){
+   const falsch=[...new Set(shuffle(RZ_ZONEN).map(x=>x[1]).filter(v=>v!==z[1]))].slice(0,3).map(rzUtc);
+   return steps(rzWahl(X('Zu welcher Zonenzeit gehört ','Which zone time does ','Quel fuseau utilise ')+z[0]+'?',
+    rzUtc(z[1]),falsch),[X('Denk an die Lage auf der Karte: östlich von Greenwich wird vorgestellt.',
+     'Think where it lies: east of Greenwich the clock goes forward.','Pense à sa position par rapport à Greenwich.'),
+    z[0]+': '+rzUtc(z[1])]);}
+  /* Aus der Laenge die theoretische Zone rechnen - das ist das Verfahren. */
+  const o=rzOrt('world','cities',f=>f.capital||((f.pop||0)>2e6));
+  const lon=o?o.lon:ri(-179,179);
+  const zone=Math.round(lon/15);
+  const nam=o?fname(o.f):X('ein Ort bei ','a place at ','un lieu à ')+laengeText(lon,false);
+  const it={type:'input',tippen:true,
+   prompt:X('Rechne aus der geografischen Länge die Zeitzone: ','Work out the time zone from the longitude: ','Calcule le fuseau à partir de la longitude : ')
+    +nam+', '+laengeText(lon,false)+'.\n'
+    +X('Schreibe die Zahl, zum Beispiel +3 oder −5.','Write the number, for example +3 or −5.','Écris le nombre, par exemple +3 ou −5.'),
+   answer:(zone>=0?'+':'−')+Math.abs(zone),
+   accept:[String(zone),(zone>=0?'+':'-')+Math.abs(zone),(zone>=0?'+':'−')+Math.abs(zone),
+    'UTC '+(zone>=0?'+':'−')+Math.abs(zone)]};
+  return steps(it,[X('Teile die Länge durch 15 und runde.','Divide the longitude by 15 and round.','Divise la longitude par 15 et arrondis.'),
+   Math.round(lon)+' : 15 = '+(lon/15).toFixed(1)+' → '+(zone>=0?'+':'−')+Math.abs(zone)]);});
+
+/* ---- Lernziel 6: Zeitverschiebung rechnen (Blatt 8) ---- */
+rztopic('rz-zeitversch',6,['Zeitverschiebung','Time difference','Le décalage horaire'],
+ ['Nach Osten wird die Uhr vorgestellt, nach Westen zurück. Die Verschiebung ist die Differenz der beiden Zonen: von UTC +1 nach UTC +9 sind es acht Stunden vor. Überschreitet die Rechnung Mitternacht, ändert das Datum mit.'+rzq(6,8),
+  'Travelling east you put the clock forward, west you put it back. The shift is the difference of the two zones: from UTC +1 to UTC +9 is eight hours forward. Where the sum crosses midnight, the date changes with it.'+rzq(6,8),
+  'Vers l’est on avance la montre, vers l’ouest on la recule.'+rzq(6,8)],
+ lv=>{
+  if(lv===1){
+   const ost=Math.random()<0.5;
+   return steps(rzWahl(ost?X('Du reist nach Osten. Was machst du mit der Uhr?','You travel east. What do you do with your watch?','Tu voyages vers l’est. Que fais-tu de ta montre ?')
+     :X('Du reist nach Westen. Was machst du mit der Uhr?','You travel west. What do you do with your watch?','Tu voyages vers l’ouest. Que fais-tu de ta montre ?'),
+    ost?X('Vorstellen.','Put it forward.','L’avancer.'):X('Zurückstellen.','Put it back.','La reculer.'),
+    [ost?X('Zurückstellen.','Put it back.','La reculer.'):X('Vorstellen.','Put it forward.','L’avancer.'),
+     X('Stehen lassen.','Leave it alone.','Ne rien changer.')]),
+    [X('Die Sonne geht im Osten früher auf.','The Sun rises earlier in the east.','Le Soleil se lève plus tôt à l’est.'),
+     ost?X('Nach Osten: vorstellen.','East: forward.','Vers l’est : avancer.'):X('Nach Westen: zurückstellen.','West: back.','Vers l’ouest : reculer.')]);}
+  const [a,b]=rzZonePaar();
+  const d=b[1]-a[1];
+  if(lv===2){
+   const falsch=[...new Set([d+1,d-1,-d,d+2].filter(v=>v!==d))].slice(0,3)
+    .map(v=>(v>=0?'+':'−')+Math.abs(v)+' h');
+   return steps(rzWahl(X('Wie gross ist die Zeitverschiebung von ','How big is the time difference from ','Quel est le décalage de ')
+     +a[0]+' ('+rzUtc(a[1])+') '+X('nach','to','à')+' '+b[0]+' ('+rzUtc(b[1])+')?',
+    (d>=0?'+':'−')+Math.abs(d)+' h',falsch),
+    [X('Zieh die beiden Zonen voneinander ab.','Subtract one zone from the other.','Soustrais les deux fuseaux.'),
+     rzOff(b[1])+' − ('+rzOff(a[1])+') = '+(d>=0?'+':'−')+Math.abs(d)]);}
+  const h=ri(0,23), m=pick([0,15,30,45]);
+  const r=rzSchieben(h,m,d);
+  const soll=rzUhr(r.h,r.m);
+  const it={type:'input',tippen:true,
+   prompt:X('In ','In ','À ')+a[0]+' ('+rzUtc(a[1])+') '+X('ist es','it is','il est')+' '+rzUhr(h,m)+'.\n'
+    +X('Wie spät ist es in ','What time is it in ','Quelle heure est-il à ')+b[0]+' ('+rzUtc(b[1])+')?\n'
+    +X('Schreibe die Uhrzeit, zum Beispiel 14:30.','Write the time, for example 14:30.','Écris l’heure, par exemple 14:30.'),
+   answer:soll+rzTagText(r.tag),
+   accept:[soll,soll.replace(':','.'),soll.replace(/^0/,''),String(r.h)+':'+pad(r.m)]};
+  return steps(it,[X('Rechne zuerst die Verschiebung aus.','Work out the shift first.','Calcule d’abord le décalage.'),
+   rzOff(b[1])+' − ('+rzOff(a[1])+') = '+(d>=0?'+':'−')+Math.abs(d)+' h',
+   rzUhr(h,m)+' '+(d>=0?'+':'−')+' '+Math.abs(d)+' h = '+soll+rzTagText(r.tag)]);});
+
+/* ---- Lernziel 7: Flugdauer aus dem Flugplan (Blatt 8) ---- */
+rztopic('rz-flugdauer',7,['Flugdauer','Flight duration','La durée de vol'],
+ ['Im Flugplan stehen beide Zeiten als Ortszeit. Die wirkliche Flugdauer bekommst du so: rechne die Ankunftszeit zuerst in die Zeit des Abflugorts um, dann zieh die Abflugzeit ab. Ein Flug nach Westen sieht im Plan kurz aus und ist es nicht.'+rzq(7,8),
+  'A timetable shows both times as local time. For the real flight time, first convert the arrival into the time of the departure place, then subtract the departure time. A westbound flight looks short in the timetable and is not.'+rzq(7,8),
+  'L’horaire donne les deux heures en heure locale. Convertis l’arrivée dans l’heure du départ, puis soustrais.'+rzq(7,8)],
+ lv=>{
+  const [a,b]=rzZonePaar();
+  const d=b[1]-a[1];
+  const dauerMin=lv<=2?ri(2,8)*60:ri(90,14*60);
+  const ab={h:ri(0,23),m:pick([0,10,20,30,40,50])};
+  /* Ankunft in Ortszeit des Ziels. */
+  const an=rzSchieben(ab.h,ab.m+dauerMin,d);
+  const hh=Math.floor(dauerMin/60), mm=dauerMin%60;
+  const soll=mm?hh+' h '+mm+' min':hh+' h';
+  const frage=X('Flug von ','Flight from ','Vol de ')+a[0]+' ('+rzUtc(a[1])+') '+X('nach','to','à')+' '+b[0]+' ('+rzUtc(b[1])+').\n'
+   +X('Abflug','Departure','Départ')+' '+rzUhr(ab.h,ab.m)+' '+X('Ortszeit','local time','heure locale')+', '
+   +X('Ankunft','arrival','arrivée')+' '+rzUhr(an.h,an.m)+' '+X('Ortszeit','local time','heure locale')+rzTagText(an.tag)+'.\n'
+   +X('Wie lange dauert der Flug wirklich?','How long does the flight really take?','Combien dure vraiment le vol ?');
+  if(lv<=2){
+   const falsch=[...new Set([dauerMin-d*60,dauerMin+d*60,dauerMin+60].filter(v=>v!==dauerMin&&v>0))]
+    .slice(0,3).map(v=>Math.floor(v/60)+' h'+(v%60?' '+(v%60)+' min':''));
+   return steps(rzWahl(frage,soll,falsch),
+    [X('Die Zeitverschiebung beträgt ','The time difference is ','Le décalage est de ')+(d>=0?'+':'−')+Math.abs(d)+' h.',soll]);}
+  const it={type:'input',tippen:true,prompt:frage+'\n'
+    +X('Schreibe zum Beispiel 7 h 20 min.','Write for example 7 h 20 min.','Écris par exemple 7 h 20 min.'),
+   answer:soll,
+   accept:[soll,hh+'h'+(mm?' '+mm+'min':''),hh+':'+pad(mm),String(hh)+' '+String(mm),
+    hh+'h'+pad(mm),mm?null:String(hh)].filter(Boolean)};
+  return steps(it,[X('Rechne die Ankunft zuerst in die Zeit von ','First convert the arrival into the time of ','Convertis d’abord l’arrivée dans l’heure de ')+a[0]+'.',
+   X('Zeitverschiebung: ','Time difference: ','Décalage : ')+(d>=0?'+':'−')+Math.abs(d)+' h.',
+   X('Ankunft in der Zeit von ','Arrival in the time of ','Arrivée à l’heure de ')+a[0]+': '
+    +rzUhr(rzSchieben(an.h,an.m,-d).h,rzSchieben(an.h,an.m,-d).m)+'. '
+    +X('Minus Abflug','Minus departure','Moins le départ')+' '+rzUhr(ab.h,ab.m)+' = '+soll]);});
+
+/* ---- Lernziel 8: Die beiden Bewegungen (Blatt 9) ---- */
+rztopic('rz-bewegungen',8,['Die zwei Bewegungen der Erde','The two movements of the Earth','Les deux mouvements de la Terre'],
+ ['Die Erdrotation ist die Drehung um die eigene Achse und dauert 24 Stunden. Die Erdrevolution ist der Umlauf um die Sonne und dauert ein Jahr, genauer 365 Tage und knapp 6 Stunden - daher das Schaltjahr.'+rzq(8,9),
+  'Rotation is the turn on its own axis and takes 24 hours. Revolution is the orbit around the Sun and takes a year, more exactly 365 days and almost 6 hours, which is where the leap year comes from.'+rzq(8,9),
+  'La rotation dure 24 heures, la révolution autour du Soleil dure un an.'+rzq(8,9)],
+ lv=>{
+  const F=[
+   [X('Wie heisst die Drehung der Erde um die eigene Achse, und wie lange dauert sie?','What is the turn on its own axis called, and how long does it take?','Comment s’appelle la rotation sur l’axe, et combien dure-t-elle ?'),
+    X('Erdrotation, 24 Stunden.','Rotation, 24 hours.','La rotation, 24 heures.'),
+    [X('Erdrevolution, 24 Stunden.','Revolution, 24 hours.','La révolution, 24 heures.'),
+     X('Erdrotation, ein Jahr.','Rotation, one year.','La rotation, un an.'),
+     X('Erdumlauf, ein Monat.','Orbit, one month.','L’orbite, un mois.')]],
+   [X('Wie heisst der Umlauf um die Sonne, und wie lange dauert er?','What is the orbit around the Sun called, and how long does it take?','Comment s’appelle le tour du Soleil, et combien dure-t-il ?'),
+    X('Erdrevolution, ein Jahr.','Revolution, one year.','La révolution, un an.'),
+    [X('Erdrotation, ein Jahr.','Rotation, one year.','La rotation, un an.'),
+     X('Erdrevolution, 24 Stunden.','Revolution, 24 hours.','La révolution, 24 heures.'),
+     X('Erdneigung, ein halbes Jahr.','Tilt, half a year.','L’inclinaison, six mois.')]],
+   [X('Woher kommt das Schaltjahr?','Where does the leap year come from?','D’où vient l’année bissextile ?'),
+    X('Ein Umlauf dauert 365 Tage und knapp 6 Stunden; die Stunden werden alle vier Jahre zu einem Tag.',
+     'One orbit takes 365 days and almost 6 hours; those hours add up to a day every four years.',
+     'Un tour dure 365 jours et presque 6 heures.'),
+    [X('Die Erde dreht sich manchmal langsamer.','The Earth sometimes turns more slowly.','La Terre tourne parfois plus lentement.'),
+     X('Der Februar ist zu kurz geraten.','February came out too short.','Février est trop court.'),
+     X('Die Erdachse kippt alle vier Jahre.','The axis tips every four years.','L’axe bascule tous les quatre ans.')]],
+   [X('Wie stark ist die Erdachse geneigt?','How far is the Earth’s axis tilted?','De combien l’axe est-il incliné ?'),
+    '23,4°',['0°','45°','66,6°']]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Rotation ist die Drehung, Revolution der Umlauf.','Rotation is the turn, revolution the orbit.','La rotation tourne, la révolution fait le tour.'),q[1]]);});
+
+/* ---- Lernziel 9: Die Jahreszeiten (Blatt 9) ---- */
+rztopic('rz-jahreszeiten',9,['Die Jahreszeiten','The seasons','Les saisons'],
+ ['Die Erdachse ist um 23,4° geneigt und behält ihre Richtung das ganze Jahr. Darum ist im Juni die Nordhalbkugel der Sonne zugeneigt: die Sonne steht höher, die Strahlen treffen steiler, es wird Sommer. Ein halbes Jahr später ist es umgekehrt. Stünde die Achse senkrecht, gäbe es keine Jahreszeiten und überall gleich lange Tage.'+rzq(9,9),
+  'The axis is tilted by 23.4° and keeps its direction all year. So in June the northern hemisphere leans towards the Sun: the Sun stands higher, the rays strike more steeply, and summer comes. Half a year later it is the other way round. With an upright axis there would be no seasons and days of equal length everywhere.'+rzq(9,9),
+  'L’axe est incliné de 23,4° et garde sa direction toute l’année. En juin, l’hémisphère nord penche vers le Soleil.'+rzq(9,9)],
+ lv=>{
+  const F=[
+   [X('Warum gibt es Jahreszeiten?','Why are there seasons?','Pourquoi y a-t-il des saisons ?'),
+    X('Die Erdachse ist geneigt; mal ist die eine, mal die andere Halbkugel der Sonne zugeneigt.',
+     'The axis is tilted; first one hemisphere leans towards the Sun, then the other.',
+     'L’axe est incliné ; un hémisphère puis l’autre penche vers le Soleil.'),
+    [X('Die Erde ist im Sommer näher bei der Sonne.','The Earth is closer to the Sun in summer.','La Terre est plus près du Soleil en été.'),
+     X('Die Sonne brennt im Sommer stärker.','The Sun burns more strongly in summer.','Le Soleil chauffe plus fort en été.'),
+     X('Die Erde dreht sich im Sommer schneller.','The Earth turns faster in summer.','La Terre tourne plus vite en été.')]],
+   [X('Die Erdachse stünde senkrecht. Was wäre die Folge?','Suppose the axis stood upright. What would follow?','Si l’axe était droit, que se passerait-il ?'),
+    X('Keine Jahreszeiten, und überall wären Tag und Nacht gleich lang.',
+     'No seasons, and day and night would be equally long everywhere.',
+     'Pas de saisons, et des jours et des nuits égaux partout.'),
+    [X('Ewiger Sommer auf der ganzen Erde.','Endless summer everywhere.','Un été éternel partout.'),
+     X('Die Jahreszeiten kämen doppelt so schnell.','The seasons would come twice as fast.','Les saisons iraient deux fois plus vite.'),
+     X('Tag und Nacht wären überall 12 Stunden, aber die Jahreszeiten blieben.',
+      'Day and night would be 12 hours everywhere, but the seasons would stay.',
+      'Les jours seraient égaux, mais les saisons resteraient.')]],
+   [X('Im Juni ist bei uns Sommer. Wie steht die Erde?','In June it is summer here. How does the Earth stand?','En juin c’est l’été chez nous. Comment la Terre est-elle placée ?'),
+    X('Die Nordhalbkugel ist der Sonne zugeneigt.','The northern hemisphere leans towards the Sun.','L’hémisphère nord penche vers le Soleil.'),
+    [X('Die Südhalbkugel ist der Sonne zugeneigt.','The southern hemisphere leans towards the Sun.','L’hémisphère sud penche vers le Soleil.'),
+     X('Die Erde steht der Sonne am nächsten.','The Earth is closest to the Sun.','La Terre est au plus près du Soleil.'),
+     X('Die Erdachse steht senkrecht.','The axis stands upright.','L’axe est droit.')]],
+   [X('In Australien ist Weihnachten im Sommer. Warum?','In Australia Christmas falls in summer. Why?','En Australie, Noël tombe en été. Pourquoi ?'),
+    X('Australien liegt auf der Südhalbkugel; sie ist im Dezember der Sonne zugeneigt.',
+     'Australia lies in the southern hemisphere, which leans towards the Sun in December.',
+     'L’Australie est dans l’hémisphère sud, tourné vers le Soleil en décembre.'),
+    [X('Australien liegt näher am Äquator.','Australia lies closer to the equator.','L’Australie est plus près de l’équateur.'),
+     X('Dort geht die Erde anders herum.','The Earth turns the other way there.','La Terre y tourne à l’envers.'),
+     X('Dort zählt man die Monate anders.','They count the months differently there.','On y compte les mois autrement.')]]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Die Achse behält ihre Richtung das ganze Jahr.','The axis keeps its direction all year.','L’axe garde sa direction.'),q[1]]);});
+
+/* ---- Lernziel 10: Tag- und Nachtlängen (Blatt 9) ---- */
+rztopic('rz-taglaenge',10,['Tag- und Nachtlängen','Length of day and night','La durée du jour'],
+ ['Am Äquator sind Tag und Nacht das ganze Jahr gleich lang, denn die Sonne steht dort immer ungefähr gleich hoch. Je näher ein Ort am Äquator liegt, desto kleiner sind die Unterschiede; je näher am Pol, desto grösser. An den Tagundnachtgleichen am 21.3. und am 23.9. sind sie überall gleich lang. Die Zahlen hier sind gerechnet, ohne Lichtbrechung; die verlängert den Tag um rund sieben Minuten.'+rzq(10,9),
+  'At the equator day and night are equally long all year, because the Sun always stands about as high. The closer to the equator, the smaller the differences; the closer to the pole, the bigger. At the equinoxes on 21 March and 23 September they are equal everywhere. The figures here are computed without refraction, which lengthens the day by about seven minutes.'+rzq(10,9),
+  'À l’équateur, le jour et la nuit sont égaux toute l’année.'+rzq(10,9)],
+ lv=>{
+  if(lv<=2){
+   const F=[
+    [X('Auf welchem Breitenkreis sind Tag und Nacht immer gleich lang?','On which parallel are day and night always equally long?','Sur quel parallèle le jour et la nuit sont-ils toujours égaux ?'),
+     X('Auf dem Äquator, 0°.','On the equator, 0°.','Sur l’équateur, 0°.'),
+     [X('Auf dem Wendekreis, 23,4°.','On the tropic, 23.4°.','Sur le tropique.'),
+      X('Auf dem Polarkreis, 66,6°.','On the polar circle, 66.6°.','Sur le cercle polaire.'),
+      X('Auf 45°, in der Mitte.','On 45°, halfway.','Sur 45°.')]],
+    [X('Je näher ein Ort am Äquator liegt, desto …','The closer a place lies to the equator, the …','Plus un lieu est près de l’équateur, plus …'),
+     X('kleiner sind die Unterschiede der Tag- und Nachtlängen.','smaller the differences in day and night length.','les écarts sont petits.'),
+     [X('grösser sind die Unterschiede der Tag- und Nachtlängen.','bigger the differences in day and night length.','les écarts sont grands.'),
+      X('länger ist der Tag das ganze Jahr.','longer the day all year.','le jour est long toute l’année.'),
+      X('kürzer ist der Tag das ganze Jahr.','shorter the day all year.','le jour est court toute l’année.')]],
+    [X('An welchen zwei Tagen sind Tag und Nacht überall gleich lang?','On which two days are day and night equal everywhere?','Quels deux jours le jour et la nuit sont-ils égaux partout ?'),
+     X('Am 21. März und am 23. September.','On 21 March and 23 September.','Le 21 mars et le 23 septembre.'),
+     [X('Am 21. Juni und am 21. Dezember.','On 21 June and 21 December.','Le 21 juin et le 21 décembre.'),
+      X('Am 1. Januar und am 1. Juli.','On 1 January and 1 July.','Le 1er janvier et le 1er juillet.'),
+      X('An den beiden Vollmonden im Frühling.','At the two full moons in spring.','Aux deux pleines lunes.')]]];
+   const q=pick(F);
+   return steps(rzWahl(q[0],q[1],q[2]),[X('Denk an die Zeichnung mit den vier Daten.','Think of the drawing with the four dates.','Pense au dessin avec les quatre dates.'),q[1]]);}
+  const [datum,tag,dekl]=pick(RZ_DATEN);
+  const b=pick([0,10,20,30,40,50,60,66.6,70]);
+  const nord=Math.random()<0.5?1:-1;
+  const breite=b*nord;
+  const dauer=rzTagLaenge(breite,dekl);
+  const soll=rzStd(dauer);
+  if(lv===3){
+   const falsch=[...new Set([dauer+2,dauer-2,24-dauer].map(v=>rzStd(Math.max(0,Math.min(24,v)))))]
+    .filter(x=>x!==soll).slice(0,3);
+   return steps(rzWahl(X('Wie lang ist der Tag am ','How long is the day on ','Quelle est la durée du jour le ')
+     +datum+' '+X('auf','at','à')+' '+breiteText(breite,false)+'?',soll,falsch),
+    [X('Am Äquator sind es immer rund 12 Stunden; gegen den Pol wird der Unterschied grösser.',
+      'At the equator it is always about 12 hours; towards the pole the difference grows.',
+      'À l’équateur, environ 12 heures.'),soll]);}
+  const it={type:'input',tippen:true,
+   prompt:X('Wie lang ist der Tag am ','How long is the day on ','Quelle est la durée du jour le ')+datum+' '
+    +X('auf','at','à')+' '+breiteText(breite,false)+'?\n'
+    +X('Schreibe zum Beispiel 16 h oder 8 h 30 min.','Write for example 16 h or 8 h 30 min.','Écris par exemple 16 h.'),
+   answer:soll,accept:[soll,soll.replace(' h',''),soll.replace(/\s/g,'')]};
+  return steps(it,[X('Nördlich des Äquators ist der Tag im Juni lang und im Dezember kurz.',
+    'North of the equator the day is long in June and short in December.','Au nord, le jour est long en juin.'),
+   X('Die Zeichnung auf deinem Blatt zeigt genau diese vier Daten.','The drawing on your sheet shows these four dates.','Le dessin de ta fiche montre ces quatre dates.'),
+   soll]);});
+
+/* ---- Zusatz vom Blatt 9: Wendekreise und Polarkreis ---- */
+rztopic('rz-wendekreise',0,['Wendekreise und Polarkreis','Tropics and polar circle','Tropiques et cercle polaire'],
+ ['Im Lauf eines Jahres wandert die Sonne scheinbar zwischen den Wendekreisen hin und her, von 23,4° Nord am 21. Juni bis 23,4° Süd am 21. Dezember. Dort steht sie einmal im Jahr genau im Zenit, senkrecht über dem Kopf. Jenseits des Polarkreises bei 66,6° geht die Sonne im Sommer wochenlang nicht unter: Polartag. Im Winter geht sie dort nicht auf: Polarnacht. Die beiden Zahlen gehören zusammen, denn 66,6° = 90° − 23,4°.'+rzzusatz,
+  'Through the year the Sun appears to wander between the tropics, from 23.4° north on 21 June to 23.4° south on 21 December. There it stands in the zenith once a year, straight overhead. Beyond the polar circle at 66.6° the Sun does not set for weeks in summer: polar day. In winter it does not rise: polar night. The two numbers belong together, since 66.6° = 90° − 23.4°.'+rzzusatz,
+  'Au cours de l’année, le Soleil se déplace entre les tropiques. Au-delà du cercle polaire, il ne se couche pas en été.'+rzzusatz],
+ lv=>{
+  const F=[
+   [X('Zwischen welchen Breitenkreisen wandert die Sonne scheinbar hin und her?','Between which parallels does the Sun appear to wander?','Entre quels parallèles le Soleil se déplace-t-il ?'),
+    X('Zwischen 23,4° Nord und 23,4° Süd, den beiden Wendekreisen.','Between 23.4° north and 23.4° south, the two tropics.','Entre 23,4° nord et 23,4° sud.'),
+    [X('Zwischen den beiden Polarkreisen bei 66,6°.','Between the two polar circles at 66.6°.','Entre les deux cercles polaires.'),
+     X('Zwischen Nordpol und Südpol.','Between the North Pole and the South Pole.','Entre les deux pôles.'),
+     X('Zwischen 45° Nord und 45° Süd.','Between 45° north and 45° south.','Entre 45° nord et 45° sud.')]],
+   [X('Was geschieht am Polarkreis im Sommer?','What happens at the polar circle in summer?','Que se passe-t-il au cercle polaire en été ?'),
+    X('Die Sonne geht einen Tag lang nicht unter: Polartag.','The Sun does not set for a whole day: polar day.','Le Soleil ne se couche pas : jour polaire.'),
+    [X('Die Sonne geht einen Tag lang nicht auf.','The Sun does not rise for a whole day.','Le Soleil ne se lève pas.'),
+     X('Tag und Nacht sind gleich lang.','Day and night are equally long.','Le jour et la nuit sont égaux.'),
+     X('Die Sonne steht im Zenit.','The Sun stands in the zenith.','Le Soleil est au zénith.')]],
+   [X('Auf welchem Breitenkreis liegt der Polarkreis?','On which parallel does the polar circle lie?','Sur quel parallèle se trouve le cercle polaire ?'),
+    '66,6°',['23,4°','45°','90°']],
+   [X('Wie hängen 23,4° und 66,6° zusammen?','How do 23.4° and 66.6° belong together?','Quel lien entre 23,4° et 66,6° ?'),
+    X('66,6° = 90° − 23,4°; die Neigung der Achse bestimmt beide Kreise.',
+     '66.6° = 90° − 23.4°; the tilt of the axis sets both circles.',
+     '66,6° = 90° − 23,4° ; l’inclinaison fixe les deux cercles.'),
+    [X('Sie haben nichts miteinander zu tun.','They have nothing to do with each other.','Aucun lien.'),
+     X('66,6° ist das Dreifache von 23,4°.','66.6° is three times 23.4°.','66,6° est le triple de 23,4°.'),
+     X('Zusammen ergeben sie 180°.','Together they make 180°.','Ensemble ils font 180°.')]],
+   [X('Wo steht die Sonne am 21. Juni im Zenit?','Where does the Sun stand in the zenith on 21 June?','Où le Soleil est-il au zénith le 21 juin ?'),
+    X('Auf dem nördlichen Wendekreis, 23,4° N.','On the northern tropic, 23.4° N.','Sur le tropique nord, 23,4° N.'),
+    [X('Auf dem Äquator.','On the equator.','Sur l’équateur.'),
+     X('Auf dem südlichen Wendekreis.','On the southern tropic.','Sur le tropique sud.'),
+     X('Auf dem Nordpol.','On the North Pole.','Au pôle Nord.')]]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Die Neigung der Achse ist 23,4°; davon hängen beide Kreise ab.',
+    'The tilt is 23.4°; both circles follow from it.','L’inclinaison est de 23,4°.'),q[1]]);});
+
+/* ---- Allgemeinwissen: Die Karte und ihre Grenzen ----
+   Urs hat ausdrücklich verlangt, dass die App diese Dinge erklaert statt
+   sie zu verschweigen: warum die Meridiane auf der Weltkarte gebogen
+   sind, und wie genau eine Karte ueberhaupt sein kann. */
+rztopic('rz-karten',0,['Karten und ihre Grenzen','Maps and their limits','Les cartes et leurs limites'],
+ ['Eine Kugel lässt sich nicht ohne Verzerrung auf ein flaches Blatt bringen. Jede Karte verzerrt also, und die Frage ist nur, was sie dafür richtig hält. Die Weltkarte in dieser App ist flächentreu: jedes Land erscheint im richtigen Grössenverhältnis, dafür sind die Meridiane gebogen. Auf einer Mercatorkarte sind die Meridiane gerade, dafür wird Grönland so gross wie Afrika gezeichnet, obwohl Afrika rund vierzehnmal grösser ist. Die Koordinaten dieser App sind auf etwa 0,07° genau, das sind wenige Kilometer; auf der Schweizkarte bis auf rund eine Bogenminute.'+rzzusatz,
+  'A sphere cannot be laid flat without distortion. Every map distorts, and the only question is what it chooses to keep right. The world map in this app is equal-area: every country appears at the right relative size, and in exchange the meridians are curved. On a Mercator map the meridians are straight, but Greenland is drawn as large as Africa, although Africa is about fourteen times bigger. The coordinates in this app are accurate to about 0.07°, a few kilometres; on the map of Switzerland to about one minute of arc.'+rzzusatz,
+  'Une sphère ne se met pas à plat sans déformation. Cette carte du monde conserve les surfaces ; en échange, les méridiens sont courbes.'+rzzusatz],
+ lv=>{
+  const F=[
+   [X('Warum sind die Meridiane auf der Weltkarte dieser App gebogen?','Why are the meridians curved on this app’s world map?','Pourquoi les méridiens de cette carte sont-ils courbes ?'),
+    X('Die Karte ist flächentreu; dafür müssen die Meridiane gebogen sein.',
+     'The map is equal-area; the meridians have to curve for that.',
+     'La carte conserve les surfaces ; les méridiens doivent donc se courber.'),
+    [X('Die Karte ist falsch gezeichnet.','The map is drawn wrongly.','La carte est mal dessinée.'),
+     X('Die Erde ist keine Kugel.','The Earth is not a sphere.','La Terre n’est pas une sphère.'),
+     X('Die Meridiane sind in Wirklichkeit gebogen.','The meridians really are curved.','Les méridiens sont vraiment courbes.')]],
+   [X('Was kann keine einzige Weltkarte?','What can no world map do?','Qu’aucune carte du monde ne peut faire ?'),
+    X('Flächen, Winkel und Entfernungen gleichzeitig richtig wiedergeben.',
+     'Show areas, angles and distances all correctly at once.',
+     'Rendre à la fois les surfaces, les angles et les distances.'),
+    [X('Die Länder farbig darstellen.','Show the countries in colour.','Colorer les pays.'),
+     X('Den Äquator einzeichnen.','Draw the equator.','Tracer l’équateur.'),
+     X('Mehr als hundert Länder zeigen.','Show more than a hundred countries.','Montrer plus de cent pays.')]],
+   [X('Auf einer Mercatorkarte wirkt Grönland so gross wie Afrika. Was stimmt?',
+     'On a Mercator map Greenland looks as big as Africa. What is true?',
+     'Sur une carte de Mercator, le Groenland paraît aussi grand que l’Afrique. Qu’en est-il ?'),
+    X('Afrika ist in Wirklichkeit rund vierzehnmal grösser.','Africa is really about fourteen times bigger.','L’Afrique est environ quatorze fois plus grande.'),
+    [X('Die beiden sind wirklich gleich gross.','The two really are the same size.','Les deux sont vraiment égaux.'),
+     X('Grönland ist in Wirklichkeit grösser.','Greenland is really bigger.','Le Groenland est vraiment plus grand.'),
+     X('Das hängt von der Jahreszeit ab.','It depends on the season.','Cela dépend de la saison.')]],
+   [X('Warum verzerrt eine Mercatorkarte gegen die Pole hin so stark?',
+     'Why does a Mercator map distort so much towards the poles?',
+     'Pourquoi la carte de Mercator déforme-t-elle tant vers les pôles ?'),
+    X('Sie zieht die Meridiane zu Parallelen auseinander; gegen den Pol wird dadurch alles breiter gezogen.',
+     'It pulls the meridians apart into parallel lines; towards the pole everything is stretched sideways.',
+     'Elle écarte les méridiens en lignes parallèles ; tout est étiré vers les pôles.'),
+    [X('Dort liegt mehr Eis.','There is more ice there.','Il y a plus de glace.'),
+     X('Die Erde ist an den Polen abgeflacht.','The Earth is flattened at the poles.','La Terre est aplatie aux pôles.'),
+     X('Dort sind weniger Länder zu zeichnen.','There are fewer countries to draw there.','Il y a moins de pays à dessiner.')]],
+   [X('Wie genau sind die Koordinaten auf der Weltkarte dieser App?','How accurate are the coordinates on this app’s world map?','Quelle est la précision des coordonnées de cette carte ?'),
+    X('Auf etwa 0,07 Grad, also wenige Kilometer.','To about 0.07 degrees, a few kilometres.','À environ 0,07 degré.'),
+    [X('Auf den Meter genau.','To the metre.','Au mètre près.'),
+     X('Auf etwa 10 Grad.','To about 10 degrees.','À environ 10 degrés.'),
+     X('Das lässt sich nicht sagen.','There is no telling.','On ne peut pas le dire.')]],
+   [X('Warum fragt die App auf der Weltkarte nur nach ganzen und halben Graden?',
+     'Why does the app ask only for whole and half degrees on the world map?',
+     'Pourquoi l’app ne demande-t-elle que des degrés entiers ou des demi-degrés ?'),
+    X('Weil die Karte nicht genauer ist; eine feinere Frage täte genauer, als sie ist.',
+     'Because the map is no more accurate than that; a finer question would pretend to a precision it has not got.',
+     'Parce que la carte n’est pas plus précise.'),
+    [X('Weil Bogenminuten zu schwierig sind.','Because minutes of arc are too difficult.','Parce que les minutes sont trop difficiles.'),
+     X('Weil der Atlas es auch so macht.','Because the atlas does it that way.','Parce que l’atlas fait pareil.'),
+     X('Weil die Zahlen sonst zu lang werden.','Because the numbers would get too long.','Parce que les nombres seraient trop longs.')]]];
+  const q=pick(F);
+  const it=rzWahl(q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+  return steps(it,[X('Jede Karte muss sich entscheiden, was sie richtig wiedergibt.',
+    'Every map has to choose what it keeps right.','Chaque carte doit choisir ce qu’elle conserve.'),q[1]]);},
+ {keineRep:true});
+
+/* ---- Allgemeinwissen: Geografie ----
+   Die Fragen kommen aus den Kartenpaketen der App, nicht aus dem Kopf:
+   Kontinente, Meere, Länder, Hauptstädte, Gebirge, Flüsse und die
+   Kantone. Ohne geladene Karte entfallen sie. */
+rztopic('rz-allgemein',0,['Geografisches Allgemeinwissen','General geography','Culture géographique'],
+ ['Die Erde hat sieben Kontinente und fünf Ozeane. Hier kommen Länder, Hauptstädte, Gebirge, Flüsse, Meere und die Schweizer Kantone vor. Alle Fragen stammen aus den Karten dieser App.'+rzzusatz,
+  'The Earth has seven continents and five oceans. Countries, capitals, mountains, rivers, seas and the Swiss cantons come up here. Every question comes from the maps in this app.'+rzzusatz,
+  'La Terre compte sept continents et cinq océans. Toutes les questions viennent des cartes de cette app.'+rzzusatz],
+ lv=>{
+  const arten=[
+   {pack:'world',layer:'continents',
+    f:X('Welcher Kontinent ist hier hervorgehoben?','Which continent is highlighted?','Quel continent est mis en évidence ?')},
+   {pack:'world',layer:'countries',
+    f:X('Welches Land ist hier hervorgehoben?','Which country is highlighted?','Quel pays est mis en évidence ?')},
+   {pack:'world',layer:'seas',
+    f:X('Welches Meer ist hier hervorgehoben?','Which sea is highlighted?','Quelle mer est mise en évidence ?')},
+   {pack:'world',layer:'mountains',
+    f:X('Welcher Berg ist hier zu sehen?','Which mountain is shown?','Quelle montagne est montrée ?')},
+   {pack:'world',layer:'rivers',
+    f:X('Welcher Fluss ist hier hervorgehoben?','Which river is highlighted?','Quel fleuve est mis en évidence ?')},
+   {pack:'ch',layer:'cantons',
+    f:X('Welcher Kanton ist hier hervorgehoben?','Which canton is highlighted?','Quel canton est mis en évidence ?')},
+   {pack:'ch',layer:'mountains',
+    f:X('Welcher Berg ist hier zu sehen?','Which mountain is shown?','Quelle montagne est montrée ?')}];
+  const moeglich=arten.filter(a=>rzFeld(a.pack,a.layer,null));
+  if(!moeglich.length)return rzAllgemeinOhneKarte(lv);
+  const a=pick(moeglich);
+  const q=rzFeld(a.pack,a.layer,null);
+  const ziel=pick(q.f);
+  if(lv>=4){
+   return steps({type:'map',map:{pack:a.pack,task:'tap',target:ziel.id},
+    prompt:X('Tippe auf ','Tap ','Touche ')+fname(ziel)+'.'},
+    [X('Schau zuerst, in welchem Teil der Karte es liegen muss.','First work out which part of the map it must be in.','Regarde d’abord dans quelle partie de la carte.'),
+     fname(ziel)]);}
+  const falsch=shuffle(q.f.filter(f=>f.id!==ziel.id)).slice(0,lv<=2?2:3).map(fname);
+  return steps({type:'map',map:{pack:a.pack,task:'choose',target:ziel.id,
+    options:[ziel.id].concat(shuffle(q.f.filter(f=>f.id!==ziel.id)).slice(0,lv<=2?2:3).map(f=>f.id))},
+   prompt:a.f},
+   [X('Die Karte zeigt es hervorgehoben.','The map shows it highlighted.','La carte le met en évidence.'),fname(ziel)]);},
+ {keineRep:true});
+/* Ohne Karten bleiben die Zahlen, die kein Kartenpaket braucht. */
+function rzAllgemeinOhneKarte(lv){
+ const F=[
+  [X('Wie viele Kontinente hat die Erde?','How many continents has the Earth?','Combien de continents ?'),'7',['5','6','8']],
+  [X('Wie viele Ozeane zählt man?','How many oceans are counted?','Combien d’océans ?'),'5',['3','4','7']],
+  [X('Wie viele Kantone hat die Schweiz?','How many cantons has Switzerland?','Combien de cantons ?'),'26',['20','23','27']],
+  [X('Welches ist der grösste Ozean?','Which is the largest ocean?','Quel est le plus grand océan ?'),
+   X('Der Pazifische Ozean.','The Pacific Ocean.','L’océan Pacifique.'),
+   [X('Der Atlantische Ozean.','The Atlantic Ocean.','L’océan Atlantique.'),
+    X('Der Indische Ozean.','The Indian Ocean.','L’océan Indien.'),
+    X('Der Arktische Ozean.','The Arctic Ocean.','L’océan Arctique.')]],
+  [X('Welcher Kontinent ist der grösste?','Which continent is the largest?','Quel continent est le plus grand ?'),
+   X('Asien.','Asia.','L’Asie.'),[X('Afrika.','Africa.','L’Afrique.'),
+    X('Nordamerika.','North America.','L’Amérique du Nord.'),X('Europa.','Europe.','L’Europe.')]]];
+ const q=pick(F);
+ return steps(rzWahl(q[0],q[1],q[2]),[X('Denk an die Weltkarte.','Think of the world map.','Pense à la carte du monde.'),q[1]]);}
+
+/* ---- Die Repetition ----
+   Jede zehnte Aufgabe, in jedem Thema. Der Stoff der früheren Teile
+   liegt mir nicht vor: gesucht wurde im Index der Ablage, im Arbeits-
+   baum, in _Archive und _Inbox und in Outlook, und die Arbeitsblätter 1
+   bis 5 sind an keiner dieser Stellen. Hier steht darum das, was die
+   Blätter 6 bis 9 ausdrücklich voraussetzen - Gestalt der Erde, Pole,
+   Äquator, Halbkugeln, Himmelsrichtungen. Kommen die früheren Blätter
+   nach, treten sie an diese Stelle. */
+rztopic('rz-repetition',0,['Repetition aus den früheren Teilen','Revision from the earlier parts','Révision des parties précédentes'],
+ ['Was die Blätter 6 bis 9 voraussetzen: die Erde ist eine Kugel, sie hat zwei Pole, der Äquator teilt sie in zwei Halbkugeln, und die Himmelsrichtungen ordnen die Karte. Jede zehnte Aufgabe in diesem Spiel kommt aus dieser Repetition.'+rzzusatz,
+  'What sheets 6 to 9 take for granted: the Earth is a sphere, it has two poles, the equator divides it into two hemispheres, and the compass directions order the map. Every tenth task in this game comes from this revision.'+rzzusatz,
+  'Ce que les fiches 6 à 9 supposent acquis : la Terre est une sphère, elle a deux pôles, l’équateur la partage en deux hémisphères.'+rzzusatz],
+ lv=>RZ_REP_G(lv),{keineRep:true});
+RZ_REP_G=function(lv){
+ const F=[
+  [X('Welche Gestalt hat die Erde?','What shape has the Earth?','Quelle est la forme de la Terre ?'),
+   X('Eine Kugel, an den Polen leicht abgeflacht.','A sphere, slightly flattened at the poles.','Une sphère, légèrement aplatie aux pôles.'),
+   [X('Eine Scheibe.','A disc.','Un disque.'),X('Ein Würfel.','A cube.','Un cube.'),
+    X('Ein Ei, an den Polen spitz.','An egg, pointed at the poles.','Un œuf.')]],
+  [X('Wie heissen die beiden Pole?','What are the two poles called?','Comment s’appellent les deux pôles ?'),
+   X('Nordpol und Südpol.','North Pole and South Pole.','Pôle Nord et pôle Sud.'),
+   [X('Ostpol und Westpol.','East Pole and West Pole.','Pôle Est et pôle Ouest.'),
+    X('Oberpol und Unterpol.','Upper and lower pole.','Pôle haut et pôle bas.'),
+    X('Magnetpol und Erdpol.','Magnetic pole and Earth pole.','Pôle magnétique et pôle terrestre.')]],
+  [X('Wie viele Halbkugeln trennt der Äquator?','How many hemispheres does the equator divide?','Combien d’hémisphères sépare l’équateur ?'),
+   X('Zwei: die Nordhalbkugel und die Südhalbkugel.','Two: the northern and the southern hemisphere.','Deux : l’hémisphère nord et l’hémisphère sud.'),
+   [X('Vier.','Four.','Quatre.'),X('Drei.','Three.','Trois.'),X('Keine.','None.','Aucun.')]],
+  [X('Auf welcher Halbkugel liegt die Schweiz?','In which hemisphere does Switzerland lie?','Dans quel hémisphère se trouve la Suisse ?'),
+   X('Auf der Nordhalbkugel.','In the northern hemisphere.','Dans l’hémisphère nord.'),
+   [X('Auf der Südhalbkugel.','In the southern hemisphere.','Dans l’hémisphère sud.'),
+    X('Genau auf dem Äquator.','Exactly on the equator.','Sur l’équateur.'),
+    X('Auf beiden zugleich.','In both at once.','Dans les deux.')]],
+  [X('In welcher Richtung liegt auf einer Karte oben?','Which direction is at the top of a map?','Quelle direction est en haut d’une carte ?'),
+   X('Norden.','North.','Le nord.'),[X('Süden.','South.','Le sud.'),
+    X('Osten.','East.','L’est.'),X('Westen.','West.','L’ouest.')]],
+  [X('Welche Himmelsrichtung liegt rechts von Norden?','Which direction lies to the right of north?','Quelle direction est à droite du nord ?'),
+   X('Osten.','East.','L’est.'),[X('Westen.','West.','L’ouest.'),
+    X('Süden.','South.','Le sud.'),X('Nordwesten.','North-west.','Le nord-ouest.')]]];
+ const q=pick(F);
+ const it=rzWahl(X('Repetition: ','Revision: ','Révision : ')+q[0],q[1],lv<=2?shuffle(q[2]).slice(0,2):q[2]);
+ return steps(it,[X('Das kommt aus den früheren Teilen.','This is from the earlier parts.','Cela vient des parties précédentes.'),q[1]]);};
+
+/* ---- Das Gewicht der einzelnen Themen ----
+   Der Drill richtet sich auf das, was auf den Blaettern 6 bis 9 nicht
+   sass: keine einzige Koordinate auf Blatt 6 ist mit Himmelsrichtung
+   geschrieben, die Zeitzonen der USA standen zuerst mit 6 und dann mit
+   «4 fuer das Festland» da, die Fragen 5 und 6 zu Wendekreisen und
+   Polarkreis blieben leer, und die Begruendung unter den Saetzen zur
+   Taglaenge traegt nicht. Diese Themen kommen mehrfach in den Vorrat,
+   die uebrigen einmal. */
+const RZ_GEWICHT={'rz-koord-lesen':3,'rz-zeitzonen':3,'rz-wendekreise':3,
+ 'rz-koord-finden':2,'rz-zeitversch':2,'rz-flugdauer':2,'rz-taglaenge':2};
+for(const tp of RZT)if(RZ_GEWICHT[tp.id])tp.gewicht=RZ_GEWICHT[tp.id];
+
+/* ---- Das Spiel ---- */
+const RZ_GAME={id:'rz-erde',builtin:true,subject:'rz',kind:'other',items:[],
+ packs:['world','ch'],gen:{topics:RZT.map(x=>x.id)}};
+Object.defineProperty(RZ_GAME,'title',{get:()=>t('rz_title'),enumerable:true});
 
 const EN_GAME={id:'en-primar',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:ENT.map(x=>x.id)}};
 Object.defineProperty(EN_GAME,'title',{get:()=>t('enp_title'),enumerable:true});
