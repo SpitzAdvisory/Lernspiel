@@ -289,7 +289,11 @@ svg.map path.m-gitter{fill:none;stroke:#5b7a99;stroke-width:.7;opacity:.55;
  vector-effect:non-scaling-stroke;pointer-events:none}
 svg.map path.m-gitter.wichtig{stroke:#b3402f;stroke-width:1.5;opacity:.85}
 svg.map path.m-gitter.sonder{stroke:#b3402f;stroke-width:1.1;opacity:.7;stroke-dasharray:6 4}
-svg.map text.m-gt{fill:#3d556e;font-size:9px;opacity:.8;pointer-events:none}
+/* Die Schriftgroesse steht als Attribut an jedem Zeichen, weil sie beim
+   Zoomen mitgerechnet wird; eine Regel hier wuerde das Attribut
+   ueberstimmen und die Beschriftung mitvergroessern. Der weisse Saum
+   bleibt dagegen bildschirmfest. */
+svg.map text.m-gt{fill:#3d556e;opacity:.95;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .mfig{display:block;width:100%;max-width:520px;height:auto;margin:6px 0 14px;-webkit-user-select:none;user-select:none}
 .mfig.clock{max-width:230px}.mfig.tap{cursor:pointer;touch-action:manipulation}
@@ -2357,6 +2361,23 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V187',de:[
+   {marke:'gitterfein',wo:'spieler',
+    titel:'Feineres Gradnetz',
+    text:'Das Gradnetz richtet sich jetzt nach dem Ausschnitt: zoomst du hinein, wird es feiner, und die Beschriftung geht von ganzen Graden über halbe bis zu Bogenminuten. Auf der Schweizkarte stand bisher gar keine Linie im Bild; jetzt liegt dort ein Netz mit zehn Bogenminuten Abstand. Feiner als die Karte selbst wird es nicht, damit es keine Genauigkeit vorgibt, die nicht da ist.'},
+   {marke:'europakarte',wo:'spieler',
+    titel:'Die Europakarte rechnet mit',
+    text:'Neben der Weltkarte und der Schweizkarte kannst du Koordinaten jetzt auch auf der Europakarte ablesen und Orte darauf finden. Sie ist auf rund drei Bogenminuten genau und liegt damit zwischen den beiden anderen.'}],
+  en:[
+   {marke:'gitterfein',wo:'spieler',titel:'A finer grid',
+    text:'The grid now follows the view: zoom in and it gets finer, and the labels go from whole degrees through halves to minutes of arc. The map of Switzerland showed no line at all before; it now carries a grid ten minutes apart. It never gets finer than the map itself, so that it claims no accuracy that is not there.'},
+   {marke:'europakarte',wo:'spieler',titel:'The Europe map joins in',
+    text:'Besides the world map and the map of Switzerland you can now read coordinates off the Europe map and find places on it. It is accurate to about three minutes of arc and sits between the other two.'}],
+  fr:[
+   {marke:'gitterfein',wo:'spieler',titel:'Un quadrillage plus fin',
+    text:'Le quadrillage suit maintenant la vue : il s’affine quand tu zoomes, et les étiquettes passent des degrés entiers aux minutes d’arc.'},
+   {marke:'europakarte',wo:'spieler',titel:'La carte de l’Europe calcule aussi',
+    text:'Tu peux désormais lire des coordonnées sur la carte de l’Europe, précise à environ trois minutes d’arc.'}]},
  {v:'V186',de:[
    {marke:'rzerde',wo:'spieler',
     titel:'Die Erde: Gestalt und Orientierung',
@@ -3200,7 +3221,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V186';
+const APPVER='V187';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -5908,9 +5929,6 @@ function eqeLL(x,y){
  if(!isFinite(lat)||!isFinite(lon)||Math.abs(lon)>180.5)return null;
  return [lat,lon];}
 
-/* Die Schweizkarte. Die Stuetzwerte stammen aus denselben dreizehn
-   Staedten; der Versatz wird beim ersten Gebrauch aus zwei bekannten
-   Orten bestimmt, damit keine Zahl doppelt gepflegt wird. */
 /* Die Schweizkarte ist in Breite und Laenge linear. Gemessen an zwoelf
    Staedten des Pakets, deren Koordinaten bekannt sind (Zuerich, Genf,
    Basel, Bern, St. Gallen, Lugano, Chur, Lausanne, Schaffhausen, Sion,
@@ -5933,34 +5951,114 @@ function chKal(P){
 function chXY(lat,lon){return [CHK.x0+CHK.px*lon, CHK.y0-CHK.py*lat];}
 function chLL(x,y){return [(CHK.y0-y)/CHK.py, (x-CHK.x0)/CHK.px];}
 
+/* Die Europakarte ist eine flaechentreue Lambert-Azimutalprojektion.
+   Bestimmt wurde sie aus 49 Staedten des Pakets mit bekannten
+   Koordinaten, von Reykjavik bis Jekaterinburg und von Rabat bis
+   Helsinki: Zentrum 52.043493 N / 11.988997 E, Massstab 1239.64628,
+   Nullpunkt (414.99733 / 439.53351). Groesster Rest 1.07 Pixel,
+   Mittel 0.36. Ein Pixel sind in der Mitte 0.04622 Grad, der groesste
+   Rest also rund drei Bogenminuten. Zwei Staedte dienen als Probe. */
+const EUK={bereit:false,geprueft:false,
+ lat0:52.043493,lon0:11.988997,S:1239.64628,x0:414.99733,y0:439.53351,
+ restPx:1.07,restGrad:0.050};
+const EU_PROBE=[['cities:bern-ch',46.9480,7.4474],['cities:athens-gr',37.9838,23.7275]];
+function euKal(P){
+ if(EUK.geprueft)return EUK.bereit;
+ EUK.geprueft=true;
+ for(const [id,lat,lon] of EU_PROBE){
+  const f=P&&P.byId&&P.byId[id];
+  if(!f||f.x==null||f.y==null)return (EUK.bereit=false);
+  const pt=euXY(lat,lon);
+  if(Math.hypot(pt[0]-f.x,pt[1]-f.y)>6)return (EUK.bereit=false);}
+ return (EUK.bereit=true);}
+const GRAD=Math.PI/180;
+function euXY(lat,lon){
+ const f0=EUK.lat0*GRAD,l0=EUK.lon0*GRAD,f1=lat*GRAD,dl=lon*GRAD-l0;
+ const n=1+Math.sin(f0)*Math.sin(f1)+Math.cos(f0)*Math.cos(f1)*Math.cos(dl);
+ if(!(n>1e-9))return null;
+ const k=Math.sqrt(2/n);
+ return [EUK.x0+EUK.S*k*Math.cos(f1)*Math.sin(dl),
+  EUK.y0-EUK.S*k*(Math.cos(f0)*Math.sin(f1)-Math.sin(f0)*Math.cos(f1)*Math.cos(dl))];}
+function euLL(x,y){
+ const f0=EUK.lat0*GRAD,l0=EUK.lon0*GRAD;
+ const X=(x-EUK.x0)/EUK.S, Y=(EUK.y0-y)/EUK.S;
+ const r=Math.hypot(X,Y);
+ if(r<1e-12)return [EUK.lat0,EUK.lon0];
+ if(r>2)return null;
+ const c=2*Math.asin(r/2), sc=Math.sin(c), cc=Math.cos(c);
+ const lat=Math.asin(cc*Math.sin(f0)+Y*sc*Math.cos(f0)/r)/GRAD;
+ const lon=(l0+Math.atan2(X*sc, r*Math.cos(f0)*cc-Y*Math.sin(f0)*sc))/GRAD;
+ if(!isFinite(lat)||!isFinite(lon))return null;
+ return [lat,((lon+540)%360)-180];}
+
 /* Welche Karte welche Rechnung braucht. */
 function kartenOrt(P,x,y){
  if(!P)return null;
  if(P.id==='world')return eqeLL(x,y);
  if(P.id==='ch'){if(!chKal(P))return null;return chLL(x,y);}
+ if(P.id==='europe'){if(!euKal(P))return null;return euLL(x,y);}
  return null;}
 function ortKarte(P,lat,lon){
  if(!P)return null;
  if(P.id==='world')return eqeXY(lat,lon);
  if(P.id==='ch'){if(!chKal(P))return null;return chXY(lat,lon);}
+ if(P.id==='europe'){if(!euKal(P))return null;return euXY(lat,lon);}
  return null;}
 /* Die Genauigkeit der jeweiligen Karte, in Grad. Sie begrenzt, wie fein
-   eine Aufgabe fragen darf. */
+   eine Aufgabe fragen darf, und steht in der Erklaerung in der App. */
 function kartenGenau(P){
  if(!P)return 1;
  if(P.id==='world')return EQE.restGrad;
  if(P.id==='ch')return CHK.restMin/60;
+ if(P.id==='europe')return EUK.restGrad;
  return 1;}
+function kartenRechnet(P){return !!P&&(P.id==='world'||(P.id==='ch'&&chKal(P))||(P.id==='europe'&&euKal(P)));}
 
 /* ---------- Das Netz zeichnen ----------
    Ein Meridian ist auf einer flaechentreuen Karte eine Kurve, kein
-   Strich. Gezeichnet wird er darum aus Stuetzpunkten alle zwei Grad. */
-const GITTER_SCHRITT=2;
-function gitterPfad(P,fest,von,bis,istBreite){
+   Strich. Gezeichnet wird er darum aus Stuetzpunkten entlang der Linie.
+
+   Der Abstand der Linien steht nicht fest, sondern richtet sich nach
+   dem sichtbaren Ausschnitt: beim Hineinzoomen wird das Netz feiner.
+   Bis zum 19. Dezember 2026 waren es 15 Grad fuer jede Karte, womit
+   ueber der Schweiz keine einzige Linie im Bild lag. */
+const GITTER_LEITER=[30,15,10,5,2,1,0.5,1/6,1/12,1/60];
+/* Acht bis vierzehn Linien im Bild: weniger laesst sich nicht ablesen,
+   mehr schreibt die Karte zu. */
+/* Feiner als die Karte selbst wird das Netz nicht: ein Netz, das eine
+   Genauigkeit vorgibt, die die Daten nicht hergeben, taeuscht. Die
+   kleinste Masche ist darum das Vierfache des gemessenen Restfehlers. */
+function gitterSchritt(spanne,feinst){
+ if(!(spanne>0))return 15;
+ const leiter=GITTER_LEITER.filter(d=>!feinst||d>=feinst);
+ const L=leiter.length?leiter:[GITTER_LEITER[GITTER_LEITER.length-1]];
+ for(const d of L)if(spanne/d>=8)return d;
+ return L[L.length-1];}
+/* Der sichtbare Ausschnitt in Grad. Gerechnet wird ueber ein Raster von
+   Punkten des Rechtecks, weil die Raender einer gebogenen Projektion
+   nicht an den Ecken am weitesten aussen liegen. */
+function gitterBereich(P,vb){
+ if(!vb)vb={x:0,y:0,w:P.w,h:P.h};
+ let b0=90,b1=-90,l0=180,l1=-180,n=0;
+ for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
+  const ll=kartenOrt(P,vb.x+vb.w*i/6,vb.y+vb.h*j/6);
+  if(!ll)continue;
+  n++;
+  b0=Math.min(b0,ll[0]);b1=Math.max(b1,ll[0]);
+  l0=Math.min(l0,ll[1]);l1=Math.max(l1,ll[1]);}
+ if(n<4)return null;
+ /* Laeuft der Ausschnitt ueber den Datumswechsel, bleibt es bei der
+    ganzen Breite: eine halbe Karte waere schlimmer als eine ganze. */
+ if(l1-l0>350){l0=-180;l1=180;}
+ return {b0,b1,l0,l1,voll:n<49};}
+/* Eine einzelne Linie, abgetastet ueber den sichtbaren Bereich. */
+function gitterPfad(P,fest,von,bis,istBreite,schritt){
  const pts=[];
- for(let v=von;v<=bis+1e-9;v+=GITTER_SCHRITT){
+ const n=Math.max(2,Math.min(240,Math.ceil((bis-von)/(schritt||2))));
+ for(let i=0;i<=n;i++){
+  const v=von+(bis-von)*i/n;
   const p=istBreite?ortKarte(P,fest,v):ortKarte(P,v,fest);
-  if(!p)continue;
+  if(!p||!isFinite(p[0])||!isFinite(p[1])){continue;}
   pts.push((pts.length?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2));}
  return pts.length>1?pts.join(' '):'';}
 
@@ -5971,19 +6069,56 @@ const WICHTIG={0:'aequator',23.4:'wendekreis-n','-23.4':'wendekreis-s',
  66.6:'polarkreis-n','-66.6':'polarkreis-s'};
 function gitterLinien(P,o){
  o=o||{};
- const dB=o.breite||15, dL=o.laenge||15;
- const bMax=o.bisBreite||80, lMax=180;
- const aus={breiten:[],laengen:[]};
- for(let b=-Math.floor(bMax/dB)*dB;b<=bMax+1e-9;b+=dB){
-  const d=gitterPfad(P,b,-lMax,lMax,true);
-  if(d)aus.breiten.push({wert:b,d,wichtig:b===0});}
+ const B=o.bereich||gitterBereich(P,o.vb);
+ if(!B)return {breiten:[],laengen:[],schritt:15};
+ /* Der Abstand kommt aus der kleineren der beiden Spannen, damit das
+    Netz in beiden Richtungen gleich fein ist. */
+ const spanne=Math.min(B.b1-B.b0,(B.l1-B.l0)*Math.max(0.2,Math.cos((B.b0+B.b1)/2*GRAD)));
+ const d=o.schritt||gitterSchritt(spanne,kartenGenau(P)*4);
+ const bMax=Math.min(88,B.b1+d), bMin=Math.max(-88,B.b0-d);
+ const lMax=Math.min(180,B.l1+d), lMin=Math.max(-180,B.l0-d);
+ /* Abgetastet wird feiner als der Linienabstand, sonst wird aus einer
+    Kurve ein Knick. */
+ const tast=Math.max(0.05,Math.min(2,d/4));
+ const aus={breiten:[],laengen:[],schritt:d,bereich:B};
+ for(let k=Math.ceil(bMin/d);k<=Math.floor(bMax/d);k++){
+  const b=+(k*d).toFixed(6);
+  if(Math.abs(b)>89.5)continue;
+  const pf=gitterPfad(P,b,lMin,lMax,true,tast);
+  if(pf)aus.breiten.push({wert:b,d:pf,wichtig:b===0});}
+ /* Die besonderen Breitenkreise stehen nur auf der Weltkarte und nur,
+    solange sie im Bild liegen. */
  if(o.sonder!==false)for(const w of [23.4,-23.4,66.6,-66.6]){
-  const d=gitterPfad(P,w,-lMax,lMax,true);
-  if(d)aus.breiten.push({wert:w,d,wichtig:true,sonder:WICHTIG[String(w)]});}
- for(let l=-180;l<=180-1e-9;l+=dL){
-  const d=gitterPfad(P,l,-bMax,bMax,false);
-  if(d)aus.laengen.push({wert:l,d,wichtig:l===0});}
+  if(w<bMin||w>bMax)continue;
+  if(aus.breiten.some(x=>Math.abs(x.wert-w)<d/8))continue;
+  const pf=gitterPfad(P,w,lMin,lMax,true,tast);
+  if(pf)aus.breiten.push({wert:w,d:pf,wichtig:true,sonder:WICHTIG[String(w)]});}
+ for(let k=Math.ceil(lMin/d);k<=Math.floor(lMax/d);k++){
+  const l=+(k*d).toFixed(6);
+  if(l<=-180||l>180)continue;
+  const pf=gitterPfad(P,l,bMin,bMax,false,tast);
+  if(pf)aus.laengen.push({wert:l,d:pf,wichtig:l===0});}
  return aus;}
+
+/* Wo eine Linie den sichtbaren Rand trifft. Fuer einen Breitenkreis
+   wird der linke Rand gesucht, fuer einen Meridian der obere. Gerechnet
+   wird ueber Stuetzpunkte entlang der Linie, weil eine gebogene Linie
+   den Rand nicht dort trifft, wo eine Gerade ihn traefe. */
+function randSchnitt(P,lat,lon,vb,randL,randO){
+ const B=gitterBereich(P,vb);
+ if(!B)return null;
+ const x0=vb?vb.x:0, x1=vb?vb.x+vb.w:P.w, y0=vb?vb.y:0, y1=vb?vb.y+vb.h:P.h;
+ let best=null,bd=Infinity;
+ const n=80;
+ for(let i=0;i<=n;i++){
+  const v=(lat!=null?B.l0+(B.l1-B.l0)*i/n:B.b0+(B.b1-B.b0)*i/n);
+  const pt=lat!=null?ortKarte(P,lat,v):ortKarte(P,v,lon);
+  if(!pt)continue;
+  if(pt[0]<x0||pt[0]>x1||pt[1]<y0||pt[1]>y1)continue;
+  const d=lat!=null?Math.abs(pt[0]-randL):Math.abs(pt[1]-randO);
+  if(d<bd){bd=d;best=pt;}}
+ if(!best)return null;
+ return lat!=null?[randL,best[1]]:[best[0],randO];}
 
 /* ---------- Koordinaten lesen und schreiben ---------- */
 function gradText(v,posZ,negZ,minuten){
@@ -6027,28 +6162,76 @@ function mapView(P,o){o=o||{};const show=new Set(o.show||[]),hl=new Set(o.highli
    else{el=sv('path',{d:f.d,class:'m-'+L.style+(f.bg?' m-bg':'')+(L.kind==='line'?' line':'')});if(L.style==='hist')el.style.fill=HPAL[(f.k||0)%HPAL.length];}
    el.dataset.id=f.id;if(hl.has(f.id))el.classList.add('hl');lg.append(el);els[f.id]=el;}}
  /* Das Gradnetz, auf Wunsch. Es liegt ueber den Flaechen und unter den
-    Marken, damit ein angetippter Punkt sichtbar bleibt. */
- if(o.gitter){
+    Marken, damit ein angetippter Punkt sichtbar bleibt. Gezeichnet wird
+    es fuer den gerade sichtbaren Ausschnitt und beim Zoomen neu: so ist
+    es auf der Weltkarte grob und auf der Schweizkarte fein. */
+ let gitterNeu=null;
+ if(o.gitter&&kartenRechnet(P)){
+  const wunsch=(o.gitter===true?{}:o.gitter);
   const gg=sv('g',{class:'gitter'});root.append(gg);
-  const L=gitterLinien(P,o.gitter===true?{}:o.gitter);
-  for(const art of ['breiten','laengen'])for(const li of L[art]){
-   const cls='m-gitter'+(li.wichtig?' wichtig':'')+(li.sonder?' sonder':'');
-   gg.append(sv('path',{d:li.d,class:cls}));}
-  /* Beschriftet wird am linken und am unteren Rand, und nur die
-     groben Linien: ein zugeschriebenes Netz liest sich nicht mehr. */
-  if(o.gitter===true||o.gitter.text!==false){
-   const txt=sv('g',{class:'gittertext'});root.append(txt);
-   for(const li of L.breiten){
-    if(li.sonder)continue;
-    const pt=ortKarte(P,li.wert,P.id==='ch'?6.0:-176);
-    if(!pt)continue;
-    const e=sv('text',{x:pt[0],y:pt[1],class:'m-gt'});
-    e.textContent=breiteText(li.wert,false);txt.append(e);}
-   for(const li of L.laengen){
-    const pt=ortKarte(P,P.id==='ch'?45.9:-78,li.wert);
-    if(!pt)continue;
-    const e=sv('text',{x:pt[0],y:pt[1],class:'m-gt','text-anchor':'middle'});
-    e.textContent=laengeText(li.wert,false);txt.append(e);}}}
+  const txt=sv('g',{class:'gittertext'});root.append(txt);
+  let letzt=null;
+  gitterNeu=(vb,ppu)=>{
+   const L=gitterLinien(P,Object.assign({},wunsch,{vb}));
+   /* Nur neu zeichnen, wenn sich wirklich etwas aendert. */
+   const kenn=L.schritt+'|'+(L.bereich?[L.bereich.b0,L.bereich.b1,L.bereich.l0,L.bereich.l1]
+    .map(v=>Math.round(v/Math.max(L.schritt,1e-6))).join(','):'');
+   if(kenn===letzt)return;
+   letzt=kenn;
+   gg.replaceChildren();txt.replaceChildren();
+   for(const art of ['breiten','laengen'])for(const li of L[art]){
+    const cls='m-gitter'+(li.wichtig?' wichtig':'')+(li.sonder?' sonder':'');
+    gg.append(sv('path',{d:li.d,class:cls}));}
+   if(wunsch.text===false)return;
+   /* Beschriftet wird am linken und am unteren Rand des Ausschnitts,
+      und mit Bogenminuten, sobald der Abstand unter einem Grad liegt. */
+   const min=L.schritt<1;
+   /* Die Laengen stehen oben, die Breiten links. Unten liegt die
+      Quellenangabe der Karte ueber dem Bild; eine Beschriftung dort
+      waere angeschnitten. */
+   const x0=vb?vb.x:0, y0=vb?vb.y:0, br=vb?vb.w:P.w, ho=vb?vb.h:P.h;
+   const pp=Math.max(ppu||1,1e-6);
+   const gr=11/pp;
+   /* Die Grundlinie der obersten Zeile muss so tief liegen, dass die
+      Oberlaengen noch ins Bild passen. */
+   const randL=x0+br*0.022, randO=y0+gr*1.05+ho*0.012;
+   /* Eine Zeilenhoehe unter den Laengengraden beginnt der Platz fuer
+      die Breitengrade, sonst stossen die beiden Reihen zusammen. */
+   const frei=randO+gr*1.15, unten=y0+ho*0.88;
+   /* Nicht jede Linie bekommt ihre Zahl: beschriftet wird nur so dicht,
+      dass die Zahlen einander nicht beruehren. Gemessen wird in
+      Bildschirmpunkten, damit es beim Zoomen stimmt. */
+   const spuren=(liste,waag)=>{
+    const a=[];
+    for(const li of liste){
+     if(li.sonder)continue;
+     const pt=randSchnitt(P,waag?li.wert:null,waag?null:li.wert,vb,randL,randO);
+     if(!pt)continue;
+     a.push({wert:li.wert,pt});}
+    return a;};
+   const duennen=(a,waag,abstand)=>{
+    const aus=[];let letzt=null;
+    for(const e of a){
+     const v=waag?e.pt[1]:e.pt[0];
+     if(letzt!==null&&Math.abs(v-letzt)*pp<abstand)continue;
+     aus.push(e);letzt=v;}
+    return aus;};
+   /* Eine Zahl wie «46° 55′ N» ist rund neun Zeichen breit. */
+   const breit=(min?9:5)*gr*0.62*pp+10;
+   for(const e of duennen(spuren(L.breiten,true),true,16)){
+    if(e.pt[1]<frei||e.pt[1]>unten)continue;
+    const t2=sv('text',{x:e.pt[0],y:e.pt[1],class:'m-gt','font-size':gr});
+    t2.textContent=breiteText(e.wert,min);txt.append(t2);}
+   /* Die Zahl steht mittig ueber ihrer Linie; am Rand muss darum ihre
+      halbe Breite noch ins Bild passen, sonst wird sie angeschnitten. */
+   const halb=breit/(2*pp);
+   /* Rechts oben sitzen die Knoepfe fuer Zoom und Zuruecksetzen; dort
+      steht keine Zahl. */
+   const knopf=58/pp;
+   for(const e of duennen(spuren(L.laengen,false),false,breit)){
+    if(e.pt[0]-halb<x0||e.pt[0]+halb>x0+br-knopf)continue;
+    const t2=sv('text',{x:e.pt[0],y:randO,class:'m-gt','text-anchor':'middle','font-size':gr});
+    t2.textContent=laengeText(e.wert,min);txt.append(t2);}};}
  const marks=sv('g');root.append(marks);const badges=sv('g');
  for(const l of o.labels||[]){const f=P.byId[l.id];if(!f)continue;const pt=f.x!=null?[f.x,f.y]:(f.c||[0,0]);
   const g=sv('g',{class:'badgeg'});g.dataset.x=pt[0];g.dataset.y=pt[1];g.dataset.pt=f.x!=null?1:0;
@@ -6056,6 +6239,7 @@ function mapView(P,o){o=o||{};const show=new Set(o.show||[]),hl=new Set(o.highli
  root.append(badges);
  let vb={x:0,y:0,w:P.w,h:P.h};const minW=P.w/40;
  const apply=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const ppu=(svg.clientWidth||P.w)/vb.w;
+  if(gitterNeu)try{gitterNeu(vb,ppu);}catch(_){}
   badges.querySelectorAll('g.badgeg').forEach(g=>{const off=g.dataset.pt==='1'?16/ppu:0;const x=+g.dataset.x,y=+g.dataset.y-off;const c=g.firstChild,tx=g.lastChild;
    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',12/ppu);tx.setAttribute('x',x);tx.setAttribute('y',y);tx.setAttribute('font-size',14/ppu);});
   svg.querySelectorAll('circle:not(.badge)').forEach(c=>{const base=c.classList.contains('tapdot')?6:(c.classList.contains('hl')||c.classList.contains('ok')||c.classList.contains('bad'))?8:4.5;c.setAttribute('r',base/ppu);});};
@@ -24902,11 +25086,19 @@ rztopic('rz-koord-lesen',2,['Koordinaten ablesen','Reading coordinates','Lire de
   'Latitude first, then longitude, and both always with the direction: 47° N / 9° E. Without N, S, E or W the reading is incomplete, because 47° north and 47° south are far apart. Finer than a degree, you measure in minutes: 1° has 60′.'+rzq(2,'6 and 7'),
   'D’abord la latitude, puis la longitude, toujours avec la direction : 47° N / 9° E.'+rzq(2,'6 et 7')],
  lv=>{
-  const welt=lv<=3||!rzPack('ch');
-  const o=welt?rzOrt('world','cities',f=>f.capital||((f.pop||0)>2e6))
+  /* Stufe 1 und 2 auf der Weltkarte, Stufe 3 und 4 auf Europa, Stufe 5
+     auf der Schweiz: je naeher, desto feiner laesst sich ablesen. Fehlt
+     ein Kartenpaket, rueckt das naechstgroebere nach. */
+  const wunsch=lv<=2?['world','europe','ch']:lv<=4?['europe','world','ch']:['ch','europe','world'];
+  const pid=wunsch.find(rzPack)||null;
+  if(!pid)return rzGradWahl(lv);
+  const o=pid==='world'?rzOrt('world','cities',f=>f.capital||((f.pop||0)>2e6))
+   :pid==='europe'?rzOrt('europe','cities',f=>f.capital||((f.pop||0)>5e5))
    :rzOrt('ch','cities',null);
   if(!o)return rzGradWahl(lv);
-  const min=!welt&&lv>=4;
+  /* Bogenminuten erst, wo die Karte sie hergibt. */
+  const genau=kartenGenau(o.P);
+  const min=lv>=3&&genau<=0.06;
   const soll=ortText(o.lat,o.lon,min);
   const nah=(v,d)=>v+d;
   if(lv<=2){
@@ -24925,7 +25117,10 @@ rztopic('rz-koord-lesen',2,['Koordinaten ablesen','Reading coordinates','Lire de
     'Lis les coordonnées et écris-les.')+'\n'+fname(o.f),
    answer:soll,accept:rzKoordFormen(o.lat,o.lon,min),
    fig:()=>rzKarte(o.P,{marke:[o.lat,o.lon]}),
-   pruefe:v=>rzKoordPruef(v,o.lat,o.lon,min?0.1:0.75)};
+   /* Die Schranke folgt der gemessenen Genauigkeit der Karte, mit
+      Luft fuers Ablesen: Schweiz 3 Bogenminuten, Europa und Welt ein
+      Viertel beziehungsweise ein halbes Grad. */
+   pruefe:v=>rzKoordPruef(v,o.lat,o.lon,Math.max(0.05,Math.min(0.75,genau*8)))};
   return steps(it,[X('Vergiss die Himmelsrichtung nicht: N oder S, E oder W.',
     'Do not forget the direction: N or S, E or W.','N’oublie pas la direction.'),
    X('Die Breite steht zuerst.','Latitude comes first.','La latitude vient en premier.'),
@@ -24966,22 +25161,28 @@ rztopic('rz-koord-finden',3,['Den Ort zu Koordinaten finden','Finding the place 
   'Latitude and longitude are given, the place is wanted. Find the parallel first, then the meridian, and look where they cross. On the app’s world map the meridians are curved, because the map is equal-area; an atlas shows the same.'+rzq(3,7),
   'La latitude et la longitude sont données, le lieu est cherché. Cherche d’abord le parallèle, puis le méridien.'+rzq(3,7)],
  lv=>{
-  const o=rzOrt('world','cities',f=>f.capital||((f.pop||0)>3e6));
+  /* Auf den hoeheren Stufen die Europakarte: sie zeigt mehr Orte auf
+     engerem Raum, und der Treffer muss genauer sitzen. */
+  const pid=(lv>=3&&rzPack('europe'))?'europe':'world';
+  const o=pid==='europe'?rzOrt('europe','cities',f=>f.capital||((f.pop||0)>8e5))
+   :rzOrt('world','cities',f=>f.capital||((f.pop||0)>3e6));
   if(!o)return rzGradWahl(lv);
   const P=o.P;
   if(lv>=4){
    /* Antippen: die Stelle auf der Karte selbst finden. Gefragt wird nach
       ganzen Graden, und geprueft wird gegen genau diese - sonst stimmt
       die Frage nicht mit dem Ziel ueberein. */
-   const tol=lv===5?6:9;
+   /* Auf der Europakarte sitzt der Treffer enger, weil ein Grad dort
+      mehr Pixel hat. */
+   const tol=(pid==='europe'?(lv===5?2:3.5):(lv===5?6:9));
    const bz=Math.round(o.lat), lz=Math.round(o.lon);
-   return steps({type:'map',map:{pack:'world',task:'koord',lat:bz,lon:lz,tol,
+   return steps({type:'map',map:{pack:pid,task:'koord',lat:bz,lon:lz,tol,
      nameId:o.f.id},
     prompt:X('Tippe auf die Stelle ','Tap the point ','Touche l’endroit ')+ortText(bz,lz,false)+'.'},
     [X('Zuerst den Breitenkreis suchen, dann den Meridian.','Find the parallel first, then the meridian.','Cherche d’abord le parallèle.'),
      X('Dort liegt ','There lies ','Là se trouve ')+fname(o.f)+'.']);}
   /* Auswaehlen: welcher Ort liegt dort. */
-  const q=rzFeld('world','cities',f=>f.capital||((f.pop||0)>3e6));
+  const q=rzFeld(pid,'cities',f=>f.capital||((f.pop||0)>(pid==='europe'?8e5:3e6)));
   const falsch=shuffle(q.f.filter(f=>f.id!==o.f.id)).slice(0,lv<=2?2:3).map(fname);
   const it=rzWahl(X('Welcher Ort liegt bei ','Which place lies at ','Quel lieu se trouve à ')+ortText(o.lat,o.lon,false)+'?',
    fname(o.f),falsch,{fig:()=>rzKarte(P,{marke:[o.lat,o.lon]})});
@@ -25297,9 +25498,9 @@ rztopic('rz-wendekreise',0,['Wendekreise und Polarkreis','Tropics and polar circ
    sie zu verschweigen: warum die Meridiane auf der Weltkarte gebogen
    sind, und wie genau eine Karte ueberhaupt sein kann. */
 rztopic('rz-karten',0,['Karten und ihre Grenzen','Maps and their limits','Les cartes et leurs limites'],
- ['Eine Kugel lässt sich nicht ohne Verzerrung auf ein flaches Blatt bringen. Jede Karte verzerrt also, und die Frage ist nur, was sie dafür richtig hält. Die Weltkarte in dieser App ist flächentreu: jedes Land erscheint im richtigen Grössenverhältnis, dafür sind die Meridiane gebogen. Auf einer Mercatorkarte sind die Meridiane gerade, dafür wird Grönland so gross wie Afrika gezeichnet, obwohl Afrika rund vierzehnmal grösser ist. Die Koordinaten dieser App sind auf etwa 0,07° genau, das sind wenige Kilometer; auf der Schweizkarte bis auf rund eine Bogenminute.'+rzzusatz,
-  'A sphere cannot be laid flat without distortion. Every map distorts, and the only question is what it chooses to keep right. The world map in this app is equal-area: every country appears at the right relative size, and in exchange the meridians are curved. On a Mercator map the meridians are straight, but Greenland is drawn as large as Africa, although Africa is about fourteen times bigger. The coordinates in this app are accurate to about 0.07°, a few kilometres; on the map of Switzerland to about one minute of arc.'+rzzusatz,
-  'Une sphère ne se met pas à plat sans déformation. Cette carte du monde conserve les surfaces ; en échange, les méridiens sont courbes.'+rzzusatz],
+ ['Eine Kugel lässt sich nicht ohne Verzerrung auf ein flaches Blatt bringen. Jede Karte verzerrt also, und die Frage ist nur, was sie dafür richtig hält. Die Weltkarte in dieser App ist flächentreu: jedes Land erscheint im richtigen Grössenverhältnis, dafür sind die Meridiane gebogen. Auf einer Mercatorkarte sind die Meridiane gerade, dafür wird Grönland so gross wie Afrika gezeichnet, obwohl Afrika rund vierzehnmal grösser ist. Drei Karten stehen zur Verfügung, und jede ist anders genau: die Weltkarte auf rund 0,07° (etwa vier Bogenminuten), die Europakarte auf 0,05° (rund drei Bogenminuten), die Schweizkarte auf rund eine Bogenminute. Das Gradnetz wird darum feiner, wenn du hineinzoomst, und hört auf feiner zu werden, sobald es genauer wäre als die Karte selbst.'+rzzusatz,
+  'A sphere cannot be laid flat without distortion. Every map distorts, and the only question is what it chooses to keep right. The world map in this app is equal-area: every country appears at the right relative size, and in exchange the meridians are curved. On a Mercator map the meridians are straight, but Greenland is drawn as large as Africa, although Africa is about fourteen times bigger. Three maps are available, each with its own accuracy: the world map to about 0.07° (some four minutes of arc), the Europe map to 0.05° (about three minutes), the map of Switzerland to about one minute. The grid therefore gets finer as you zoom in, and stops getting finer once it would be more accurate than the map itself.'+rzzusatz,
+  'Une sphère ne se met pas à plat sans déformation. Cette carte du monde conserve les surfaces ; en échange, les méridiens sont courbes. Trois cartes sont disponibles, chacune avec sa précision : le monde à 0,07°, l’Europe à 0,05°, la Suisse à une minute d’arc.'+rzzusatz],
  lv=>{
   const F=[
    [X('Warum sind die Meridiane auf der Weltkarte dieser App gebogen?','Why are the meridians curved on this app’s world map?','Pourquoi les méridiens de cette carte sont-ils courbes ?'),
@@ -25337,6 +25538,25 @@ rztopic('rz-karten',0,['Karten und ihre Grenzen','Maps and their limits','Les ca
     [X('Auf den Meter genau.','To the metre.','Au mètre près.'),
      X('Auf etwa 10 Grad.','To about 10 degrees.','À environ 10 degrés.'),
      X('Das lässt sich nicht sagen.','There is no telling.','On ne peut pas le dire.')]],
+   [X('Warum wird das Gradnetz feiner, wenn du hineinzoomst?','Why does the grid get finer as you zoom in?','Pourquoi le quadrillage s’affine-t-il quand tu zoomes ?'),
+    X('Damit immer etwa gleich viele Linien im Bild stehen: genug zum Ablesen, nicht so viele, dass die Karte zugeschrieben ist.',
+     'So that about the same number of lines is always in view: enough to read off, not so many that the map is covered in them.',
+     'Pour qu’il y ait toujours à peu près autant de lignes à l’écran.'),
+    [X('Die Erde hat in der Mitte mehr Breitenkreise.','The Earth has more parallels in the middle.','La Terre a plus de parallèles au milieu.'),
+     X('Das Netz wird mitvergrössert wie ein Bild.','The grid is enlarged like a picture.','Le quadrillage est agrandi comme une image.'),
+     X('Die Karte rechnet beim Zoomen genauer.','The map computes more accurately when zoomed.','La carte calcule plus précisément.')]],
+   [X('Welche der drei Karten dieser App ist die genaueste?','Which of the app’s three maps is the most accurate?','Laquelle des trois cartes est la plus précise ?'),
+    X('Die Schweizkarte, auf rund eine Bogenminute.','The map of Switzerland, to about one minute of arc.','La carte de la Suisse, à une minute d’arc.'),
+    [X('Die Weltkarte, auf rund eine Bogenminute.','The world map, to about one minute of arc.','La carte du monde.'),
+     X('Die Europakarte, auf rund eine Bogensekunde.','The Europe map, to about one second of arc.','La carte de l’Europe, à une seconde d’arc.'),
+     X('Alle drei sind gleich genau.','All three are equally accurate.','Les trois sont aussi précises.')]],
+   [X('Das Gradnetz hört irgendwann auf, feiner zu werden. Warum?','The grid stops getting finer at some point. Why?','Le quadrillage cesse de s’affiner. Pourquoi ?'),
+    X('Weil feinere Linien eine Genauigkeit vorgäben, die die Karte nicht hat.',
+     'Because finer lines would pretend to an accuracy the map has not got.',
+     'Parce que des lignes plus fines donneraient une précision que la carte n’a pas.'),
+    [X('Weil der Bildschirm zu klein ist.','Because the screen is too small.','Parce que l’écran est trop petit.'),
+     X('Weil es unter einer Bogenminute keine Linien mehr gibt.','Because below a minute of arc there are no lines.','Parce qu’il n’y a plus de lignes.'),
+     X('Weil das Zeichnen sonst zu lange dauert.','Because drawing would take too long.','Parce que le dessin serait trop long.')]],
    [X('Warum fragt die App auf der Weltkarte nur nach ganzen und halben Graden?',
      'Why does the app ask only for whole and half degrees on the world map?',
      'Pourquoi l’app ne demande-t-elle que des degrés entiers ou des demi-degrés ?'),
@@ -25372,6 +25592,10 @@ rztopic('rz-allgemein',0,['Geografisches Allgemeinwissen','General geography','C
     f:X('Welcher Berg ist hier zu sehen?','Which mountain is shown?','Quelle montagne est montrée ?')},
    {pack:'world',layer:'rivers',
     f:X('Welcher Fluss ist hier hervorgehoben?','Which river is highlighted?','Quel fleuve est mis en évidence ?')},
+   {pack:'europe',layer:'countries',
+    f:X('Welches Land ist hier hervorgehoben?','Which country is highlighted?','Quel pays est mis en évidence ?')},
+   {pack:'europe',layer:'seas',
+    f:X('Welches Meer ist hier hervorgehoben?','Which sea is highlighted?','Quelle mer est mise en évidence ?')},
    {pack:'ch',layer:'cantons',
     f:X('Welcher Kanton ist hier hervorgehoben?','Which canton is highlighted?','Quel canton est mis en évidence ?')},
    {pack:'ch',layer:'mountains',
@@ -25465,7 +25689,7 @@ for(const tp of RZT)if(RZ_GEWICHT[tp.id])tp.gewicht=RZ_GEWICHT[tp.id];
 
 /* ---- Das Spiel ---- */
 const RZ_GAME={id:'rz-erde',builtin:true,subject:'rz',kind:'other',items:[],
- packs:['world','ch'],gen:{topics:RZT.map(x=>x.id)}};
+ packs:['world','europe','ch'],gen:{topics:RZT.map(x=>x.id)}};
 Object.defineProperty(RZ_GAME,'title',{get:()=>t('rz_title'),enumerable:true});
 
 const EN_GAME={id:'en-primar',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:ENT.map(x=>x.id)}};

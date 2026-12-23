@@ -9,7 +9,7 @@
 
    Die Kartenpakete liegen im Betrieb neben der App in der Ablage und
    nicht im Projekt. Fuer diese Pruefung liegen darum in `tests/maps`
-   zwei beschnittene Pakete: dieselben Objekte mit denselben Punkten,
+   drei beschnittene Pakete: dieselben Objekte mit denselben Punkten,
    ohne die Umrisse. Die gespeicherten Punkte sind echt, sonst wuerde
    der Vergleich mit der gerechneten Lage nichts aussagen. */
 const {chromium}=require('playwright');
@@ -34,13 +34,13 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
 
  const geladen=await pg.evaluate(async()=>{
   S.lang='de';
-  for(const id of ['world','ch']){
+  for(const id of ['world','europe','ch']){
    const P=await (await fetch('maps/'+id+'.json')).json();
    P.byId={};
    for(const L of P.layers)for(const f of L.f){f.layer=L.id;f.kind=L.kind;P.byId[f.id]=f;}
    PACKS[id]=P;}
   return Object.keys(PACKS).length;});
- pruef('Beide Kartenpakete geladen',geladen>=2,geladen);
+ pruef('Alle drei Kartenpakete geladen',geladen>=3,geladen);
 
  /* ---- Die Projektion der Weltkarte ---- */
  const proj=await pg.evaluate(()=>{
@@ -77,6 +77,29 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Rückrechnung trifft denselben Punkt',!!ch.rueck&&!!ch.punkt&&
   Math.abs(ch.rueck[0]-ch.punkt[0])<0.5&&Math.abs(ch.rueck[1]-ch.punkt[1])<0.5,[ch.rueck,ch.punkt]);
  pruef('Genauigkeit wird genannt',ch.genau>0&&ch.genau<0.05,ch.genau);
+
+ /* ---- Die Europakarte ---- */
+ const eu=await pg.evaluate(()=>{
+  const ok=euKal(PACKS.europe);
+  const probe=[['cities:paris-fr',48.8566,2.3522],['cities:athens-gr',37.9838,23.7275],
+   ['cities:moscow-ru',55.7558,37.6173],['cities:reykjavik-is',64.1466,-21.9426]];
+  const feh=[],fehlt=[];
+  for(const [id,lat,lon] of probe){
+   const f=PACKS.europe.byId[id];
+   if(!f){fehlt.push(id);continue;}
+   const pt=ortKarte(PACKS.europe,lat,lon);
+   feh.push(+Math.hypot(pt[0]-f.x,pt[1]-f.y).toFixed(2));}
+  /* Hin und zurueck muss schliessen. */
+  let rund=0;
+  for(let b=35;b<=65;b+=5)for(let l=-20;l<=40;l+=10){
+   const pt=ortKarte(PACKS.europe,b,l);const ll=kartenOrt(PACKS.europe,pt[0],pt[1]);
+   rund=Math.max(rund,Math.abs(ll[0]-b),Math.abs(ll[1]-l));}
+  return {ok,feh,fehlt,max:feh.length?Math.max(...feh):null,rund,genau:kartenGenau(PACKS.europe)};});
+ pruef('Europakarte kalibriert',eu.ok===true);
+ pruef('Alle Probestädte im Europapaket',eu.fehlt.length===0,eu.fehlt);
+ pruef('Gerechnete Lage trifft den gespeicherten Punkt',eu.max!==null&&eu.max<2,eu.feh);
+ pruef('Hin- und Rückrechnung schliesst',eu.rund<1e-9,eu.rund);
+ pruef('Genauigkeit der Europakarte genannt',eu.genau>0&&eu.genau<0.1,eu.genau);
 
  /* ---- Die Schreibweise der Koordinaten ---- */
  const txt=await pg.evaluate(()=>({
@@ -187,19 +210,86 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
  pruef('Alle Themen stehen im Spiel',sp.themen===14,sp.themen);
  pruef('Das Spiel ist über seine Kennung zu finden',sp.inListe===true);
 
- /* ---- Das Gradnetz in der Zeichnung ---- */
- const netz=await pg.evaluate(()=>{
-  const mv=mapView(PACKS.world,{faint:true,gitter:true});
-  const svg=mv.el.querySelector('svg');
+ /* ---- Das Gradnetz in der Zeichnung ----
+    Es wird fuer den sichtbaren Ausschnitt gezeichnet und beim Zoomen
+    neu, darum erst nach einem Durchlauf messen. */
+ const netz=await pg.evaluate(async()=>{
+  const zaehl=mv=>{
+   const svg=mv.el.querySelector('svg');
+   return {linien:svg.querySelectorAll('path.m-gitter').length,
+    schrift:svg.querySelectorAll('text.m-gt').length,
+    wichtig:svg.querySelectorAll('path.m-gitter.wichtig').length,
+    texte:[...svg.querySelectorAll('text.m-gt')].slice(0,2).map(e=>e.textContent)};};
+  const aus={};
+  for(const id of ['world','europe','ch']){
+   const P=PACKS[id];
+   const mv=mapView(P,{faint:true,gitter:true});
+   document.body.append(mv.el);
+   await new Promise(r=>setTimeout(r,60));
+   aus[id]={voll:zaehl(mv)};
+   /* Tief hineinzoomen: das Netz muss feiner werden und dann aufhoeren. */
+   for(const k of [20,200]){
+    mv.reset();
+    const w=P.w/k,hh=P.h/k;
+    mv.zoomTo([P.w/2-w/2,P.h/2-hh/2,P.w/2+w/2,P.h/2+hh/2],1);
+    aus[id]['z'+k]=zaehl(mv);}
+   mv.el.remove();}
   const ohne=mapView(PACKS.world,{faint:true});
-  return {linien:svg.querySelectorAll('path.m-gitter').length,
-   schrift:svg.querySelectorAll('text.m-gt').length,
-   wichtig:svg.querySelectorAll('path.m-gitter.wichtig').length,
-   ohne:ohne.el.querySelectorAll('path.m-gitter').length};});
- pruef('Das Gradnetz wird gezeichnet',netz.linien>20,netz.linien);
- pruef('Das Gradnetz ist beschriftet',netz.schrift>4,netz.schrift);
- pruef('Äquator und Nullmeridian stehen hervor',netz.wichtig>=2,netz.wichtig);
+  document.body.append(ohne.el);
+  await new Promise(r=>setTimeout(r,60));
+  aus.ohne=ohne.el.querySelectorAll('path.m-gitter').length;
+  ohne.el.remove();
+  /* Die Leiter selbst. */
+  aus.leiter={grob:gitterSchritt(300),mittel:gitterSchritt(40),fein:gitterSchritt(2),
+   gedeckelt:gitterSchritt(0.2,1/12)};
+  return aus;});
+ for(const id of ['world','europe','ch']){
+  pruef('Gradnetz auf der Karte '+id,netz[id].voll.linien>15,netz[id].voll.linien);
+  pruef('Gradnetz beschriftet auf '+id,netz[id].voll.schrift>8,netz[id].voll.schrift);
+  pruef('Beim Zoomen bleibt das Netz stehen auf '+id,netz[id].z20.linien>5,netz[id].z20.linien);}
+ pruef('Äquator und Nullmeridian stehen hervor',netz.world.voll.wichtig>=1,netz.world.voll.wichtig);
+ pruef('Die Schweizkarte zeigt Bogenminuten',/′/.test(netz.ch.voll.texte.join(' ')),netz.ch.voll.texte);
+ pruef('Die Weltkarte zeigt zuerst ganze Grade',!/′/.test(netz.world.voll.texte.join(' ')),netz.world.voll.texte);
+ pruef('Tief gezoomt zeigt auch die Weltkarte Minuten',/′/.test(netz.world.z200.texte.join(' ')),netz.world.z200.texte);
  pruef('Ohne Schalter kein Gradnetz',netz.ohne===0,netz.ohne);
+ pruef('Die Leiter wird gröber bei grosser Spanne',netz.leiter.grob>=netz.leiter.mittel&&netz.leiter.mittel>=netz.leiter.fein,netz.leiter);
+ pruef('Feiner als die Karte wird das Netz nicht',netz.leiter.gedeckelt>=1/12-1e-9,netz.leiter.gedeckelt);
+
+ /* ---- Die Beschriftung muss ins Bild passen ----
+    Urs' Vorgabe: Text darf in keiner Karte angeschnitten werden, und er
+    darf nicht unter den Knoepfen fuer Zoom und Zuruecksetzen liegen. */
+ const sitz=await pg.evaluate(async()=>{
+  const aus={};
+  const mk=async(id,zoom)=>{
+   const P=PACKS[id];const mv=mapView(P,{faint:true,gitter:true});
+   mv.el.style.cssText='width:370px';document.body.append(mv.el);
+   await new Promise(r=>setTimeout(r,120));
+   if(zoom){const w=P.w/zoom,hh=P.h/zoom;mv.zoomTo([P.w*0.42,P.h*0.38,P.w*0.42+w,P.h*0.38+hh],1);}
+   await new Promise(r=>setTimeout(r,80));
+   const svg=mv.el.querySelector('svg');const rb=svg.getBoundingClientRect();
+   const kn=[...mv.el.querySelectorAll('.mapctl button')].map(b=>b.getBoundingClientRect());
+   let raus=0,stoss=0,ueber=0;
+   const kaesten=[];
+   svg.querySelectorAll('text.m-gt').forEach(e=>{const bb=e.getBoundingClientRect();
+    if(bb.left<rb.left-0.5||bb.right>rb.right+0.5||bb.top<rb.top-0.5||bb.bottom>rb.bottom+0.5)raus++;
+    for(const k of kn)if(!(bb.right<k.left||bb.left>k.right||bb.bottom<k.top||bb.top>k.bottom))stoss++;
+    for(const c of kaesten)if(!(bb.right<c.left||bb.left>c.right||bb.bottom<c.top||bb.top>c.bottom))ueber++;
+    kaesten.push(bb);
+    });
+   /* Die Schrift muss auf dem Schirm lesbar bleiben, egal wie weit
+      gezoomt ist. */
+   const ein=svg.querySelector('text.m-gt');
+   const hoch=ein?ein.getBoundingClientRect().height:0;
+   aus[id+(zoom?'_zoom':'')]={n:kaesten.length,raus,stoss,ueber,hoch:+hoch.toFixed(1)};
+   mv.el.remove();};
+  for(const [id,z] of [['ch'],['ch',6],['world'],['world',40],['europe'],['europe',8]])await mk(id,z);
+  return aus;});
+ for(const k of Object.keys(sitz)){
+  pruef('Beschriftung ganz im Bild: '+k,sitz[k].raus===0,sitz[k]);
+  pruef('Beschriftung nicht unter den Knöpfen: '+k,sitz[k].stoss===0,sitz[k]);
+  pruef('Beschriftung überlappt sich nicht: '+k,sitz[k].ueber===0,sitz[k]);
+  pruef('Beschriftung bleibt lesbar: '+k,sitz[k].hoch>=8&&sitz[k].hoch<=22,sitz[k].hoch);}
+
 
  pruef('Keine Seitenfehler',perr.length===0,perr.slice(0,3));
  await b.close();srv.close();

@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 22. Dezember 2026, Fassung V186.
+Stand: 23. Dezember 2026, Fassung V187.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -333,8 +333,8 @@ Lernziels, vier nicht.
 | Kennung | Lernziel | Inhalt |
 |---|---|---|
 | `rz-gradnetz` | 1 | Verlauf, Richtung, Länge, Abstände und Anzahl von Breitenkreisen und Meridianen |
-| `rz-koord-lesen` | 2 | Koordinaten eines markierten Ortes ablesen |
-| `rz-koord-finden` | 3 | Den Ort zu gegebenen Koordinaten finden |
+| `rz-koord-lesen` | 2 | Koordinaten eines markierten Ortes ablesen (Stufe 1–2 Welt, 3–4 Europa, 5 Schweiz) |
+| `rz-koord-finden` | 3 | Den Ort zu gegebenen Koordinaten finden (ab Stufe 3 auf der Europakarte) |
 | `rz-tagnacht` | 4 | Rotation, beleuchtete Hälfte, scheinbarer Sonnenlauf |
 | `rz-zeitzonen` | 5 | 15 Grad je Stunde, 24 Zonen, MEZ als UTC +1 |
 | `rz-zeitversch` | 6 | Zeitverschiebung rechnen, über Mitternacht hinaus |
@@ -413,15 +413,58 @@ Lugano, Chur, Lausanne, Schaffhausen, Sion, Bellinzona, Luzern) ergeben
 Punkte von Zürich und Genf: weicht einer um mehr als 8 Pixel ab, fällt
 die Rechnung aus, statt falsch zu antworten.
 
+Mit sechs Parametern statt vier, also mit Drehung und Scherung, bleibt
+der Rest bei 3.9 Pixel über 22 Städte. Der Rest kommt daher nicht aus
+der Projektion, sondern aus der Setzgenauigkeit der Punkte selbst.
+
+**Die Europakarte ist eine flächentreue Lambert-Azimutalprojektion.**
+Bestimmt aus 49 Städten von Reykjavík bis Jekaterinburg und von Rabat
+bis Helsinki: Zentrum 52.043493° N / 11.988997° E, Massstab 1239.64628,
+Nullpunkt (414.99733 / 439.53351). Grösster Rest 1.07 Pixel, Mittel
+0.36; ein Pixel sind in der Mitte 0.04622 Grad, der grösste Rest also
+rund drei Bogenminuten. Die Konstanten stehen in `EUK`, die Probe in
+`euKal` gegen Bern und Athen. Zum Vergleich, jeweils grösster Rest über
+dieselben Stützpunkte: Albers-Kegel 5.8 Pixel, Lambert-Kegel 7.0,
+Plattkarte 171.
+
+| Karte | Projektion | grösster Rest | Grad |
+|---|---|---|---|
+| `world` | Equal Earth | 0.18 px | 0.07° (≈ 4′) |
+| `europe` | Lambert azimutal flächentreu | 1.07 px | 0.05° (≈ 3′) |
+| `ch` | linear in Breite und Länge | 3.9 px | 0.012° (≈ 1′) |
+
+`kartenRechnet(P)` sagt, ob eine Karte überhaupt rechnet.
+
 `kartenOrt(P,x,y)` und `ortKarte(P,lat,lon)` wählen nach `P.id` das
 Verfahren. `kartenGenau(P)` gibt die gemessene Genauigkeit in Grad
 zurück; sie begrenzt, wie fein eine Frage sein darf.
 
-**Das Gradnetz.** `mapView(P,{gitter:true})` zeichnet alle 2 Grad eine
-Linie (`GITTER_SCHRITT`), Äquator und Nullmeridian als `.wichtig`,
-Wendekreise und Polarkreise als `.sonder`. Die Beschriftung kommt aus
-`gradText`. `gitterPfad` folgt der Projektion, darum sind die Meridiane
-der Weltkarte gebogen.
+**Das Gradnetz.** `mapView(P,{gitter:true})` zeichnet es für den
+sichtbaren Ausschnitt und beim Zoomen neu. Der Linienabstand steht nicht
+fest, sondern kommt aus `gitterSchritt(spanne, feinst)`: aus der Leiter
+30°, 15°, 10°, 5°, 2°, 1°, 30′, 10′, 5′, 1′ wird der grösste Wert
+genommen, bei dem noch mindestens acht Linien im Bild liegen. `feinst`
+deckelt die Leiter auf das Vierfache des gemessenen Restfehlers der
+Karte, damit das Netz keine Genauigkeit vorgibt, die die Daten nicht
+hergeben. `gitterBereich(P,vb)` bestimmt den sichtbaren Bereich in Grad
+über ein 7×7-Raster des Rechtecks, weil die Ränder einer gebogenen
+Projektion nicht an den Ecken am weitesten aussen liegen.
+`randSchnitt` setzt die Beschriftung an den linken Rand (Breitengrade)
+und an den oberen (Längengrade); unten liegt die Quellenangabe über dem
+Bild. Die Zahlen führen Bogenminuten, sobald der Abstand unter einem
+Grad liegt. Beschriftet wird nicht jede Linie, sondern nur so dicht,
+dass die Zahlen einander nicht berühren: gemessen wird der Abstand in
+Bildschirmpunkten, damit es in jeder Zoomstufe stimmt. Am rechten Rand
+bleiben 58 Punkte für die Knöpfe frei, und die Schriftgrösse steht als
+Attribut an jedem Zeichen — eine CSS-Regel würde das Attribut
+überstimmen und die Beschriftung beim Zoomen mitvergrössern. Äquator und Nullmeridian tragen `.wichtig`, Wendekreise und
+Polarkreise `.sonder`. `gitterPfad` folgt der Projektion, darum sind die
+Meridiane der Weltkarte gebogen.
+
+Bis V186 stand der Abstand fest auf 15 Grad, für jede Karte gleich.
+Über der Schweiz lag damit keine einzige Linie im Bild: die 39
+gezeichneten Linien und 35 Beschriftungen lagen sämtlich ausserhalb des
+Ausschnitts, weil `chXY` keine Bereichsgrenze kennt.
 
 **Die Schreibweise.** `ortText(lat,lon,minuten)` schreibt zuerst die
 Breite, dann die Länge, beide mit Himmelsrichtung: `47° 24′ N / 9° 24′
