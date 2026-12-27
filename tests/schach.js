@@ -214,16 +214,34 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
   o.dameGeschlagen=[2,4,6].every(st=>{
    const S0=schStellung(frei);const z=schBotZug(S0,st,()=>0.99);
    return z&&z.schlag&&Math.abs(z.schlag)===SCH_D;});
-  /* Eine ganze Partie muss ohne Fehler durchlaufen. */
-  const G=schStellung();let n=0;
-  while(n<90&&!schStand(G).ende){const z=schBotZug(G,2);if(!z)break;schZiehen(G,z);n++;}
-  o.partieHalbzuege=n;
+  /* Drei ganze Partien muessen ohne Fehler durchlaufen und in einem
+     anerkannten Ende oder an der Obergrenze landen. Die Laenge selbst
+     sagt nichts: eine Stufe-2-Partie darf nach fuenfzehn Halbzuegen
+     mattgesetzt sein, und auf einem langsamen Laeufer kommt eine
+     andere Zugfolge heraus als hier. Der Zufall ist darum gesetzt. */
+  let keim=20261227;
+  const wuerfel=()=>{keim=(keim*1103515245+12345)&0x7fffffff;return keim/0x7fffffff;};
+  o.partien=[];
+  for(let k=0;k<3;k++){
+   const G=schStellung();let n=0,fehler='';
+   try{
+    while(n<120&&!schStand(G).ende){
+     const z=schBotZug(G,2+k,wuerfel);
+     if(!z)break;
+     /* Jeder Zug des Gegners muss in der Liste der legalen stehen. */
+     if(!schZuege(G).some(y=>schUci(y)===schUci(z))){fehler='unerlaubter Zug '+schUci(z);break;}
+     schZiehen(G,z);n++;}
+   }catch(e){fehler=e.message;}
+   const ende=schStand(G).ende;
+   o.partien.push({n,ende:ende||(n>=120?'abgebrochen':'offen'),fehler});}
+  o.partienOk=o.partien.every(x=>!x.fehler&&x.n>0&&
+   ['matt','patt','tot','fuenffach','75zuege','abgebrochen'].includes(x.ende));
   o.stufen=SCH_STUFEN.length;
   o.stufenSteigend=SCH_STUFEN.every((s,i)=>i===0||s.etwa>SCH_STUFEN[i-1].etwa);
   return o;});
  pruef('Jede Stufe findet das Matt in einem Zug',gegner.mattGefunden===true);
  pruef('Ab Stufe 2 wird freies Material genommen',gegner.dameGeschlagen===true);
- pruef('Eine ganze Partie läuft durch',gegner.partieHalbzuege>20,gegner.partieHalbzuege);
+ pruef('Ganze Partien laufen ohne unerlaubten Zug durch',gegner.partienOk===true,gegner.partien);
  pruef('Zehn Stufen, aufsteigend',gegner.stufen===10&&gegner.stufenSteigend,gegner);
 
  /* ---- Das Brett ---- */
