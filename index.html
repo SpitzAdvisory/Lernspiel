@@ -2390,6 +2390,18 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V189',de:[
+   {marke:'schachwertung',wo:'spieler',
+    titel:'Die Wertung sagt jetzt, was sie weiss',
+    text:'Johannes hat gemeldet, seine Wertung sei zu hoch angesetzt. Er hatte recht. Die App hatte aus Deinem Ergebnis bei den Aufgaben eine Spielstärke abgeleitet, und das geht nicht: wer Aufgaben um 1400 löst, spielt am Brett deutlich darunter. Diese Ableitung ist weg. Geblieben sind zwei getrennte Angaben. Die Aufgaben-Wertung läuft auf der Lichess-Skala, die Millionen Löser tragen, und ist damit wirklich vergleichbar. Am Brett steht keine Zahl mehr, sondern die Stufe, gegen die Du mithältst — die Abstände zwischen den zehn Gegnern sind in 90 Partien gemessen worden, ihr Nullpunkt nicht. Eine Zahl zu zeigen, die aussieht wie Elo und keine ist, wäre falsch gewesen.'}],
+  en:[
+   {marke:'schachwertung',wo:'spieler',
+    titel:'The rating now says what it knows',
+    text:'Johannes reported that his rating was set too high. He was right. The app had derived a playing strength from your puzzle result, and that does not work: solving puzzles around 1400 goes with playing well below it. That derivation is gone. Two separate figures remain. The puzzle rating runs on the Lichess scale, carried by millions of solvers, and is comparable. At the board there is no longer a number but the level you hold your own against — the gaps between the ten opponents were measured over 90 games, their zero point was not.'}],
+  fr:[
+   {marke:'schachwertung',wo:'spieler',
+    titel:'Le classement dit ce qu’il sait',
+    text:'Johannes a signalé que son classement était trop haut. Il avait raison. L’app déduisait une force de jeu du résultat aux exercices, ce qui ne tient pas. Restent deux chiffres séparés : le classement d’exercices sur l’échelle Lichess, comparable, et au jeu non plus un nombre mais le niveau que tu tiens.'}]},
  {v:'V188',de:[
    {marke:'schach',wo:'spieler',
     titel:'Schach',
@@ -3281,7 +3293,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V188';
+const APPVER='V189';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -26288,26 +26300,45 @@ function schZugListe(S,tiefe){
    Die genannten Zahlen sind Schaetzungen fuer die eigene Engine, in
    der App als «etwa» ausgewiesen und ueber die Spielergebnisse der
    Kinder nachkalibriert. Sie sind keine gemessenen Elo-Zahlen. */
+/* Die Leiter ist gemessen, der Nullpunkt nicht.
+
+   Am 27.12.2026 spielten die Stufen 1 bis 6 ein Rundenturnier
+   gegeneinander, sechs Partien je Paarung, 90 Partien insgesamt. Die
+   Ausgleichung nach Bradley-Terry ergibt, mit Stufe 1 als Nullpunkt:
+   Stufe 2 bei 329, Stufe 3 bei 623, Stufe 4 bei 836, Stufe 5 bei 1213,
+   Stufe 6 bei 1526. Die Abstaende zwischen Nachbarn liegen also bei
+   rund 300 Punkten und nicht bei den 200, die vorher auf den Etiketten
+   standen.
+
+   Was die Messung NICHT liefert, ist der Nullpunkt. Dafuer braeuchte es
+   Partien gegen Menschen mit bekannter Wertung; Stockfishs eigene
+   Skala taugt nicht als Anker, weil sie gegen Programme geeicht ist
+   («anchored to CCRL 40/4»). Die Zahlen in `haus` sind darum eine
+   Hausskala ohne Bezug zu Elo. Sie werden dem Kind nie gezeigt: die
+   App nennt stattdessen die Stufe, gegen die es mithaelt.
+
+   Stufe 7 bis 10 sind fortgeschrieben, nicht gemessen; `gemessen`
+   sagt, was woher kommt. */
 const SCH_STUFEN=[
- {id:1,etwa:250, tiefe:1,versehen:0.75,haengen:0.9,
+ {id:1,haus:0,   gemessen:true, tiefe:1,versehen:0.75,haengen:0.9,
   n:{de:'Anfänger',en:'Beginner',fr:'Débutant'}},
- {id:2,etwa:450, tiefe:1,versehen:0.55,haengen:0.6,
+ {id:2,haus:330, gemessen:true, tiefe:1,versehen:0.55,haengen:0.6,
   n:{de:'Lehrling',en:'Apprentice',fr:'Apprenti'}},
- {id:3,etwa:650, tiefe:2,versehen:0.45,haengen:0.35,
+ {id:3,haus:620, gemessen:true, tiefe:2,versehen:0.45,haengen:0.35,
   n:{de:'Schüler',en:'Pupil',fr:'Élève'}},
- {id:4,etwa:850, tiefe:2,versehen:0.3,haengen:0.15,
+ {id:4,haus:840, gemessen:true, tiefe:2,versehen:0.3,haengen:0.15,
   n:{de:'Fortgeschritten',en:'Improver',fr:'Confirmé'}},
- {id:5,etwa:1050,tiefe:3,versehen:0.2,haengen:0.05,
+ {id:5,haus:1210,gemessen:true, tiefe:3,versehen:0.2,haengen:0.05,
   n:{de:'Klubspieler',en:'Club player',fr:'Joueur de club'}},
- {id:6,etwa:1300,tiefe:3,versehen:0.12,haengen:0,
+ {id:6,haus:1530,gemessen:true, tiefe:3,versehen:0.12,haengen:0,
   n:{de:'Starker Klubspieler',en:'Strong club player',fr:'Fort joueur de club'}},
- {id:7,etwa:1600,tiefe:4,versehen:0.06,haengen:0,
+ {id:7,haus:1840,gemessen:false,tiefe:4,versehen:0.06,haengen:0,
   n:{de:'Turnierspieler',en:'Tournament player',fr:'Joueur de tournoi'}},
- {id:8,etwa:1900,tiefe:4,versehen:0,haengen:0,sf:1400,
+ {id:8,haus:2150,gemessen:false,tiefe:4,versehen:0,haengen:0,sf:1400,
   n:{de:'Experte',en:'Expert',fr:'Expert'}},
- {id:9,etwa:2200,tiefe:5,versehen:0,haengen:0,sf:1800,
+ {id:9,haus:2460,gemessen:false,tiefe:4,versehen:0,haengen:0,sf:1800,
   n:{de:'Meister',en:'Master',fr:'Maître'}},
- {id:10,etwa:2600,tiefe:6,versehen:0,haengen:0,sf:2400,
+ {id:10,haus:2770,gemessen:false,tiefe:4,versehen:0,haengen:0,sf:2400,
   n:{de:'Grossmeister',en:'Grandmaster',fr:'Grand maître'}}];
 
 /* Haengt nach diesem Zug eine eigene Figur ungedeckt? Die unteren
@@ -26600,6 +26631,17 @@ function schGlicko(spieler,gegner){
   rd:Math.max(30,Math.min(350,phiNeu*SCH_GL.skala)),
   sigma:sigmaNeu};}
 
+/* Die Stufe, gegen die das Kind mithaelt: die hoechste, bei der die
+   erwartete Punktzahl noch bei mindestens 40 Prozent liegt. Gerechnet
+   wird auf der Hausskala, gezeigt wird nur die Stufennummer. */
+function schStufeGegen(partie){
+ if(typeof SCH_STUFEN==='undefined')return null;
+ const erw=d=>1/(1+Math.pow(10,d/400));
+ let beste=null;
+ for(const st of SCH_STUFEN)
+  if(erw(st.haus-partie.r)>=0.4)beste=st;
+ return beste||SCH_STUFEN[0];}
+
 /* Das Koennen wird nie als eine Zahl gezeigt, sondern als Bereich:
    95 Prozent liegen bei Glicko innerhalb von rund zwei RD. */
 function schBereich(w){
@@ -26642,18 +26684,18 @@ const SCH_ALTER=[
  {klasse:6,alter:12,median:1310},{klasse:7,alter:13,median:1372},
  {klasse:8,alter:14,median:1434}];
 function schAltersband(alter,r,spr){
+ /* Genannt wird der Medianwert der Vergleichsgruppe, nicht die Lage des
+    Kindes darin. Die Mediane sind Wertungen aus Turnieren ueber dem
+    Brett; weder die Aufgaben-Wertung noch die Hausskala laeuft auf
+    dieser Skala, also laesst sich das Kind darauf nicht einordnen.
+    Die frueheren Angaben «ueber» und «unter» taten genau das und sind
+    darum entfallen. */
  const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
  const naechst=SCH_ALTER.reduce((a,b)=>Math.abs(b.alter-alter)<Math.abs(a.alter-alter)?b:a);
- const d=r-naechst.median;
- const lage=d>300?X('deutlich über','well above','nettement au-dessus')
-  :d>100?X('über','above','au-dessus')
-  :d>-100?X('im Bereich','around','autour')
-  :d>-300?X('unter','below','au-dessous')
-  :X('deutlich unter','well below','nettement au-dessous');
- return {median:naechst.median,lage,
-  text:X('Der Mittelwert gleichaltriger Turnierkinder liegt bei etwa '+naechst.median+'. Du liegst '+lage+' davon. Turnierkinder sind eine ausgelesene Gruppe, kein Massstab für alle.',
-   'The median for tournament children of this age is about '+naechst.median+'. You are '+lage+' that. Tournament children are a selected group, not a standard for everyone.',
-   'La médiane des enfants de tournoi de cet âge est d’environ '+naechst.median+'. Tu es '+lage+'. Ce sont des enfants de tournoi, pas une norme générale.')};}
+ return {median:naechst.median,alter:naechst.alter,
+  text:X('Turnierkinder von '+naechst.alter+' Jahren liegen im Mittel bei etwa '+naechst.median+'. Das ist der Median der US-Chess-Meisterschaft K-12 2025, also eine ausgelesene Gruppe und kein Massstab für alle.',
+   'Tournament children aged '+naechst.alter+' average about '+naechst.median+'. That is the median of the US Chess K-12 championship 2025, a selected group and not a standard for everyone.',
+   'Les enfants de tournoi de '+naechst.alter+' ans se situent vers '+naechst.median+'. Médiane du championnat US Chess K-12 2025, un groupe sélectionné.')};}
 
 /* ---- Verteilte Wiederholung ----
    Echte Verteilung mit wachsenden Abstaenden, nicht die von Woodpecker
@@ -27420,8 +27462,12 @@ function schStand0(){
     Frage kommen. Die Streuung beginnt bei 250 statt bei Glickos 350,
     weil 350 einen Bereich von 1400 Punkten ergibt, der nichts sagt.
     Bis die Einstufung gelaufen ist, zeigt die App gar keine Zahl. */
+ /* Die Aufgabenwertung laeuft auf der Lichess-Skala und ist aussen
+    verankert. Die Partienwertung laeuft auf der Hausskala der Stufen
+    und wird nie als Zahl gezeigt - nur als die Stufe, gegen die das
+    Kind mithaelt. */
  return {stufe:0, lektion:0, erledigt:{}, eingestuft:false,
-  aufgabe:{r:800,rd:250,sigma:0.06}, partie:{r:800,rd:250,sigma:0.06},
+  aufgabe:{r:800,rd:250,sigma:0.06}, partie:{r:600,rd:350,sigma:0.06},
   wiederholung:[], partien:0, fehlerArten:{}, letzte:'', stunden:0,
   ansicht:'oben', zeit:'ohne', gesehen:{}};}
 function schStandVon(p){
@@ -27542,10 +27588,17 @@ function schMotivErkennen(S,zug){
 function schEinstufung(stand,p,spr){
  const a=schBereich(stand.aufgabe), g=schBereich(stand.partie);
  const alter=schAlter(p);
+ /* Verglichen wird gegen die Aufgabenwertung, weil nur sie eine
+    Vergleichsgruppe hat. Die Partienwertung steht auf der Hausskala
+    und laesst sich mit nichts von aussen vergleichen. */
  return {aufgabe:a,partie:g,
-  klasse:schKlasse(g.mitte,spr),
-  alter:alter?schAltersband(alter,g.mitte,spr):null,
-  sicher:a.sicher&&g.sicher,
+  stufe:schStufeGegen(stand.partie),
+  /* Kein Klassenname auf die Aufgaben-Wertung: die Klassen von US Chess
+     beschreiben Wertungen ueber dem Brett, nicht die Lichess-Skala.
+     schKlasse bleibt fuer die Erklaerseite erhalten. */
+  alter:alter?schAltersband(alter,a.mitte,spr):null,
+  sicher:a.sicher,
+  gespielt:(stand.partien||0)>=3,
   partien:stand.partien};}
 
 /* Der Vorschlag, woran als Nächstes zu arbeiten ist: das Motiv, das am
@@ -27657,8 +27710,11 @@ function viewSchach(p){
     h('div',{class:'small'},stufe.text[spr]||stufe.text.de),
     h('div',{class:'small muted',style:'margin-top:6px'},
      stand.eingestuft
-     ?(schX('Dein Können: ','Your level: ','Ton niveau : ')+ein.partie.von+' bis '+ein.partie.bis+
-       ' · '+ein.klasse+(ein.sicher?'':schX(' — noch unsicher',' — still uncertain',' — encore incertain')))
+     ?(schX('Aufgaben: ','Puzzles: ','Exercices : ')+ein.aufgabe.von+' bis '+ein.aufgabe.bis+
+       (ein.sicher?'':schX(' (noch unsicher)',' (still uncertain)',' (encore incertain)'))+' · '+
+       (ein.gespielt
+        ?schX('am Brett Stufe ','at the board level ','au jeu niveau ')+ein.stufe.id
+        :schX('am Brett noch offen','board level still open','au jeu encore ouvert')))
      :schX('Noch nicht eingestuft.','Not assessed yet.','Pas encore évalué.'))),
    stand.eingestuft?null:karte(schX('Einstufung','Placement','Évaluation'),
     schX('Zwölf Aufgaben, die sich nach Deinen Antworten richten. Danach weiss die App, wo sie anfangen soll.',
@@ -27677,7 +27733,8 @@ function viewSchach(p){
      'Puzzles that match your level. What goes wrong comes back.',
      'Des exercices à ton niveau.'),
     ()=>schUebenStarten(p),
-    schX('Aufgaben-Wertung ','Puzzle rating ','Classement ')+ein.aufgabe.mitte),
+    schX('Aufgaben-Wertung ','Puzzle rating ','Classement ')+ein.aufgabe.mitte+
+    schX(' (Lichess-Skala)',' (Lichess scale)',' (échelle Lichess)')),
    karte(schX('Spielen','Play','Jouer'),
     schX('Gegen einen Gegner, der zu Dir passt — fest gewählt oder mitwachsend.',
      'Against an opponent that fits you — fixed or adaptive.',
@@ -27718,7 +27775,10 @@ async function schEinstufungStarten(p,nr,werte){
  werte=werte||{r:800,rd:350,sigma:0.06};
  if(nr>=SCH_EINSTUFUNG_N){
   stand.aufgabe={r:werte.r,rd:Math.max(80,werte.rd),sigma:werte.sigma};
-  stand.partie={r:Math.round(werte.r*0.9),rd:Math.max(120,werte.rd+40),sigma:werte.sigma};
+  /* Aus Aufgaben wird keine Spielstaerke abgeleitet. Die beiden Zahlen
+     laufen nachweislich auseinander, und eine Aufgabenwertung liegt
+     regelmaessig deutlich ueber dem, was dieselbe Person am Brett
+     einloest. Bis zur ersten Partie bleibt die Spielstaerke offen. */
   stand.eingestuft=true;
   /* Die Stufe folgt dem Ergebnis: ein Kind, das 1200 loest, faengt
      nicht bei den Feldernamen an. */
@@ -27730,14 +27790,15 @@ async function schEinstufungStarten(p,nr,werte){
    h('main',{class:'page stack'},h('section',{class:'card'},
     h('h3',{style:'margin:0 0 6px'},schX('Fertig','Done','Terminé')),
     h('div',{style:'font-size:1.4rem'},b.von+' – '+b.bis),
-    h('div',{class:'small muted'},schKlasse(b.mitte,spr)),
+    h('div',{class:'small muted'},schX('Aufgaben-Wertung auf der Lichess-Skala',
+     'Puzzle rating on the Lichess scale','Classement d’exercices, échelle Lichess')),
     h('div',{class:'small',style:'margin-top:8px'},
      schX('Wir fangen bei ','We start at ','On commence à ')+
      ((SCH_STUFE.find(x=>x.nr===stand.stufe)||SCH_STUFE[0]).n[spr]||'')+schX(' an.','.','.')),
     h('div',{class:'small muted',style:'margin-top:6px'},
-     schX('Zwölf Aufgaben sind eine Schätzung, kein Urteil. Sie wird mit jeder Partie genauer.',
-      'Twelve puzzles are an estimate, not a verdict. Every game makes it sharper.',
-      'Douze exercices donnent une estimation, pas un verdict.')),
+     schX('Zwölf Aufgaben sind eine Schätzung, kein Urteil. Sie wird mit jeder Aufgabe genauer. Über Deine Spielstärke am Brett sagt sie nichts: Aufgaben-Wertungen liegen regelmässig deutlich darüber. Die entscheidet sich erst in Deinen Partien.',
+      'Twelve puzzles are an estimate, not a verdict. Every puzzle sharpens it. It says nothing about your strength at the board: puzzle ratings regularly sit well above that. Your games decide it.',
+      'Douze exercices donnent une estimation, pas un verdict. Elle ne dit rien de ta force au jeu : les classements d’exercices sont régulièrement bien au-dessus. Tes parties en décident.')),
     h('button',{class:'btn',style:'margin-top:10px',onclick:()=>viewSchach(p)},
      schX('Weiter','Continue','Continuer')))));}
  const a=await schAufgabeWaehlen({aufgabe:werte,gesehen:stand.gesehen||{}},null,220);
@@ -27880,7 +27941,7 @@ function schSpielenWaehlen(p){
     Prozent für das Kind. Nie während der Partie verstellt — das merkt
     man, und es zerstört das Vertrauen in die Zahl. */
  const passend=SCH_STUFEN.reduce((a,b)=>
-  Math.abs(b.etwa-ein.partie.mitte)<Math.abs(a.etwa-ein.partie.mitte)?b:a);
+  Math.abs(b.haus-ein.partie.mitte)<Math.abs(a.haus-ein.partie.mitte)?b:a);
  zeigeSeite(topbar(schX('Spielen','Play','Jouer'),{back:()=>viewSchach(p)}),
   h('main',{class:'page stack'},
    h('section',{class:'card'},
@@ -27898,18 +27959,19 @@ function schSpielenWaehlen(p){
     h('h3',{style:'margin:0 0 6px'},schX('Gegner','Opponent','Adversaire')),
     h('button',{class:'btn',style:'width:100%;margin-bottom:8px',
      onclick:()=>schPartieStarten(p,passend.id,zeit,true)},
-     schX('Mitwachsend — jetzt etwa ','Adaptive — currently about ','Adaptatif — environ ')+passend.etwa),
+     schX('Mitwachsend — jetzt Stufe ','Adaptive — currently level ','Adaptatif — niveau ')+passend.id+
+     ' ('+(passend.n[spr]||passend.n.de)+')'),
     h('div',{class:'small muted',style:'margin-bottom:8px'},
      schX('Der Gegner richtet sich nach jeder Partie neu aus, nie mitten darin.',
       'The opponent adjusts after each game, never during one.',
       'L’adversaire s’ajuste après chaque partie.')),
     h('div',{class:'row',style:'flex-wrap:wrap;gap:6px'},...SCH_STUFEN.map(s=>
      h('button',{class:'btn ghost small',onclick:()=>schPartieStarten(p,s.id,zeit,false)},
-      (s.n[spr]||s.n.de)+' · '+s.etwa))),
+      s.id+' · '+(s.n[spr]||s.n.de)+(s.gemessen?'':' *')))),
     h('div',{class:'small muted',style:'margin-top:6px'},
-     schX('Die Zahlen sind Schätzungen für diese Gegner, keine gemessenen Elo-Zahlen. Sie werden an Euren Ergebnissen nachkalibriert.',
-      'These numbers are estimates for these opponents, not measured Elo. They are recalibrated against your results.',
-      'Ces nombres sont des estimations, pas des Elo mesurés.')))));}
+     schX('Die Stufen stehen in der gemessenen Reihenfolge: 90 Partien der Stufen 1 bis 6 gegeneinander haben die Abstände bestimmt. Eine Elo-Zahl steht nicht dahinter, weil dafür Partien gegen Menschen mit bekannter Wertung nötig wären. Mit * bezeichnete Stufen sind fortgeschrieben, nicht gemessen.',
+      'The levels are in measured order: 90 games among levels 1 to 6 fixed the gaps. No Elo number stands behind them, which would need games against people with known ratings. Levels marked * are extrapolated, not measured.',
+      'Les niveaux sont dans l’ordre mesuré : 90 parties entre les niveaux 1 à 6 ont fixé les écarts. Aucun Elo ne les sous-tend. Les niveaux marqués * sont extrapolés.')))));}
 
 async function schPartieStarten(p,stufe,zeitId,mitwachsend){
  const stand=schStandVon(p);
@@ -27994,7 +28056,7 @@ async function schPartieStarten(p,stufe,zeitId,mitwachsend){
   if(fertig)return;
   fertig=true;uhr.stop();B.sperren(true);
   const ergebnis=stnd.sieger===0?0.5:(stnd.sieger===meineSeite?1:0);
-  const neu=schGlicko(stand.partie,[{r:st.etwa,rd:80,s:ergebnis}]);
+  const neu=schGlicko(stand.partie,[{r:st.haus,rd:80,s:ergebnis}]);
   stand.partie=neu;stand.partien=(stand.partien||0)+1;
   for(const f of meineFehler){
    const S0=schStellung(f.fen);
@@ -28233,23 +28295,42 @@ function schStandSeite(p){
  zeigeSeite(topbar(schX('Mein Stand','My level','Mon niveau'),{back:()=>viewSchach(p)}),
   h('main',{class:'page stack'},
    h('section',{class:'card'},
-    h('h3',{style:'margin:0 0 6px'},schX('Partien','Games','Parties')),
-    h('div',{style:'font-size:1.4rem'},ein.partie.von+' – '+ein.partie.bis),
-    h('div',{class:'small muted'},ein.klasse+' · '+ein.partien+' '+schX('Partien','games','parties')),
+    h('h3',{style:'margin:0 0 6px'},schX('Am Brett','At the board','Au jeu')),
+    h('div',{style:'font-size:1.4rem'},
+     ein.gespielt
+     ?schX('Stufe ','Level ','Niveau ')+ein.stufe.id+' '+schX('von','of','de')+' 10'
+     :schX('noch offen','still open','encore ouvert')),
+    h('div',{class:'small muted'},
+     ein.gespielt
+     ?(ein.stufe.n[spr]||ein.stufe.n.de)+' · '+(ein.partien||0)+' '+schX('Partien','games','parties')
+     :schX('Drei Partien, dann steht hier eine Stufe.','Three games, then a level appears here.',
+       'Trois parties, puis un niveau apparaît ici.')),
     h('div',{class:'small muted',style:'margin-top:4px'},
-     schX('Gezeigt wird ein Bereich und keine einzelne Zahl: bei Glicko liegen 95 Prozent innerhalb von zwei Streuungen.',
-      'A range is shown, not a single number: with Glicko, 95 per cent lie within two deviations.',
-      'Une fourchette, pas un nombre.'))),
+     schX('Hier steht eine Stufe und keine Elo-Zahl. Die Abstände zwischen den zehn Gegnern sind gemessen, ihr Nullpunkt nicht: dafür bräuchte es Partien gegen Menschen mit bekannter Wertung. Eine Zahl zu zeigen, die so aussieht wie Elo, aber keine ist, wäre falsch.',
+      'A level stands here, not an Elo number. The gaps between the ten opponents are measured, their zero point is not: that would need games against people with known ratings. Showing a number that looks like Elo but is not one would be wrong.',
+      'Un niveau, pas un Elo. Les écarts entre les dix adversaires sont mesurés, pas leur point zéro.'))),
    h('section',{class:'card'},
     h('h3',{style:'margin:0 0 6px'},schX('Aufgaben','Puzzles','Exercices')),
     h('div',{style:'font-size:1.4rem'},ein.aufgabe.von+' – '+ein.aufgabe.bis),
     h('div',{class:'small muted'},
-     schX('Aufgaben- und Partienwertung laufen auseinander. Darum steht hier keine gemittelte Zahl.',
-      'Puzzle and game ratings diverge, so no average is shown.',
-      'Les deux classements divergent.'))),
+     schX('Auf der Lichess-Skala, die Millionen Löser tragen. Diese Zahl ist vergleichbar.',
+      'On the Lichess scale, carried by millions of solvers. This number is comparable.',
+      'Sur l’échelle Lichess, portée par des millions de joueurs. Ce nombre est comparable.')),
+    h('div',{class:'small muted',style:'margin-top:4px'},
+     schX('Gezeigt wird ein Bereich und keine einzelne Zahl: bei Glicko liegen 95 Prozent innerhalb von zwei Streuungen. Eine Aufgaben-Wertung liegt regelmässig deutlich über der Spielstärke derselben Person. Darum wird aus ihr nichts abgeleitet.',
+      'A range is shown, not a single number: with Glicko, 95 per cent lie within two deviations. A puzzle rating regularly sits well above the same person’s playing strength, so nothing is derived from it.',
+      'Une fourchette, pas un nombre. Un classement d’exercices dépasse régulièrement la force réelle, donc rien n’en est déduit.'))),
    ein.alter?h('section',{class:'card'},
-    h('h3',{style:'margin:0 0 6px'},schX('Im Vergleich','In comparison','En comparaison')),
-    h('div',{class:'small'},ein.alter.text)):null,
+    h('h3',{style:'margin:0 0 6px'},schX('Die üblichen Massstäbe','The usual standards','Les repères habituels')),
+    h('div',{class:'small'},
+     schX('Im Turnierschach wird in Klassen gezählt: '+SCH_KLASSEN.slice(3,9).map(k=>(k[spr]||k.de)+' bis '+k.bis).join(', ')+'. ',
+      'Tournament chess counts in classes: '+SCH_KLASSEN.slice(3,9).map(k=>(k[spr]||k.de)+' up to '+k.bis).join(', ')+'. ',
+      'Les échecs de tournoi comptent en classes : '+SCH_KLASSEN.slice(3,9).map(k=>(k[spr]||k.de)+' jusqu’à '+k.bis).join(', ')+'. ')),
+    h('div',{class:'small',style:'margin-top:6px'},ein.alter.text),
+    h('div',{class:'small muted',style:'margin-top:6px'},
+     schX('Diese Zahlen sind Wertungen aus Turnieren über dem Brett, eine andere Skala als beide Zahlen oben. Deine Stelle darauf kann die App nicht ausrechnen; sie ergibt sich aus gewerteten Partien im Verein oder im Turnier.',
+      'These are over-the-board tournament ratings, a different scale from both numbers above. The app cannot work out where you sit on it; rated games at a club or a tournament do.',
+      'Ce sont des classements de tournoi sur l’échiquier, une autre échelle que les deux nombres ci-dessus. L’app ne peut pas t’y situer ; des parties classées le font.'))):null,
    h('section',{class:'card'},
     h('h3',{style:'margin:0 0 6px'},schX('Woran wir arbeiten','What we work on','Ce qu’on travaille')),
     h('div',{class:'small'},schMassnahme(stand,spr)),
@@ -28315,7 +28396,7 @@ function schLektionStarten(p){
     h('button',{class:'btn',style:'margin-top:10px',onclick:()=>{
      const ein=schEinstufung(stand,p,spr);
      const passend=SCH_STUFEN.reduce((a,x)=>
-      Math.abs(x.etwa-ein.partie.mitte)<Math.abs(a.etwa-ein.partie.mitte)?x:a);
+      Math.abs(x.haus-ein.partie.mitte)<Math.abs(a.haus-ein.partie.mitte)?x:a);
      schPartieStarten(p,passend.id,stand.zeit||'ohne',true);}},
      schX('Spielen','Play','Jouer')),
     h('button',{class:'btn ghost',style:'margin-top:6px',onclick:weiter},

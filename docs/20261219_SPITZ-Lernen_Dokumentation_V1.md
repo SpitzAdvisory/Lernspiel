@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 27. Dezember 2026, Fassung V188.
+Stand: 27. Dezember 2026, Fassung V189.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -1214,11 +1214,24 @@ auf den unteren Stufen absichtlich eine Figur stehen (nie die Dame, nie
 ins Matt), damit das Schlagen geübt werden kann. Ein Matt in einem Zug
 nimmt jede Stufe.
 
-Die zehn Stufen nennen Zahlen von 250 bis 2600. **Es sind Schätzungen
-für diese Gegner, keine gemessenen Elo-Zahlen**, und die App sagt das
-auf der Auswahlseite. Stockfishs eigenes `UCI_Elo` ist gegen Programme
-geeicht, nicht gegen Menschen; die Dokumentation nennt CCRL 40/4 als
-Anker.
+**Die Leiter ist gemessen, der Nullpunkt nicht.** Die Stufen nannten
+bis V188 Zahlen von 250 bis 2600; das waren Schätzungen. Am 27.12.2026
+spielten die Stufen 1 bis 6 ein Rundenturnier gegeneinander, sechs
+Partien je Paarung, 90 Partien insgesamt. Die Ausgleichung nach
+Bradley-Terry ergibt, mit Stufe 1 als Nullpunkt: Stufe 2 bei 329, Stufe
+3 bei 623, Stufe 4 bei 836, Stufe 5 bei 1213, Stufe 6 bei 1526. Die
+Abstände zwischen Nachbarn liegen also bei rund 300 Punkten und nicht
+bei den 200, die auf den alten Etiketten standen.
+
+Was die Messung nicht liefert, ist der Nullpunkt. Dafür bräuchte es
+Partien gegen Menschen mit bekannter Wertung. Stockfishs eigenes
+`UCI_Elo` taugt nicht als Anker, weil es gegen Programme geeicht ist;
+die Dokumentation nennt CCRL 40/4. Das Feld heisst darum seit V189
+`haus` und nicht mehr `etwa`: es ist eine Hausskala ohne Bezug zu Elo,
+und das Kind bekommt sie nie zu sehen. Gezeigt wird die Stufennummer.
+`gemessen` hält fest, welche Stufen aus dem Turnier stammen (1 bis 6)
+und welche fortgeschrieben sind (7 bis 10); die fortgeschriebenen
+tragen auf der Auswahlseite einen Stern.
 
 ### 16.4 Die Zugkritik
 
@@ -1262,11 +1275,37 @@ eine einzelne Zahl. Vor der Einstufung zeigt die App gar keine Zahl,
 sondern bietet den Einstufungslauf an: zwölf Aufgaben, die der Antwort
 folgen.
 
-Der Altersvergleich erscheint als Lage innerhalb einer **benannten**
-Vergleichsgruppe — die Medianwerte der US-Chess-Meisterschaft K-12 2025
-— mit dem ausdrücklichen Hinweis, dass Turnierkinder eine ausgelesene
-Gruppe sind und keine Altersnorm. Nie als bestanden oder nicht
-bestanden.
+**Korrektur vom 27.12.2026.** Johannes meldete, die App setze seine
+Wertung zu hoch an. Er hatte recht, und die Ursache war eine Zeile in
+`schEinstufungStarten`, die aus dem Ergebnis der zwölf Aufgaben eine
+Partien-Wertung ableitete, mal 0.9. Dafür gibt es keine Grundlage:
+Aufgaben-Wertungen liegen regelmässig deutlich über der Spielstärke
+derselben Person, und das steht so in der Recherche, die dem Modul
+vorausging. Wer Aufgaben um 1400 löste, bekam eine Spielstärke von 1260
+angezeigt, die er über dem Brett nicht einlösen konnte. Die Ableitung
+ist ersatzlos entfallen. Die Partien-Wertung beginnt bei 600 mit einer
+Streuung von 350 und bewegt sich nur durch gespielte Partien; vor der
+dritten Partie zeigt die App dort gar nichts.
+
+**Zwei Angaben, zwei Skalen.** Die Aufgaben-Wertung läuft auf der
+Lichess-Skala. Sie ist aussen verankert, weil Millionen Löser sie
+tragen, und die App benennt sie auch so. Die Partien-Wertung läuft auf
+der Hausskala der Stufen und wird nie als Zahl gezeigt, sondern als die
+Stufe, gegen die das Kind mithält: `schStufeGegen` sucht die höchste
+Stufe, bei der die erwartete Punktzahl noch bei mindestens 40 Prozent
+liegt.
+
+Die Klassen von US Chess (`SCH_KLASSEN`) und die Altersmediane
+(`SCH_ALTER`, Meisterschaft K-12 2025) beschreiben Wertungen aus
+Turnieren über dem Brett. Das ist eine dritte Skala, und weder die
+Aufgaben-Wertung noch die Hausskala läuft darauf. Seit V189 ordnet die
+App das Kind darauf nicht mehr ein: auf der Standseite stehen die
+Klassen und der Altersmedian als Hintergrund, mit dem Satz, dass die
+Stelle des Kindes darauf nur aus gewerteten Partien im Verein oder im
+Turnier hervorgeht. Die früheren Angaben «über» und «unter» dem
+Altersmedian sind entfallen; sie verglichen zwei verschiedene Skalen
+miteinander. Turnierkinder bleiben eine ausgelesene Gruppe und keine
+Altersnorm, und die App sagt das weiterhin.
 
 ### 16.6 Die Aufgaben
 
@@ -1364,3 +1403,11 @@ ist auf Deutsch und Französisch die Dame und zugleich eine Linie.
 - Der Lehrplan 21 führt Schach nicht als Fach. Der Abgleich, den die
   übrigen Spiele haben, entfällt hier; Massstab sind die Stufen der
   Stappenmethode und die Glicko-Einstufung.
+- Der Nullpunkt der Stufenleiter ist offen. Die Abstände stehen aus dem
+  Turnier vom 27.12.2026 fest, die Lage der Leiter nicht. Sobald
+  Johannes oder Valentin gegen Gegner mit bekannter Wertung spielen —
+  Verein, Turnier, Schulschach —, lässt sich der Nullpunkt nachträglich
+  setzen, und erst dann darf die App wieder eine Elo-nahe Zahl nennen.
+- Die Stufen 7 bis 10 sind nicht gemessen, sondern mit dem gemessenen
+  Abstand von rund 310 Punkten fortgeschrieben. Eine Messung auf Tiefe
+  4 dauert je Partie mehrere Minuten; sie steht aus.

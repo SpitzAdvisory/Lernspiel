@@ -237,12 +237,54 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
   o.partienOk=o.partien.every(x=>!x.fehler&&x.n>0&&
    ['matt','patt','tot','fuenffach','75zuege','abgebrochen'].includes(x.ende));
   o.stufen=SCH_STUFEN.length;
-  o.stufenSteigend=SCH_STUFEN.every((s,i)=>i===0||s.etwa>SCH_STUFEN[i-1].etwa);
+  o.stufenSteigend=SCH_STUFEN.every((s,i)=>i===0||s.haus>SCH_STUFEN[i-1].haus);
+  o.gemessen=SCH_STUFEN.filter(s=>s.gemessen).map(s=>s.id).join(',');
+  o.keinEtwa=SCH_STUFEN.every(s=>s.etwa===undefined);
   return o;});
  pruef('Jede Stufe findet das Matt in einem Zug',gegner.mattGefunden===true);
  pruef('Ab Stufe 2 wird freies Material genommen',gegner.dameGeschlagen===true);
  pruef('Ganze Partien laufen ohne unerlaubten Zug durch',gegner.partienOk===true,gegner.partien);
  pruef('Zehn Stufen, aufsteigend',gegner.stufen===10&&gegner.stufenSteigend,gegner);
+ pruef('Die Stufen 1 bis 6 sind als gemessen bezeichnet',
+  gegner.gemessen==='1,2,3,4,5,6',gegner.gemessen);
+ pruef('Keine Stufe behauptet mehr eine Elo-Zahl',gegner.keinEtwa===true,gegner);
+
+ /* ---- Die Wertung: keine Ableitung, keine Elo-Behauptung ----
+    Johannes hat am 27.12.2026 gemeldet, die App zeige seine Wertung zu
+    hoch. Ursache war eine Ableitung der Partien-Wertung aus der
+    Aufgaben-Wertung (mal 0.9), fuer die es keine Grundlage gibt. */
+ const wertung=await pg.evaluate(()=>{
+  const o={};
+  const st=schStand0();
+  o.startPartie=st.partie.r;
+  o.startAufgabe=st.aufgabe.r;
+  /* Eine hohe Aufgaben-Wertung darf die Spielstaerke nicht anheben. */
+  const nach=schStand0();
+  nach.aufgabe={r:1600,rd:80,sigma:0.06};
+  nach.eingestuft=true;
+  const ein=schEinstufung(nach,{},'de');
+  o.partieUnberuehrt=nach.partie.r===o.startPartie;
+  o.gespielt=ein.gespielt;
+  o.klasseWeg=ein.klasse===undefined;
+  /* Die Stufe, gegen die man mithaelt, waechst mit der Wertung. */
+  o.leiter=[300,900,1500,2100,2800].map(r=>schStufeGegen({r,rd:60}).id);
+  /* Der Altersvergleich nennt nur den Median, ohne das Kind einzuordnen. */
+  o.alterText=schAltersband(12,1600,'de').text;
+  return o;});
+ pruef('Die Partien-Wertung startet unter der Aufgaben-Wertung',
+  wertung.startPartie<wertung.startAufgabe,wertung);
+ pruef('Eine hohe Aufgaben-Wertung hebt die Spielstärke nicht an',
+  wertung.partieUnberuehrt===true,wertung);
+ pruef('Ohne drei Partien bleibt die Spielstärke offen',
+  wertung.gespielt===false,wertung);
+ pruef('Auf die Aufgaben-Wertung wird kein Klassenname gesetzt',
+  wertung.klasseWeg===true,wertung);
+ pruef('Die mitgehaltene Stufe steigt mit der Wertung',
+  wertung.leiter.every((x,i)=>i===0||x>=wertung.leiter[i-1])&&
+  wertung.leiter[0]<wertung.leiter[4],wertung.leiter);
+ pruef('Der Altersvergleich ordnet das Kind nicht ein',
+  !/über|unter|above|below/.test(wertung.alterText)&&/1310/.test(wertung.alterText),
+  wertung.alterText);
 
  /* ---- Das Brett ---- */
  const brett=await pg.evaluate(async()=>{
