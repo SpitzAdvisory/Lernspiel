@@ -293,6 +293,35 @@ svg.map path.m-gitter.sonder{stroke:#b3402f;stroke-width:1.1;opacity:.7;stroke-d
    Zoomen mitgerechnet wird; eine Regel hier wuerde das Attribut
    ueberstimmen und die Beschriftung mitvergroessern. Der weisse Saum
    bleibt dagegen bildschirmfest. */
+/* ---------- Schach ---------- */
+.schbrett{width:100%;max-width:420px;margin:0 auto}
+.schbuehne{transform-origin:50% 60%;transition:transform .35s ease}
+svg.schsvg{width:100%;height:auto;display:block;border-radius:10px;
+ box-shadow:0 2px 10px rgba(0,0,0,.18);touch-action:manipulation}
+svg.schsvg text.schkoord{font-size:8px;fill:#5b4a30;opacity:.75;pointer-events:none;
+ font-weight:600}
+.schkachel{display:block;width:100%;text-align:left;cursor:pointer}
+.schuhr{font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.05)}
+.schuhr.an{background:var(--ink,#2b3b4e);color:#fff}
+.schteil{font-size:.72rem;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.06);
+ opacity:.55}
+.schteil.an{opacity:1;background:var(--ink,#2b3b4e);color:#fff}
+.schteil.fertig{opacity:.8;background:#6fae7b;color:#fff}
+.schportrait{border-top:1px solid rgba(0,0,0,.08);padding:6px 0}
+.schportrait summary{cursor:pointer;font-weight:600}
+table.schtab{width:100%;border-collapse:collapse;font-size:.78rem}
+table.schtab td{padding:3px 3px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top;
+ overflow-wrap:break-word}
+table.schtab td:first-child{width:38%}
+/* Namen, Orte und Zugfolgen sind lang und duerfen umbrechen, statt
+   die Karte breiter zu machen, als der Schirm ist. */
+.schkachel,.schportrait,.schbrett{min-width:0}
+/* break-word bricht ein Wort nur, wenn es allein nicht auf die Zeile
+   passt; anywhere zerlegt auch «Abzugsangriff», wo Platz waere. */
+.schumbruch,.schportrait .small,.schkachel .small{overflow-wrap:break-word;
+ white-space:normal;min-width:0}
+.schspalte{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0}
+.schspalte>button{white-space:normal;text-align:left;min-width:0}
 svg.map text.m-gt{fill:#3d556e;opacity:.95;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .mfig{display:block;width:100%;max-width:520px;height:auto;margin:6px 0 14px;-webkit-user-select:none;user-select:none}
@@ -2361,6 +2390,37 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V188',de:[
+   {marke:'schach',wo:'spieler',
+    titel:'Schach',
+    text:'Ein ganzes Fach ist dazugekommen: Regeln, Taktik, Eröffnungen und Endspiele, in sieben Stufen nach der Stappenmethode. Eine Lektion dauert zwanzig Minuten und hat immer denselben Ablauf — Begriff, geführte Übung, eigene Übung, Partie, Nachbesprechung. Du kannst gegen zehn verschiedene Gegner spielen, vom Anfänger bis zum Grossmeister, und die App sagt Dir nach jedem Zug, wenn etwas Besseres da war.'},
+   {marke:'schachpartien',wo:'spieler',
+    titel:'Berühmte Partien und ihre Spieler',
+    text:'Die Opernpartie, die Unsterbliche, die Immergrüne, Fischers Partie des Jahrhunderts und die Orang-Utan-Partie von Tartakower — Zug um Zug zum Durchklicken. Dazu zwölf Spielerporträts und die Fallen, die man kennen muss: die einen, um sie zu spielen, die anderen, um sie abzuwehren.'},
+   {marke:'schachstrategie',wo:'spieler',
+    titel:'Strategie: zwei Pläne, eine Stellung',
+    text:'Dieselbe Stellung, zwei Wege. Spiele sie wie Tal oder wie Karpow — die App schaut nicht nur, ob der Zug gut ist, sondern ob er zu Deinem Plan passt.'},
+   {marke:'schachsprache',wo:'spieler',
+    titel:'Schach ansagen',
+    text:'Du kannst Deine Züge sprechen, auf Deutsch, Englisch oder Französisch: «Springer f3», «knight f three», «cavalier f3». Für die Felder gibt es Anna, Bella, Cesar, David, Eva, Felix, Gustav, Hector — so wie es die FIDE-Regeln vorsehen.'}],
+  en:[
+   {marke:'schach',wo:'spieler',titel:'Chess',
+    text:'A whole subject has been added: rules, tactics, openings and endgames, in seven steps after the Steps Method. A lesson takes twenty minutes and always has the same shape. You can play ten different opponents, from beginner to grandmaster, and the app tells you after every move when something better was there.'},
+   {marke:'schachpartien',wo:'spieler',titel:'Famous games and their players',
+    text:'The Opera Game, the Immortal, the Evergreen, Fischer’s Game of the Century and Tartakower’s Orangutan Game, move by move. Twelve player portraits, and the traps you must know.'},
+   {marke:'schachstrategie',wo:'spieler',titel:'Strategy: two plans, one position',
+    text:'The same position, two ways. Play it like Tal or like Karpov — the app looks at whether your move fits your plan, not only whether it is good.'},
+   {marke:'schachsprache',wo:'spieler',titel:'Speaking chess',
+    text:'You can speak your moves in German, English or French. For the files there is Anna, Bella, Cesar, David, Eva, Felix, Gustav, Hector, as the FIDE Laws provide.'}],
+  fr:[
+   {marke:'schach',wo:'spieler',titel:'Échecs',
+    text:'Une matière entière s’ajoute : règles, tactique, ouvertures et finales, en sept niveaux selon la méthode par étapes. Une leçon dure vingt minutes. Dix adversaires, du débutant au grand maître.'},
+   {marke:'schachpartien',wo:'spieler',titel:'Parties célèbres',
+    text:'La partie de l’Opéra, l’Immortelle, la Toujours verte, la partie du siècle de Fischer et l’Orang-outan de Tartakower, coup par coup.'},
+   {marke:'schachstrategie',wo:'spieler',titel:'Stratégie : deux plans',
+    text:'La même position, deux chemins. Joue comme Tal ou comme Karpov.'},
+   {marke:'schachsprache',wo:'spieler',titel:'Dire ses coups',
+    text:'Tu peux dire tes coups en trois langues.'}]},
  {v:'V187',de:[
    {marke:'gitterfein',wo:'spieler',
     titel:'Feineres Gradnetz',
@@ -3221,7 +3281,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V187';
+const APPVER='V188';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -3346,6 +3406,18 @@ async function viewGames(p){
     h('div',{class:'bar',style:'margin-top:6px'},h('i',{style:'width:'+Math.round((s.xp-lo)/(hi-lo)*100)+'%'})),
     h('div',{class:'small muted'},t('xpToNext',{n:hi-s.xp,m:lv+1})))),
   s.badges.length?h('div',{class:'stickers'},s.badges.map(badgeSticker)):null,
+  /* Schach steht als eigener Bereich neben den Spielen: es hat eine
+     eigene Leiter, eine eigene Wertung und eine eigene Uhr und passt
+     in keine Fragenliste. */
+  h('button',{class:'card schkachel',onclick:()=>viewSchach(p)},
+   h('h3',{style:'margin:0 0 4px'},'♞ '+schX('Schach','Chess','Échecs')),
+   h('div',{class:'small'},schX(
+    'Lernen, üben, spielen — nach der Stappenmethode, in Lektionen zu zwanzig Minuten.',
+    'Learn, practise, play — the Steps Method, in twenty-minute lessons.',
+    'Apprendre, s’exercer, jouer — la méthode par étapes.')),
+   (()=>{const sc=schStandVon(p);const stf=SCH_STUFE.find(x=>x.nr===sc.stufe)||SCH_STUFE[0];
+    return h('div',{class:'small muted',style:'margin-top:4px'},
+     (stf.n[S.lang||'de']||stf.n.de)+' · '+schBereich(sc.partie).mitte);})()),
   /* Die Sperre steht beim Kind selbst, nicht in der Verwaltung: es
      setzt den Code und hebt ihn auch wieder auf. */
   h('div',{class:'row'},
@@ -8355,8 +8427,17 @@ function lucaNeues(){
  const f=NEUIGKEITEN.find(x=>x.v===APPVER);
  if(!f)return '';
  const liste=f[S.lang]||f.de||[];
- return liste.map(x=>x.titel+': '+String(x.text||'').replace(/\s+/g,' '))
-  .join('\n').slice(0,LUCA_NEUES);}
+ /* Luca liest das vor. Bei vielen Neuerungen passt nicht jeder ganze
+    Text in die Ansage; dann bleiben die Titel samt dem ersten Satz
+    stehen, damit keine Neuerung ganz unter den Tisch faellt. */
+ const voll=liste.map(x=>x.titel+': '+String(x.text||'').replace(/\s+/g,' ')).join('\n');
+ if(voll.length<=LUCA_NEUES)return voll;
+ const kurz=liste.map(x=>{
+  const t=String(x.text||'').replace(/\s+/g,' ');
+  const punkt=t.indexOf('. ');
+  return x.titel+': '+(punkt>0?t.slice(0,punkt+1):t);}).join('\n');
+ if(kurz.length<=LUCA_NEUES)return kurz;
+ return liste.map(x=>x.titel).join('\n').slice(0,LUCA_NEUES);}
 function lucaFortschritt(p){
  let e=null;
  try{e=coachBefund(p);}catch(_){return '';}
@@ -25691,6 +25772,2569 @@ for(const tp of RZT)if(RZ_GEWICHT[tp.id])tp.gewicht=RZ_GEWICHT[tp.id];
 const RZ_GAME={id:'rz-erde',builtin:true,subject:'rz',kind:'other',items:[],
  packs:['world','europe','ch'],gen:{topics:RZT.map(x=>x.id)}};
 Object.defineProperty(RZ_GAME,'title',{get:()=>t('rz_title'),enumerable:true});
+
+/* ============================================================
+   SPITZ Lernen — Schach: die Regeln
+   ============================================================
+   Eine eigene Regel-Engine, kein fremdes Paket. Sie muss stimmen,
+   darum wird sie gegen die veroeffentlichten Perft-Zahlen geprueft
+   (die Anzahl Stellungen nach n Halbzuegen aus bekannten
+   Teststellungen). Massgebend sind die FIDE-Regeln vom 1.1.2023.
+
+   Darstellung: 0x88. Ein Brett von 128 Feldern, davon 64 gueltig;
+   ein Feld liegt genau dann auf dem Brett, wenn (feld & 0x88) == 0.
+   Das macht die Randpruefung zu einer einzigen Rechnung.
+
+   Figuren als Zahlen: 1 Bauer, 2 Springer, 3 Laeufer, 4 Turm,
+   5 Dame, 6 Koenig; Weiss positiv, Schwarz negativ. */
+
+const SCH_LEER=0, SCH_B=1, SCH_S=2, SCH_L=3, SCH_T=4, SCH_D=5, SCH_K=6;
+/* Die Buchstaben in den drei Sprachen. Deutsch und Franzoesisch
+   schreiben dieselbe Dame mit D, aber Laeufer und Springer anders. */
+const SCH_BUCH={
+ de:{1:'',2:'S',3:'L',4:'T',5:'D',6:'K'},
+ en:{1:'',2:'N',3:'B',4:'R',5:'Q',6:'K'},
+ fr:{1:'',2:'C',3:'F',4:'T',5:'D',6:'R'}};
+const SCH_NAME={
+ de:{1:'Bauer',2:'Springer',3:'Läufer',4:'Turm',5:'Dame',6:'König'},
+ en:{1:'pawn',2:'knight',3:'bishop',4:'rook',5:'queen',6:'king'},
+ fr:{1:'pion',2:'cavalier',3:'fou',4:'tour',5:'dame',6:'roi'}};
+
+/* Zuggeneratoren je Figur, als Feldversatz im 0x88-Brett. */
+const SCH_SPRUNG={2:[-33,-31,-18,-14,14,18,31,33],6:[-17,-16,-15,-1,1,15,16,17]};
+const SCH_STRAHL={3:[-17,-15,15,17],4:[-16,-1,1,16],5:[-17,-16,-15,-1,1,15,16,17]};
+
+function schFeld(x,y){return y*16+x;}              /* x 0..7 von a, y 0..7 von Reihe 1 */
+function schAufBrett(f){return (f&0x88)===0;}
+function schName(f){return 'abcdefgh'[f&7]+(1+(f>>4));}
+function schAusName(s){
+ if(typeof s!=='string'||s.length<2)return -1;
+ const x='abcdefgh'.indexOf(s[0].toLowerCase()), y=parseInt(s[1],10)-1;
+ if(x<0||!(y>=0&&y<=7))return -1;
+ return schFeld(x,y);}
+
+/* Eine Stellung. brett[0..127], amZug 1 oder -1, rochade als Zeichenkette,
+   ep als Feld oder -1, halb = Halbzuege seit Bauernzug oder Schlagen,
+   zug = Zugnummer. */
+function schStellung(fen){
+ const S={brett:new Int8Array(128),amZug:1,roch:'KQkq',ep:-1,halb:0,zug:1,
+  koenig:{1:-1,'-1':-1},verlauf:[],schluessel:[]};
+ schFenLesen(S,fen||'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+ return S;}
+
+function schFenLesen(S,fen){
+ const t=String(fen).trim().split(/\s+/);
+ S.brett.fill(0);
+ let x=0,y=7;
+ const karte={p:-SCH_B,n:-SCH_S,b:-SCH_L,r:-SCH_T,q:-SCH_D,k:-SCH_K,
+  P:SCH_B,N:SCH_S,B:SCH_L,R:SCH_T,Q:SCH_D,K:SCH_K};
+ for(const c of t[0]){
+  if(c==='/'){y--;x=0;continue;}
+  if(c>='1'&&c<='8'){x+=+c;continue;}
+  const p=karte[c];
+  if(p===undefined)throw new Error('FEN: unbekanntes Zeichen '+c);
+  S.brett[schFeld(x,y)]=p;x++;}
+ S.amZug=(t[1]==='b')?-1:1;
+ S.roch=(t[2]&&t[2]!=='-')?t[2]:'';
+ S.ep=(t[3]&&t[3]!=='-')?schAusName(t[3]):-1;
+ S.halb=t[4]?parseInt(t[4],10)||0:0;
+ S.zug=t[5]?parseInt(t[5],10)||1:1;
+ schKoenigeSuchen(S);
+ S.verlauf=[];S.schluessel=[schSchluessel(S)];
+ return S;}
+
+function schKoenigeSuchen(S){
+ S.koenig={1:-1,'-1':-1};
+ for(let f=0;f<128;f++){
+  if(!schAufBrett(f))continue;
+  const p=S.brett[f];
+  if(p===SCH_K)S.koenig[1]=f;
+  else if(p===-SCH_K)S.koenig[-1]=f;}}
+
+function schFen(S){
+ let aus='';
+ for(let y=7;y>=0;y--){
+  let leer=0;
+  for(let x=0;x<8;x++){
+   const p=S.brett[schFeld(x,y)];
+   if(!p){leer++;continue;}
+   if(leer){aus+=leer;leer=0;}
+   const z='.pnbrqk'[Math.abs(p)];
+   aus+=p>0?z.toUpperCase():z;}
+  if(leer)aus+=leer;
+  if(y)aus+='/';}
+ return aus+' '+(S.amZug>0?'w':'b')+' '+(S.roch||'-')+' '+
+  (S.ep>=0?schName(S.ep):'-')+' '+S.halb+' '+S.zug;}
+
+/* Der Schluessel fuer die Stellungswiederholung: Stellung, Zugrecht,
+   Rochaderechte und en-passant-Recht. Artikel 9.2.2 der FIDE-Regeln
+   verlangt genau diese vier. */
+function schSchluessel(S){
+ const f=schFen(S).split(' ');
+ return f[0]+' '+f[1]+' '+f[2]+' '+f[3];}
+
+/* Greift die Seite `seite` das Feld `ziel` an? */
+function schAngegriffen(S,ziel,seite){
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  const p=S.brett[f];
+  if(!p||Math.sign(p)!==seite)continue;
+  const a=Math.abs(p);
+  if(a===SCH_B){
+   const r=seite>0?16:-16;
+   if(f+r-1===ziel||f+r+1===ziel){
+    /* Der Bauer schlaegt schraeg; die Randpruefung verhindert den
+       Sprung ueber die a- und h-Linie hinaus. */
+    if(schAufBrett(f+r-1)&&f+r-1===ziel)return true;
+    if(schAufBrett(f+r+1)&&f+r+1===ziel)return true;}
+   continue;}
+  if(a===SCH_S||a===SCH_K){
+   for(const d of SCH_SPRUNG[a])if(f+d===ziel&&schAufBrett(f+d))return true;
+   continue;}
+  for(const d of SCH_STRAHL[a]||[]){
+   let z=f+d;
+   while(schAufBrett(z)){
+    if(z===ziel)return true;
+    if(S.brett[z])break;
+    z+=d;}}}
+ return false;}
+
+function schImSchach(S,seite){
+ const k=S.koenig[seite];
+ return k>=0&&schAngegriffen(S,k,-seite);}
+
+/* Alle Zuege, die der Reihe nach geprueft werden. Ein Zug ist
+   {von,nach,figur,schlag,um,art}; art: '' | 'ep' | 'kurz' | 'lang'. */
+function schZuege(S,nurVon){
+ const aus=[],seite=S.amZug;
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  const p=S.brett[f];
+  if(!p||Math.sign(p)!==seite)continue;
+  if(nurVon!==undefined&&f!==nurVon)continue;
+  const a=Math.abs(p);
+  if(a===SCH_B){
+   const r=seite>0?16:-16, start=seite>0?1:6, letzte=seite>0?7:0;
+   const eins=f+r;
+   if(schAufBrett(eins)&&!S.brett[eins]){
+    if((eins>>4)===letzte)for(const u of [SCH_D,SCH_T,SCH_L,SCH_S])
+      aus.push({von:f,nach:eins,figur:p,schlag:0,um:u,art:''});
+    else{
+     aus.push({von:f,nach:eins,figur:p,schlag:0,um:0,art:''});
+     const zwei=f+2*r;
+     if((f>>4)===start&&!S.brett[zwei])
+      aus.push({von:f,nach:zwei,figur:p,schlag:0,um:0,art:'doppel'});}}
+   for(const d of [r-1,r+1]){
+    const z=f+d;
+    if(!schAufBrett(z))continue;
+    const ziel=S.brett[z];
+    if(ziel&&Math.sign(ziel)!==seite){
+     if((z>>4)===letzte)for(const u of [SCH_D,SCH_T,SCH_L,SCH_S])
+       aus.push({von:f,nach:z,figur:p,schlag:ziel,um:u,art:''});
+     else aus.push({von:f,nach:z,figur:p,schlag:ziel,um:0,art:''});}
+    else if(z===S.ep&&!ziel)
+     aus.push({von:f,nach:z,figur:p,schlag:-seite*SCH_B,um:0,art:'ep'});}
+   continue;}
+  if(a===SCH_S||a===SCH_K){
+   for(const d of SCH_SPRUNG[a]){
+    const z=f+d;
+    if(!schAufBrett(z))continue;
+    const ziel=S.brett[z];
+    if(ziel&&Math.sign(ziel)===seite)continue;
+    aus.push({von:f,nach:z,figur:p,schlag:ziel,um:0,art:''});}
+   continue;}
+  for(const d of SCH_STRAHL[a]){
+   let z=f+d;
+   while(schAufBrett(z)){
+    const ziel=S.brett[z];
+    if(ziel&&Math.sign(ziel)===seite)break;
+    aus.push({von:f,nach:z,figur:p,schlag:ziel,um:0,art:''});
+    if(ziel)break;
+    z+=d;}}}
+ /* Rochade. Nicht aus dem Schach, nicht durch ein angegriffenes Feld,
+    nicht ins Schach; Koenig und Turm duerfen nicht gezogen haben. */
+ if(nurVon===undefined||nurVon===S.koenig[seite]){
+  const k=S.koenig[seite], reihe=seite>0?0:7;
+  if(k===schFeld(4,reihe)&&!schImSchach(S,seite)){
+   const kurz=seite>0?'K':'k', lang=seite>0?'Q':'q';
+   if(S.roch.indexOf(kurz)>=0&&S.brett[schFeld(7,reihe)]===seite*SCH_T&&
+      !S.brett[schFeld(5,reihe)]&&!S.brett[schFeld(6,reihe)]&&
+      !schAngegriffen(S,schFeld(5,reihe),-seite)&&!schAngegriffen(S,schFeld(6,reihe),-seite))
+    aus.push({von:k,nach:schFeld(6,reihe),figur:seite*SCH_K,schlag:0,um:0,art:'kurz'});
+   if(S.roch.indexOf(lang)>=0&&S.brett[schFeld(0,reihe)]===seite*SCH_T&&
+      !S.brett[schFeld(1,reihe)]&&!S.brett[schFeld(2,reihe)]&&!S.brett[schFeld(3,reihe)]&&
+      !schAngegriffen(S,schFeld(3,reihe),-seite)&&!schAngegriffen(S,schFeld(2,reihe),-seite))
+    aus.push({von:k,nach:schFeld(2,reihe),figur:seite*SCH_K,schlag:0,um:0,art:'lang'});}}
+ /* Erst jetzt die Legalitaet: ein Zug, der den eigenen Koenig im
+    Schach laesst, faellt weg. Die Probezuege fuehren keine
+    Buchhaltung: sie werden sofort wieder zurueckgenommen, und der
+    Schluessel fuer die Wiederholung kostet je Zug eine ganze FEN. */
+ const legal=[], vorher=S.schnell;
+ S.schnell=true;
+ for(const z of aus){
+  schZiehen(S,z);
+  if(!schImSchach(S,seite))legal.push(z);
+  schZurueck(S);}
+ S.schnell=vorher;
+ return legal;}
+
+function schZiehen(S,z){
+ const seite=Math.sign(z.figur);
+ S.verlauf.push({z,roch:S.roch,ep:S.ep,halb:S.halb,zug:S.zug,
+  koenig:S.koenig[seite],geschlagenAuf:-1});
+ const h=S.verlauf[S.verlauf.length-1];
+ S.brett[z.von]=0;
+ if(z.art==='ep'){
+  const weg=z.nach-(seite>0?16:-16);
+  h.geschlagenAuf=weg;
+  S.brett[weg]=0;}
+ S.brett[z.nach]=z.um?seite*z.um:z.figur;
+ if(Math.abs(z.figur)===SCH_K){
+  S.koenig[seite]=z.nach;
+  if(z.art==='kurz'){const r=seite>0?0:7;S.brett[schFeld(5,r)]=S.brett[schFeld(7,r)];S.brett[schFeld(7,r)]=0;}
+  if(z.art==='lang'){const r=seite>0?0:7;S.brett[schFeld(3,r)]=S.brett[schFeld(0,r)];S.brett[schFeld(0,r)]=0;}}
+ /* Rochaderechte erloeschen, sobald Koenig oder Turm bewegt oder der
+    Turm geschlagen wird. */
+ let roch=S.roch;
+ if(Math.abs(z.figur)===SCH_K)roch=roch.replace(seite>0?/[KQ]/g:/[kq]/g,'');
+ const ecken={[schFeld(0,0)]:'Q',[schFeld(7,0)]:'K',[schFeld(0,7)]:'q',[schFeld(7,7)]:'k'};
+ if(ecken[z.von])roch=roch.replace(ecken[z.von],'');
+ if(ecken[z.nach])roch=roch.replace(ecken[z.nach],'');
+ S.roch=roch;
+ S.ep=(z.art==='doppel')?(z.von+(seite>0?16:-16)):-1;
+ S.halb=(Math.abs(z.figur)===SCH_B||z.schlag)?0:S.halb+1;
+ if(seite<0)S.zug++;
+ S.amZug=-seite;
+ /* Der Schluessel kostet eine FEN je Zug. Waehrend der Suche wird er
+    nicht gebraucht und darum uebersprungen; die Wiederholung zaehlt
+    nur die wirklich gespielte Partie. */
+ if(!S.schnell)S.schluessel.push(schSchluessel(S));
+ return S;}
+
+function schZurueck(S){
+ const h=S.verlauf.pop();
+ if(!h)return S;
+ const z=h.z, seite=Math.sign(z.figur);
+ S.brett[z.von]=z.figur;
+ S.brett[z.nach]=0;
+ if(z.art==='ep'){S.brett[h.geschlagenAuf]=z.schlag;}
+ else if(z.schlag)S.brett[z.nach]=z.schlag;
+ if(Math.abs(z.figur)===SCH_K){
+  S.koenig[seite]=h.koenig;
+  if(z.art==='kurz'){const r=seite>0?0:7;S.brett[schFeld(7,r)]=S.brett[schFeld(5,r)];S.brett[schFeld(5,r)]=0;}
+  if(z.art==='lang'){const r=seite>0?0:7;S.brett[schFeld(0,r)]=S.brett[schFeld(3,r)];S.brett[schFeld(3,r)]=0;}}
+ S.roch=h.roch;S.ep=h.ep;S.halb=h.halb;S.zug=h.zug;S.amZug=seite;
+ if(!S.schnell)S.schluessel.pop();
+ return S;}
+
+/* Der Stand der Partie nach den FIDE-Regeln. */
+function schStand(S){
+ const zuege=schZuege(S);
+ if(!zuege.length)
+  return schImSchach(S,S.amZug)?{ende:'matt',sieger:-S.amZug}:{ende:'patt',sieger:0};
+ if(S.halb>=150)return {ende:'75zuege',sieger:0};
+ let n=0;
+ if(!S.schnell&&S.schluessel.length){
+  const letzt=S.schluessel[S.schluessel.length-1];
+  for(const k of S.schluessel)if(k===letzt)n++;
+  if(n>=5)return {ende:'fuenffach',sieger:0};}
+ if(schTot(S))return {ende:'tot',sieger:0};
+ return {ende:'',sieger:0,
+  /* Anspruch, nicht Automatik: Artikel 9.2 und 9.3 verlangen die
+     Reklamation durch den Spieler. */
+  anspruch:(n>=3?'dreifach':(S.halb>=100?'50zuege':''))};}
+
+/* Tote Stellung nach Artikel 5.2.2: kein Matt mehr moeglich. Geprueft
+   werden die anerkannten Faelle K-K, K+L-K, K+S-K und K+L-K+L mit
+   gleichfarbigen Laeufern. */
+function schTot(S){
+ const fig=[];
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  const p=S.brett[f];
+  if(p&&Math.abs(p)!==SCH_K)fig.push({p,f});}
+ if(!fig.length)return true;
+ if(fig.length===1)return Math.abs(fig[0].p)===SCH_L||Math.abs(fig[0].p)===SCH_S;
+ if(fig.length===2&&fig.every(x=>Math.abs(x.p)===SCH_L)&&Math.sign(fig[0].p)!==Math.sign(fig[1].p)){
+  const farbe=f=>((f&7)+(f>>4))&1;
+  return farbe(fig[0].f)===farbe(fig[1].f);}
+ return false;}
+
+/* ---- Notation ---- */
+/* SAN in der gewaehlten Sprache. Die Buchstaben unterscheiden sich,
+   die Felder nicht. */
+function schSan(S,z,spr){
+ const B=SCH_BUCH[spr||'de']||SCH_BUCH.de;
+ if(z.art==='kurz')return schAnhang(S,z,'O-O');
+ if(z.art==='lang')return schAnhang(S,z,'O-O-O');
+ const a=Math.abs(z.figur);
+ let s='';
+ if(a===SCH_B){
+  if(z.schlag)s='abcdefgh'[z.von&7]+'x';
+  s+=schName(z.nach);
+  if(z.um)s+='='+B[z.um];}
+ else{
+  s=B[a];
+  /* Eindeutigkeit: nur so viel Herkunft, wie noetig ist. */
+  const gleich=schZuege(S).filter(y=>y!==z&&Math.abs(y.figur)===a&&y.nach===z.nach&&y.von!==z.von);
+  if(gleich.length){
+   const linie=gleich.filter(y=>(y.von&7)===(z.von&7)).length;
+   const reihe=gleich.filter(y=>(y.von>>4)===(z.von>>4)).length;
+   if(!linie)s+='abcdefgh'[z.von&7];
+   else if(!reihe)s+=String(1+(z.von>>4));
+   else s+=schName(z.von);}
+  if(z.schlag)s+='x';
+  s+=schName(z.nach);}
+ return schAnhang(S,z,s);}
+function schAnhang(S,z,s){
+ schZiehen(S,z);
+ const st=schStand(S);
+ const nach=st.ende==='matt'?'#':(schImSchach(S,S.amZug)?'+':'');
+ schZurueck(S);
+ return s+nach;}
+
+/* UCI: e2e4, e7e8q. */
+function schUci(z){
+ return schName(z.von)+schName(z.nach)+(z.um?'.pnbrqk'[z.um]:'');}
+function schAusUci(S,u){
+ if(typeof u!=='string'||u.length<4)return null;
+ const von=schAusName(u.slice(0,2)), nach=schAusName(u.slice(2,4));
+ const um=u.length>4?'.pnbrqk'.indexOf(u[4].toLowerCase()):0;
+ return schZuege(S).find(z=>z.von===von&&z.nach===nach&&(!um||z.um===um))||null;}
+/* SAN lesen, in allen drei Sprachen, mit und ohne Zeichen. */
+function schAusSan(S,s,spr){
+ if(typeof s!=='string')return null;
+ const t=s.replace(/[+#!?]/g,'').replace(/[−–—]/g,'-').trim();
+ const zuege=schZuege(S);
+ const spr3=spr?[spr]:['de','en','fr'];
+ if(/^(0-0-0|O-O-O)$/i.test(t))return zuege.find(z=>z.art==='lang')||null;
+ if(/^(0-0|O-O)$/i.test(t))return zuege.find(z=>z.art==='kurz')||null;
+ for(const sp of spr3)for(const z of zuege)
+  if(schSan(S,z,sp).replace(/[+#]/g,'')===t)return z;
+ /* Ohne Figurenbuchstabe: reines Feld, etwa «e4». */
+ if(/^[a-h][1-8]$/.test(t)){
+  const tr=zuege.filter(z=>schName(z.nach)===t);
+  if(tr.length===1)return tr[0];}
+ return null;}
+
+/* ---- Perft: die Zahl der Stellungen nach n Halbzuegen ----
+   Dient allein der Pruefung der Regeln. */
+function schPerft(S,tiefe){
+ if(tiefe===0)return 1;
+ const zuege=schZuege(S);
+ if(tiefe===1)return zuege.length;
+ let n=0;
+ for(const z of zuege){schZiehen(S,z);n+=schPerft(S,tiefe-1);schZurueck(S);}
+ return n;}
+/* ============================================================
+   SPITZ Lernen — Schach: die Gegner
+   ============================================================
+   Zwei Quellen fuer Zuege.
+
+   Stockfish 19 (einfaedig, Lite-Fassung) laeuft in einem eigenen
+   Worker und liefert die genaue Bewertung fuer die Zugkritik und die
+   starken Gegner. Die Datei liegt unveraendert daneben; sie steht
+   unter GPL-3.0, darum Lizenz und Quelle im Impressum. Mehrfaedig
+   ginge nur mit den Kopfzeilen Cross-Origin-Opener-Policy und
+   Cross-Origin-Embedder-Policy, die GitHub Pages nicht setzt.
+
+   Die eigene Engine traegt die unteren Stufen. Die Forschung sagt,
+   dass menschenaehnliche schwache Gegner noetig sind: Maia deckt erst
+   ab etwa 1100 ab, und ein kuenstlich verdummtes Stockfish spielt
+   «unmenschlich», also makellos mit eingestreuten Zufallsfehlern.
+   Felix ist sieben. Fuer ihn baut die eigene Engine den Fehler so,
+   wie ein Mensch ihn macht: sie uebersieht etwas, statt zu wuerfeln. */
+
+/* ---- Bewertung ----
+   Figurenwerte in Hundertstel-Bauern und Felder-Tafeln aus der
+   klassischen «simplified evaluation function» (Tomasz Michniewski),
+   weil sie einfach, nachvollziehbar und fuer Unterrichtszwecke
+   ausreichend ist. Sie erzeugt genau die Zuege, die ein Lehrer
+   begruendet: Figuren entwickeln, Zentrum besetzen, Koenig in
+   Sicherheit. */
+const SCH_WERT={1:100,2:320,3:330,4:500,5:900,6:20000};
+const SCH_TAFEL={
+ 1:[0,0,0,0,0,0,0,0, 5,10,10,-20,-20,10,10,5, 5,-5,-10,0,0,-10,-5,5,
+    0,0,0,20,20,0,0,0, 5,5,10,25,25,10,5,5, 10,10,20,30,30,20,10,10,
+    50,50,50,50,50,50,50,50, 0,0,0,0,0,0,0,0],
+ 2:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,5,5,0,-20,-40,
+    -30,5,10,15,15,10,5,-30, -30,0,15,20,20,15,0,-30,
+    -30,5,15,20,20,15,5,-30, -30,0,10,15,15,10,0,-30,
+    -40,-20,0,0,0,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+ 3:[-20,-10,-10,-10,-10,-10,-10,-20, -10,5,0,0,0,0,5,-10,
+    -10,10,10,10,10,10,10,-10, -10,0,10,10,10,10,0,-10,
+    -10,5,5,10,10,5,5,-10, -10,0,5,10,10,5,0,-10,
+    -10,0,0,0,0,0,0,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+ 4:[0,0,0,5,5,0,0,0, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5,
+    -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5,
+    5,10,10,10,10,10,10,5, 0,0,0,0,0,0,0,0],
+ 5:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,5,0,0,0,0,-10,
+    -10,5,5,5,5,5,0,-10, 0,0,5,5,5,5,0,-5, -5,0,5,5,5,5,0,-5,
+    -10,0,5,5,5,5,0,-10, -10,0,0,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+ 6:[20,30,10,0,0,10,30,20, 20,20,0,0,0,0,20,20, -10,-20,-20,-20,-20,-20,-20,-10,
+    -20,-30,-30,-40,-40,-30,-30,-20, -30,-40,-40,-50,-50,-40,-40,-30,
+    -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30,
+    -30,-40,-40,-50,-50,-40,-40,-30],
+ /* Der Koenig im Endspiel gehoert in die Mitte, nicht in die Ecke. */
+ 66:[-50,-30,-30,-30,-30,-30,-30,-50, -30,-30,0,0,0,0,-30,-30,
+    -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30,
+    -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30,
+    -30,-20,-10,0,0,-10,-20,-30, -50,-40,-30,-20,-20,-30,-40,-50]};
+
+function schIndex(f,seite){
+ const x=f&7, y=f>>4;
+ return seite>0?(y*8+x):((7-y)*8+x);}
+
+/* Endspiel, sobald beide Seiten ohne Dame sind oder wenig Material
+   bleibt. Die Grenze entscheidet nur, welche Koenigstafel gilt. */
+function schEndspiel(S){
+ let schwer=0;
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  const a=Math.abs(S.brett[f]);
+  if(a===SCH_D)schwer+=4;
+  else if(a===SCH_T)schwer+=2;
+  else if(a===SCH_L||a===SCH_S)schwer+=1;}
+ return schwer<=6;}
+
+function schBewerten(S){
+ let w=0;
+ const end=schEndspiel(S);
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  const p=S.brett[f];
+  if(!p)continue;
+  const a=Math.abs(p), seite=Math.sign(p);
+  const tafel=SCH_TAFEL[(a===SCH_K&&end)?66:a];
+  w+=seite*(SCH_WERT[a]+tafel[schIndex(f,seite)]);}
+ /* Das Laeuferpaar ist in offenen Stellungen etwas wert und ist ein
+    Begriff, den der Unterricht ohnehin einfuehrt. */
+ let lw=0,ls=0;
+ for(let f=0;f<128;f++){
+  if(f&0x88){f+=7;continue;}
+  if(S.brett[f]===SCH_L)lw++;
+  else if(S.brett[f]===-SCH_L)ls++;}
+ if(lw>=2)w+=30;
+ if(ls>=2)w-=30;
+ return w;}
+
+const SCH_MATT=100000;
+
+/* Alpha-Beta mit Ruhesuche. Die Ruhesuche verhindert den
+   Horizonteffekt: ohne sie haelt die Engine eine Stellung fuer gut,
+   in der im naechsten Zug die Dame faellt. */
+function schSuche(S,tiefe,alpha,beta,zaehler){
+ zaehler.n++;
+ if(!S.schnell)S.schnell=true;
+ const stand=schStand(S);
+ if(stand.ende==='matt')return -SCH_MATT+ (20-tiefe);
+ if(stand.ende==='patt'||stand.ende==='tot'||stand.ende==='fuenffach'||stand.ende==='75zuege')return 0;
+ if(tiefe<=0)return schRuhe(S,alpha,beta,zaehler,4);
+ let beste=-Infinity;
+ for(const z of schSortiert(S)){
+  schZiehen(S,z);
+  const w=-schSuche(S,tiefe-1,-beta,-alpha,zaehler);
+  schZurueck(S);
+  if(w>beste)beste=w;
+  if(w>alpha)alpha=w;
+  if(alpha>=beta)break;}
+ return beste;}
+
+function schRuhe(S,alpha,beta,zaehler,rest){
+ zaehler.n++;
+ const steht=S.amZug*schBewerten(S);
+ if(rest<=0)return steht;
+ if(steht>=beta)return beta;
+ if(steht>alpha)alpha=steht;
+ for(const z of schZuege(S)){
+  if(!z.schlag&&!z.um)continue;
+  schZiehen(S,z);
+  const w=-schRuhe(S,-beta,-alpha,zaehler,rest-1);
+  schZurueck(S);
+  if(w>=beta)return beta;
+  if(w>alpha)alpha=w;}
+ return alpha;}
+
+/* Zugsortierung: Schlagzuege zuerst, wertvolles Opfer zuletzt. Das
+   macht die Suche um ein Vielfaches schneller. */
+function schSortiert(S){
+ const zuege=schZuege(S);
+ for(const z of zuege){
+  z._w=0;
+  if(z.schlag)z._w=10*SCH_WERT[Math.abs(z.schlag)]-SCH_WERT[Math.abs(z.figur)];
+  if(z.um)z._w+=SCH_WERT[z.um];}
+ return zuege.sort((a,b)=>b._w-a._w);}
+
+/* Alle Zuege mit ihrer Bewertung, aus Sicht der Seite am Zug. */
+function schZugListe(S,tiefe){
+ const zaehler={n:0}, aus=[];
+ const vorher=S.schnell; S.schnell=true;
+ for(const z of schSortiert(S)){
+  schZiehen(S,z);
+  const w=-schSuche(S,tiefe-1,-Infinity,Infinity,zaehler);
+  schZurueck(S);
+  aus.push({zug:z,wert:w});}
+ S.schnell=vorher;
+ aus.sort((a,b)=>b.wert-a.wert);
+ return aus;}
+
+/* ---- Die Gegner ----
+   Jede Stufe hat eine Suchtiefe und ein Mass dafuer, wie oft sie
+   etwas uebersieht. «Versehen» heisst: die Engine rechnet die Stellung
+   mit einer um eins kleineren Tiefe und nimmt den zweit- oder
+   drittbesten Zug, nicht einen zufaelligen. So entsteht der Fehler,
+   den ein Mensch macht, und nicht der eines kaputten Rechners.
+
+   Die genannten Zahlen sind Schaetzungen fuer die eigene Engine, in
+   der App als «etwa» ausgewiesen und ueber die Spielergebnisse der
+   Kinder nachkalibriert. Sie sind keine gemessenen Elo-Zahlen. */
+const SCH_STUFEN=[
+ {id:1,etwa:250, tiefe:1,versehen:0.75,haengen:0.9,
+  n:{de:'Anfänger',en:'Beginner',fr:'Débutant'}},
+ {id:2,etwa:450, tiefe:1,versehen:0.55,haengen:0.6,
+  n:{de:'Lehrling',en:'Apprentice',fr:'Apprenti'}},
+ {id:3,etwa:650, tiefe:2,versehen:0.45,haengen:0.35,
+  n:{de:'Schüler',en:'Pupil',fr:'Élève'}},
+ {id:4,etwa:850, tiefe:2,versehen:0.3,haengen:0.15,
+  n:{de:'Fortgeschritten',en:'Improver',fr:'Confirmé'}},
+ {id:5,etwa:1050,tiefe:3,versehen:0.2,haengen:0.05,
+  n:{de:'Klubspieler',en:'Club player',fr:'Joueur de club'}},
+ {id:6,etwa:1300,tiefe:3,versehen:0.12,haengen:0,
+  n:{de:'Starker Klubspieler',en:'Strong club player',fr:'Fort joueur de club'}},
+ {id:7,etwa:1600,tiefe:4,versehen:0.06,haengen:0,
+  n:{de:'Turnierspieler',en:'Tournament player',fr:'Joueur de tournoi'}},
+ {id:8,etwa:1900,tiefe:4,versehen:0,haengen:0,sf:1400,
+  n:{de:'Experte',en:'Expert',fr:'Expert'}},
+ {id:9,etwa:2200,tiefe:5,versehen:0,haengen:0,sf:1800,
+  n:{de:'Meister',en:'Master',fr:'Maître'}},
+ {id:10,etwa:2600,tiefe:6,versehen:0,haengen:0,sf:2400,
+  n:{de:'Grossmeister',en:'Grandmaster',fr:'Grand maître'}}];
+
+/* Haengt nach diesem Zug eine eigene Figur ungedeckt? Die unteren
+   Stufen duerfen das mit einer gewissen Haeufigkeit zulassen - genau
+   das tut ein Kind, und genau daran lernt der Gegner das Schlagen. */
+function schHaengt(S,z){
+ schZiehen(S,z);
+ const seite=-S.amZug;
+ let verlust=0;
+ for(const g of schZuege(S)){
+  if(!g.schlag)continue;
+  const gewinn=SCH_WERT[Math.abs(g.schlag)];
+  schZiehen(S,g);
+  let zurueck=0;
+  for(const r of schZuege(S))if(r.nach===g.nach&&r.schlag)
+   zurueck=Math.max(zurueck,SCH_WERT[Math.abs(r.schlag)]);
+  schZurueck(S);
+  verlust=Math.max(verlust,gewinn-zurueck);}
+ schZurueck(S);
+ return verlust;}
+
+function schBotZug(S,stufe,zufall){
+ const st=SCH_STUFEN.find(x=>x.id===stufe)||SCH_STUFEN[2];
+ const R=zufall||Math.random;
+ /* Ohne Stockfish rechnet die eigene Engine; tiefer als vier geht sie
+    nicht in vertretbarer Zeit (Tiefe 4 braucht hier rund 2.6 Sekunden). */
+ const liste=schZugListe(S,Math.min(4,st.tiefe));
+ if(!liste.length)return null;
+ /* Ein Matt in einem Zug nimmt auch die unterste Stufe. Ein Gegner,
+    der ein Matt stehen laesst, verwirrt das Kind mehr, als er ihm
+    hilft. */
+ if(liste[0].wert>=SCH_MATT-30)return liste[0].zug;
+ /* Freies Material nimmt jede Stufe ab 2 mit; Stufe 1 uebersieht es
+    manchmal, weil das Schlagen erst gelernt werden muss. */
+ if(st.id>=2){
+  const frei=liste.find(x=>x.zug.schlag&&schHaengt(S,x.zug)<=0&&
+   SCH_WERT[Math.abs(x.zug.schlag)]>=300);
+  if(frei&&R()>0.15)return frei.zug;}
+ let wahl=liste[0];
+ if(R()<st.versehen&&liste.length>1){
+  /* Das Versehen: einer der naechstbesten Zuege statt des besten.
+     Die Auswahl bleibt auf das obere Drittel beschraenkt, damit kein
+     sinnloser Zug entsteht. */
+  const obergrenze=Math.max(2,Math.ceil(liste.length/3));
+  wahl=liste[1+Math.floor(R()*(Math.min(obergrenze,liste.length)-1))];}
+ if(st.haengen>0&&R()<st.haengen){
+  /* Absichtlich etwas stehen lassen, damit das Kind das Schlagen
+     ueben kann. Nie die Dame und nie ins Matt. */
+  const opfer=liste.filter(x=>{
+   const v=schHaengt(S,x.zug);
+   return v>=100&&v<=500&&x.wert>-SCH_MATT+50;});
+  if(opfer.length)wahl=opfer[Math.floor(R()*opfer.length)];}
+ return wahl.zug;}
+
+/* ---- Stockfish, wenn verfuegbar ----
+   Der Worker wird erst geladen, wenn er gebraucht wird: 1.85 MB
+   wollen nicht beim Start der App ueber die Leitung. */
+const SCH_SF={worker:null,bereit:false,warteschlange:[],laedt:false,fehler:''};
+function schSfLaden(){
+ return new Promise(fertig=>{
+  if(SCH_SF.bereit)return fertig(true);
+  if(SCH_SF.fehler)return fertig(false);
+  if(SCH_SF.laedt){const t=setInterval(()=>{
+   if(SCH_SF.bereit||SCH_SF.fehler){clearInterval(t);fertig(SCH_SF.bereit);}},100);return;}
+  SCH_SF.laedt=true;
+  let w;
+  try{w=new Worker('schach/stockfish-19-lite-single.js');}
+  catch(e){SCH_SF.fehler=String(e);SCH_SF.laedt=false;return fertig(false);}
+  const aufgeben=setTimeout(()=>{
+   if(!SCH_SF.bereit){SCH_SF.fehler='Zeit abgelaufen';SCH_SF.laedt=false;
+    try{w.terminate();}catch(_){}
+    fertig(false);}},20000);
+  w.onerror=()=>{clearTimeout(aufgeben);SCH_SF.fehler='Worker';SCH_SF.laedt=false;fertig(false);};
+  w.onmessage=e=>{
+   const z=typeof e.data==='string'?e.data:(e.data&&e.data.data)||'';
+   if(/uciok/.test(z)){w.postMessage('isready');return;}
+   if(/readyok/.test(z)&&!SCH_SF.bereit){
+    clearTimeout(aufgeben);SCH_SF.bereit=true;SCH_SF.laedt=false;SCH_SF.worker=w;
+    fertig(true);return;}
+   for(const h of SCH_SF.warteschlange)h(z);};
+  w.postMessage('uci');});}
+
+/* Eine Analyse: Bewertung in Hundertsteln aus Sicht von Weiss und der
+   beste Zug. mehrere>1 liefert die besten n Zuege (MultiPV), was fuer
+   die abgestuften Hinweise gebraucht wird. */
+function schSfAnalyse(fen,tiefe,mehrere){
+ return new Promise(async fertig=>{
+  if(!await schSfLaden())return fertig(null);
+  const w=SCH_SF.worker, pv=Math.max(1,mehrere||1);
+  const linien={};
+  let letzteTiefe=0;
+  const hoeren=z=>{
+   let m=z.match(/^info .*?depth (\d+).*?multipv (\d+).*?score (cp|mate) (-?\d+).*?\bpv\b (.+)$/);
+   if(m){
+    letzteTiefe=+m[1];
+    linien[+m[2]]={tiefe:+m[1],art:m[3],wert:+m[4],pv:m[5].trim().split(/\s+/)};
+    return;}
+   m=z.match(/^bestmove (\S+)/);
+   if(m){
+    SCH_SF.warteschlange=SCH_SF.warteschlange.filter(h=>h!==hoeren);
+    const seite=/ b /.test(fen)?-1:1;
+    const liste=Object.keys(linien).sort((a,b)=>a-b).map(k=>{
+     const L=linien[k];
+     /* Stockfish rechnet aus Sicht der Seite am Zug; die App rechnet
+        durchgehend aus Sicht von Weiss. */
+     return {zug:L.pv[0],pv:L.pv,tiefe:L.tiefe,
+      cp:L.art==='cp'?seite*L.wert:null,
+      matt:L.art==='mate'?seite*L.wert:null};});
+    fertig({bester:m[1]==='(none)'?null:m[1],tiefe:letzteTiefe,linien:liste});}};
+  SCH_SF.warteschlange.push(hoeren);
+  w.postMessage('setoption name MultiPV value '+pv);
+  w.postMessage('position fen '+fen);
+  w.postMessage('go depth '+(tiefe||12));});}
+
+/* Der Zug eines starken Gegners. Stockfish begrenzt seine Staerke
+   ueber UCI_Elo; die Skala ist gegen andere Programme geeicht, nicht
+   gegen Menschen (Stockfish-Dokumentation: «anchored to CCRL 40/4»).
+   Die App nennt sie darum als Naeherung. */
+async function schSfZug(fen,elo,bewegung){
+ if(!await schSfLaden())return null;
+ const w=SCH_SF.worker;
+ return new Promise(fertig=>{
+  const hoeren=z=>{
+   const m=z.match(/^bestmove (\S+)/);
+   if(m){SCH_SF.warteschlange=SCH_SF.warteschlange.filter(h=>h!==hoeren);
+    fertig(m[1]==='(none)'?null:m[1]);}};
+  SCH_SF.warteschlange.push(hoeren);
+  w.postMessage('setoption name MultiPV value 1');
+  if(elo){
+   w.postMessage('setoption name UCI_LimitStrength value true');
+   w.postMessage('setoption name UCI_Elo value '+Math.max(1320,Math.min(3190,elo)));}
+  else w.postMessage('setoption name UCI_LimitStrength value false');
+  w.postMessage('position fen '+fen);
+  w.postMessage('go movetime '+(bewegung||600));});}
+
+/* Der Zug des Gegners, gleich welcher Herkunft. */
+async function schGegnerZug(S,stufe){
+ const st=SCH_STUFEN.find(x=>x.id===stufe)||SCH_STUFEN[2];
+ if(st.sf){
+  const u=await schSfZug(schFen(S),st.sf,500);
+  if(u){const z=schAusUci(S,u);if(z)return z;}}
+ return schBotZug(S,st.id);}
+/* ============================================================
+   SPITZ Lernen — Schach: Zugkritik und Einstufung
+   ============================================================ */
+
+/* ---- Die Bewertung in Gewinnchancen ----
+   Lichess rechnet offen und dokumentiert die Formel auf
+   lichess.org/page/accuracy. Hundertstel-Bauern sind als Mass
+   untauglich, weil ein Verlust von 200 Hundertsteln bei Gleichstand
+   die Partie entscheidet und bei einer Dame mehr nichts bedeutet.
+
+   Gewinnchance in Prozent = 50 + 50 * (2/(1+e^(-0.00368208*cp)) - 1)
+
+   Der Faktor stammt aus einer Ausgleichung ueber Lichess-Partien
+   (lila PR 11148), nicht aus Stockfishs eigenem Modell. */
+const SCH_LICHESS_K=0.00368208;
+function schGewinnChance(cp){
+ /* Ergebnis in [-1, 1] aus Sicht von Weiss. */
+ return 2/(1+Math.exp(-SCH_LICHESS_K*Math.max(-1000,Math.min(1000,cp))))-1;}
+function schGewinnProzent(cp){return 50+50*schGewinnChance(cp);}
+
+/* Die Schwellen stehen in Advice.scala im Quelltext von lila:
+   0.3 grober Fehler, 0.2 Fehler, 0.1 Ungenauigkeit, angewandt auf den
+   Verlust an Gewinnchance in der Skala [-1, 1]. Weil Prozent = 50 +
+   50*Chance ist, sind das 15, 10 und 5 Prozentpunkte. Die im Netz
+   verbreiteten 10/20/30 Prozent sind falsch. */
+const SCH_SCHWELLE={grob:0.3,fehler:0.2,ungenau:0.1};
+
+/* Die Genauigkeit eines Zuges, ebenfalls nach Lichess:
+   103.1668 * e^(-0.04354 * Verlust in Prozentpunkten) - 3.1669. */
+function schZugGenauigkeit(vorher,nachher){
+ const d=Math.max(0,vorher-nachher);
+ return Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669+1));}
+
+/* Das Urteil ueber einen Zug. `vor` und `nach` sind Bewertungen aus
+   Sicht von Weiss, entweder {cp} oder {matt}. `seite` ist die Seite,
+   die gezogen hat. */
+function schUrteil(vor,nach,seite){
+ /* Matt hat eigene Regeln, weil Hundertstel dort nichts aussagen.
+    Lichess behandelt sie getrennt, und die App tut es genauso. */
+ const vorMatt=vor.matt!=null, nachMatt=nach.matt!=null;
+ const eigen=v=>seite>0?v:-v;   /* aus Sicht des Ziehenden */
+ if(vorMatt||nachMatt){
+  const vm=vorMatt?eigen(vor.matt):null, nm=nachMatt?eigen(nach.matt):null;
+  /* Ein Matt zugelassen. */
+  if(!vorMatt&&nachMatt&&nm<0){
+   const cp=eigen(vor.cp||0);
+   return cp<-999?'ungenau':(cp<-700?'fehler':'grob');}
+  /* Ein eigenes Matt verschenkt. */
+  if(vorMatt&&vm>0&&(!nachMatt||nm<=0)){
+   const cp=eigen(nach.cp||0);
+   return cp>999?'ungenau':(cp>700?'fehler':'grob');}
+  /* Matt bleibt Matt, nur langsamer: kein Vorwurf. */
+  return '';}
+ const a=schGewinnChance(eigen(vor.cp||0)), b=schGewinnChance(eigen(nach.cp||0));
+ const verlust=a-b;
+ if(verlust>=SCH_SCHWELLE.grob)return 'grob';
+ if(verlust>=SCH_SCHWELLE.fehler)return 'fehler';
+ if(verlust>=SCH_SCHWELLE.ungenau)return 'ungenau';
+ return '';}
+
+const SCH_URTEIL_TEXT={
+ grob:{de:'Grober Fehler',en:'Blunder',fr:'Gaffe'},
+ fehler:{de:'Fehler',en:'Mistake',fr:'Erreur'},
+ ungenau:{de:'Ungenauigkeit',en:'Inaccuracy',fr:'Imprécision'},
+ gut:{de:'Guter Zug',en:'Good move',fr:'Bon coup'},
+ bester:{de:'Bester Zug',en:'Best move',fr:'Meilleur coup'},
+ buch:{de:'Eröffnungszug',en:'Book move',fr:'Coup de théorie'},
+ einzig:{de:'Einziger Zug',en:'Only move',fr:'Coup unique'},
+ opfer:{de:'Starkes Opfer',en:'Strong sacrifice',fr:'Sacrifice fort'}};
+
+/* Unter etwa 1000 wird das Kind nicht mit Ungenauigkeiten
+   zugeschuettet; es sieht nur, was wirklich Material oder die Partie
+   kostet. Die Grenze ist eine Entscheidung, keine Messung. */
+function schUrteilZeigen(urteil,koennen){
+ if(!urteil)return false;
+ if(koennen>=1000)return true;
+ return urteil!=='ungenau';}
+
+/* ---- Die abgestufte Rueckmeldung ----
+   Eine Engine-Zeile sagt, was besser war, nicht warum. Die Reihenfolge
+   folgt der Rueckmeldungsforschung (Hattie und Timperley 2007; Kluger
+   und DeNisi 1996 fanden, dass rund ein Drittel aller Rueckmeldungen
+   die Leistung senkt, vor allem personenbezogene): erst die Stelle,
+   dann die Frage, dann der Hinweis, zuletzt die Loesung. */
+const SCH_HINWEISSTUFEN=['stelle','frage','motiv','figur','feld','loesung'];
+function schHinweis(stufe,daten,spr){
+ const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
+ switch(stufe){
+  case 'stelle':return X('Hier gibt es etwas Besseres. Schau noch einmal.',
+   'There is something better here. Look again.',
+   'Il y a mieux ici. Regarde encore.');
+  case 'frage':return X('Was droht Dein Gegner? Und was steht ungedeckt?',
+   'What is your opponent threatening? And what is undefended?',
+   'Que menace ton adversaire ? Et qu’est-ce qui n’est pas défendu ?');
+  case 'motiv':return daten.motiv
+   ?X('Das Motiv heisst ','The motif is called ','Le motif s’appelle ')+daten.motiv+'.'
+   :X('Achte auf ungedeckte Figuren und auf den König.',
+      'Watch for undefended pieces and the king.',
+      'Attention aux pièces non défendues et au roi.');
+  case 'figur':return daten.figur
+   ?X('Die richtige Figur ist der ','The right piece is the ','La bonne pièce est le ')+daten.figur+'.'
+   :'';
+  case 'feld':return daten.feld
+   ?X('Sie gehört nach ','It belongs on ','Elle va en ')+daten.feld+'.':'';
+  default:return daten.loesung||'';}}
+
+/* ---- Glicko-2 ----
+   Nach Mark Glickman, «Example of the Glicko-2 system»
+   (glicko.net/glicko/glicko2.pdf). Startwerte 1500 / 350 / 0.06.
+   Benutzt fuer die Aufgaben und fuer die Partien, getrennt gefuehrt,
+   weil die beiden Zahlen nachweislich auseinanderlaufen. */
+const SCH_GL={start:1500,rd:350,sigma:0.06,tau:0.5,skala:173.7178};
+function schGlicko(spieler,gegner){
+ /* gegner: Liste von {r, rd, s} mit s = 1 Sieg, 0.5 remis, 0 Verlust. */
+ const mu=(spieler.r-SCH_GL.start)/SCH_GL.skala, phi=spieler.rd/SCH_GL.skala;
+ const sigma=spieler.sigma||SCH_GL.sigma;
+ if(!gegner.length){
+  const phiNeu=Math.sqrt(phi*phi+sigma*sigma);
+  return {r:spieler.r,rd:Math.min(350,phiNeu*SCH_GL.skala),sigma};}
+ const g=p=>1/Math.sqrt(1+3*p*p/(Math.PI*Math.PI));
+ const E=(m,mj,pj)=>1/(1+Math.exp(-g(pj)*(m-mj)));
+ let v=0, dsum=0;
+ for(const o of gegner){
+  const mj=(o.r-SCH_GL.start)/SCH_GL.skala, pj=(o.rd||50)/SCH_GL.skala;
+  const e=E(mu,mj,pj), gg=g(pj);
+  v+=gg*gg*e*(1-e);
+  dsum+=gg*(o.s-e);}
+ v=1/v;
+ const delta=v*dsum;
+ /* Die Volatilitaet nach Glickmans Algorithmus, Illinois-Verfahren. */
+ const a=Math.log(sigma*sigma);
+ const f=x=>{
+  const ex=Math.exp(x), t1=ex*(delta*delta-phi*phi-v-ex)/(2*Math.pow(phi*phi+v+ex,2));
+  return t1-(x-a)/(SCH_GL.tau*SCH_GL.tau);};
+ let A=a, B;
+ if(delta*delta>phi*phi+v)B=Math.log(delta*delta-phi*phi-v);
+ else{let k=1;while(f(a-k*SCH_GL.tau)<0&&k<100)k++;B=a-k*SCH_GL.tau;}
+ let fA=f(A), fB=f(B), n=0;
+ while(Math.abs(B-A)>1e-6&&n++<100){
+  const C=A+(A-B)*fA/(fB-fA), fC=f(C);
+  if(fC*fB<=0){A=B;fA=fB;}else fA=fA/2;
+  B=C;fB=fC;}
+ const sigmaNeu=Math.exp(A/2);
+ const phiStern=Math.sqrt(phi*phi+sigmaNeu*sigmaNeu);
+ const phiNeu=1/Math.sqrt(1/(phiStern*phiStern)+1/v);
+ const muNeu=mu+phiNeu*phiNeu*dsum;
+ return {r:Math.round(muNeu*SCH_GL.skala+SCH_GL.start),
+  rd:Math.max(30,Math.min(350,phiNeu*SCH_GL.skala)),
+  sigma:sigmaNeu};}
+
+/* Das Koennen wird nie als eine Zahl gezeigt, sondern als Bereich:
+   95 Prozent liegen bei Glicko innerhalb von rund zwei RD. */
+function schBereich(w){
+ const d=Math.round(2*w.rd);
+ return {von:Math.round(w.r-d),bis:Math.round(w.r+d),mitte:Math.round(w.r),spanne:d,
+  sicher:w.rd<110};}
+
+/* ---- Einordnung gegen anerkannte Massstaebe ----
+   Die Klassen stammen von US Chess und dienen als Beschreibung, nicht
+   als Umrechnung auf FIDE. Fuer FIDE gilt seit Maerz 2024 eine
+   Untergrenze von 1400, darunter gibt es keine FIDE-Zahl. */
+const SCH_KLASSEN=[
+ {bis:399, de:'Erste Schritte',en:'First steps',fr:'Premiers pas'},
+ {bis:599, de:'Anfänger',en:'Novice',fr:'Novice'},
+ {bis:799, de:'Anfänger mit Übung',en:'Advanced novice',fr:'Novice avancé'},
+ {bis:999, de:'Klasse F',en:'Class F',fr:'Classe F'},
+ {bis:1199,de:'Klasse E',en:'Class E',fr:'Classe E'},
+ {bis:1399,de:'Klasse D',en:'Class D',fr:'Classe D'},
+ {bis:1599,de:'Klasse C',en:'Class C',fr:'Classe C'},
+ {bis:1799,de:'Klasse B',en:'Class B',fr:'Classe B'},
+ {bis:1999,de:'Klasse A',en:'Class A',fr:'Classe A'},
+ {bis:2199,de:'Experte',en:'Expert',fr:'Expert'},
+ {bis:2399,de:'Meisterstärke',en:'Master strength',fr:'Force de maître'},
+ {bis:9999,de:'Grossmeisterstärke',en:'Grandmaster strength',fr:'Force de grand maître'}];
+function schKlasse(r,spr){
+ const k=SCH_KLASSEN.find(x=>r<=x.bis)||SCH_KLASSEN[SCH_KLASSEN.length-1];
+ return k[spr]||k.de;}
+
+/* ---- Altersvergleich ----
+   Als Perzentilband innerhalb einer benannten Vergleichsgruppe, nie
+   als bestanden oder nicht bestanden. Die Zahlen sind Medianwerte der
+   US-Chess-Meisterschaft K-12 2025, wie sie von einer Schachschule
+   zusammengestellt wurden; es sind Turnierkinder, also eine
+   ausgelesene Gruppe, und keine Altersnorm. Genau das sagt die App
+   auch. */
+const SCH_ALTER=[
+ {klasse:0,alter:6, median:264},{klasse:1,alter:7, median:591},
+ {klasse:2,alter:8, median:742},{klasse:3,alter:9, median:860},
+ {klasse:4,alter:10,median:971},{klasse:5,alter:11,median:1236},
+ {klasse:6,alter:12,median:1310},{klasse:7,alter:13,median:1372},
+ {klasse:8,alter:14,median:1434}];
+function schAltersband(alter,r,spr){
+ const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
+ const naechst=SCH_ALTER.reduce((a,b)=>Math.abs(b.alter-alter)<Math.abs(a.alter-alter)?b:a);
+ const d=r-naechst.median;
+ const lage=d>300?X('deutlich über','well above','nettement au-dessus')
+  :d>100?X('über','above','au-dessus')
+  :d>-100?X('im Bereich','around','autour')
+  :d>-300?X('unter','below','au-dessous')
+  :X('deutlich unter','well below','nettement au-dessous');
+ return {median:naechst.median,lage,
+  text:X('Der Mittelwert gleichaltriger Turnierkinder liegt bei etwa '+naechst.median+'. Du liegst '+lage+' davon. Turnierkinder sind eine ausgelesene Gruppe, kein Massstab für alle.',
+   'The median for tournament children of this age is about '+naechst.median+'. You are '+lage+' that. Tournament children are a selected group, not a standard for everyone.',
+   'La médiane des enfants de tournoi de cet âge est d’environ '+naechst.median+'. Tu es '+lage+'. Ce sont des enfants de tournoi, pas une norme générale.')};}
+
+/* ---- Verteilte Wiederholung ----
+   Echte Verteilung mit wachsenden Abstaenden, nicht die von Woodpecker
+   und de la Maza vorgeschlagene Umkehrung. Nate Solon weist zu Recht
+   darauf hin, dass dort die Abstaende schrumpfen statt zu wachsen. */
+const SCH_WIEDER=[1,3,7,21,60];
+function schNaechsteWiederholung(stand,richtig){
+ const i=richtig?Math.min(SCH_WIEDER.length-1,(stand||0)+1):0;
+ return {stand:i,tage:SCH_WIEDER[i]};}
+/* ============================================================
+   SPITZ Lernen — Schach: Lehrplan
+   ============================================================
+   Die Leiter folgt der Stappenmethode von Rob Brunia und Cor van
+   Wijgerden, die der Koeniglich Niederlaendische Schachbund traegt und
+   die in der Schweiz, Deutschland und Oesterreich verbreitet ist. Sie
+   liefert die Stufenfolge und die Aufgabentypen.
+
+   Die Unterrichtsform folgt dem armenischen Modell: Schach ist dort
+   seit 2011 Pflichtfach der Klassen 2 bis 4, mit eigener Fakultaet an
+   der Staatlichen Paedagogischen Universitaet Chatschatur Abowjan.
+   Daraus kommt nicht der Inhalt - den Lehrplan im Einzelnen habe ich
+   nicht gegen eine Primaerquelle geprueft -, sondern die Form: fester
+   Lektionsablauf, Begruendungszwang, Hausaufgabe, Beurteilung.
+
+   Jede Lektion: Begriff - gefuehrte Uebung - eigene Uebung - Partie -
+   Nachbesprechung. Zwanzig Minuten. Das Kind muss seine Wahl
+   begruenden, bevor der Zug zaehlt. */
+
+const SCH_LEKTIONSTEILE=[
+ {id:'begriff', min:3, de:'Begriff',   en:'Concept',       fr:'Notion'},
+ {id:'gefuehrt',min:5, de:'Geführte Übung',en:'Guided practice',fr:'Exercice guidé'},
+ {id:'eigen',   min:6, de:'Eigene Übung',  en:'Own practice',   fr:'Exercice autonome'},
+ {id:'partie',  min:4, de:'Partie',        en:'Game',           fr:'Partie'},
+ {id:'nachher', min:2, de:'Nachbesprechung',en:'Review',        fr:'Bilan'}];
+
+/* Die Stufen. `ziel` ist die Spielstaerke, bei der die Stufe nach den
+   Angaben des Verlags etwa endet; sie dient der Einordnung, nicht als
+   Pruefung. */
+const SCH_STUFE=[
+ {nr:0,ab:6,ziel:200,
+  n:{de:'Stufe 0 — Das Brett',en:'Step 0 — The board',fr:'Niveau 0 — L’échiquier'},
+  themen:['brett','felder','figuren','zugarten'],
+  text:{de:'Felder benennen, Farben erkennen, jede Figur ziehen und schlagen lassen.',
+   en:'Name the squares, see the colours, move and capture with every piece.',
+   fr:'Nommer les cases, voir les couleurs, déplacer et prendre avec chaque pièce.'}},
+ {nr:1,ab:6,ziel:600,
+  n:{de:'Stufe 1 — Die Regeln',en:'Step 1 — The rules',fr:'Niveau 1 — Les règles'},
+  themen:['schach','matt','patt','rochade','enpassant','umwandlung','mattin1','schlagen'],
+  text:{de:'Alle Regeln, Matt in einem Zug, freie Figuren schlagen.',
+   en:'All the rules, mate in one, taking what is free.',
+   fr:'Toutes les règles, mat en un, prendre ce qui est libre.'}},
+ {nr:2,ab:7,ziel:1000,
+  n:{de:'Stufe 2 — Doppelangriff',en:'Step 2 — Double attack',fr:'Niveau 2 — Attaque double'},
+  themen:['gabel','fesselung','spiess','abzug','mattin2','damematt','turmmatt','opposition'],
+  text:{de:'Gabel, Fesselung, Spiess, Abzug; Matt mit Dame und mit Turm; die Opposition.',
+   en:'Fork, pin, skewer, discovered attack; mate with queen and rook; the opposition.',
+   fr:'Fourchette, clouage, enfilade, découverte ; mat avec dame et tour ; l’opposition.'}},
+ {nr:3,ab:8,ziel:1400,
+  n:{de:'Stufe 3 — Kombination',en:'Step 3 — Combination',fr:'Niveau 3 — Combinaison'},
+  themen:['ablenkung','hinlenkung','ueberlastung','grundreihe','zwischenzug','quadrat',
+   'freibauer','eroeffnungsregeln'],
+  text:{de:'Ablenkung, Hinlenkung, Überlastung, Grundreihe; die Regel vom Quadrat; die Eröffnungsgrundsätze.',
+   en:'Deflection, decoy, overloading, back rank; the rule of the square; the opening principles.',
+   fr:'Déviation, attraction, surcharge, dernière rangée ; la règle du carré ; les principes d’ouverture.'}},
+ {nr:4,ab:9,ziel:1700,
+  n:{de:'Stufe 4 — Plan und Stellung',en:'Step 4 — Plan and position',fr:'Niveau 4 — Plan et position'},
+  themen:['schwachefelder','offenelinie','bauernstruktur','lucena','philidor','turmendspiel',
+   'laeuferpaar','vorposten'],
+  text:{de:'Schwache Felder, offene Linien, Bauernstruktur; Lucena und Philidor; das Läuferpaar.',
+   en:'Weak squares, open files, pawn structure; Lucena and Philidor; the bishop pair.',
+   fr:'Cases faibles, colonnes ouvertes, structure de pions ; Lucena et Philidor ; la paire de fous.'}},
+ {nr:5,ab:10,ziel:2000,
+  n:{de:'Stufe 5 — Strategie',en:'Step 5 — Strategy',fr:'Niveau 5 — Stratégie'},
+  themen:['prophylaxe','angriffkoenig','zentrum','figurentausch','schlechterlaeufer',
+   'qualitaetsopfer','zugzwang','festung'],
+  text:{de:'Prophylaxe, Königsangriff, Zentrumsbeherrschung, der richtige Tausch, das Qualitätsopfer.',
+   en:'Prophylaxis, attacking the king, control of the centre, the right exchange, the exchange sacrifice.',
+   fr:'Prophylaxie, attaque du roi, contrôle du centre, le bon échange, le sacrifice de qualité.'}},
+ {nr:6,ab:11,ziel:2200,
+  n:{de:'Stufe 6 — Turnierpraxis',en:'Step 6 — Tournament practice',fr:'Niveau 6 — Pratique du tournoi'},
+  themen:['uhr','zeitnot','eroeffnungsrepertoire','vorbereitung','remisschlussfolgerung',
+   'notation','anstand'],
+  text:{de:'Die Uhr, die Zeitnot, ein eigenes Repertoire, die Vorbereitung auf den Gegner, das Verhalten am Brett.',
+   en:'The clock, time trouble, your own repertoire, preparing for the opponent, conduct at the board.',
+   fr:'La pendule, le zeitnot, un répertoire, la préparation, le comportement.'}}];
+
+/* ---- Die Begriffe in drei Sprachen ----
+   Die Motivnamen sind die der Lehrwerke. Schweizer Schreibweise: ss
+   statt scharfem s. */
+const SCH_BEGRIFF={
+ gabel:{de:'Gabel',en:'fork',fr:'fourchette',
+  erkl:{de:'Eine Figur greift zwei auf einmal an.',en:'One piece attacks two at once.',fr:'Une pièce en attaque deux à la fois.'}},
+ doppelangriff:{de:'Doppelangriff',en:'double attack',fr:'attaque double'},
+ fesselung:{de:'Fesselung',en:'pin',fr:'clouage',
+  erkl:{de:'Eine Figur darf nicht wegziehen, weil dahinter etwas Wertvolleres steht.',
+   en:'A piece may not move away because something more valuable stands behind it.',
+   fr:'Une pièce ne peut pas bouger car une pièce plus précieuse est derrière.'}},
+ spiess:{de:'Spiess',en:'skewer',fr:'enfilade',
+  erkl:{de:'Wie die Fesselung, nur umgekehrt: vorne steht das Wertvollere.',
+   en:'Like the pin, reversed: the more valuable piece stands in front.',
+   fr:'Comme le clouage, inversé : la pièce précieuse est devant.'}},
+ abzug:{de:'Abzugsangriff',en:'discovered attack',fr:'attaque à la découverte'},
+ doppelschach:{de:'Doppelschach',en:'double check',fr:'échec double'},
+ ablenkung:{de:'Ablenkung',en:'deflection',fr:'déviation'},
+ hinlenkung:{de:'Hinlenkung',en:'decoy',fr:'attraction'},
+ ueberlastung:{de:'Überlastung',en:'overloading',fr:'surcharge'},
+ beseitigung:{de:'Beseitigung des Verteidigers',en:'removing the defender',fr:'élimination du défenseur'},
+ verstellung:{de:'Verstellung',en:'interference',fr:'interception'},
+ zwischenzug:{de:'Zwischenzug',en:'zwischenzug',fr:'coup intermédiaire'},
+ zugzwang:{de:'Zugzwang',en:'zugzwang',fr:'zugzwang'},
+ grundreihe:{de:'Grundreihenmatt',en:'back-rank mate',fr:'mat du couloir'},
+ zwickmuehle:{de:'Zwickmühle',en:'windmill',fr:'moulin'},
+ desperado:{de:'Desperado',en:'desperado',fr:'desperado'},
+ roentgen:{de:'Röntgenangriff',en:'X-ray',fr:'attaque rayons X'},
+ raeumung:{de:'Räumung',en:'clearance',fr:'dégagement'},
+ untergrabung:{de:'Untergrabung',en:'undermining',fr:'sape'},
+ gefangen:{de:'Gefangene Figur',en:'trapped piece',fr:'pièce piégée'},
+ dauerschach:{de:'Dauerschach',en:'perpetual check',fr:'échec perpétuel'},
+ patt:{de:'Patt',en:'stalemate',fr:'pat'},
+ erstickt:{de:'Ersticktes Matt',en:'smothered mate',fr:'mat à l’étouffée'},
+ opposition:{de:'Opposition',en:'opposition',fr:'opposition'},
+ quadrat:{de:'Regel vom Quadrat',en:'rule of the square',fr:'règle du carré'},
+ freibauer:{de:'Freibauer',en:'passed pawn',fr:'pion passé'},
+ lucena:{de:'Lucena-Stellung',en:'Lucena position',fr:'position de Lucena'},
+ philidor:{de:'Philidor-Stellung',en:'Philidor position',fr:'position de Philidor'},
+ prophylaxe:{de:'Prophylaxe',en:'prophylaxis',fr:'prophylaxie'},
+ rochade:{de:'Rochade',en:'castling',fr:'roque'},
+ enpassant:{de:'En passant',en:'en passant',fr:'prise en passant'},
+ umwandlung:{de:'Umwandlung',en:'promotion',fr:'promotion'},
+ schach:{de:'Schach',en:'check',fr:'échec'},
+ matt:{de:'Schachmatt',en:'checkmate',fr:'échec et mat'},
+ remis:{de:'Remis',en:'draw',fr:'nulle'},
+ aufgabe:{de:'aufgeben',en:'to resign',fr:'abandonner'},
+ luft:{de:'Luft',en:'luft',fr:'luft'},
+ fingerfehler:{de:'Fingerfehler',en:'fingerfehler',fr:'fingerfehler'},
+ laeuferpaar:{de:'Läuferpaar',en:'bishop pair',fr:'paire de fous'},
+ vorposten:{de:'Vorposten',en:'outpost',fr:'avant-poste'},
+ qualitaet:{de:'Qualität',en:'the exchange',fr:'la qualité'},
+ festung:{de:'Festung',en:'fortress',fr:'forteresse'},
+ tempo:{de:'Tempo',en:'tempo',fr:'temps'},
+ entwicklung:{de:'Entwicklung',en:'development',fr:'développement'},
+ zentrum:{de:'Zentrum',en:'the centre',fr:'le centre'},
+ isolani:{de:'Isolani',en:'isolated pawn',fr:'pion isolé'},
+ doppelbauer:{de:'Doppelbauer',en:'doubled pawns',fr:'pions doublés'}};
+
+/* Die deutschen Lehnwoerter, die das Schach weltweit benutzt. Sie
+   gehoeren zum Sprachunterricht dieser App: ein Kind, das «Zugzwang»
+   sagt, sagt in jeder Sprache dasselbe. */
+const SCH_LEHNWORT=[
+ {w:'Zugzwang',de:'Jeder Zug verschlechtert die eigene Stellung — aber ziehen muss man.',
+  en:'Every move worsens your position — and you must move.',
+  fr:'Chaque coup aggrave la position — mais il faut jouer.'},
+ {w:'Zwischenzug',de:'Ein Zug, der sich zwischen Schlag und Rückschlag drängt.',
+  en:'A move squeezed in before the expected recapture.',
+  fr:'Un coup glissé avant la reprise attendue.'},
+ {w:'Luft',de:'Ein Fluchtfeld für den König, meist mit h3 oder h6 geschaffen.',
+  en:'A flight square for the king, usually made with h3 or h6.',
+  fr:'Une case de fuite pour le roi.'},
+ {w:'Fingerfehler',de:'Ein Zug, der aus Versehen auf dem Brett landet.',
+  en:'A move played by accident.',fr:'Un coup joué par mégarde.'},
+ {w:'Patzer',de:'Ein schwacher Spieler.',en:'A weak player.',fr:'Un joueur faible.'},
+ {w:'Kiebitz',de:'Ein Zuschauer, der dreinredet.',en:'An onlooker who comments.',
+  fr:'Un spectateur qui commente.'}];
+
+/* ---- Die Eroeffnungsgrundsaetze ----
+   Keine Theorie, Grundsaetze. Unter etwa 1200 bis 1400 sind sich die
+   Trainer darin einig. */
+const SCH_EROEFFNUNG_REGELN=[
+ {de:'Nimm das Zentrum mit einem Bauern.',en:'Take the centre with a pawn.',
+  fr:'Prends le centre avec un pion.'},
+ {de:'Entwickle Springer und Läufer, bevor Du dieselbe Figur zweimal ziehst.',
+  en:'Develop knights and bishops before moving the same piece twice.',
+  fr:'Développe cavaliers et fous avant de rejouer la même pièce.'},
+ {de:'Rochiere früh.',en:'Castle early.',fr:'Roque tôt.'},
+ {de:'Hol die Dame nicht zu früh heraus.',en:'Do not bring the queen out early.',
+  fr:'Ne sors pas la dame trop tôt.'},
+ {de:'Verbinde die Türme.',en:'Connect the rooks.',fr:'Relie les tours.'},
+ {de:'Nimm keinen Bauern, wenn es die Entwicklung kostet.',
+  en:'Do not take a pawn at the cost of development.',
+  fr:'Ne prends pas un pion au prix du développement.'}];
+
+/* ---- Die Endspielfolge ----
+   Capablanca beginnt in «Chess Fundamentals» mit den einfachen Matts,
+   Silman ordnet sein Endspielbuch nach Spielstaerke. Die Reihenfolge
+   hier ist die Schnittmenge beider mit der Stappenmethode. */
+const SCH_ENDSPIELE=[
+ {id:'kdk',stufe:1,de:'Matt mit Dame',en:'Mate with the queen',fr:'Mat avec la dame',
+  fen:'4k3/8/8/8/8/8/8/3QK3 w - - 0 1'},
+ {id:'ktk',stufe:1,de:'Matt mit Turm',en:'Mate with the rook',fr:'Mat avec la tour',
+  fen:'4k3/8/8/8/8/8/8/R3K3 w - - 0 1'},
+ {id:'zweitürme',stufe:1,de:'Treppenmatt mit zwei Türmen',en:'Ladder mate with two rooks',
+  fr:'Mat de l’escalier',fen:'4k3/8/8/8/8/8/8/R3K2R w - - 0 1'},
+ {id:'kbk',stufe:2,de:'König und Bauer gegen König',en:'King and pawn versus king',
+  fr:'Roi et pion contre roi',fen:'8/8/8/4k3/8/4P3/4K3/8 w - - 0 1'},
+ {id:'quadrat',stufe:2,de:'Die Regel vom Quadrat',en:'The rule of the square',
+  fr:'La règle du carré',fen:'8/8/8/8/8/k7/4P3/4K3 w - - 0 1'},
+ {id:'opposition',stufe:2,de:'Die Opposition',en:'The opposition',fr:'L’opposition',
+  fen:'8/8/8/3k4/8/3K4/3P4/8 w - - 0 1'},
+ {id:'lucena',stufe:4,de:'Die Lucena-Stellung',en:'The Lucena position',
+  fr:'La position de Lucena',fen:'1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1'},
+ {id:'philidor',stufe:4,de:'Die Philidor-Stellung',en:'The Philidor position',
+  fr:'La position de Philidor',fen:'8/8/4k3/8/R3P3/8/3K4/5r2 b - - 0 1'},
+ {id:'zweilaeufer',stufe:5,de:'Matt mit zwei Läufern',en:'Mate with two bishops',
+  fr:'Mat avec deux fous',fen:'4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1'},
+ {id:'falscherturmbauer',stufe:5,de:'Der falsche Turmbauer',en:'The wrong rook pawn',
+  fr:'Le mauvais pion tour',fen:'7k/8/8/8/8/8/6PB/6K1 w - - 0 1'}];
+
+/* ---- Fallen ----
+   Zwei Koerbe. Die einen werden gelehrt, weil sie ein Motiv tragen,
+   das in richtigen Partien wiederkehrt. Die anderen werden nur
+   abgewehrt: sie wirken gegen schwache Gegner und gewoehnen das Kind
+   an das Spiel auf den einen Trick. */
+const SCH_FALLEN=[
+ {id:'schaefermatt',lehren:true,stufe:1,
+  n:{de:'Schäfermatt',en:'Scholar’s Mate',fr:'Mat du berger'},
+  zuege:'e4 e5 Lc4 Lc5 Dh5 Sf6 Dxf7#',
+  lehre:{de:'Wird nicht gespielt, sondern abgewehrt: mit Dh4 oder Sf6 vor Dh5 fällt der Angriff in sich zusammen.',
+   en:'Not to be played but to be defended: …Qe7 or …g6 and the attack collapses.',
+   fr:'À parer, pas à jouer.'}},
+ {id:'narrenmatt',lehren:true,stufe:1,
+  n:{de:'Narrenmatt',en:'Fool’s Mate',fr:'Mat du sot'},
+  zuege:'f3 e5 g4 Dh4#',
+  lehre:{de:'Das kürzeste Matt. Es zeigt, was f3 und g4 mit der eigenen Königsstellung anrichten.',
+   en:'The shortest mate. It shows what f3 and g4 do to your own king.',
+   fr:'Le mat le plus court.'}},
+ {id:'legal',lehren:true,stufe:3,
+  n:{de:'Légals Matt',en:'Légal’s Mate',fr:'Mat de Légal'},
+  zuege:'e4 e5 Sf3 d6 Lc4 Lg4 Sc3 g6 Sxe5 Lxd1 Lxf7+ Ke7 Sd5#',
+  lehre:{de:'Eine Fesselung an die Dame ist nicht absolut. Wer das weiss, prüft jede Fesselung nach.',
+   en:'A pin against the queen is not absolute. Knowing that, you check every pin.',
+   fr:'Un clouage sur la dame n’est pas absolu.'}},
+ {id:'erstickt',lehren:true,stufe:3,
+  n:{de:'Ersticktes Matt',en:'Smothered mate',fr:'Mat à l’étouffée'},
+  zuege:'',
+  lehre:{de:'Philidors Vermächtnis: Dame opfern, damit der Springer mattsetzt. Das Muster kommt in richtigen Partien vor.',
+   en:'Philidor’s legacy: sacrifice the queen so the knight mates.',
+   fr:'Le legs de Philidor.'}},
+ {id:'elefant',lehren:true,stufe:4,
+  n:{de:'Elefantenfalle',en:'Elephant Trap',fr:'Piège de l’éléphant'},
+  zuege:'d4 d5 c4 e6 Sc3 Sf6 Lg5 Sbd7 cxd5 exd5 Sxd5 Sxd5 Lxd8 Lb4+',
+  lehre:{de:'Sie entsteht aus einer gesunden Eröffnung, dem abgelehnten Damengambit.',
+   en:'It comes out of a sound opening, the Queen’s Gambit Declined.',
+   fr:'Elle vient d’une ouverture saine.'}},
+ {id:'noah',lehren:true,stufe:4,
+  n:{de:'Arche-Noah-Falle',en:'Noah’s Ark Trap',fr:'Piège de l’arche de Noé'},
+  zuege:'e4 e5 Sf3 Sc6 Lb5 a6 La4 d6 d4 b5 Lb3 Sxd4 Sxd4 exd4 Dxd4 c5 Dd5 Le6 Dc6+ Ld7 Dd5 c4',
+  lehre:{de:'Drei Bauern fangen einen Läufer. Es lohnt sich, auf Fluchtfelder zu achten.',
+   en:'Three pawns trap a bishop. Watch the escape squares.',
+   fr:'Trois pions piègent un fou.'}},
+ {id:'leberwurst',lehren:true,stufe:4,
+  n:{de:'Fegatello (Leberwurstangriff)',en:'Fried Liver Attack',fr:'Attaque Fegatello'},
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Sf6 Sg5 d5 exd5 Sxd5 Sxf7',
+  lehre:{de:'Das Feld f7 ist die Schwäche jeder Anfangsstellung. Mit 4…Lc5 oder 5…Sa5 sieht die Sache anders aus.',
+   en:'f7 is the weakness of every starting position. With 4…Bc5 or 5…Na5 it is a different story.',
+   fr:'f7 est la faiblesse de toute position de départ.'}},
+ {id:'schilling',lehren:false,stufe:4,
+  n:{de:'Blackburne-Schilling-Gambit',en:'Blackburne Shilling Gambit',fr:'Gambit Blackburne'},
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Sd4',
+  lehre:{de:'Objektiv schlecht. Nur abwehren lernen: 4.Sxe5 Dg5 5.Sxf7 Dxg2 6.Tf1 Dxe4+ 7.Le2 — und Weiss steht auf Gewinn.',
+   en:'Objectively bad. Learn only the refutation.',
+   fr:'Objectivement mauvais. N’apprendre que la réfutation.'}},
+ {id:'englund',lehren:false,stufe:4,
+  n:{de:'Englund-Gambit-Falle',en:'Englund Gambit trap',fr:'Piège du gambit Englund'},
+  zuege:'d4 e5 dxe5 Sc6 Sf3 De7 Lf4 Db4+',
+  lehre:{de:'Spekulation auf einen Fehler. Abwehren, nicht spielen.',
+   en:'A bet on a mistake. Defend it, do not play it.',
+   fr:'Un pari sur une erreur.'}},
+ {id:'angelrute',lehren:false,stufe:4,
+  n:{de:'Angelrute',en:'Fishing Pole',fr:'Canne à pêche'},
+  zuege:'e4 e5 Sf3 Sc6 Lb5 Sf6 0-0 Sg4',
+  lehre:{de:'Wirkt gegen schwache Gegner und gewöhnt an das Spiel auf den einen Trick.',
+   en:'Works against weak opponents and trains hope chess.',
+   fr:'Ne marche que contre des adversaires faibles.'}}];
+
+/* ---- Zeitkontrollen ----
+   Die FIDE-Regeln rechnen Grundzeit plus 60 mal Inkrement. Blitz bis
+   10 Minuten, Schnellschach ueber 10 und unter 60, klassisch ab 60.
+   Lichess und Chess.com rechnen anders; 10+0 ist dort Schnellschach
+   und bei der FIDE Blitz. */
+const SCH_ZEITEN=[
+ {id:'ohne',grund:0,inkr:0,n:{de:'Ohne Uhr',en:'No clock',fr:'Sans pendule'},abStufe:0},
+ {id:'25+10',grund:25,inkr:10,n:{de:'25 Minuten + 10 Sekunden',en:'25 min + 10 s',fr:'25 min + 10 s'},abStufe:2},
+ {id:'15+10',grund:15,inkr:10,n:{de:'15 Minuten + 10 Sekunden',en:'15 min + 10 s',fr:'15 min + 10 s'},abStufe:2},
+ {id:'10+5', grund:10,inkr:5, n:{de:'10 Minuten + 5 Sekunden',en:'10 min + 5 s',fr:'10 min + 5 s'},abStufe:4},
+ {id:'5+3',  grund:5, inkr:3, n:{de:'5 Minuten + 3 Sekunden',en:'5 min + 3 s',fr:'5 min + 3 s'},abStufe:6},
+ {id:'3+2',  grund:3, inkr:2, n:{de:'3 Minuten + 2 Sekunden',en:'3 min + 2 s',fr:'3 min + 2 s'},abStufe:6}];
+function schZeitArt(grund,inkr,spr){
+ /* Die FIDE-Einteilung, mit der Formel aus den Regeln. */
+ const m=grund+inkr*60/60;
+ const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
+ if(m<=10)return X('Blitz','Blitz','Blitz');
+ if(m<60)return X('Schnellschach','Rapid','Cadence rapide');
+ return X('Klassisch','Classical','Cadence classique');}
+
+/* ---- Das Buchstabenalphabet ----
+   Anhang D der FIDE-Regeln, fuer sehbehinderte Spieler. Es ist deutsch
+   gebildet und darum fuer diese Familie ohnehin das richtige. */
+const SCH_BUCHSTABEN={a:'Anna',b:'Bella',c:'Cesar',d:'David',
+ e:'Eva',f:'Felix',g:'Gustav',h:'Hector'};
+/* ============================================================
+   SPITZ Lernen — Schach: Partien, Spielerporträts, Strategie
+   ============================================================
+   Die Zugfolgen sind Tatsachen und stammen aus den ueblichen
+   Partiensammlungen; jede wird beim Aufbau der App durch die
+   Regel-Engine gespielt, und was nicht durchlaeuft, kommt nicht
+   hinein. Die Erklaerungen sind selbst geschrieben, nirgends
+   abgeschrieben.
+
+   Zur Psychologie, weil die Frage ausdruecklich gestellt wurde: der
+   Spielstil dieser Spieler ist dokumentiert und unbestritten. Nicht
+   belegt ist der Schritt von dort zur Persoenlichkeit. Eine geprueft
+   Korrelation zwischen Persoenlichkeitsmerkmalen und Spielstil gibt es
+   nicht; was es gibt, ist Biografie. Die Portraets sagen darum, wie
+   jemand spielte und was er darueber schrieb, und nennen alles
+   Weitere als Zuschreibung. Was dagegen am Brett messbar ist und
+   hierher gehoert: Gegnerwahl der Eroeffnung, Risiko nach Turnierstand,
+   Verhalten in Zeitnot. */
+
+const SCH_SPIELER=[
+ {id:'morphy',n:'Paul Morphy',jahre:'1837–1884',land:'USA',
+  stil:{de:'Entwicklung über alles. Morphy brachte in offenen Stellungen jede Figur ins Spiel und öffnete Linien, bevor der Gegner fertig war.',
+   en:'Development above all. Morphy brought every piece into play and opened lines before the opponent was ready.',
+   fr:'Le développement avant tout.'},
+  lehre:{de:'Das erste Vorbild für jedes Kind: wer schneller entwickelt, greift zuerst an.',
+   en:'The first model for any child: develop faster, attack first.',
+   fr:'Le premier modèle pour un enfant.'},
+  eroeffnung:'Italienisch, Evans-Gambit',stufe:2},
+ {id:'anderssen',n:'Adolf Anderssen',jahre:'1818–1879',land:'Deutschland',
+  stil:{de:'Das Opferspiel der Romantik. Anderssen gab Material für offene Linien gegen den König und rechnete dabei weiter als seine Zeitgenossen.',
+   en:'The sacrificial play of the romantic era, with calculation deeper than his contemporaries.',
+   fr:'Le jeu de sacrifice romantique.'},
+  lehre:{de:'Material ist nicht alles. Zwei Türme nützen nichts, wenn sie in der Ecke stehen.',
+   en:'Material is not everything. Two rooks are worth nothing in the corner.',
+   fr:'Le matériel n’est pas tout.'},
+  eroeffnung:'Königsgambit',stufe:3},
+ {id:'steinitz',n:'Wilhelm Steinitz',jahre:'1836–1900',land:'Österreich/USA',
+  stil:{de:'Der erste, der Stellungsmerkmale benannte: Bauernstruktur, schwache Felder, Läuferpaar. Er verteidigte Stellungen, die andere aufgegeben hätten.',
+   en:'The first to name positional features: pawn structure, weak squares, the bishop pair.',
+   fr:'Le premier à nommer les éléments positionnels.'},
+  lehre:{de:'Angreifen darf nur, wer einen Vorteil hat. Ohne Vorteil folgt der Rückschlag.',
+   en:'Only the side with an advantage may attack.',
+   fr:'Seul celui qui a un avantage peut attaquer.'},
+  eroeffnung:'Spanisch',stufe:4},
+ {id:'lasker',n:'Emanuel Lasker',jahre:'1868–1941',land:'Deutschland',
+  stil:{de:'Lasker spielte gegen den Menschen, nicht nur gegen die Stellung: er wählte Fortsetzungen, die dem jeweiligen Gegner unangenehm waren. Das ist bei ihm belegt und nicht Zuschreibung — er war Mathematiker und hat über diese Denkweise geschrieben.',
+   en:'Lasker played the opponent as well as the position, choosing continuations that were uncomfortable for that particular person.',
+   fr:'Lasker jouait l’adversaire autant que la position.'},
+  lehre:{de:'Die Stellung auf dem Brett ist nicht die ganze Partie. Am Brett sitzt jemand.',
+   en:'The position is not the whole game. Someone is sitting there.',
+   fr:'La position n’est pas toute la partie.'},
+  eroeffnung:'Spanisch, Damengambit',stufe:5},
+ {id:'capablanca',n:'José Raúl Capablanca',jahre:'1888–1942',land:'Kuba',
+  stil:{de:'Einfachheit. Capablanca tauschte in Stellungen ab, die er technisch beherrschte, und gewann Endspiele, die andere für remis hielten.',
+   en:'Simplicity. He exchanged into positions he could win by technique.',
+   fr:'La simplicité.'},
+  lehre:{de:'Er empfahl, mit den Endspielen anzufangen — in «Chess Fundamentals» stehen die einfachen Matts auf den ersten Seiten.',
+   en:'He recommended starting with endgames; the simple mates open Chess Fundamentals.',
+   fr:'Il recommandait de commencer par les finales.'},
+  eroeffnung:'Damengambit',stufe:4},
+ {id:'nimzowitsch',n:'Aaron Nimzowitsch',jahre:'1886–1935',land:'Lettland/Dänemark',
+  stil:{de:'Das Zentrum beherrschen, ohne es zu besetzen. Blockade, Überdeckung, Prophylaxe — er gab diesen Dingen ihre Namen.',
+   en:'Control the centre without occupying it. Blockade, overprotection, prophylaxis.',
+   fr:'Contrôler le centre sans l’occuper.'},
+  lehre:{de:'Ein Bauer in der Mitte ist nicht automatisch stark. Er kann auch ein Ziel sein.',
+   en:'A pawn in the centre is not automatically strong; it can be a target.',
+   fr:'Un pion au centre peut être une cible.'},
+  eroeffnung:'Nimzoindisch',stufe:5},
+ {id:'tal',n:'Michail Tal',jahre:'1936–1992',land:'Lettland/UdSSR',
+  stil:{de:'Opfer, die sich nicht bis zum Ende ausrechnen lassen. Tal nahm die Unklarheit in Kauf, weil der Gegner am Brett dieselbe Unklarheit lösen musste — unter der Uhr.',
+   en:'Sacrifices that cannot be calculated to the end. He accepted the murk because the opponent had to solve it too, on the clock.',
+   fr:'Des sacrifices incalculables jusqu’au bout.'},
+  lehre:{de:'Das ist die Stelle, an der Strategie und Psychologie sich wirklich berühren: nicht als Charaktertyp, sondern als Rechnung über den Gegner und seine Zeit.',
+   en:'This is where strategy and psychology actually meet: not as a character type, but as a calculation about the opponent and his clock.',
+   fr:'C’est là que stratégie et psychologie se rejoignent.'},
+  eroeffnung:'Sizilianisch, Königsindisch',stufe:5},
+ {id:'petrosjan',n:'Tigran Petrosjan',jahre:'1929–1984',land:'Armenien/UdSSR',
+  stil:{de:'Prophylaxe. Petrosjan verhinderte den gegnerischen Plan, bevor er entstand, und gab dafür Material, wenn es sein musste — das Qualitätsopfer ist sein Markenzeichen.',
+   en:'Prophylaxis. He prevented the opponent’s plan before it existed, giving material when needed.',
+   fr:'La prophylaxie.'},
+  lehre:{de:'Die stärkste Frage am Brett lautet nicht «was will ich», sondern «was will mein Gegner».',
+   en:'The strongest question is not what do I want, but what does my opponent want.',
+   fr:'La meilleure question : que veut mon adversaire ?'},
+  eroeffnung:'Caro-Kann, Königsindisch',stufe:5},
+ {id:'fischer',n:'Bobby Fischer',jahre:'1943–2008',land:'USA',
+  stil:{de:'Klarheit und Genauigkeit. Fischer spielte ein enges Repertoire bis in die Tiefe und verwertete kleine Vorteile ohne Nachlassen.',
+   en:'Clarity and precision, a narrow repertoire played to great depth.',
+   fr:'Clarté et précision.'},
+  lehre:{de:'Ein kleines Repertoire, gut gekonnt, schlägt ein grosses, halb gekonntes.',
+   en:'A small repertoire known well beats a large one known badly.',
+   fr:'Un petit répertoire bien su vaut mieux qu’un grand mal su.'},
+  eroeffnung:'Spanisch, Sizilianisch Najdorf',stufe:5},
+ {id:'karpow',n:'Anatoli Karpow',jahre:'*1951',land:'UdSSR/Russland',
+  stil:{de:'Der Würgegriff. Karpow nahm dem Gegner Feld um Feld, ohne je ein Risiko einzugehen, bis nichts mehr ging.',
+   en:'The squeeze. He took square after square without risk until nothing worked any more.',
+   fr:'L’étau.'},
+  lehre:{de:'Man gewinnt auch ohne Angriff: indem man dem Gegner jeden Plan nimmt.',
+   en:'You can win without attacking, by taking away every plan.',
+   fr:'On gagne aussi sans attaquer.'},
+  eroeffnung:'Spanisch, Caro-Kann',stufe:6},
+ {id:'kasparow',n:'Garri Kasparow',jahre:'*1963',land:'UdSSR/Russland',
+  stil:{de:'Vorbereitung und Dynamik. Kasparow brachte Neuerungen aus der häuslichen Arbeit mit und spielte Stellungen, in denen die Initiative mehr wog als die Struktur.',
+   en:'Preparation and dynamism; home novelties and positions where initiative outweighed structure.',
+   fr:'Préparation et dynamisme.'},
+  lehre:{de:'Vorbereitung ist Teil der Partie. Sie beginnt vor dem ersten Zug.',
+   en:'Preparation is part of the game. It starts before the first move.',
+   fr:'La préparation fait partie de la partie.'},
+  eroeffnung:'Sizilianisch Najdorf, Königsindisch',stufe:6},
+ {id:'tartakower',n:'Savielly Tartakower',jahre:'1887–1956',land:'Polen/Frankreich',
+  stil:{de:'Erfinderisch und unorthodox. Von ihm stammt der Name der Orang-Utan-Eröffnung 1.b4: er hatte in New York 1924 am Tag zuvor den Bronx Zoo besucht und schrieb den Zug dem dortigen Orang-Utan zu. Seine Partie damit gegen Géza Maróczy endete remis. Den Namen des Tieres geben die meisten Quellen mit «Susan» an; das ist nicht gegen eine Primärquelle geprüft.',
+   en:'Inventive and unorthodox. He named the Orangutan Opening 1.b4 after a visit to the Bronx Zoo at New York 1924.',
+   fr:'Inventif et non orthodoxe. Il a donné son nom à l’ouverture Orang-outan 1.b4.'},
+  lehre:{de:'Auch ein Randzug kann eine Idee tragen. Als Repertoire für ein Kind taugt 1.b4 trotzdem nicht: es lernt dabei die offenen Stellungen nicht.',
+   en:'Even a flank move can carry an idea. It is still no repertoire for a child.',
+   fr:'Même un coup d’aile peut porter une idée.'},
+  eroeffnung:'Orang-Utan 1.b4',stufe:6}];
+
+/* Die Partien. `s` ist der Spieler, dem sie zugeordnet ist. */
+const SCH_PARTIEN=[
+ {id:'oper',s:'morphy',jahr:1858,ort:'Paris',
+  weiss:'Paul Morphy',schwarz:'Herzog von Braunschweig und Graf Isouard',
+  n:{de:'Die Opernpartie',en:'The Opera Game',fr:'La partie de l’Opéra'},
+  zuege:'e4 e5 Sf3 d6 d4 Lg4 dxe5 Lxf3 Dxf3 dxe5 Lc4 Sf6 Db3 De7 Sc3 c6 Lg5 b5 Sxb5 cxb5 Lxb5+ Sbd7 O-O-O Td8 Txd7 Txd7 Td1 De6 Lxd7+ Sxd7 Db8+ Sxb8 Td8#',
+  worauf:{de:'Jeder weisse Zug bringt eine Figur ins Spiel oder öffnet eine Linie. Am Ende stehen alle weissen Figuren, und Schwarz hat die Dame und zwei Türme ungerührt zu Hause.',
+   en:'Every white move develops or opens a line. At the end White has everything out and Black has queen and both rooks still at home.',
+   fr:'Chaque coup blanc développe ou ouvre une ligne.'},
+  stufe:2,thema:'entwicklung'},
+ {id:'unsterblich',s:'anderssen',jahr:1851,ort:'London',
+  weiss:'Adolf Anderssen',schwarz:'Lionel Kieseritzky',
+  n:{de:'Die Unsterbliche Partie',en:'The Immortal Game',fr:'La partie immortelle'},
+  zuege:'e4 e5 f4 exf4 Lc4 Dh4+ Kf1 b5 Lxb5 Sf6 Sf3 Dh6 d3 Sh5 Sh4 Dg5 Sf5 c6 g4 Sf6 Tg1 cxb5 h4 Dg6 h5 Dg5 Df3 Sg8 Lxf4 Df6 Sc3 Lc5 Sd5 Dxb2 Ld6 Lxg1 e5 Dxa1+ Ke2 Sa6 Sxg7+ Kd8 Df6+ Sxf6 Le7#',
+  worauf:{de:'Weiss gibt beide Türme und die Dame und setzt mit drei Leichtfiguren matt. Das Material zählt nicht, solange die gegnerischen Figuren nicht mitspielen.',
+   en:'White gives both rooks and the queen and mates with three minor pieces.',
+   fr:'Les Blancs donnent les deux tours et la dame.'},
+  stufe:3,thema:'opfer'},
+ {id:'immergruen',s:'anderssen',jahr:1852,ort:'Berlin',
+  weiss:'Adolf Anderssen',schwarz:'Jean Dufresne',
+  n:{de:'Die Immergrüne Partie',en:'The Evergreen Game',fr:'La partie toujours verte'},
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Lc5 b4 Lxb4 c3 La5 d4 exd4 O-O d3 Db3 Df6 e5 Dg6 Te1 Sge7 La3 b5 Dxb5 Tb8 Da4 Lb6 Sbd2 Lb7 Se4 Df5 Lxd3 Dh5 Sf6+ gxf6 exf6 Tg8 Tad1 Dxf3 Txe7+ Sxe7 Dxd7+ Kxd7 Lf5+ Ke8 Ld7+ Kf8 Lxe7#',
+  worauf:{de:'Das Damenopfer auf d7 zieht den König ins Feuer. Die Pointe steht drei Züge später.',
+   en:'The queen sacrifice on d7 drags the king into the open.',
+   fr:'Le sacrifice de dame attire le roi.'},
+  stufe:4,thema:'hinlenkung'},
+ {id:'jahrhundert',s:'fischer',jahr:1956,ort:'New York',
+  weiss:'Donald Byrne',schwarz:'Robert James Fischer',
+  n:{de:'Die Partie des Jahrhunderts',en:'The Game of the Century',fr:'La partie du siècle'},
+  zuege:'Sf3 Sf6 c4 g6 Sc3 Lg7 d4 O-O Lf4 d5 Db3 dxc4 Dxc4 c6 e4 Sbd7 Td1 Sb6 Dc5 Lg4 Lg5 Sa4 Da3 Sxc3 bxc3 Sxe4 Lxe7 Db6 Lc4 Sxc3 Lc5 Tfe8+ Kf1 Le6 Lxb6 Lxc4+ Kg1 Se2+ Kf1 Sxd4+ Kg1 Se2+ Kf1 Sc3+ Kg1 axb6 Db4 Ta4 Dxb6 Sxd1 h3 Txa2 Kh2 Sxf2 Te1 Txe1 Dd8+ Lf8 Sxe1 Ld5 Sf3 Se4 Db8 b5 h4 h5 Se5 Kg7 Kg1 Lc5+ Kf1 Sg3+ Ke1 Lb4+ Kd1 Lb3+ Kc1 Se2+ Kb1 Sc3+ Kc1 Tc2#',
+  worauf:{de:'Fischer war dreizehn. Er gibt die Dame und holt dafür drei Leichtfiguren und einen Angriff, der nie aufhört. Der Zug Le6 im 17. Zug ist der berühmte.',
+   en:'Fischer was thirteen. He gives the queen for three minor pieces and an attack that never stops.',
+   fr:'Fischer avait treize ans.'},
+  stufe:5,thema:'opfer'},
+ {id:'orangutan',s:'tartakower',jahr:1924,ort:'New York',
+  weiss:'Savielly Tartakower',schwarz:'Géza Maróczy',
+  n:{de:'Die Orang-Utan-Partie',en:'The Orangutan Game',fr:'La partie de l’Orang-outan'},
+  zuege:'b4 e6 Lb2 Sf6 a3 c5 bxc5 Lxc5 e3 O-O c4 Sc6 Sf3 b6 d4 Le7 Le2 Lb7 O-O Tc8',
+  worauf:{de:'Der Namenszug 1.b4 und die ersten zwanzig Halbzüge. Der Läufer auf b2 schaut auf die lange Diagonale — das ist die Idee, und nicht der Bauer am Rand.',
+   en:'The naming move 1.b4 and the first twenty plies. The bishop on b2 looks down the long diagonal.',
+   fr:'Le coup qui a donné le nom et les vingt premiers demi-coups.'},
+  stufe:6,thema:'eroeffnung',teil:true}];
+
+/* ---- Strategietraining ----
+   Dieselbe Stellung, zwei benannte Plaene. Das Kind waehlt den Plan
+   und zieht danach; bewertet wird, ob der Zug dem gewaehlten Plan
+   dient, und erst danach, ob er gut ist. So wird Strategie geuebt und
+   nicht Zugsuche.
+
+   Die Stellungen sind eigens aufgebaut, nicht aus Partien entnommen,
+   damit beide Plaene wirklich moeglich sind. */
+const SCH_PLANSPIEL=[
+ {id:'angriff-oder-struktur',
+  fen:'r1bq1rk1/ppp2ppp/2n2n2/2bpp3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 8',
+  frage:{de:'Zwei Pläne stehen offen. Wähle, bevor Du ziehst.',
+   en:'Two plans are open. Choose before you move.',fr:'Deux plans. Choisis avant de jouer.'},
+  plaene:[
+   {id:'tal',spieler:'tal',n:{de:'Wie Tal: öffnen und angreifen',en:'Like Tal: open and attack',fr:'Comme Tal : ouvrir et attaquer'},
+    zeichen:['exd5','Sg5','d4','Sxe5'],
+    text:{de:'Linien öffnen, die Figuren auf den König richten, Unklarheit in Kauf nehmen.',
+     en:'Open lines, point the pieces at the king, accept the murk.',
+     fr:'Ouvrir des lignes et viser le roi.'}},
+   {id:'karpow',spieler:'karpow',n:{de:'Wie Karpow: festhalten und einengen',en:'Like Karpow: hold and squeeze',fr:'Comme Karpov : tenir et étouffer'},
+    zeichen:['Lb3','h3','Te1','a4','Sa4'],
+    text:{de:'Die Spannung halten, dem Gegner Felder nehmen, nichts riskieren.',
+     en:'Keep the tension, take squares away, risk nothing.',
+     fr:'Garder la tension, prendre des cases.'}}]},
+ {id:'tausch-oder-druck',
+  fen:'r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 10',
+  frage:{de:'Abtauschen oder Druck aufbauen?',en:'Exchange or build pressure?',fr:'Échanger ou accentuer la pression ?'},
+  plaene:[
+   {id:'capablanca',spieler:'capablanca',n:{de:'Wie Capablanca: vereinfachen',en:'Like Capablanca: simplify',fr:'Comme Capablanca : simplifier'},
+    zeichen:['Sb5','Se5','Sxe7','Lb5'],
+    text:{de:'In ein Endspiel tauschen, das man technisch beherrscht.',
+     en:'Exchange into an endgame you can win by technique.',
+     fr:'Échanger vers une finale maîtrisée.'}},
+   {id:'petrosjan',spieler:'petrosjan',n:{de:'Wie Petrosjan: zuerst verhindern',en:'Like Petrosjan: prevent first',fr:'Comme Petrossian : empêcher d’abord'},
+    zeichen:['h3','a3','Te1','b3','Ld2'],
+    text:{de:'Erst dem Gegner den Plan nehmen, dann an den eigenen denken.',
+     en:'First take away the opponent’s plan, then think of your own.',
+     fr:'D’abord ôter son plan à l’adversaire.'}}]}];
+
+/* Ein Zug dient einem Plan, wenn er in dessen Zeichenliste steht. Die
+   Liste wird in SAN gefuehrt, deutsch, und beim Pruefen in jede
+   Sprache uebersetzt. */
+function schPlanTreffer(S,zug,plan,spr){
+ const san=schSan(S,zug,'de').replace(/[+#]/g,'');
+ return plan.zeichen.some(z=>z.replace(/[+#]/g,'')===san);}
+/* ============================================================
+   SPITZ Lernen — Schach: Brett, Ansichten, Uhr
+   ============================================================
+   Drei Ansichten auf dasselbe Brett.
+
+   Die Draufsicht ist die Arbeitsansicht. Jedes Lehrbuch, jedes
+   Diagramm und die Notation selbst sehen so aus, und ein Kind, das
+   Schach lernt, muss diese Ansicht lesen koennen. Belege, dass eine
+   raeumliche Ansicht das Lernen foerdert, habe ich keine gefunden -
+   und keine, dass sie schadet. Sie ist darum zuschaltbar und nicht
+   Vorgabe. Das ist eine Schlussfolgerung und keine Messung.
+
+   Die Spieleransicht kippt dasselbe Brett nach hinten, als saesse man
+   davor. Die Gegneransicht dreht es zusaetzlich um 180 Grad: das Kind
+   sieht die Stellung so, wie der Gegner sie sieht. Fuer die Frage
+   «was will mein Gegner» ist das die nuetzlichste der drei. */
+
+const SCH_ANSICHT=[
+ {id:'oben',  kipp:0, de:'Draufsicht',en:'Top view',fr:'Vue de dessus'},
+ {id:'spieler',kipp:52,de:'Spieleransicht',en:'Player’s view',fr:'Vue du joueur'},
+ {id:'gegner', kipp:52,dreh:true,de:'Gegneransicht',en:'Opponent’s view',fr:'Vue de l’adversaire'}];
+
+/* Die Figuren als Umrisse. Gezeichnet wird mit Pfaden statt mit
+   Schriftzeichen, weil die Schachzeichen eines Zeichensatzes auf den
+   Geraeten der Kinder verschieden aussehen und auf manchen fehlen. */
+const SCH_FIGUR={
+ 1:'M22 9c-2 0-3.6 1.6-3.6 3.6 0 .9.3 1.6.8 2.2-1.6.9-2.7 2.6-2.7 4.6 0 2.2 1.2 4 3 4.9-2.7 1-5.8 3.3-5.8 8.7h16.6c0-5.4-3.1-7.7-5.8-8.7 1.8-.9 3-2.7 3-4.9 0-2-1.1-3.7-2.7-4.6.5-.6.8-1.3.8-2.2C25.6 10.6 24 9 22 9z',
+ 2:'M15 33c0-4 2-7 5-9 0 0-2.5-1-4-3-1-1.4-1-3 .5-5.5C18 13 20 11 23 10.5c1.5-.3 2.5.5 2.5 1.5 0 .6-.3 1-.5 1.5 2 .5 4 2 5 4.5 1.2 3 1 7 1 15H15z M19.5 18.5c.5 0 1 .4 1 1s-.5 1-1 1-1-.4-1-1 .5-1 1-1z',
+ 3:'M22 10c1.2 0 2.2 1 2.2 2.2 0 .7-.3 1.3-.8 1.7 2.8 1.4 5.1 4.3 5.1 7.8 0 2.4-1.1 4.3-2.6 5.6 1.4.6 2.6 1.4 3.4 2.2H16.7c.8-.8 2-1.6 3.4-2.2-1.5-1.3-2.6-3.2-2.6-5.6 0-3.5 2.3-6.4 5.1-7.8-.5-.4-.8-1-.8-1.7 0-1.2 1-2.2 2.2-2.2z M15 32h14v2H15z',
+ 4:'M13 33h18v-3H13v3z M15 30V15h-2v-5h4v3h3v-3h4v3h3v-3h4v5h-2v15H15z',
+ 5:'M11 33h22l-1-4H12l-1 4z M12 28l-2-15 5 4 3-7 4 7 4-7 3 7 5-4-2 15H12z M22 6.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z',
+ 6:'M22 7v4 M19.5 9.5h5 M22 11c0 0-5 2-5 7 0 4 5 7 5 7s5-3 5-7c0-5-5-7-5-7z M12 33h20v-3c0-6-4-8-10-8s-10 2-10 8v3z'};
+/* Die Umrisse der Pfade oben, im Browser gemessen. Sie stehen hier
+   fest, damit nicht bei jeder Zeichnung getBBox gerufen werden muss. */
+const SCH_BBOX={1:{x:13.7,y:9,w:16.6,h:24},2:{x:15,y:10.4,w:16,h:22.6},
+ 3:{x:15,y:10,w:14.3,h:24},4:{x:13,y:10,w:18,h:23},
+ 5:{x:10,y:6.5,w:24,h:26.5},6:{x:12,y:7,w:20,h:26}};
+const SCH_FARBE={hell:'#f6efe2',dunkel:'#b9a27c',rand:'#2b3b4e',
+ weiss:'#fffdf7',schwarz:'#2b3240',letzt:'#f2d06b',zug:'#6fae7b',
+ fehler:'#d0674f',hinweis:'#4f86c6'};
+
+/* Eine Brettansicht. `o` kennt: ansicht, seite (von welcher Seite man
+   schaut), zugErlaubt, beiZug. */
+function schBrett(S,o){
+ o=o||{};
+ const el=document.createElement('div');
+ el.className='schbrett';
+ const buehne=document.createElement('div');
+ buehne.className='schbuehne';
+ el.append(buehne);
+ const svgNS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox','0 0 360 360');
+ svg.setAttribute('class','schsvg');
+ buehne.append(svg);
+ const gFeld=document.createElementNS(svgNS,'g');
+ const gMarke=document.createElementNS(svgNS,'g');
+ const gFigur=document.createElementNS(svgNS,'g');
+ const gPfeil=document.createElementNS(svgNS,'g');
+ svg.append(gFeld,gMarke,gFigur,gPfeil);
+ const B={el,svg,stellung:S,ansicht:o.ansicht||'oben',seite:o.seite||1,
+  gewaehlt:-1,letzt:null,marken:[],pfeile:[],gesperrt:!o.zugErlaubt};
+
+ /* Bildschirmkoordinate eines Feldes, immer aus Sicht von B.seite. */
+ const px=f=>{
+  const x=f&7, y=f>>4;
+  return B.seite>0?{x:x*45,y:(7-y)*45}:{x:(7-x)*45,y:y*45};};
+ const feldAus=(mx,my)=>{
+  const sx=Math.floor(mx/45), sy=Math.floor(my/45);
+  if(sx<0||sx>7||sy<0||sy>7)return -1;
+  return B.seite>0?schFeld(sx,7-sy):schFeld(7-sx,sy);};
+
+ function zeichneFelder(){
+  gFeld.replaceChildren();
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const f=B.seite>0?schFeld(x,7-y):schFeld(7-x,y);
+   const r=document.createElementNS(svgNS,'rect');
+   r.setAttribute('x',x*45);r.setAttribute('y',y*45);
+   r.setAttribute('width',45);r.setAttribute('height',45);
+   r.setAttribute('fill',((f&7)+(f>>4))%2?SCH_FARBE.hell:SCH_FARBE.dunkel);
+   gFeld.append(r);}
+  /* Die Koordinaten gehoeren ans Brett: das Kind soll die Felder
+     benennen lernen, nicht raten. */
+  for(let i=0;i<8;i++){
+   const l=document.createElementNS(svgNS,'text');
+   l.setAttribute('x',i*45+42);l.setAttribute('y',358);
+   l.setAttribute('text-anchor','end');
+   l.setAttribute('class','schkoord');
+   l.textContent='abcdefgh'[B.seite>0?i:7-i];
+   const z=document.createElementNS(svgNS,'text');
+   z.setAttribute('x',2);z.setAttribute('y',i*45+13);
+   z.setAttribute('class','schkoord');
+   z.textContent=B.seite>0?(8-i):(i+1);
+   gFeld.append(l,z);}}
+
+ function zeichneFiguren(){
+  gFigur.replaceChildren();
+  for(let f=0;f<128;f++){
+   if(f&0x88){f+=7;continue;}
+   const p=B.stellung.brett[f];
+   if(!p)continue;
+   const {x,y}=px(f);
+   const g=document.createElementNS(svgNS,'g');
+   /* Jede Figur wird aus ihrem eigenen Umriss heraus auf dasselbe Mass
+      gebracht und mittig ins Feld gesetzt. Ohne das sitzen Bauer und
+      Dame verschieden hoch und verschieden gross im Quadrat. */
+   const bb=SCH_BBOX[Math.abs(p)];
+   /* 34 von 45 laesst unten Platz fuer den Feldbuchstaben; bei 36
+      schneidet die Figur auf der untersten Reihe hinein. */
+   const mass=34/Math.max(bb.w,bb.h);
+   const tx=x+22.5-(bb.x+bb.w/2)*mass, ty=y+21.5-(bb.y+bb.h/2)*mass;
+   g.setAttribute('transform','translate('+tx.toFixed(2)+','+ty.toFixed(2)+') scale('+mass.toFixed(4)+')');
+   const pf=document.createElementNS(svgNS,'path');
+   pf.setAttribute('d',SCH_FIGUR[Math.abs(p)]);
+   pf.setAttribute('fill',p>0?SCH_FARBE.weiss:SCH_FARBE.schwarz);
+   pf.setAttribute('stroke',p>0?SCH_FARBE.rand:'#11161f');
+   pf.setAttribute('stroke-width',(1.4/mass).toFixed(2));
+   pf.setAttribute('stroke-linejoin','round');
+   g.append(pf);
+   g.dataset.feld=f;
+   gFigur.append(g);}}
+
+ function zeichneMarken(){
+  gMarke.replaceChildren();
+  const marke=(f,farbe,punkt)=>{
+   const {x,y}=px(f);
+   if(punkt){
+    const c=document.createElementNS(svgNS,'circle');
+    c.setAttribute('cx',x+22.5);c.setAttribute('cy',y+22.5);
+    c.setAttribute('r',B.stellung.brett[f]?19:7);
+    c.setAttribute('fill',B.stellung.brett[f]?'none':farbe);
+    c.setAttribute('stroke',B.stellung.brett[f]?farbe:'none');
+    c.setAttribute('stroke-width','4');
+    c.setAttribute('opacity','.65');
+    gMarke.append(c);return;}
+   const r=document.createElementNS(svgNS,'rect');
+   r.setAttribute('x',x);r.setAttribute('y',y);
+   r.setAttribute('width',45);r.setAttribute('height',45);
+   r.setAttribute('fill',farbe);r.setAttribute('opacity','.5');
+   gMarke.append(r);};
+  if(B.letzt){marke(B.letzt.von,SCH_FARBE.letzt);marke(B.letzt.nach,SCH_FARBE.letzt);}
+  for(const m of B.marken)marke(m.feld,m.farbe||SCH_FARBE.hinweis);
+  if(B.gewaehlt>=0){
+   marke(B.gewaehlt,SCH_FARBE.zug);
+   if(o.zeigeZuege!==false)
+    for(const z of schZuege(B.stellung,B.gewaehlt))marke(z.nach,SCH_FARBE.zug,true);}}
+
+ function zeichnePfeile(){
+  gPfeil.replaceChildren();
+  if(!B.pfeile.length)return;
+  const def=document.createElementNS(svgNS,'defs');
+  def.innerHTML='<marker id="schspitze" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">'+
+   '<path d="M0,0 L4,2 L0,4 z" fill="'+SCH_FARBE.hinweis+'"/></marker>';
+  gPfeil.append(def);
+  for(const p of B.pfeile){
+   const a=px(p.von), b=px(p.nach);
+   const l=document.createElementNS(svgNS,'line');
+   l.setAttribute('x1',a.x+22.5);l.setAttribute('y1',a.y+22.5);
+   l.setAttribute('x2',b.x+22.5);l.setAttribute('y2',b.y+22.5);
+   l.setAttribute('stroke',p.farbe||SCH_FARBE.hinweis);
+   l.setAttribute('stroke-width','6');l.setAttribute('opacity','.75');
+   l.setAttribute('marker-end','url(#schspitze)');
+   gPfeil.append(l);}}
+
+ function ansichtSetzen(){
+  const a=SCH_ANSICHT.find(x=>x.id===B.ansicht)||SCH_ANSICHT[0];
+  /* Die raeumlichen Ansichten kippen das ganze Brett. Die Figuren
+     bleiben flach auf dem Brett liegen, weil aufgerichtete Figuren
+     sich gegenseitig verdecken - genau das Problem, das jedes
+     Diagramm vermeidet. */
+  buehne.style.transform=a.kipp?('perspective(900px) rotateX('+a.kipp+'deg)'):'none';
+  B.seite=a.dreh?-(o.seite||1):(o.seite||1);
+  zeichneFelder();zeichneFiguren();zeichneMarken();zeichnePfeile();}
+
+ B.neu=()=>{zeichneFiguren();zeichneMarken();zeichnePfeile();};
+ B.ansichtWechseln=id=>{B.ansicht=id;ansichtSetzen();};
+ B.drehen=()=>{o.seite=-(o.seite||1);ansichtSetzen();};
+ B.setzen=S2=>{B.stellung=S2;B.gewaehlt=-1;B.neu();};
+ B.markieren=(liste)=>{B.marken=liste||[];zeichneMarken();};
+ B.pfeilen=(liste)=>{B.pfeile=liste||[];zeichnePfeile();};
+ B.letztSetzen=z=>{B.letzt=z?{von:z.von,nach:z.nach}:null;zeichneMarken();};
+ B.sperren=w=>{B.gesperrt=w;};
+
+ /* Zughandhabung: antippen, Figur waehlen, Ziel antippen. Ziehen mit
+    dem Finger kommt dazu, weil Kinder das erwarten. */
+ const tippen=ev=>{
+  if(B.gesperrt)return;
+  const r=svg.getBoundingClientRect();
+  const p=ev.changedTouches?ev.changedTouches[0]:ev;
+  const mx=(p.clientX-r.left)/r.width*360, my=(p.clientY-r.top)/r.height*360;
+  const f=feldAus(mx,my);
+  if(f<0)return;
+  if(B.gewaehlt>=0){
+   const moeglich=schZuege(B.stellung,B.gewaehlt).filter(z=>z.nach===f);
+   if(moeglich.length){
+    const z=moeglich.length>1?null:moeglich[0];
+    if(z)o.beiZug&&o.beiZug(z);
+    else o.beiUmwandlung&&o.beiUmwandlung(moeglich);
+    B.gewaehlt=-1;zeichneMarken();return;}}
+  const fig=B.stellung.brett[f];
+  B.gewaehlt=(fig&&Math.sign(fig)===B.stellung.amZug)?f:-1;
+  zeichneMarken();};
+ svg.addEventListener('click',tippen);
+ svg.addEventListener('touchend',e=>{e.preventDefault();tippen(e);},{passive:false});
+
+ ansichtSetzen();
+ return B;}
+
+/* ---- Die Uhr ----
+   Fischer-Inkrement: nach jedem Zug kommt eine feste Zeit dazu. Die
+   Bronstein-Verzoegerung gibt nur die gebrauchte Zeit zurueck, hoechstens
+   die Verzoegerung; angespart wird dabei nichts. */
+function schUhr(grundMin,inkrSek,o){
+ o=o||{};
+ const U={zeit:{1:grundMin*60000,'-1':grundMin*60000},inkr:(inkrSek||0)*1000,
+  laeuft:0,seit:0,art:o.art||'fischer',verzoegert:0,abgelaufen:0};
+ let takt=null;
+ U.start=seite=>{
+  U.stop();
+  if(!grundMin)return;
+  U.laeuft=seite;U.seit=Date.now();U.verzoegert=0;
+  takt=setInterval(()=>{
+   const w=U.rest(U.laeuft);
+   if(w<=0){U.stop();U.abgelaufen=U.laeuft;o.beiAblauf&&o.beiAblauf(U.laeuft);}
+   else o.beiTakt&&o.beiTakt(U);},200);};
+ U.rest=seite=>{
+  let t=U.zeit[seite];
+  if(U.laeuft===seite){
+   let gelaufen=Date.now()-U.seit;
+   if(U.art==='bronstein')gelaufen=Math.max(0,gelaufen-U.inkr);
+   t-=gelaufen;}
+  return Math.max(0,t);};
+ U.gezogen=seite=>{
+  if(!grundMin)return;
+  let gelaufen=Date.now()-U.seit;
+  if(U.art==='bronstein')gelaufen=Math.max(0,gelaufen-Math.min(U.inkr,gelaufen));
+  U.zeit[seite]=Math.max(0,U.zeit[seite]-gelaufen);
+  if(U.art==='fischer')U.zeit[seite]+=U.inkr;
+  U.start(-seite);};
+ U.stop=()=>{if(takt){clearInterval(takt);takt=null;}U.laeuft=0;};
+ U.text=seite=>{
+  const t=U.rest(seite), s=Math.ceil(t/1000);
+  const m=Math.floor(s/60);
+  /* Unter zehn Sekunden zaehlt die Uhr Zehntel, so wie am Turnier. */
+  if(t<10000)return (t/1000).toFixed(1);
+  return m+':'+String(s%60).padStart(2,'0');};
+ return U;}
+/* ============================================================
+   SPITZ Lernen — Schach: das Modul
+   ============================================================
+   Vier Wege hinein: Lektion, Üben, Spielen, Sammlung. Dazu die
+   Einstufung, die die App selbst führt.
+
+   Der Fortschritt liegt am Profil unter `schach` und wird mit den
+   übrigen Profildaten gespeichert; er wird nicht aus den
+   Laufprotokollen gerechnet, weil eine Schachpartie kein Lauf ist. */
+
+function schStand0(){
+ /* Startwerte: 800 ist die Mitte der Baender, die fuer Kinder in
+    Frage kommen. Die Streuung beginnt bei 250 statt bei Glickos 350,
+    weil 350 einen Bereich von 1400 Punkten ergibt, der nichts sagt.
+    Bis die Einstufung gelaufen ist, zeigt die App gar keine Zahl. */
+ return {stufe:0, lektion:0, erledigt:{}, eingestuft:false,
+  aufgabe:{r:800,rd:250,sigma:0.06}, partie:{r:800,rd:250,sigma:0.06},
+  wiederholung:[], partien:0, fehlerArten:{}, letzte:'', stunden:0,
+  ansicht:'oben', zeit:'ohne', gesehen:{}};}
+function schStandVon(p){
+ const prof=(S.profiles||[]).find(x=>x.id===p.id)||p;
+ return Object.assign(schStand0(),prof.schach||{});}
+async function schStandSichern(p,neu){
+ const prof=(S.profiles||[]).find(x=>x.id===p.id);
+ if(!prof)return;
+ prof.schach=Object.assign(schStandVon(p),neu);
+ try{await saveProfiles();}catch(_){}}
+
+/* Das Alter aus dem Geburtsdatum des Profils, für den Altersvergleich. */
+function schAlter(p){
+ const g=p&&p.geb;
+ if(!g)return null;
+ const d=new Date(g);
+ if(isNaN(d))return null;
+ return Math.floor((Date.now()-d.getTime())/31557600000);}
+
+/* ---- Die Aufgaben ----
+   Geladen wird nur das Band, das zum Können passt. Ein Band ist rund
+   250 KB; die ganze Sammlung wäre 2.7 MB und läge zu 90 Prozent
+   ungenutzt im Speicher. */
+const SCH_BAENDER={};
+let SCH_BANDINDEX=null;
+async function schBandLaden(r){
+ if(!SCH_BANDINDEX){
+  try{SCH_BANDINDEX=await (await fetch('schach/aufgaben/index.json')).json();}
+  catch(e){SCH_BANDINDEX={baender:{}};}}
+ const schluessel=Object.keys(SCH_BANDINDEX.baender||{}).map(Number).sort((a,b)=>a-b);
+ if(!schluessel.length)return [];
+ const b=schluessel.reduce((a,c)=>Math.abs(c*100-r)<Math.abs(a*100-r)?c:a);
+ if(SCH_BAENDER[b])return SCH_BAENDER[b];
+ try{
+  const d=await (await fetch('schach/aufgaben/'+SCH_BANDINDEX.baender[b].d)).json();
+  SCH_BAENDER[b]=d.a||[];
+ }catch(e){SCH_BAENDER[b]=[];}
+ return SCH_BAENDER[b];}
+
+/* Eine Aufgabe nahe am Können und, wenn möglich, zum gesuchten Motiv.
+   Lichess bewertet jede Aufgabe mit Glicko-2 und behandelt jeden
+   Lösungsversuch als Partie zwischen Kind und Aufgabe; die App tut
+   dasselbe. Die Trefferquote soll bei 75 bis 85 Prozent liegen. */
+async function schAufgabeWaehlen(stand,motiv,abstand){
+ const r=stand.aufgabe.r;
+ const band=await schBandLaden(r);
+ if(!band.length)return null;
+ const d=abstand||150;
+ let passend=band.filter(a=>Math.abs(a.r-r)<=d&&(!motiv||a.t.indexOf(motiv)>=0));
+ if(!passend.length&&motiv)passend=band.filter(a=>a.t.indexOf(motiv)>=0);
+ if(!passend.length)passend=band.filter(a=>Math.abs(a.r-r)<=d*2);
+ if(!passend.length)passend=band;
+ const frisch=passend.filter(a=>!stand.gesehen[a.i]);
+ const w=(frisch.length?frisch:passend);
+ return w[Math.floor(Math.random()*w.length)];}
+
+/* Eine Lichess-Aufgabe beginnt mit dem Zug des Gegners: die FEN ist
+   die Stellung davor, der erste Zug der Liste wird ausgeführt, und
+   erst dann ist das Kind dran. */
+function schAufgabeStellen(a){
+ const S0=schStellung(a.f);
+ const zuege=a.m.trim().split(/\s+/);
+ const ersterZug=schAusUci(S0,zuege[0]);
+ if(ersterZug)schZiehen(S0,ersterZug);
+ return {stellung:S0,loesung:zuege.slice(1),seite:S0.amZug,vorzug:ersterZug};}
+
+/* ---- Die Lektion ----
+   Begriff, geführte Übung, eigene Übung, Partie, Nachbesprechung. */
+function schLektionen(stufe){
+ const st=SCH_STUFE.find(x=>x.nr===stufe)||SCH_STUFE[0];
+ return st.themen.map((th,i)=>({nr:i,thema:th,stufe:stufe,
+  begriff:SCH_BEGRIFF[th]||null,
+  endspiel:SCH_ENDSPIELE.find(e=>e.id===th)||null}));}
+
+/* ---- Die Zugkritik im Spiel ----
+   Zuerst Stockfish, wenn er da ist; sonst die eigene Engine. Das
+   Urteil folgt in beiden Fällen den Lichess-Schwellen. */
+async function schBewertung(fen,tiefe){
+ const sf=await schSfAnalyse(fen,tiefe||12,1);
+ if(sf&&sf.linien.length){
+  const L=sf.linien[0];
+  return {cp:L.cp,matt:L.matt,bester:sf.bester,quelle:'stockfish',pv:L.pv};}
+ const S0=schStellung(fen);
+ const liste=schZugListe(S0,3);
+ if(!liste.length)return null;
+ const seite=S0.amZug;
+ const w=liste[0].wert;
+ if(Math.abs(w)>=SCH_MATT-50)
+  return {cp:null,matt:seite*Math.sign(w)*Math.ceil((SCH_MATT-Math.abs(w))/2),
+   bester:schUci(liste[0].zug),quelle:'eigen'};
+ return {cp:seite*w,matt:null,bester:schUci(liste[0].zug),quelle:'eigen'};}
+
+/* Das Motiv hinter einem Zug, so weit es sich aus der Stellung
+   ablesen lässt. Es trägt den abgestuften Hinweis. */
+function schMotivErkennen(S,zug){
+ const vor=schStellung(schFen(S));
+ const seite=S.amZug;
+ schZiehen(vor,schAusUci(vor,schUci(zug))||zug);
+ const nachher=vor;
+ const st=schStand(nachher);
+ if(st.ende==='matt')return 'matt';
+ /* Doppelangriff: die gezogene Figur greift zwei wertvolle an. */
+ const ziele=[];
+ for(const g of schZuege(nachher,zug.nach)||[]){
+  if(g.schlag&&Math.abs(g.schlag)>=SCH_S)ziele.push(g);}
+ nachher.amZug=-nachher.amZug;
+ const angriffe=schZuege(nachher,zug.nach).filter(g=>g.schlag&&Math.abs(g.schlag)>=SCH_S);
+ nachher.amZug=-nachher.amZug;
+ if(angriffe.length>=2)return Math.abs(zug.figur)===SCH_S?'gabel':'doppelangriff';
+ if(schImSchach(nachher,-seite))return 'schach';
+ if(zug.schlag)return 'schlagen';
+ return '';}
+
+/* ---- Die Einstufung ----
+   Zwei Zahlen, getrennt geführt: eine aus den Aufgaben, eine aus den
+   Partien. Sie laufen nachweislich auseinander, darum wird keine
+   daraus gemittelt. Gezeigt wird ein Bereich, nie eine Zahl. */
+function schEinstufung(stand,p,spr){
+ const a=schBereich(stand.aufgabe), g=schBereich(stand.partie);
+ const alter=schAlter(p);
+ return {aufgabe:a,partie:g,
+  klasse:schKlasse(g.mitte,spr),
+  alter:alter?schAltersband(alter,g.mitte,spr):null,
+  sicher:a.sicher&&g.sicher,
+  partien:stand.partien};}
+
+/* Der Vorschlag, woran als Nächstes zu arbeiten ist: das Motiv, das am
+   häufigsten misslingt. Das ist der Coach-Teil. */
+function schMassnahme(stand,spr){
+ const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
+ const arten=Object.entries(stand.fehlerArten||{}).sort((a,b)=>b[1]-a[1]);
+ if(!arten.length)return X('Spiel ein paar Partien, dann sehe ich mehr.',
+  'Play a few games and I will see more.','Joue quelques parties.');
+ const [motiv,n]=arten[0];
+ const b=SCH_BEGRIFF[motiv];
+ const name=b?(b[spr]||b.de):motiv;
+ return X('Am häufigsten geht die '+name+' daneben ('+n+' mal). Darauf üben wir als Nächstes.',
+  'The '+name+' goes wrong most often ('+n+' times). That is next.',
+  'C’est '+name+' qui échoue le plus souvent ('+n+' fois).');}
+
+/* ---- Die Sprachsteuerung ----
+   Die Erkennung läuft über die Weberkennung des Geräts und wird auf
+   die legalen Züge eingeschränkt: aus allem, was ankommt, wird der
+   Zug gewählt, der am besten passt, und bei Unklarheit wird gefragt.
+   Nie wird ein Zug ohne Rückfrage gespielt, wenn die Erkennung
+   unsicher ist — ein falsch gespielter Zug ist schlimmer als eine
+   Nachfrage. */
+const SCH_SPRACHWORT={
+ de:{figur:{bauer:1,springer:2,pferd:2,ross:2,läufer:3,laeufer:3,turm:4,dame:5,königin:5,koenigin:5,könig:6,koenig:6},
+  rochade:{'kurze rochade':'kurz','kleine rochade':'kurz','lange rochade':'lang','grosse rochade':'lang','rochade':'kurz'},
+  felder:{anna:'a',bella:'b',cesar:'c',cäsar:'c',david:'d',eva:'e',felix:'f',gustav:'g',hector:'h',hektor:'h'},
+  zahlen:{eins:1,zwei:2,drei:3,vier:4,fünf:5,fuenf:5,sechs:6,sieben:7,acht:8}},
+ en:{figur:{pawn:1,knight:2,horse:2,bishop:3,rook:4,castle:4,queen:5,king:6},
+  rochade:{'short castle':'kurz','castle short':'kurz','kingside castle':'kurz',
+   'long castle':'lang','castle long':'lang','queenside castle':'lang','castle':'kurz'},
+  felder:{alpha:'a',alfa:'a',bravo:'b',charlie:'c',delta:'d',echo:'e',foxtrot:'f',golf:'g',hotel:'h',
+   anna:'a',bella:'b',cesar:'c',david:'d',eva:'e',felix:'f',gustav:'g',hector:'h'},
+  zahlen:{one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8}},
+ fr:{figur:{pion:1,cavalier:2,fou:3,tour:4,dame:5,reine:5,roi:6},
+  rochade:{'petit roque':'kurz','grand roque':'lang',roque:'kurz'},
+  felder:{anna:'a',bella:'b',cesar:'c',césar:'c',david:'d',eva:'e',felix:'f',gustav:'g',hector:'h'},
+  zahlen:{un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8}}};
+
+/* Aus dem Gehörten einen Zug machen. Zurück kommt eine Liste mit
+   Zuversicht, nicht ein Zug: die Entscheidung trifft das Kind. */
+function schSpracheDeuten(S,text,spr){
+ const W=SCH_SPRACHWORT[spr]||SCH_SPRACHWORT.de;
+ let t=' '+String(text).toLowerCase().replace(/[.,;!?]/g,' ').replace(/\s+/g,' ')+' ';
+ const zuege=schZuege(S);
+ const treffer=[];
+ /* Rochade zuerst: sie hat eigene Wörter und kein Zielfeld. */
+ for(const [wort,art] of Object.entries(W.rochade))
+  if(t.indexOf(' '+wort+' ')>=0){
+   const z=zuege.find(x=>x.art===art);
+   if(z)return [{zug:z,sicher:0.95,wie:wort}];}
+ /* Buchstabierte Felder: «Cesar vier» wird zu c4. */
+ for(const [wort,b] of Object.entries(W.felder))
+  t=t.replace(new RegExp(' '+wort+' ','g'),' '+b+' ');
+ for(const [wort,n] of Object.entries(W.zahlen))
+  t=t.replace(new RegExp(' '+wort+' ','g'),' '+n+' ');
+ t=t.replace(/([a-h]) ([1-8])/g,'$1$2');
+ /* Welche Figur? */
+ let figur=0;
+ for(const [wort,f] of Object.entries(W.figur))
+  if(t.indexOf(' '+wort+' ')>=0||t.indexOf(' '+wort)>=0){figur=f;break;}
+ /* Welches Zielfeld? */
+ const felder=(t.match(/\b[a-h][1-8]\b/g)||[]);
+ for(const z of zuege){
+  let p=0;
+  const ziel=schName(z.nach), von=schName(z.von);
+  if(felder.includes(ziel))p+=0.6;
+  if(felder.includes(von))p+=0.25;
+  if(figur&&Math.abs(z.figur)===figur)p+=0.35;
+  else if(figur)p-=0.4;
+  if(p>0.5)treffer.push({zug:z,sicher:Math.min(0.99,p),wie:schSan(S,z,spr)});}
+ treffer.sort((a,b)=>b.sicher-a.sicher);
+ /* Zwei gleich gute Treffer heissen: nachfragen. */
+ if(treffer.length>1&&treffer[0].sicher-treffer[1].sicher<0.1)
+  treffer.forEach(x=>x.sicher=Math.min(x.sicher,0.6));
+ return treffer.slice(0,4);}
+
+/* Ein Zug als Satz, zum Vorlesen. */
+function schZugSprechen(S,z,spr){
+ const N=SCH_NAME[spr]||SCH_NAME.de;
+ if(z.art==='kurz')return {de:'kurze Rochade',en:'short castle',fr:'petit roque'}[spr]||'kurze Rochade';
+ if(z.art==='lang')return {de:'lange Rochade',en:'long castle',fr:'grand roque'}[spr]||'lange Rochade';
+ const f=N[Math.abs(z.figur)];
+ const feld=schName(z.nach).split('');
+ const buch=SCH_BUCHSTABEN[feld[0]];
+ return f+' '+buch+' '+feld[1];}
+/* ============================================================
+   SPITZ Lernen — Schach: die Seiten
+   ============================================================ */
+
+function schSpr(){return S.lang||'de';}
+function schX(d,e,f){return {de:d,en:e,fr:f}[schSpr()]||d;}
+
+/* ---- Das Menü ---- */
+function viewSchach(p){
+ const stand=schStandVon(p);
+ const spr=schSpr();
+ const re=()=>{S.keepScroll=true;viewSchach(p);};
+ const stufe=SCH_STUFE.find(x=>x.nr===stand.stufe)||SCH_STUFE[0];
+ const ein=schEinstufung(stand,p,spr);
+ const karte=(titel,text,fn,zusatz)=>h('button',{class:'card schkachel',onclick:fn},
+  h('h3',{style:'margin:0 0 4px'},titel),
+  h('div',{class:'small'},text),
+  zusatz?h('div',{class:'small muted',style:'margin-top:4px'},zusatz):null);
+ zeigeSeite(topbar(schX('Schach','Chess','Échecs'),{back:()=>viewGames(p),rerender:re}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('h2',{style:'margin:0 0 2px'},stufe.n[spr]||stufe.n.de),
+    h('div',{class:'small'},stufe.text[spr]||stufe.text.de),
+    h('div',{class:'small muted',style:'margin-top:6px'},
+     stand.eingestuft
+     ?(schX('Dein Können: ','Your level: ','Ton niveau : ')+ein.partie.von+' bis '+ein.partie.bis+
+       ' · '+ein.klasse+(ein.sicher?'':schX(' — noch unsicher',' — still uncertain',' — encore incertain')))
+     :schX('Noch nicht eingestuft.','Not assessed yet.','Pas encore évalué.'))),
+   stand.eingestuft?null:karte(schX('Einstufung','Placement','Évaluation'),
+    schX('Zwölf Aufgaben, die sich nach Deinen Antworten richten. Danach weiss die App, wo sie anfangen soll.',
+     'Twelve puzzles that follow your answers. Then the app knows where to start.',
+     'Douze exercices qui suivent tes réponses.'),
+    ()=>schEinstufungStarten(p),
+    schX('Etwa fünf Minuten','About five minutes','Environ cinq minutes')),
+   karte(schX('Lektion','Lesson','Leçon'),
+    schX('Zwanzig Minuten: Begriff, geführte Übung, eigene Übung, Partie, Nachbesprechung.',
+     'Twenty minutes: concept, guided practice, own practice, game, review.',
+     'Vingt minutes : notion, exercice guidé, exercice autonome, partie, bilan.'),
+    ()=>schLektionStarten(p),
+    schX('Lektion ','Lesson ','Leçon ')+(stand.lektion+1)+' von '+schLektionen(stand.stufe).length),
+   karte(schX('Üben','Practice','S’exercer'),
+    schX('Aufgaben, die zu Deinem Können passen. Was danebengeht, kommt wieder.',
+     'Puzzles that match your level. What goes wrong comes back.',
+     'Des exercices à ton niveau.'),
+    ()=>schUebenStarten(p),
+    schX('Aufgaben-Wertung ','Puzzle rating ','Classement ')+ein.aufgabe.mitte),
+   karte(schX('Spielen','Play','Jouer'),
+    schX('Gegen einen Gegner, der zu Dir passt — fest gewählt oder mitwachsend.',
+     'Against an opponent that fits you — fixed or adaptive.',
+     'Contre un adversaire à ta mesure.'),
+    ()=>schSpielenWaehlen(p)),
+   karte(schX('Strategie','Strategy','Stratégie'),
+    schX('Dieselbe Stellung, zwei Pläne. Wähle, wie Tal oder wie Karpow zu spielen.',
+     'The same position, two plans. Choose to play like Tal or like Karpov.',
+     'La même position, deux plans.'),
+    ()=>schStrategieStarten(p)),
+   karte(schX('Sammlung','Collection','Collection'),
+    schX('Berühmte Partien, ihre Spieler und ihre Eröffnungen. Mit den Fallen, die man kennen muss.',
+     'Famous games, their players and their openings, with the traps you must know.',
+     'Parties célèbres, leurs joueurs et leurs ouvertures.'),
+    ()=>schSammlung(p)),
+   karte(schX('Wörter','Words','Mots'),
+    schX('Die Schachsprache in Deutsch, Englisch und Französisch.',
+     'The language of chess in German, English and French.',
+     'La langue des échecs en trois langues.'),
+    ()=>schWoerter(p)),
+   karte(schX('Mein Stand','My level','Mon niveau'),
+    schX('Wo Du stehst, gemessen an anerkannten Massstäben — und was als Nächstes dran ist.',
+     'Where you stand against accepted standards, and what comes next.',
+     'Où tu en es et ce qui vient ensuite.'),
+    ()=>schStandSeite(p))));}
+
+/* ---- Die Einstufung ----
+   Zwoelf Aufgaben, die der Antwort folgen: nach jeder wird die Glicko-
+   Zahl neu gerechnet und die naechste Aufgabe danach gewaehlt. Das ist
+   das uebliche Verfahren, um aus wenigen Versuchen eine belastbare
+   Schaetzung zu bekommen, und es endet mit einem Bereich, nicht mit
+   einer Zahl. */
+const SCH_EINSTUFUNG_N=12;
+async function schEinstufungStarten(p,nr,werte){
+ const spr=schSpr();
+ const stand=schStandVon(p);
+ nr=nr||0;
+ werte=werte||{r:800,rd:350,sigma:0.06};
+ if(nr>=SCH_EINSTUFUNG_N){
+  stand.aufgabe={r:werte.r,rd:Math.max(80,werte.rd),sigma:werte.sigma};
+  stand.partie={r:Math.round(werte.r*0.9),rd:Math.max(120,werte.rd+40),sigma:werte.sigma};
+  stand.eingestuft=true;
+  /* Die Stufe folgt dem Ergebnis: ein Kind, das 1200 loest, faengt
+     nicht bei den Feldernamen an. */
+  const st=SCH_STUFE.slice().reverse().find(x=>werte.r>=x.ziel*0.72)||SCH_STUFE[0];
+  stand.stufe=Math.max(stand.stufe,st.nr);
+  await schStandSichern(p,stand);
+  const b=schBereich(stand.aufgabe);
+  return zeigeSeite(topbar(schX('Einstufung','Placement','Évaluation'),{back:()=>viewSchach(p)}),
+   h('main',{class:'page stack'},h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Fertig','Done','Terminé')),
+    h('div',{style:'font-size:1.4rem'},b.von+' – '+b.bis),
+    h('div',{class:'small muted'},schKlasse(b.mitte,spr)),
+    h('div',{class:'small',style:'margin-top:8px'},
+     schX('Wir fangen bei ','We start at ','On commence à ')+
+     ((SCH_STUFE.find(x=>x.nr===stand.stufe)||SCH_STUFE[0]).n[spr]||'')+schX(' an.','.','.')),
+    h('div',{class:'small muted',style:'margin-top:6px'},
+     schX('Zwölf Aufgaben sind eine Schätzung, kein Urteil. Sie wird mit jeder Partie genauer.',
+      'Twelve puzzles are an estimate, not a verdict. Every game makes it sharper.',
+      'Douze exercices donnent une estimation, pas un verdict.')),
+    h('button',{class:'btn',style:'margin-top:10px',onclick:()=>viewSchach(p)},
+     schX('Weiter','Continue','Continuer')))));}
+ const a=await schAufgabeWaehlen({aufgabe:werte,gesehen:stand.gesehen||{}},null,220);
+ if(!a)return viewSchach(p);
+ const A=schAufgabeStellen(a);
+ const rueck=h('div',{class:'card',style:'min-height:48px'});
+ let erledigt=false;
+ const weiter=async ok=>{
+  if(erledigt)return;
+  erledigt=true;
+  const neu=schGlicko(werte,[{r:a.r,rd:60,s:ok?1:0}]);
+  rueck.replaceChildren(h('div',{},ok?schX('Richtig.','Right.','Juste.'):schX('Daneben.','Not that one.','Raté.')));
+  setTimeout(()=>schEinstufungStarten(p,nr+1,neu),700);};
+ const B=schBrett(A.stellung,{seite:A.seite,ansicht:stand.ansicht,zugErlaubt:true,
+  beiZug:z=>{B.sperren(true);weiter(schUci(z)===A.loesung[0]||schUci(z)===String(A.loesung[0]).slice(0,4));},
+  beiUmwandlung:l=>umwandlungFragen(l,z=>{B.sperren(true);weiter(schUci(z)===A.loesung[0]);})});
+ B.letztSetzen(A.vorzug);
+ zeigeSeite(topbar(schX('Einstufung','Placement','Évaluation'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('div',{class:'small'},schX('Aufgabe ','Puzzle ','Exercice ')+(nr+1)+'/'+SCH_EINSTUFUNG_N+
+     ' · '+(A.seite>0?schX('Du bist Weiss','You are White','Tu es les Blancs')
+      :schX('Du bist Schwarz','You are Black','Tu es les Noirs'))),
+    B.el),
+   rueck,
+   h('div',{class:'row'},h('button',{class:'btn ghost small',onclick:()=>{B.sperren(true);weiter(false);}},
+    schX('Weiss ich nicht','I do not know','Je ne sais pas')))));
+ rueck.replaceChildren(h('div',{},schX('Ein Zug. Der beste.','One move. The best one.','Un coup. Le meilleur.')));}
+
+/* ---- Üben: eine Aufgabe nach der anderen ---- */
+async function schUebenStarten(p,motiv){
+ const stand=schStandVon(p);
+ const spr=schSpr();
+ const a=await schAufgabeWaehlen(stand,motiv);
+ if(!a){
+  zeigeSeite(topbar(schX('Üben','Practice','S’exercer'),{back:()=>viewSchach(p)}),
+   h('main',{class:'page stack'},h('section',{class:'card'},
+    schX('Die Aufgaben konnten nicht geladen werden.',
+     'The puzzles could not be loaded.','Les exercices n’ont pas pu être chargés.'))));
+  return;}
+ const A=schAufgabeStellen(a);
+ let schritt=0, hinweisStufe=-1, fertig=false, versuche=0;
+ const kopf=h('div',{class:'small'});
+ const rueck=h('div',{class:'card',style:'min-height:56px'});
+ const knoepfe=h('div',{class:'row'});
+ const bauen=()=>{
+  const B=schBrett(A.stellung,{seite:A.seite,ansicht:stand.ansicht,zugErlaubt:!fertig,
+   beiZug:z=>pruefen(z),
+   beiUmwandlung:liste=>umwandlungFragen(liste,z=>pruefen(z))});
+  B.letztSetzen(A.vorzug);
+  return B;};
+ let B=bauen();
+ const zeichnen=()=>{
+  zeigeSeite(topbar(schX('Üben','Practice','S’exercer'),{back:()=>viewSchach(p)}),
+   h('main',{class:'page stack'},
+    h('section',{class:'card'},kopf,B.el,
+     h('div',{class:'row',style:'margin-top:6px'},
+      h('button',{class:'btn ghost small',onclick:()=>{B.ansichtWechseln(
+        SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id);}},
+       schX('Ansicht','View','Vue')),
+      h('button',{class:'btn ghost small',onclick:()=>hinweisGeben()},
+       schX('Hinweis','Hint','Indice')))),
+    rueck,knoepfe));
+  kopf.textContent=schX('Du bist ','You are ','Tu es ')+
+   (A.seite>0?schX('Weiss','White','les Blancs'):schX('Schwarz','Black','les Noirs'))+
+   ' · '+schX('Stärke ','Rating ','Niveau ')+a.r;};
+ const motive=a.t.split(' ').filter(x=>SCH_BEGRIFF[x]);
+ const hinweisGeben=()=>{
+  hinweisStufe=Math.min(SCH_HINWEISSTUFEN.length-2,hinweisStufe+1);
+  const soll=schAusUci(A.stellung,A.loesung[schritt]);
+  const motiv=motive.length?(SCH_BEGRIFF[motive[0]][spr]||SCH_BEGRIFF[motive[0]].de):'';
+  const daten={motiv,
+   figur:soll?(SCH_NAME[spr]||SCH_NAME.de)[Math.abs(soll.figur)]:'',
+   feld:soll?schName(soll.nach):''};
+  rueck.replaceChildren(h('div',{},schHinweis(SCH_HINWEISSTUFEN[hinweisStufe],daten,spr)));
+  if(hinweisStufe>=2&&soll)B.markieren([{feld:soll.von,farbe:SCH_FARBE.hinweis}]);};
+ const pruefen=async z=>{
+  if(fertig)return;
+  versuche++;
+  const soll=A.loesung[schritt];
+  if(schUci(z)===soll||(soll&&schUci(z)===soll.slice(0,4)&&!z.um)){
+   schZiehen(A.stellung,z);B.letztSetzen(z);schritt++;
+   if(schritt>=A.loesung.length){
+    fertig=true;B.sperren(true);
+    await abschliessen(true);}
+   else{
+    const gegen=schAusUci(A.stellung,A.loesung[schritt]);
+    if(gegen){schZiehen(A.stellung,gegen);B.letztSetzen(gegen);schritt++;}
+    if(schritt>=A.loesung.length){fertig=true;B.sperren(true);await abschliessen(true);}
+    else rueck.replaceChildren(h('div',{},schX('Richtig. Weiter.','Right. Go on.','Juste. Continue.')));}
+   B.setzen(A.stellung);
+   return;}
+  /* Falsch: nicht die Lösung zeigen, sondern zurück und fragen. */
+  B.markieren([{feld:z.nach,farbe:SCH_FARBE.fehler}]);
+  rueck.replaceChildren(h('div',{},
+   schX('Noch nicht. Was droht, und was steht ungedeckt?',
+    'Not yet. What is threatened, and what is undefended?',
+    'Pas encore. Qu’est-ce qui est menacé ?')));
+  if(versuche>=3)hinweisGeben();};
+ const abschliessen=async ok=>{
+  const neu=schGlicko(stand.aufgabe,[{r:a.r,rd:60,s:ok?1:0}]);
+  stand.aufgabe=neu;
+  stand.gesehen=Object.assign({},stand.gesehen,{[a.i]:1});
+  if(!ok&&motive.length){
+   const f=Object.assign({},stand.fehlerArten);
+   f[motive[0]]=(f[motive[0]]||0)+1;
+   stand.fehlerArten=f;}
+  const w=schNaechsteWiederholung(0,ok);
+  if(!ok)stand.wiederholung=(stand.wiederholung||[]).concat([{i:a.i,faellig:Date.now()+w.tage*86400000}]).slice(-200);
+  await schStandSichern(p,stand);
+  const txt=ok?schX('Gelöst. ','Solved. ','Résolu. '):schX('Gelöst mit Hilfe. ','Solved with help. ','Résolu avec aide. ');
+  rueck.replaceChildren(h('div',{},txt+schX('Deine Aufgaben-Wertung: ','Your puzzle rating: ','Ton classement : ')+Math.round(neu.r)),
+   motive.length?h('div',{class:'small muted'},
+    schX('Motiv: ','Motif: ','Motif : ')+(SCH_BEGRIFF[motive[0]][spr]||SCH_BEGRIFF[motive[0]].de)):null);
+  knoepfe.replaceChildren(
+   h('button',{class:'btn',onclick:()=>schUebenStarten(p,motiv)},schX('Nächste','Next','Suivant')),
+   h('button',{class:'btn ghost',onclick:()=>viewSchach(p)},schX('Zurück','Back','Retour')));};
+ zeichnen();
+ rueck.replaceChildren(h('div',{},schX('Finde den besten Zug.','Find the best move.','Trouve le meilleur coup.')));}
+
+/* Die Umwandlung: vier Figuren zur Wahl, nicht stillschweigend eine Dame. */
+function umwandlungFragen(liste,weiter){
+ const spr=schSpr();
+ const feld=h('div',{class:'card'},
+  h('div',{class:'small'},schX('Umwandeln in:','Promote to:','Promouvoir en :')),
+  h('div',{class:'row'},...[SCH_D,SCH_T,SCH_L,SCH_S].map(u=>{
+   const z=liste.find(x=>x.um===u);
+   return z?h('button',{class:'btn small',onclick:()=>{feld.remove();weiter(z);}},
+    (SCH_NAME[spr]||SCH_NAME.de)[u]):null;})));
+ document.querySelector('#app .page').append(feld);}
+
+/* ---- Spielen ---- */
+function schSpielenWaehlen(p){
+ const stand=schStandVon(p);
+ const spr=schSpr();
+ const ein=schEinstufung(stand,p,spr);
+ const zeiten=SCH_ZEITEN.filter(z=>z.abStufe<=stand.stufe);
+ let zeit=stand.zeit||'ohne';
+ /* Mitwachsend: der Gegner zielt auf eine Erwartung von rund 45
+    Prozent für das Kind. Nie während der Partie verstellt — das merkt
+    man, und es zerstört das Vertrauen in die Zahl. */
+ const passend=SCH_STUFEN.reduce((a,b)=>
+  Math.abs(b.etwa-ein.partie.mitte)<Math.abs(a.etwa-ein.partie.mitte)?b:a);
+ zeigeSeite(topbar(schX('Spielen','Play','Jouer'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Zeit','Time','Cadence')),
+    h('div',{class:'row'},...zeiten.map(z=>h('button',
+     {class:'btn small'+(zeit===z.id?'':' ghost'),onclick:e=>{
+      zeit=z.id;
+      e.target.parentNode.querySelectorAll('button').forEach(b=>b.className='btn small ghost');
+      e.target.className='btn small';}},z.n[spr]||z.n.de))),
+    h('div',{class:'small muted',style:'margin-top:4px'},
+     schX('Die FIDE rechnet Grundzeit plus 60 mal Inkrement: bis 10 Minuten Blitz, unter 60 Schnellschach, ab 60 klassisch.',
+      'FIDE counts base time plus 60 times the increment: up to 10 minutes blitz, under 60 rapid, from 60 classical.',
+      'La FIDE compte le temps de base plus 60 fois l’incrément.'))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Gegner','Opponent','Adversaire')),
+    h('button',{class:'btn',style:'width:100%;margin-bottom:8px',
+     onclick:()=>schPartieStarten(p,passend.id,zeit,true)},
+     schX('Mitwachsend — jetzt etwa ','Adaptive — currently about ','Adaptatif — environ ')+passend.etwa),
+    h('div',{class:'small muted',style:'margin-bottom:8px'},
+     schX('Der Gegner richtet sich nach jeder Partie neu aus, nie mitten darin.',
+      'The opponent adjusts after each game, never during one.',
+      'L’adversaire s’ajuste après chaque partie.')),
+    h('div',{class:'row',style:'flex-wrap:wrap;gap:6px'},...SCH_STUFEN.map(s=>
+     h('button',{class:'btn ghost small',onclick:()=>schPartieStarten(p,s.id,zeit,false)},
+      (s.n[spr]||s.n.de)+' · '+s.etwa))),
+    h('div',{class:'small muted',style:'margin-top:6px'},
+     schX('Die Zahlen sind Schätzungen für diese Gegner, keine gemessenen Elo-Zahlen. Sie werden an Euren Ergebnissen nachkalibriert.',
+      'These numbers are estimates for these opponents, not measured Elo. They are recalibrated against your results.',
+      'Ces nombres sont des estimations, pas des Elo mesurés.')))));}
+
+async function schPartieStarten(p,stufe,zeitId,mitwachsend){
+ const stand=schStandVon(p);
+ const spr=schSpr();
+ const zeitDef=SCH_ZEITEN.find(z=>z.id===zeitId)||SCH_ZEITEN[0];
+ const G=schStellung();
+ const meineSeite=Math.random()<0.5?1:-1;
+ const st=SCH_STUFEN.find(x=>x.id===stufe)||SCH_STUFEN[2];
+ const uhr=schUhr(zeitDef.grund,zeitDef.inkr,{
+  beiTakt:()=>uhrZeichnen(),
+  beiAblauf:s=>beenden({ende:'zeit',sieger:-s})});
+ const uhrEl=h('div',{class:'row',style:'justify-content:space-between;font-variant-numeric:tabular-nums'});
+ const rueck=h('div',{class:'card',style:'min-height:52px'});
+ const zugliste=h('div',{class:'small muted schumbruch',style:'max-height:64px;overflow:auto'});
+ let fertig=false, letzteBewertung=null, meineFehler=[];
+ const B=schBrett(G,{seite:meineSeite,ansicht:stand.ansicht,zugErlaubt:true,
+  beiZug:z=>meinZug(z),
+  beiUmwandlung:l=>umwandlungFragen(l,z=>meinZug(z))});
+ const uhrZeichnen=()=>{
+  if(!zeitDef.grund){uhrEl.replaceChildren();return;}
+  uhrEl.replaceChildren(
+   h('span',{class:uhr.laeuft===-meineSeite?'schuhr an':'schuhr'},
+    schX('Gegner','Opponent','Adversaire')+' '+uhr.text(-meineSeite)),
+   h('span',{class:uhr.laeuft===meineSeite?'schuhr an':'schuhr'},
+    schX('Du','You','Toi')+' '+uhr.text(meineSeite)));};
+ const zeichnen=()=>{
+  zeigeSeite(topbar(st.n[spr]||st.n.de,{back:()=>{uhr.stop();viewSchach(p);}}),
+   h('main',{class:'page stack'},
+    h('section',{class:'card'},uhrEl,B.el,
+     h('div',{class:'row',style:'margin-top:6px'},
+      h('button',{class:'btn ghost small',onclick:()=>B.ansichtWechseln(
+       SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},
+       schX('Ansicht','View','Vue')),
+      h('button',{class:'btn ghost small',onclick:()=>{uhr.stop();beenden({ende:'aufgabe',sieger:-meineSeite});}},
+       schX('Aufgeben','Resign','Abandonner')))),
+    rueck,h('section',{class:'card'},zugliste)));
+  uhrZeichnen();};
+ const zugTexte=[];
+ const listeZeichnen=()=>{
+  zugliste.textContent=zugTexte.map((z,i)=>(i%2?'':(1+i/2)+'. ')+z).join(' ');};
+ async function meinZug(z){
+  if(fertig||G.amZug!==meineSeite)return;
+  const vorher=schFen(G);
+  const vorBew=letzteBewertung||await schBewertung(vorher,10);
+  zugTexte.push(schSan(G,z,spr));
+  schZiehen(G,z);B.letztSetzen(z);B.setzen(G);listeZeichnen();
+  if(zeitDef.grund)uhr.gezogen(meineSeite);
+  const nachBew=await schBewertung(schFen(G),10);
+  if(vorBew&&nachBew){
+   const u=schUrteil(vorBew,nachBew,meineSeite);
+   letzteBewertung=nachBew;
+   if(schUrteilZeigen(u,stand.partie.r)){
+    meineFehler.push({u,fen:vorher,besser:vorBew.bester});
+    const S0=schStellung(vorher);
+    const bz=vorBew.bester?schAusUci(S0,vorBew.bester):null;
+    const motiv=bz?schMotivErkennen(S0,bz):'';
+    rueck.replaceChildren(
+     h('div',{},(SCH_URTEIL_TEXT[u][spr]||SCH_URTEIL_TEXT[u].de)+'. '+
+      schX('Schau Dir die Stelle nachher noch einmal an.',
+       'Look at that moment again afterwards.','Revois ce moment ensuite.')),
+     motiv&&SCH_BEGRIFF[motiv]?h('div',{class:'small muted'},
+      schX('Es ging um: ','It was about: ','Il s’agissait de : ')+
+      (SCH_BEGRIFF[motiv][spr]||SCH_BEGRIFF[motiv].de)):null);}
+   else rueck.replaceChildren();}
+  const stnd=schStand(G);
+  if(stnd.ende)return beenden(stnd);
+  await gegnerZug();}
+ async function gegnerZug(){
+  if(fertig)return;
+  B.sperren(true);
+  await new Promise(r=>setTimeout(r,250));
+  const z=await schGegnerZug(G,stufe);
+  if(!z)return beenden(schStand(G));
+  zugTexte.push(schSan(G,z,spr));
+  schZiehen(G,z);B.letztSetzen(z);B.setzen(G);listeZeichnen();
+  if(zeitDef.grund)uhr.gezogen(-meineSeite);
+  letzteBewertung=await schBewertung(schFen(G),10);
+  B.sperren(false);
+  const stnd=schStand(G);
+  if(stnd.ende)return beenden(stnd);}
+ async function beenden(stnd){
+  if(fertig)return;
+  fertig=true;uhr.stop();B.sperren(true);
+  const ergebnis=stnd.sieger===0?0.5:(stnd.sieger===meineSeite?1:0);
+  const neu=schGlicko(stand.partie,[{r:st.etwa,rd:80,s:ergebnis}]);
+  stand.partie=neu;stand.partien=(stand.partien||0)+1;
+  for(const f of meineFehler){
+   const S0=schStellung(f.fen);
+   const bz=f.besser?schAusUci(S0,f.besser):null;
+   const m=bz?schMotivErkennen(S0,bz):'';
+   if(m&&SCH_BEGRIFF[m]){
+    const fa=Object.assign({},stand.fehlerArten);
+    fa[m]=(fa[m]||0)+1;stand.fehlerArten=fa;}}
+  await schStandSichern(p,stand);
+  const wie={matt:schX('Schachmatt','Checkmate','Échec et mat'),
+   patt:schX('Patt','Stalemate','Pat'),
+   zeit:schX('Zeit abgelaufen','Time out','Temps écoulé'),
+   aufgabe:schX('Aufgegeben','Resigned','Abandon'),
+   tot:schX('Tote Stellung','Dead position','Position morte'),
+   fuenffach:schX('Fünffache Wiederholung','Fivefold repetition','Quintuple répétition'),
+   '75zuege':schX('75-Züge-Regel','75-move rule','Règle des 75 coups')}[stnd.ende]||stnd.ende;
+  rueck.replaceChildren(
+   h('div',{},wie+' — '+(ergebnis===1?schX('Du gewinnst.','You win.','Tu gagnes.')
+    :ergebnis===0?schX('Dein Gegner gewinnt.','Your opponent wins.','Ton adversaire gagne.')
+    :schX('Remis.','Draw.','Nulle.'))),
+   h('div',{class:'small muted'},schX('Deine Partien-Wertung: ','Your game rating: ','Ton classement : ')+
+    Math.round(neu.r)+' ± '+Math.round(2*neu.rd)),
+   meineFehler.length?h('div',{class:'small',style:'margin-top:6px'},
+    schX('Fehler zum Nachschauen: ','Errors to review: ','Erreurs à revoir : ')+meineFehler.length):null,
+   h('div',{class:'row',style:'margin-top:8px'},
+    meineFehler.length?h('button',{class:'btn',onclick:()=>schNachbesprechung(p,meineFehler)},
+     schX('Nachbesprechung','Review','Bilan')):null,
+    h('button',{class:'btn ghost',onclick:()=>viewSchach(p)},schX('Fertig','Done','Terminé'))));}
+ zeichnen();
+ rueck.replaceChildren(h('div',{},
+  schX('Du spielst ','You play ','Tu joues ')+
+  (meineSeite>0?schX('Weiss','White','les Blancs'):schX('Schwarz','Black','les Noirs'))+'.'));
+ letzteBewertung=await schBewertung(schFen(G),10);
+ if(zeitDef.grund)uhr.start(1);
+ if(meineSeite<0)await gegnerZug();}
+
+/* ---- Die Nachbesprechung ----
+   Die Stelle, die Frage, der Hinweis, erst dann die Lösung. Nie die
+   Engine-Zeile zuerst. */
+function schNachbesprechung(p,fehler,i){
+ const spr=schSpr();
+ i=i||0;
+ const f=fehler[i];
+ if(!f)return viewSchach(p);
+ const S0=schStellung(f.fen);
+ const bz=f.besser?schAusUci(S0,f.besser):null;
+ let stufe=0;
+ const rueck=h('div',{class:'card',style:'min-height:60px'});
+ const B=schBrett(S0,{seite:S0.amZug,ansicht:'oben',zugErlaubt:true,
+  beiZug:z=>{
+   if(bz&&schUci(z)===schUci(bz)){
+    rueck.replaceChildren(h('div',{},schX('Genau der. ','That is the one. ','C’est celui-là. ')+
+     (SCH_URTEIL_TEXT.bester[spr]||'')));
+    B.sperren(true);}
+   else rueck.replaceChildren(h('div',{},schX('Nicht ganz. Noch einmal.','Not quite. Try again.','Pas tout à fait.')));},
+  beiUmwandlung:l=>umwandlungFragen(l,z=>{})});
+ const motiv=bz?schMotivErkennen(S0,bz):'';
+ const weiter=()=>{
+  stufe++;
+  const daten={motiv:motiv&&SCH_BEGRIFF[motiv]?(SCH_BEGRIFF[motiv][spr]||SCH_BEGRIFF[motiv].de):'',
+   figur:bz?(SCH_NAME[spr]||SCH_NAME.de)[Math.abs(bz.figur)]:'',
+   feld:bz?schName(bz.nach):'',
+   loesung:bz?schSan(S0,bz,spr):''};
+  rueck.replaceChildren(h('div',{},schHinweis(SCH_HINWEISSTUFEN[Math.min(stufe,5)],daten,spr)));
+  if(stufe>=5&&bz){B.pfeilen([{von:bz.von,nach:bz.nach}]);B.sperren(true);}};
+ zeigeSeite(topbar(schX('Nachbesprechung','Review','Bilan'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('div',{class:'small'},schX('Stelle ','Position ','Position ')+(i+1)+'/'+fehler.length+
+     ' · '+(SCH_URTEIL_TEXT[f.u][spr]||SCH_URTEIL_TEXT[f.u].de)),
+    B.el),
+   rueck,
+   h('div',{class:'row'},
+    h('button',{class:'btn ghost',onclick:weiter},schX('Hinweis','Hint','Indice')),
+    i+1<fehler.length?h('button',{class:'btn',onclick:()=>schNachbesprechung(p,fehler,i+1)},
+     schX('Nächste Stelle','Next position','Position suivante'))
+    :h('button',{class:'btn',onclick:()=>viewSchach(p)},schX('Fertig','Done','Terminé')))));
+ rueck.replaceChildren(h('div',{},schHinweis('stelle',{},spr)));}
+
+/* ---- Strategie: zwei Pläne ---- */
+function schStrategieStarten(p,i){
+ const spr=schSpr();
+ i=i||0;
+ const auf=SCH_PLANSPIEL[i%SCH_PLANSPIEL.length];
+ const S0=schStellung(auf.fen);
+ let plan=null;
+ const rueck=h('div',{class:'card',style:'min-height:56px'});
+ const B=schBrett(S0,{seite:S0.amZug,ansicht:'oben',zugErlaubt:false,
+  beiZug:z=>{
+   if(!plan)return;
+   const treffer=schPlanTreffer(S0,z,plan,spr);
+   const sp=SCH_SPIELER.find(x=>x.id===plan.spieler);
+   rueck.replaceChildren(
+    h('div',{},treffer
+     ?schX('Das dient dem Plan. ','That serves the plan. ','Cela sert le plan. ')+schSan(S0,z,spr)
+     :schX('Dieser Zug gehört zu einem anderen Plan. ','That move belongs to another plan. ','Ce coup relève d’un autre plan. ')+schSan(S0,z,spr)),
+    sp?h('div',{class:'small muted',style:'margin-top:4px'},(sp.lehre[spr]||sp.lehre.de)):null,
+    h('div',{class:'row',style:'margin-top:6px'},
+     h('button',{class:'btn ghost small',onclick:()=>{rueck.replaceChildren();B.sperren(false);}},
+      schX('Noch einmal','Again','Encore')),
+     h('button',{class:'btn small',onclick:()=>schStrategieStarten(p,i+1)},
+      schX('Nächste Stellung','Next position','Position suivante'))));
+   B.sperren(true);},
+  beiUmwandlung:l=>umwandlungFragen(l,()=>{})});
+ zeigeSeite(topbar(schX('Strategie','Strategy','Stratégie'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},h('div',{class:'small'},auf.frage[spr]||auf.frage.de),B.el),
+   h('section',{class:'card'},
+    h('div',{class:'schspalte'},
+     ...auf.plaene.map(pl=>{
+      const sp=SCH_SPIELER.find(x=>x.id===pl.spieler);
+      return h('button',{class:'btn ghost schumbruch',onclick:e=>{
+       plan=pl;B.sperren(false);
+       rueck.replaceChildren(h('div',{},
+        schX('Gewählt: ','Chosen: ','Choisi : ')+(pl.n[spr]||pl.n.de)+'. '+
+        schX('Jetzt zieh so.','Now move accordingly.','Maintenant joue en conséquence.')));}},
+       h('div',{},pl.n[spr]||pl.n.de),
+       h('div',{class:'small muted'},pl.text[spr]||pl.text.de),
+       sp?h('div',{class:'small muted'},sp.n+', '+sp.jahre):null);}))),
+   rueck));}
+
+/* ---- Die Sammlung ---- */
+function schSammlung(p){
+ const spr=schSpr();
+ zeigeSeite(topbar(schX('Sammlung','Collection','Collection'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Partien','Games','Parties')),
+    ...SCH_PARTIEN.map(g=>h('button',{class:'btn ghost schumbruch',
+     style:'width:100%;text-align:left;margin-bottom:6px',
+     onclick:()=>schPartieZeigen(p,g.id)},
+     h('div',{class:'schumbruch'},g.n[spr]||g.n.de),
+     h('div',{class:'small muted schumbruch'},g.weiss+' – '+g.schwarz),
+     h('div',{class:'small muted'},g.ort+' '+g.jahr)))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Spieler','Players','Joueurs')),
+    ...SCH_SPIELER.map(s=>h('details',{class:'schportrait'},
+     h('summary',{},s.n+' · '+s.jahre),
+     h('div',{class:'small'},s.stil[spr]||s.stil.de),
+     h('div',{class:'small',style:'margin-top:4px'},s.lehre[spr]||s.lehre.de),
+     h('div',{class:'small muted',style:'margin-top:4px'},
+      schX('Eröffnung: ','Opening: ','Ouverture : ')+s.eroeffnung)))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 2px'},schX('Fallen','Traps','Pièges')),
+    h('div',{class:'small muted',style:'margin-bottom:6px'},
+     schX('Die einen lernt man, um sie zu kennen. Die anderen nur, um sie abzuwehren.',
+      'Some are learned to know them. Others only to defend against them.',
+      'Certains pour les connaître, d’autres pour s’en défendre.')),
+    ...SCH_FALLEN.map(f=>h('details',{class:'schportrait'},
+     h('summary',{},(f.n[spr]||f.n.de)+(f.lehren?'':' · '+schX('nur abwehren','defend only','parer seulement'))),
+     f.zuege?h('div',{class:'small schumbruch',style:'font-variant-numeric:tabular-nums'},f.zuege):null,
+     h('div',{class:'small muted',style:'margin-top:4px'},f.lehre[spr]||f.lehre.de),
+     f.zuege?h('button',{class:'btn ghost small',style:'margin-top:4px',
+      onclick:()=>schZugfolgeZeigen(p,f.n[spr]||f.n.de,f.zuege)},
+      schX('Ansehen','Watch','Voir')):null)))));}
+
+/* Eine Partie Zug um Zug. */
+function schPartieZeigen(p,id){
+ const g=SCH_PARTIEN.find(x=>x.id===id);
+ if(!g)return schSammlung(p);
+ const spr=schSpr();
+ schZugfolgeZeigen(p,g.n[spr]||g.n.de,g.zuege,
+  (g.worauf[spr]||g.worauf.de)+' — '+g.weiss+' gegen '+g.schwarz+', '+g.ort+' '+g.jahr);}
+
+function schZugfolgeZeigen(p,titel,zugtext,erklaerung){
+ const spr=schSpr();
+ const zuege=zugtext.trim().split(/\s+/);
+ const S0=schStellung();
+ const verlauf=[];
+ for(const t of zuege){
+  const z=schAusSan(S0,t,'de');
+  if(!z)break;
+  verlauf.push({san:schSan(S0,z,spr),zug:z,fen:schFen(S0)});
+  schZiehen(S0,z);}
+ let i=0;
+ const Z=schStellung();
+ const B=schBrett(Z,{seite:1,ansicht:'oben',zugErlaubt:false});
+ const info=h('div',{class:'small',style:'min-height:34px'});
+ const setzen=()=>{
+  const neu=schStellung();
+  for(let k=0;k<i;k++)schZiehen(neu,schAusUci(neu,schUci(verlauf[k].zug)));
+  B.setzen(neu);
+  B.letztSetzen(i>0?verlauf[i-1].zug:null);
+  info.textContent=i>0?(Math.ceil(i/2)+'. '+(i%2?'':'… ')+verlauf[i-1].san):
+   schX('Anfangsstellung','Starting position','Position de départ');};
+ zeigeSeite(topbar(titel,{back:()=>schSammlung(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},B.el,info,
+    h('div',{class:'row',style:'margin-top:6px'},
+     h('button',{class:'btn ghost small',onclick:()=>{i=0;setzen();}},'|◀'),
+     h('button',{class:'btn ghost small',onclick:()=>{if(i>0){i--;setzen();}}},'◀'),
+     h('button',{class:'btn small',onclick:()=>{if(i<verlauf.length){i++;setzen();}}},'▶'),
+     h('button',{class:'btn ghost small',onclick:()=>{i=verlauf.length;setzen();}},'▶|'),
+     h('button',{class:'btn ghost small',onclick:()=>B.ansichtWechseln(
+      SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},schX('Ansicht','View','Vue')))),
+   erklaerung?h('section',{class:'card'},h('div',{class:'small'},erklaerung)):null));
+ setzen();}
+
+/* ---- Wörter ---- */
+function schWoerter(p){
+ const spr=schSpr();
+ const zeile=(a,b,c)=>h('tr',{},h('td',{},a),h('td',{},b),h('td',{},c));
+ zeigeSeite(topbar(schX('Wörter','Words','Mots'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Die Figuren','The pieces','Les pièces')),
+    h('table',{class:'schtab'},h('tbody',{},
+     ...[6,5,4,3,2,1].map(f=>zeile(
+      SCH_NAME.de[f]+' ('+(SCH_BUCH.de[f]||'–')+')',
+      SCH_NAME.en[f]+' ('+(SCH_BUCH.en[f]||'–')+')',
+      SCH_NAME.fr[f]+' ('+(SCH_BUCH.fr[f]||'–')+')'))))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Die Begriffe','The terms','Les termes')),
+    h('table',{class:'schtab'},h('tbody',{},
+     ...Object.values(SCH_BEGRIFF).map(b=>zeile(b.de,b.en,b.fr))))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 2px'},schX('Deutsche Wörter, die alle benutzen','German words everyone uses','Des mots allemands universels')),
+    h('div',{class:'small muted',style:'margin-bottom:6px'},
+     schX('Diese Wörter heissen in jeder Sprache gleich.','These words are the same in every language.',
+      'Ces mots sont les mêmes partout.')),
+    ...SCH_LEHNWORT.map(l=>h('div',{style:'margin-bottom:6px'},
+     h('b',{},l.w),h('div',{class:'small'},l[spr]||l.de)))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 2px'},schX('Felder ansagen','Naming squares','Nommer les cases')),
+    h('div',{class:'small muted',style:'margin-bottom:6px'},
+     schX('Nach Anhang D der FIDE-Regeln, ursprünglich für sehbehinderte Spieler.',
+      'From Appendix D of the FIDE Laws, originally for visually impaired players.',
+      'Annexe D des règles FIDE.')),
+    h('div',{class:'small'},Object.entries(SCH_BUCHSTABEN).map(([k,v])=>k+' — '+v).join(' · ')))));}
+
+/* ---- Mein Stand ---- */
+function schStandSeite(p){
+ const spr=schSpr();
+ const stand=schStandVon(p);
+ const ein=schEinstufung(stand,p,spr);
+ zeigeSeite(topbar(schX('Mein Stand','My level','Mon niveau'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Partien','Games','Parties')),
+    h('div',{style:'font-size:1.4rem'},ein.partie.von+' – '+ein.partie.bis),
+    h('div',{class:'small muted'},ein.klasse+' · '+ein.partien+' '+schX('Partien','games','parties')),
+    h('div',{class:'small muted',style:'margin-top:4px'},
+     schX('Gezeigt wird ein Bereich und keine einzelne Zahl: bei Glicko liegen 95 Prozent innerhalb von zwei Streuungen.',
+      'A range is shown, not a single number: with Glicko, 95 per cent lie within two deviations.',
+      'Une fourchette, pas un nombre.'))),
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Aufgaben','Puzzles','Exercices')),
+    h('div',{style:'font-size:1.4rem'},ein.aufgabe.von+' – '+ein.aufgabe.bis),
+    h('div',{class:'small muted'},
+     schX('Aufgaben- und Partienwertung laufen auseinander. Darum steht hier keine gemittelte Zahl.',
+      'Puzzle and game ratings diverge, so no average is shown.',
+      'Les deux classements divergent.'))),
+   ein.alter?h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Im Vergleich','In comparison','En comparaison')),
+    h('div',{class:'small'},ein.alter.text)):null,
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Woran wir arbeiten','What we work on','Ce qu’on travaille')),
+    h('div',{class:'small'},schMassnahme(stand,spr)),
+    h('button',{class:'btn',style:'margin-top:8px',onclick:()=>{
+     const arten=Object.entries(stand.fehlerArten||{}).sort((a,b)=>b[1]-a[1]);
+     schUebenStarten(p,arten.length?arten[0][0]:null);}},
+     schX('Genau das üben','Practise exactly that','Travailler cela')))));}
+
+/* ---- Die Lektion ---- */
+function schLektionStarten(p){
+ const spr=schSpr();
+ const stand=schStandVon(p);
+ const lektionen=schLektionen(stand.stufe);
+ const L=lektionen[Math.min(stand.lektion,lektionen.length-1)];
+ const stufe=SCH_STUFE.find(x=>x.nr===stand.stufe);
+ let teil=0;
+ const inhalt=h('div',{});
+ const fortschritt=h('div',{class:'row',style:'gap:4px;margin-bottom:8px'});
+ const zeichnenTeile=()=>{
+  fortschritt.replaceChildren(...SCH_LEKTIONSTEILE.map((x,i)=>
+   h('span',{class:'schteil'+(i===teil?' an':i<teil?' fertig':'')},
+    (x[spr]||x.de)+' · '+x.min+'′')));};
+ const weiter=async()=>{
+  teil++;
+  if(teil>=SCH_LEKTIONSTEILE.length){
+   stand.lektion=Math.min(lektionen.length,stand.lektion+1);
+   if(stand.lektion>=lektionen.length&&stand.stufe<SCH_STUFE.length-1){
+    stand.stufe++;stand.lektion=0;}
+   stand.stunden=(stand.stunden||0)+1;
+   await schStandSichern(p,stand);
+   return viewSchach(p);}
+  zeichnenInhalt();};
+ const zeichnenInhalt=()=>{
+  zeichnenTeile();
+  const art=SCH_LEKTIONSTEILE[teil].id;
+  const b=L.begriff;
+  if(art==='begriff'){
+   inhalt.replaceChildren(
+    h('h3',{style:'margin:0 0 4px'},b?(b[spr]||b.de):(stufe.n[spr]||stufe.n.de)),
+    h('div',{class:'small'},b&&b.erkl?(b.erkl[spr]||b.erkl.de):(stufe.text[spr]||stufe.text.de)),
+    h('div',{class:'small muted',style:'margin-top:8px'},
+     schX('Sag Dir selbst, was das heisst, bevor Du weitergehst.',
+      'Say what that means in your own words before going on.',
+      'Dis-le avec tes mots avant de continuer.')),
+    h('button',{class:'btn',style:'margin-top:10px',onclick:weiter},
+     schX('Verstanden','Understood','Compris')));}
+  else if(art==='gefuehrt'||art==='eigen'){
+   inhalt.replaceChildren(h('div',{class:'small'},
+    art==='gefuehrt'
+    ?schX('Zuerst mit Hilfe: Du darfst jederzeit einen Hinweis holen.',
+      'First with help: you may ask for a hint at any time.','D’abord avec de l’aide.')
+    :schX('Jetzt allein. Begründe Deine Wahl, bevor Du ziehst.',
+      'Now on your own. Give your reason before you move.','Maintenant seul.')),
+    h('button',{class:'btn',style:'margin-top:10px',onclick:()=>{
+     stand.lektionTeil=teil;schStandSichern(p,stand);
+     schUebenStarten(p,L.thema);}},schX('Aufgaben','Puzzles','Exercices')),
+    h('button',{class:'btn ghost',style:'margin-top:6px',onclick:weiter},
+     schX('Weiter','Continue','Continuer')));}
+  else if(art==='partie'){
+   inhalt.replaceChildren(h('div',{class:'small'},
+    schX('Eine kurze Partie gegen einen Gegner auf Deiner Höhe.',
+     'A short game against an opponent at your level.','Une partie courte.')),
+    h('button',{class:'btn',style:'margin-top:10px',onclick:()=>{
+     const ein=schEinstufung(stand,p,spr);
+     const passend=SCH_STUFEN.reduce((a,x)=>
+      Math.abs(x.etwa-ein.partie.mitte)<Math.abs(a.etwa-ein.partie.mitte)?x:a);
+     schPartieStarten(p,passend.id,stand.zeit||'ohne',true);}},
+     schX('Spielen','Play','Jouer')),
+    h('button',{class:'btn ghost',style:'margin-top:6px',onclick:weiter},
+     schX('Weiter','Continue','Continuer')));}
+  else{
+   const m=schMassnahme(stand,spr);
+   inhalt.replaceChildren(
+    h('h3',{style:'margin:0 0 4px'},schX('Was heute hängen bleibt','What stays from today','Ce qui reste'),''),
+    h('div',{class:'small'},b?(b[spr]||b.de):(stufe.text[spr]||stufe.text.de)),
+    h('div',{class:'small muted',style:'margin-top:6px'},m),
+    h('button',{class:'btn',style:'margin-top:10px',onclick:weiter},
+     schX('Lektion abschliessen','Finish the lesson','Terminer la leçon')));}};
+ zeigeSeite(topbar(schX('Lektion','Lesson','Leçon'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('div',{class:'small muted'},(stufe.n[spr]||stufe.n.de)+' · '+
+     schX('Lektion ','Lesson ','Leçon ')+(stand.lektion+1)),
+    fortschritt,inhalt)));
+ zeichnenInhalt();}
 
 const EN_GAME={id:'en-primar',builtin:true,subject:'lang',kind:'lang',items:[],gen:{topics:ENT.map(x=>x.id)}};
 Object.defineProperty(EN_GAME,'title',{get:()=>t('enp_title'),enumerable:true});

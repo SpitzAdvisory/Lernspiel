@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 23. Dezember 2026, Fassung V187.
+Stand: 27. Dezember 2026, Fassung V188.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -1132,3 +1132,235 @@ Für eine aussenstehende Person, die das Programm nachbauen will:
 | V183 | 19.12. | Note oder Erwartungsstufe, beide Skalen getrennt geführt |
 | V184 | 19.12. | «alle» ist kein Fach; der Akzent in zerlegter Form; Bildschirmfoto der Meldung |
 | V185 | 20.12. | Pfeil für mehr Inhalt unten; Luca stellt sich einmal vor und bietet von sich aus an |
+
+---
+
+## 16. Schach
+
+Schach ist kein Spiel der Fragenliste, sondern ein eigenes Fach mit
+eigener Leiter, eigener Wertung und eigener Uhr. Es liegt darum neben
+den Spielen und nicht in ihnen. Der Einstieg steht als Kachel auf der
+Spieleseite, der Fortschritt am Profil unter `schach`.
+
+### 16.1 Woher der Lehrplan kommt
+
+Die Leiter folgt der Stappenmethode von Rob Brunia und Cor van
+Wijgerden, die der Königlich Niederländische Schachbund trägt und die
+in der Schweiz, Deutschland und Österreich verbreitet ist. Sie liefert
+die Stufenfolge und die Aufgabentypen; die Verlagsangaben setzen Stufe
+3 bei etwa 1600, Stufe 4 bei 1750 und Stufe 6 bei 2100.
+
+Die Unterrichtsform folgt dem armenischen Modell. Schach ist dort seit
+2011 Pflichtfach der Klassen 2 bis 4 des staatlichen Lehrplans, mit
+eigener Fakultät an der Staatlichen Pädagogischen Universität
+Chatschatur Abowjan. **Übernommen ist die Form, nicht der Inhalt:** den
+armenischen Lehrplan im Einzelnen habe ich nicht gegen eine
+Primärquelle geprüft. Daraus kommt der feste Lektionsablauf
+(`SCH_LEKTIONSTEILE`): Begriff 3 Minuten, geführte Übung 5, eigene
+Übung 6, Partie 4, Nachbesprechung 2 — zusammen zwanzig.
+
+Zur Reihenfolge Endspiel gegen Taktik: Capablanca beginnt in «Chess
+Fundamentals» mit den einfachen Matts, moderne Trainer unterrichten
+beides nebeneinander. Ein kontrollierter Vergleich verschiedener
+Reihenfolgen existiert nicht; die Folge hier ist Trainerkonsens, nicht
+experimenteller Befund.
+
+**Kein Transferversprechen.** Die App behauptet nirgends, Schach mache
+besser in Mathematik. Die beste Übersichtsarbeit dazu (Sala und Gobet)
+kommt zu kleinen Effekten, die unter strengen Versuchsbedingungen
+verschwinden; die englische Schulstudie der Education Endowment
+Foundation mit 4'009 Kindern fand eine Effektstärke von 0.01.
+
+### 16.2 Die Regel-Engine
+
+Eigene Darstellung im 0x88-Brett: 128 Felder, davon 64 gültig, und ein
+Feld liegt genau dann auf dem Brett, wenn `(feld & 0x88) == 0`. Das
+macht jede Randprüfung zu einer Rechnung.
+
+Massgebend sind die FIDE-Regeln vom 1. Januar 2023. Umgesetzt sind
+auch die Stellen, die Lehrmaterial regelmässig falsch wiedergibt:
+Umwandlung in jede der vier Figuren ohne Rücksicht auf Geschlagenes,
+tote Stellung endet sofort (Artikel 5.2.2), fünffache Wiederholung und
+75 Züge enden von selbst (9.6), dreifache Wiederholung und 50 Züge nur
+auf Anspruch (9.2, 9.3), und die Wiederholung zählt eine Stellung nur
+dann als gleich, wenn auch Rochade- und en-passant-Recht gleich sind.
+
+Der Nachweis ist Perft: die Anzahl Stellungen nach n Halbzügen aus
+bekannten Teststellungen. Alle sechs Standardstellungen stimmen, die
+Anfangsstellung bis Tiefe 5 (4'865'609) und Kiwipete bis Tiefe 4
+(4'085'603).
+
+Die Buchhaltung für die Wiederholung kostet je Zug eine FEN. Während
+der Suche wird sie mit `S.schnell` übersprungen; das halbierte die
+Rechenzeit.
+
+### 16.3 Die Gegner
+
+Zwei Quellen. Stockfish 19 in der einfädigen Lite-Fassung (1.85 MB
+WASM) liegt unter `schach/` und läuft in einem Worker. Mehrfädig ginge
+nur mit den Kopfzeilen `Cross-Origin-Opener-Policy` und
+`Cross-Origin-Embedder-Policy`, die GitHub Pages nicht setzt. Die
+Datei steht unter GPL-3.0 und liegt unverändert daneben, mit
+`Copying.txt`.
+
+Die eigene Engine trägt die unteren Stufen. Maia, das menschenähnliche
+Modell aus der Arbeit von McIlroy-Young, Sen, Kleinberg und Anderson
+(KDD 2020), deckt erst ab etwa 1100 ab; Felix ist sieben. Ein künstlich
+geschwächtes Stockfish spielt makellos mit eingestreuten Zufallsfehlern,
+was ein Kind verwirrt. Die eigene Engine macht den Fehler stattdessen so,
+wie ein Mensch ihn macht: sie nimmt bei einem «Versehen» den zweit- oder
+drittbesten Zug aus dem oberen Drittel, nicht einen zufälligen, und lässt
+auf den unteren Stufen absichtlich eine Figur stehen (nie die Dame, nie
+ins Matt), damit das Schlagen geübt werden kann. Ein Matt in einem Zug
+nimmt jede Stufe.
+
+Die zehn Stufen nennen Zahlen von 250 bis 2600. **Es sind Schätzungen
+für diese Gegner, keine gemessenen Elo-Zahlen**, und die App sagt das
+auf der Auswahlseite. Stockfishs eigenes `UCI_Elo` ist gegen Programme
+geeicht, nicht gegen Menschen; die Dokumentation nennt CCRL 40/4 als
+Anker.
+
+### 16.4 Die Zugkritik
+
+Hundertstel-Bauern sind als Mass untauglich: ein Verlust von 200
+entscheidet bei Gleichstand die Partie und bedeutet bei einer Dame mehr
+nichts. Gerechnet wird darum in Gewinnchancen, nach der von Lichess
+offengelegten Formel:
+
+    Gewinnchance in Prozent = 50 + 50 · (2/(1+e^(−0.00368208·cp)) − 1)
+
+Die Schwellen stehen in `Advice.scala` im Quelltext von lila: 0.3, 0.2
+und 0.1 auf der Skala von −1 bis +1, also **15, 10 und 5
+Prozentpunkte** für groben Fehler, Fehler und Ungenauigkeit. Die im
+Netz verbreiteten 10/20/30 Prozent sind falsch. Matt hat eigene Regeln,
+weil Hundertstel dort nichts aussagen; ein langsameres Matt ist kein
+Vorwurf.
+
+Die Zuggenauigkeit folgt derselben Quelle:
+103.1668 · e^(−0.04354 · ΔProzentpunkte) − 3.1669.
+
+Unter 1000 zeigt die App keine Ungenauigkeiten, nur Fehler und grobe
+Fehler. Ein Kind, das nach jedem zweiten Zug eine Rüge liest, hört auf.
+
+**Die Rückmeldung ist nicht die Engine-Zeile.** Eine Engine sagt, was
+besser war, nicht warum. Die Reihenfolge (`SCH_HINWEISSTUFEN`): Stelle —
+Frage — Motiv — Figur — Feld — Lösung. Das folgt der allgemeinen
+Rückmeldungsforschung; Kluger und DeNisi fanden 1996, dass rund ein
+Drittel aller Rückmeldungen die Leistung senkt, vor allem
+personenbezogene.
+
+### 16.5 Die Einstufung
+
+Glicko-2 nach Mark Glickman, getrennt für Aufgaben und Partien, weil
+die beiden Zahlen nachweislich auseinanderlaufen. Die Umsetzung
+reproduziert Glickmans eigenes Rechenbeispiel aus
+`glicko.net/glicko/glicko2.pdf` auf die zweite Stelle: 1500/200/0.06
+gegen drei Gegner ergibt 1464 bei RD 151.52.
+
+Gezeigt wird immer ein Bereich (zwei Streuungen, rund 95 Prozent), nie
+eine einzelne Zahl. Vor der Einstufung zeigt die App gar keine Zahl,
+sondern bietet den Einstufungslauf an: zwölf Aufgaben, die der Antwort
+folgen.
+
+Der Altersvergleich erscheint als Lage innerhalb einer **benannten**
+Vergleichsgruppe — die Medianwerte der US-Chess-Meisterschaft K-12 2025
+— mit dem ausdrücklichen Hinweis, dass Turnierkinder eine ausgelesene
+Gruppe sind und keine Altersnorm. Nie als bestanden oder nicht
+bestanden.
+
+### 16.6 Die Aufgaben
+
+Aus der offenen Sammlung von Lichess (CC0, Stand 1.12.2026). Aus 6
+Millionen Aufgaben wurden die gut eingependelten herausgefiltert
+(Streuung ≤ 85, mindestens 200 Versuche, Beliebtheit ≥ 80) und auf die
+Unterrichtsmotive abgebildet: 19'733 Aufgaben in zwölf Bändern zu je
+rund 250 KB unter `schach/aufgaben/`. Geladen wird nur das Band, das
+zum Können passt.
+
+Lichess bewertet jede Aufgabe mit Glicko-2 und behandelt jeden
+Lösungsversuch als Partie zwischen Spieler und Aufgabe; die App tut
+dasselbe. Gezielt wird auf eine Trefferquote von 75 bis 85 Prozent.
+
+Die verteilte Wiederholung wächst (1, 3, 7, 21, 60 Tage). Die
+Woodpecker-Methode und de la Mazas «Seven Circles» verkürzen die
+Abstände stattdessen; das ist die Umkehrung dessen, was die
+Lernforschung zur Verteilung sagt.
+
+### 16.7 Die drei Ansichten
+
+Die Draufsicht ist die Arbeitsansicht: jedes Lehrbuch und die Notation
+selbst sehen so aus. **Belege, dass eine räumliche Ansicht das Lernen
+fördert, gibt es nicht — und keine, dass sie schadet.** Sie ist darum
+zuschaltbar und nicht Vorgabe; das ist eine Schlussfolgerung und keine
+Messung.
+
+Die Spieleransicht kippt das Brett um 52 Grad nach hinten. Die
+Gegneransicht kippt und dreht: das Kind sieht die Stellung so, wie der
+Gegner sie sieht. Für die Frage «was will mein Gegner» ist das die
+nützlichste der drei. Die Figuren bleiben in allen Ansichten flach auf
+dem Brett; aufgerichtete Figuren verdecken einander, und genau das
+vermeidet jedes Diagramm.
+
+Jede Figur wird aus ihrem gemessenen Umriss (`SCH_BBOX`) auf dasselbe
+Mass gebracht und mittig ins Feld gesetzt, 34 von 45 Einheiten. Bei 36
+schneidet sie auf der untersten Reihe in den Feldbuchstaben.
+
+### 16.8 Die Uhr
+
+Fischer-Inkrement und Bronstein-Verzögerung. Die FIDE-Einteilung rechnet
+Grundzeit plus 60 mal Inkrement: bis 10 Minuten Blitz, über 10 und
+unter 60 Schnellschach, ab 60 klassisch. Die Uhr erscheint ab Stufe 2,
+zuerst mit 15+10 oder 25+10; Blitz erst ab Stufe 6, weil die
+Nachbesprechung das Lernen trägt.
+
+### 16.9 Partien, Spieler und Strategie
+
+Fünf nachspielbare Partien, zwölf Spielerporträts, neun Fallen in zwei
+Körben — die einen, weil sie ein wiederkehrendes Motiv tragen, die
+anderen nur zum Abwehren, weil sie das Spiel auf den einen Trick
+antrainieren.
+
+Die Zugfolgen sind Tatsachen aus den üblichen Sammlungen; **jede wird
+von der Prüfung nachgespielt**, und was nicht durchläuft, kommt nicht
+hinein. Die Erklärungen sind selbst geschrieben.
+
+**Zur Psychologie.** Der Spielstil dieser Spieler ist dokumentiert und
+unbestritten. Nicht belegt ist der Schritt von dort zur Persönlichkeit:
+eine geprüfte Korrelation zwischen Persönlichkeitsmerkmalen und
+Spielstil gibt es nicht. Die Porträts sagen darum, wie jemand spielte,
+und nennen alles Weitere als Zuschreibung. Was am Brett tatsächlich
+messbar ist und hierher gehört, ist etwas anderes: Eröffnungswahl nach
+Gegner, Risiko nach Turnierstand, Verhalten in Zeitnot — Laskers Spiel
+gegen den Menschen und Tals Rechnung über die Uhr des Gegners.
+
+Daraus wird das Strategietraining: dieselbe Stellung, zwei benannte
+Pläne. Bewertet wird zuerst, ob der Zug dem gewählten Plan dient, und
+erst danach, ob er gut ist.
+
+### 16.10 Die Sprache
+
+Figurennamen und Notationsbuchstaben in allen drei Sprachen (D/T/L/S
+gegen Q/R/B/N gegen D/T/F/C), rund 45 Fachbegriffe dreisprachig, und
+die deutschen Lehnwörter erklärt, die das Schach weltweit benutzt
+(Zugzwang, Zwischenzug, Luft, Fingerfehler, Patzer, Kiebitz).
+Durchgehend Schweizer Schreibweise.
+
+Die Sprachsteuerung nimmt Figurenwörter in allen drei Sprachen und das
+Buchstabenalphabet aus Anhang D der FIDE-Regeln — Anna, Bella, Cesar,
+David, Eva, Felix, Gustav, Hector —, das ohnehin deutsch gebildet ist.
+Erkannt wird nur gegen die Liste der legalen Züge, und bei zwei
+ähnlich guten Treffern sinkt die Zuversicht beider, damit die App
+nachfragt. Ein Zusammenstoss bleibt und ist benannt: gesprochenes «D»
+ist auf Deutsch und Französisch die Dame und zugleich eine Linie.
+
+### 16.11 Was fehlt
+
+- Maia als menschenähnlicher Gegner für 1100 bis 1900 ist vorbereitet,
+  aber nicht eingebaut; die eigene Engine deckt den Bereich vorerst ab.
+- Die Eröffnungsdatenbank fehlt: Eröffnungen werden als Grundsätze und
+  als Fallen unterrichtet, nicht als Variantenbaum.
+- Endspieltabellen (Syzygy) sind nicht eingebunden; die Endspiele
+  werden gegen die Engine gespielt.
+- Der Lehrplan 21 führt Schach nicht als Fach. Der Abgleich, den die
+  übrigen Spiele haben, entfällt hier; Massstab sind die Stufen der
+  Stappenmethode und die Glicko-Einstufung.
