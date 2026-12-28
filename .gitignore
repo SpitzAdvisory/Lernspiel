@@ -20,3 +20,4 @@ nt/kapitel-*.json
 
 # Spielprotokolle der Kinder gehoeren nicht ins offene Repository.
 _logbuendel*.json
+app.html

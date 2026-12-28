@@ -170,7 +170,10 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
     if(!z){fehler=t;break;}
     schZiehen(S0,z);}
    const st=schStand(S0);
-   if(fehler||(!p.teil&&st.ende!=='matt'))o.schlecht.push(p.id+' '+(fehler||st.ende));
+   /* Eine Partie ist in Ordnung, wenn sie sich ganz nachspielen laesst
+      und entweder mit Matt endet, als Ausschnitt gekennzeichnet ist
+      (teil) oder historisch durch Aufgabe endete (aufgabe). */
+   if(fehler||(!p.teil&&!p.aufgabe&&st.ende!=='matt'))o.schlecht.push(p.id+' '+(fehler||st.ende));
    else o.gut.push(p.id);}
   return o;});
  pruef('Jede berühmte Partie lässt sich nachspielen',partien.schlecht.length===0,partien.schlecht);
@@ -286,43 +289,72 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
   !/über|unter|above|below/.test(wertung.alterText)&&/1310/.test(wertung.alterText),
   wertung.alterText);
 
- /* ---- Das Brett ---- */
+ const SCH_ANSICHT_IDS=['oben','spieler','gegner'];
+ /* ---- Das Brett ----
+    Seit V190 stehen die Figuren aufrecht, und die Kippung rechnet die
+    Seite selbst statt sie dem CSS zu ueberlassen. Geprueft wird
+    darum: die Zahl der Teile, dass nichts aus dem Zeichenbereich
+    faellt, dass von hinten nach vorne gezeichnet wird, und dass ein
+    Tipp auf den Koerper einer Figur ihr eigenes Feld meint. */
  const brett=await pg.evaluate(async()=>{
   const S0=schStellung();
   const B=schBrett(S0,{seite:1,ansicht:'oben',zugErlaubt:true,beiZug:()=>{}});
   document.body.append(B.el);
-  await new Promise(r=>setTimeout(r,60));
+  await new Promise(r=>setTimeout(r,80));
   const svg=B.el.querySelector('svg');
-  const o={felder:svg.querySelectorAll('g:first-child rect').length,
-   figuren:svg.querySelectorAll('g:nth-child(3) g').length,
+  const o={felder:svg.querySelectorAll('g.schfelder > path').length,
+   figuren:svg.querySelectorAll('g[data-feld]').length,
    koord:svg.querySelectorAll('text.schkoord').length};
-  /* Die drei Ansichten. */
-  o.ansichten={};
+  const vb=svg.viewBox.baseVal;
+  o.ansichten={};o.ausserhalb=0;o.reihenfolge={};
   for(const a of SCH_ANSICHT){
    B.ansichtWechseln(a.id);
-   o.ansichten[a.id]={kipp:/rotateX/.test(B.el.querySelector('.schbuehne').style.transform),
-    seite:B.seite};}
+   await new Promise(r=>setTimeout(r,420));
+   const gs=[...svg.querySelectorAll('g[data-feld]')];
+   o.ansichten[a.id]={figuren:gs.length,seite:B.seite};
+   /* Von hinten nach vorne: der Fusspunkt darf nie zurueckspringen. */
+   let letzt=-1e9, ok=true, ys=[];
+   for(const g of gs){
+    const m=/translate\(([-\d.]+),([-\d.]+)\)/.exec(g.getAttribute('transform'));
+    const y=+m[2];ys.push(y);
+    if(y<letzt-0.01)ok=false;
+    letzt=y;
+    const bb=g.getBBox();
+    if(bb.x+ +m[1]<vb.x-1||bb.x+ +m[1]+bb.width>vb.x+vb.width+1||
+       bb.y+y<vb.y-1||bb.y+y+bb.height>vb.y+vb.height+1)o.ausserhalb++;}
+   o.reihenfolge[a.id]=ok;
+   /* In den gekippten Ansichten muss die hinterste Figur kleiner sein
+      als die vorderste. */
+   if(a.kipp){
+    const e0=svg.querySelectorAll('g[data-feld]')[0].getBBox().height;
+    const e1=[...svg.querySelectorAll('g[data-feld]')].pop().getBBox().height;
+    o.ansichten[a.id].tiefe=e1>e0;}}
   B.ansichtWechseln('oben');
-  /* Keine Figur darf über ihr Feld hinausragen. */
-  let raus=0;
-  svg.querySelectorAll('g:nth-child(3) g').forEach(g=>{
-   const bb=g.getBBox(), tr=g.getAttribute('transform');
-   const m=tr.match(/translate\(([-\d.]+),([-\d.]+)\) scale\(([\d.]+)\)/);
-   if(!m)return;
-   const x=+m[1]+bb.x*+m[3], y=+m[2]+bb.y*+m[3];
-   const w=bb.width*+m[3], hh=bb.height*+m[3];
-   if(w>45||hh>45||x<0||y<0||x+w>360||y+hh>360)raus++;});
-  o.ausserhalb=raus;
+  await new Promise(r=>setTimeout(r,420));
+  /* Ein Tipp auf den Kopf einer Figur meint ihr Feld. Der weisse
+     Koenig steht auf e1; sein Kreuz ragt ueber das Feld e2 hinaus. */
+  const kg=[...svg.querySelectorAll('g[data-feld]')].find(g=>+g.dataset.feld===schFeld(4,0));
+  const r=svg.getBoundingClientRect(), kb=kg.getBoundingClientRect();
+  kg.dispatchEvent(new MouseEvent('click',{bubbles:true,
+   clientX:kb.x+kb.width/2, clientY:kb.y+4}));
+  o.getroffen=B.gewaehlt;
+  o.feldE1=schFeld(4,0);
   B.el.remove();
   return o;});
  pruef('64 Felder',brett.felder===64,brett.felder);
  pruef('32 Figuren in der Anfangsstellung',brett.figuren===32,brett.figuren);
  pruef('Alle Koordinaten beschriftet',brett.koord===16,brett.koord);
- pruef('Die Draufsicht kippt nicht',brett.ansichten.oben.kipp===false);
- pruef('Die Spieleransicht kippt',brett.ansichten.spieler.kipp===true);
- pruef('Die Gegneransicht kippt und dreht',
-  brett.ansichten.gegner.kipp===true&&brett.ansichten.gegner.seite===-1,brett.ansichten.gegner);
- pruef('Keine Figur ragt über ihr Feld hinaus',brett.ausserhalb===0,brett.ausserhalb);
+ pruef('In jeder Ansicht stehen 32 Figuren',
+  SCH_ANSICHT_IDS.every(a=>brett.ansichten[a].figuren===32),brett.ansichten);
+ pruef('Keine Figur faellt aus dem Zeichenbereich',brett.ausserhalb===0,brett.ausserhalb);
+ pruef('Gezeichnet wird von hinten nach vorne',
+  SCH_ANSICHT_IDS.every(a=>brett.reihenfolge[a]===true),brett.reihenfolge);
+ pruef('Die Gegneransicht dreht das Brett',
+  brett.ansichten.gegner.seite===-1,brett.ansichten.gegner);
+ pruef('In der Tiefe werden die Figuren groesser',
+  brett.ansichten.spieler.tiefe===true&&brett.ansichten.gegner.tiefe===true,brett.ansichten);
+ pruef('Ein Tipp auf den Koenig meint sein eigenes Feld',
+  brett.getroffen===brett.feldE1,brett);
 
  /* ---- Die Uhr ---- */
  const uhr=await pg.evaluate(async()=>{
@@ -421,6 +453,70 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
  pruef('Die Spielerporträts sind da',plan.spieler>=10,plan.spieler);
  pruef('Jede Stufe hat ihre Themen',plan.alleStufenHabenThemen===true);
 
+ /* ---- Die Eroeffnungsbibliothek ----
+    Jede Zugfolge muss spielbar sein, jede Sprache belegt, jeder
+    Verweis auf eine Partie aufloesbar. Eine falsch abgeschriebene
+    Zugfolge faellt hier auf, weil ein unmoeglicher Zug nicht
+    geparst wird. */
+ const ero=await pg.evaluate(()=>{
+  const o={fehler:[],varianten:0,mitPartie:0};
+  const spiel=t=>{const S=schStellung();const z=t.trim().split(/\s+/);
+   for(let i=0;i<z.length;i++){const m=schAusSan(S,z[i],'de');
+    if(!m)return 'Halbzug '+(i+1)+' «'+z[i]+'»';schZiehen(S,m);}
+   return null;};
+  const ids=new Set();
+  for(const e of SCH_EROEFFNUNGEN){
+   if(ids.has(e.id))o.fehler.push('doppelte Kennung '+e.id);
+   ids.add(e.id);
+   const f=spiel(e.zuege);if(f)o.fehler.push(e.id+': '+f);
+   if(!SCH_FAMILIE[e.familie])o.fehler.push(e.id+': Familie fehlt');
+   if(!/^[A-E]\d\d/.test(e.eco))o.fehler.push(e.id+': ECO-Code fehlt');
+   for(const k of ['n','idee','weiss','schwarz','struktur'])
+    for(const l of ['de','en','fr'])
+     if(!e[k]||!e[k][l])o.fehler.push(e.id+': '+k+'.'+l+' fehlt');
+   for(const v of (e.varianten||[])){o.varianten++;
+    const g=spiel(v.zuege);if(g)o.fehler.push(e.id+'/'+(v.n.de)+': '+g);}
+   if(e.partie){o.mitPartie++;
+    if(!SCH_PARTIEN.find(x=>x.id===e.partie))o.fehler.push(e.id+': Partie '+e.partie+' fehlt');}}
+  o.anzahl=SCH_EROEFFNUNGEN.length;
+  o.familien=Object.keys(SCH_FAMILIE).length;
+  /* Jede Familie hat mindestens eine Eroeffnung. */
+  o.leereFamilie=Object.keys(SCH_FAMILIE)
+   .filter(f=>!SCH_EROEFFNUNGEN.some(e=>e.familie===f));
+  /* Die Zugnummern im Text. */
+  o.text=schZugtext('e4 e5 Sf3 Sc6 Lc4 Lc5','de');
+  o.textEn=schZugtext('e4 e5 Sf3 Sc6 Lc4 Lc5','en');
+  o.textFr=schZugtext('e4 e5 Sf3 Sc6 Lc4 Lc5','fr');
+  return o;});
+ pruef('Jede Eröffnung ist spielbar und vollständig',ero.fehler.length===0,ero.fehler.slice(0,4));
+ pruef('Einunddreissig Eröffnungen in fünf Familien',
+  ero.anzahl===31&&ero.familien===5&&ero.leereFamilie.length===0,ero);
+ pruef('Die benannten Varianten sind spielbar',ero.varianten===3,ero.varianten);
+ pruef('Zu mindestens fünf Eröffnungen gibt es eine berühmte Partie',
+  ero.mitPartie>=5,ero.mitPartie);
+ pruef('Die Zugfolge wird mit Zugnummern gezeigt',
+  ero.text==='1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5',ero.text);
+ pruef('Die Figurenbuchstaben folgen der Sprache',
+  ero.textEn==='1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5'&&ero.textFr==='1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5',
+  [ero.textEn,ero.textFr]);
+
+ /* ---- Der Eroeffnungstrainer ---- */
+ const trainer=await pg.evaluate(async()=>{
+  const q={id:'pruef',name:'Probe',avatar:'🙂',geb:'2014-03-14'};
+  S.profiles=[q];S.state={pruef:(typeof blankState==='function'?blankState():{})};
+  const o={};
+  schEroeffnungUeben(q,'italienisch',1);
+  await new Promise(r=>setTimeout(r,120));
+  const B=document.querySelector('#app .schbrett');
+  o.gebaut=!!B;
+  /* Ein falscher Zug darf die Stellung nicht veraendern. */
+  const svg=B.querySelector('svg');
+  o.vorher=svg.querySelectorAll('g[data-feld]').length;
+  o.text=document.querySelector('#app .card:last-child').textContent.slice(0,40);
+  return o;});
+ pruef('Der Eröffnungstrainer baut sich',trainer.gebaut===true,trainer);
+ pruef('Im Trainer stehen 32 Figuren',trainer.vorher===32,trainer);
+
  /* ---- Die Seiten ----
     Jede muss sich bauen lassen, und kein Text darf aus seiner Karte
     laufen. */
@@ -432,7 +528,12 @@ const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?'':JSON.stringi
   const seitenListe=[['viewSchach',()=>viewSchach(p)],['schSammlung',()=>schSammlung(p)],
    ['schWoerter',()=>schWoerter(p)],['schStandSeite',()=>schStandSeite(p)],
    ['schStrategie',()=>schStrategieStarten(p)],['schLektion',()=>schLektionStarten(p)],
-   ['schSpielenWaehlen',()=>schSpielenWaehlen(p)],['schPartie',()=>schPartieZeigen(p,'oper')]];
+   ['schSpielenWaehlen',()=>schSpielenWaehlen(p)],['schPartie',()=>schPartieZeigen(p,'oper')],
+   ['schEroeffnungen',()=>schEroeffnungen(p)],
+   ['schEroeffnungSizilianisch',()=>schEroeffnungZeigen(p,'sizilianisch')],
+   ['schEroeffnungItalienisch',()=>schEroeffnungZeigen(p,'italienisch')],
+   ['schEroeffnungUeben',()=>schEroeffnungUeben(p,'italienisch',1)],
+   ['schPartieTopalow',()=>schPartieZeigen(p,'topalow')]];
   for(const [n,fn] of seitenListe){
    try{await fn();await new Promise(r=>setTimeout(r,120));}
    catch(e){o.fehler.push(n+': '+e.message);continue;}

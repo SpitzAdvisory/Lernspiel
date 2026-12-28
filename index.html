@@ -294,15 +294,35 @@ svg.map path.m-gitter.sonder{stroke:#b3402f;stroke-width:1.1;opacity:.7;stroke-d
    ueberstimmen und die Beschriftung mitvergroessern. Der weisse Saum
    bleibt dagegen bildschirmfest. */
 /* ---------- Schach ---------- */
-.schbrett{width:100%;max-width:420px;margin:0 auto}
-.schbuehne{transform-origin:50% 60%;transition:transform .35s ease}
-svg.schsvg{width:100%;height:auto;display:block;border-radius:10px;
- box-shadow:0 2px 10px rgba(0,0,0,.18);touch-action:manipulation}
-svg.schsvg text.schkoord{font-size:8px;fill:#5b4a30;opacity:.75;pointer-events:none;
- font-weight:600}
+.schbrett{width:100%;max-width:440px;margin:0 auto}
+/* Die Kippung wird in der Seite gerechnet, nicht im CSS: eine
+   Fluchtweite in Pixeln haengt an der gerenderten Breite. */
+svg.schsvg{width:100%;height:auto;display:block;touch-action:manipulation;
+ filter:drop-shadow(0 2px 8px rgba(0,0,0,.18))}
+svg.schsvg text.schkoord{fill:#f0e6d2;opacity:.85;pointer-events:none;font-weight:700}
+svg.schsvg g[data-feld]{pointer-events:auto}
 .schkachel{display:block;width:100%;text-align:left;cursor:pointer}
-.schuhr{font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.05)}
-.schuhr.an{background:var(--ink,#2b3b4e);color:#fff}
+.schuhrwerk{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.schuhr{flex:1 1 0;min-width:0;border-radius:11px;padding:7px 9px;
+ background:#e7e2d7;border:1px solid rgba(0,0,0,.12);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+ transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+ opacity:.62}
+.schuhr .schuhrname{font-size:.68rem;font-weight:700;letter-spacing:.04em;
+ text-transform:uppercase;opacity:.7;display:flex;justify-content:space-between;gap:6px}
+.schuhr .schuhrzeit{font-size:1.5rem;font-weight:800;line-height:1.1;
+ font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.schuhr.an{opacity:1;background:#2b3b4e;color:#fff;transform:translateY(-3px);
+ box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.schuhr.an .schuhrname{opacity:.85}
+.schuhr.knapp .schuhrzeit{color:#d0674f}
+.schuhr.an.knapp{background:#8d3524}
+.schuhr.an.knapp .schuhrzeit{color:#fff}
+.schuhr.aus{background:#c9c2b4;opacity:.5}
+.schuhrdazu{font-size:.7rem;font-weight:700;color:#6fae7b}
+.schuhr.an .schuhrdazu{color:#a8e0b4}
+.schfahne{font-size:.78rem;opacity:.35}
+.schfahne.gefallen{opacity:1;color:#d0674f}
 .schteil{font-size:.72rem;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.06);
  opacity:.55}
 .schteil.an{opacity:1;background:var(--ink,#2b3b4e);color:#fff}
@@ -318,6 +338,11 @@ table.schtab td:first-child{width:38%}
 .schkachel,.schportrait,.schbrett{min-width:0}
 /* break-word bricht ein Wort nur, wenn es allein nicht auf die Zeile
    passt; anywhere zerlegt auch «Abzugsangriff», wo Platz waere. */
+/* Eine Zeile der Eroeffnungsliste ist ein Block und kein Flex-Knopf:
+   der Name, der ECO-Code und die Zugfolge stehen untereinander und
+   brechen um, statt die Karte breiter zu machen als den Schirm. */
+.schzeile{display:block;width:100%;text-align:left;margin-bottom:5px;
+ white-space:normal;overflow-wrap:break-word;min-width:0}
 .schumbruch,.schportrait .small,.schkachel .small{overflow-wrap:break-word;
  white-space:normal;min-width:0}
 .schspalte{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0}
@@ -2390,6 +2415,37 @@ function fassungNeuer(dort,hier){
    wo das Neue zu finden ist, «marke» verbindet den Eintrag mit der
    Marke «Neu» an Ort und Stelle. */
 const NEUIGKEITEN=[
+ {v:'V190',de:[
+   {marke:'schachbrett3d',wo:'spieler',
+    titel:'Die Figuren stehen jetzt',
+    text:'Bisher lagen sie flach auf dem Brett, auch wenn man es gekippt hat. Jetzt stehen sie aufrecht, von hinten nach vorne gezeichnet, und die hinteren sind kleiner als die vorderen — so, wie man ein Brett wirklich sieht. Gezeichnet ist jede Figur aus ihrem Drehprofil, nicht als Bild: sie bleibt auf jedem Schirm und in jeder Grösse scharf. Die drei Ansichten gibt es weiterhin, und die Draufsicht bleibt die Arbeitsansicht.'},
+   {marke:'schachuhr',wo:'spieler',
+    titel:'Eine richtige Schachuhr',
+    text:'Die Uhr war da und hat richtig gerechnet, aber zwei Fehler haben sie versteckt: die Bedenkzeiten standen erst ab Stufe 2 zur Wahl, und die Wahl wurde nicht gemerkt. Beides ist behoben. Dazu gibt es jetzt das Instrument: zwei Felder nebeneinander, das laufende angehoben, unter dreissig Sekunden rot, ein Fallblättchen, das Inkrement sichtbar beim Dazukommen, und eine Taste zum Anhalten.'},
+   {marke:'schacheroeffnungen',wo:'spieler',
+    titel:'Einunddreissig Eröffnungen',
+    text:'Italienisch, Spanisch, Sizilianisch mit Najdorf, Drachen und Sweschnikow, Französisch, Caro-Kann, Damengambit, Slawisch, Nimzowitsch-Indisch, Königsindisch, Grünfeld, Englisch, Réti, Orang-Utan und mehr. Zu jeder steht da, was sie will, was beide Seiten danach vorhaben und welche Bauernstellung entsteht. Ein Trainer spielt die Gegenseite: Du ziehst die Züge der Eröffnung, und sobald Du abweichst, sagt er Dir, welcher Zug dazugehört.'},
+   {marke:'schachpartien2',wo:'spieler',
+    titel:'Fünf berühmte Partien mehr',
+    text:'Steinitz gegen von Bardeleben 1895, Lasker gegen Bauer 1889 mit dem Opfer beider Läufer, Réti gegen Bogoljubow 1924, Botwinnik gegen Capablanca 1938 und Kasparows Unsterbliche gegen Topalow 1999, in der der schwarze König fünfzehn Felder weit über das Brett gejagt wird. Dazu die Porträts von Réti und Botwinnik.'}],
+  en:[
+   {marke:'schachbrett3d',wo:'spieler',titel:'The pieces stand up now',
+    text:'Until now they lay flat on the board even when it was tilted. Now they stand upright, drawn back to front, and the far ones are smaller than the near ones. Each piece is drawn from its turned profile, not as an image, so it stays sharp at any size.'},
+   {marke:'schachuhr',wo:'spieler',titel:'A real chess clock',
+    text:'The clock was there and counted correctly, but two faults hid it: time controls only appeared from level 2, and the choice was not remembered. Both are fixed, and the instrument is there now: two faces, the running one raised, red under thirty seconds, a falling flag, the increment shown as it arrives, and a pause.'},
+   {marke:'schacheroeffnungen',wo:'spieler',titel:'Thirty-one openings',
+    text:'Italian, Ruy Lopez, Sicilian with Najdorf, Dragon and Sveshnikov, French, Caro-Kann, Queen’s Gambit, Slav, Nimzo-Indian, King’s Indian, Grünfeld, English, Réti, Orangutan and more. For each one, what it wants, what both sides aim for and which pawn structure it leads to. A trainer plays the other side and tells you which move belongs as soon as you deviate.'},
+   {marke:'schachpartien2',wo:'spieler',titel:'Five more famous games',
+    text:'Steinitz versus von Bardeleben 1895, Lasker versus Bauer 1889 with the double bishop sacrifice, Réti versus Bogoljubow 1924, Botvinnik versus Capablanca 1938 and Kasparov’s Immortal against Topalov 1999.'}],
+  fr:[
+   {marke:'schachbrett3d',wo:'spieler',titel:'Les pièces se tiennent debout',
+    text:'Elles étaient couchées sur l’échiquier, même incliné. Elles se dressent maintenant, dessinées de l’arrière vers l’avant, les lointaines plus petites que les proches.'},
+   {marke:'schachuhr',wo:'spieler',titel:'Une vraie pendule',
+    text:'Deux cadrans, celui qui tourne surélevé, rouge sous trente secondes, un drapeau qui tombe, l’incrément visible et une touche pause.'},
+   {marke:'schacheroeffnungen',wo:'spieler',titel:'Trente et une ouvertures',
+    text:'Italienne, espagnole, sicilienne avec Najdorf, dragon et Sveshnikov, française, Caro-Kann, gambit dame, slave, nimzo-indienne, est-indienne, Grünfeld, anglaise, Réti, orang-outan. Un entraîneur joue l’autre camp.'},
+   {marke:'schachpartien2',wo:'spieler',titel:'Cinq parties célèbres de plus',
+    text:'Steinitz–von Bardeleben 1895, Lasker–Bauer 1889, Réti–Bogoljubow 1924, Botvinnik–Capablanca 1938 et l’immortelle de Kasparov contre Topalov 1999.'}]},
  {v:'V189',de:[
    {marke:'schachwertung',wo:'spieler',
     titel:'Die Wertung sagt jetzt, was sie weiss',
@@ -3293,7 +3349,7 @@ async function init(){
  await afterStore();
 }
 async function afterStore(){try{await loadAll();}catch(e){return toast(t('err',{e:e.message}),true);}if(!PLAY_ONLY&&!S.cfg)return viewSetPassword();S.lastRefresh=Date.now();viewHome(true);}
-const APPVER='V189';
+const APPVER='V190';
 function applyLang(){document.documentElement.lang=S.lang;document.title='SPITZ '+t('appTitle');}
 async function setLang(l){S.lang=l;await IDB.set('kv','lang',l);applyLang();}
 function langToggle(rerender){return h('div',{class:'lang',role:'group','aria-label':t('language')},
@@ -26976,12 +27032,17 @@ const SCH_FALLEN=[
    Lichess und Chess.com rechnen anders; 10+0 ist dort Schnellschach
    und bei der FIDE Blitz. */
 const SCH_ZEITEN=[
+ /* Die Uhr stand bis V189 nur ab Stufe 2 zur Wahl, und wer noch
+    keine Stufe hatte, sah ueberhaupt keine. Das war ein Fehler: eine
+    Uhr gehoert zum Schach, und 25 Minuten mit Inkrement sind fuer
+    jedes Kind zu schaffen. Nur die kurzen Zeiten bleiben an eine
+    Stufe gebunden, weil Blitz ohne Sicherheit im Zug nichts lehrt. */
  {id:'ohne',grund:0,inkr:0,n:{de:'Ohne Uhr',en:'No clock',fr:'Sans pendule'},abStufe:0},
- {id:'25+10',grund:25,inkr:10,n:{de:'25 Minuten + 10 Sekunden',en:'25 min + 10 s',fr:'25 min + 10 s'},abStufe:2},
- {id:'15+10',grund:15,inkr:10,n:{de:'15 Minuten + 10 Sekunden',en:'15 min + 10 s',fr:'15 min + 10 s'},abStufe:2},
- {id:'10+5', grund:10,inkr:5, n:{de:'10 Minuten + 5 Sekunden',en:'10 min + 5 s',fr:'10 min + 5 s'},abStufe:4},
- {id:'5+3',  grund:5, inkr:3, n:{de:'5 Minuten + 3 Sekunden',en:'5 min + 3 s',fr:'5 min + 3 s'},abStufe:6},
- {id:'3+2',  grund:3, inkr:2, n:{de:'3 Minuten + 2 Sekunden',en:'3 min + 2 s',fr:'3 min + 2 s'},abStufe:6}];
+ {id:'25+10',grund:25,inkr:10,n:{de:'25 Minuten + 10 Sekunden',en:'25 min + 10 s',fr:'25 min + 10 s'},abStufe:0},
+ {id:'15+10',grund:15,inkr:10,n:{de:'15 Minuten + 10 Sekunden',en:'15 min + 10 s',fr:'15 min + 10 s'},abStufe:0},
+ {id:'10+5', grund:10,inkr:5, n:{de:'10 Minuten + 5 Sekunden',en:'10 min + 5 s',fr:'10 min + 5 s'},abStufe:1},
+ {id:'5+3',  grund:5, inkr:3, n:{de:'5 Minuten + 3 Sekunden',en:'5 min + 3 s',fr:'5 min + 3 s'},abStufe:3},
+ {id:'3+2',  grund:3, inkr:2, n:{de:'3 Minuten + 2 Sekunden',en:'3 min + 2 s',fr:'3 min + 2 s'},abStufe:5}];
 function schZeitArt(grund,inkr,spr){
  /* Die FIDE-Einteilung, mit der Formel aus den Regeln. */
  const m=grund+inkr*60/60;
@@ -27015,6 +27076,20 @@ const SCH_BUCHSTABEN={a:'Anna',b:'Bella',c:'Cesar',d:'David',
    Verhalten in Zeitnot. */
 
 const SCH_SPIELER=[
+ {id:'reti',n:'Richard Réti',jahre:'1889–1929',land:'Tschechoslowakei',
+  stil:{de:'Réti baute kein Zentrum, sondern belagerte das gegnerische aus der Entfernung. Er schrieb über Schach so klar wie er spielte und war zugleich einer der grossen Blindspieler seiner Zeit.',
+   en:'Réti built no centre but besieged his opponent’s from a distance. He wrote about chess as clearly as he played, and was one of the great blindfold players of his day.',
+   fr:'Réti ne construisait pas de centre mais assiégeait celui de l’adversaire.'},
+  lehre:{de:'Eine Figur, die ein Feld kontrolliert, hält es genauso gut wie ein Bauer, der darauf steht.',
+   en:'A piece controlling a square holds it as well as a pawn standing on it.',
+   fr:'Une pièce qui contrôle une case la tient aussi bien qu’un pion qui l’occupe.'}},
+ {id:'botwinnik',n:'Michail Botwinnik',jahre:'1911–1995',land:'Sowjetunion',
+  stil:{de:'Botwinnik bereitete sich vor wie ein Ingenieur: Eröffnungen zu Hause ausgearbeitet, der Gegner studiert, der eigene Körper trainiert. Er war Weltmeister in drei Abschnitten und hat die sowjetische Schachschule geprägt.',
+   en:'Botvinnik prepared like an engineer: openings worked out at home, the opponent studied, his own body trained. He was world champion in three spells and shaped the Soviet school.',
+   fr:'Botvinnik se préparait comme un ingénieur.'},
+  lehre:{de:'Was zu Hause vorbereitet ist, muss am Brett nicht mehr gefunden werden.',
+   en:'What is prepared at home does not have to be found at the board.',
+   fr:'Ce qui est préparé chez soi n’a pas à être trouvé devant l’échiquier.'}},
  {id:'morphy',n:'Paul Morphy',jahre:'1837–1884',land:'USA',
   stil:{de:'Entwicklung über alles. Morphy brachte in offenen Stellungen jede Figur ins Spiel und öffnete Linien, bevor der Gegner fertig war.',
    en:'Development above all. Morphy brought every piece into play and opened lines before the opponent was ready.',
@@ -27114,6 +27189,46 @@ const SCH_SPIELER=[
 
 /* Die Partien. `s` ist der Spieler, dem sie zugeordnet ist. */
 const SCH_PARTIEN=[
+ {id:'bardeleben',s:'steinitz',jahr:1895,ort:'Hastings',
+  weiss:'Wilhelm Steinitz',schwarz:'Curt von Bardeleben',
+  n:{de:'Steinitz gegen von Bardeleben',en:'Steinitz versus von Bardeleben',fr:'Steinitz contre von Bardeleben'},
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Lc5 c3 Sf6 d4 exd4 cxd4 Lb4+ Sc3 d5 exd5 Sxd5 O-O Le6 Lg5 Le7 Lxd5 Lxd5 Sxd5 Dxd5 Lxe7 Sxe7 Te1 f6 De2 Dd7 Tac1 c6 d5 cxd5 Sd4 Kf7 Se6 Thc8 Dg4 g6 Sg5+ Ke8 Txe7+ Kf8 Tf7+ Kg8 Tg7+ Kh8 Txh7+',
+  worauf:{de:'Ab dem 22. Zug steht der Turm auf e7 und darf von fünf Figuren nicht geschlagen werden; er zieht viermal Schach und bleibt jedes Mal unantastbar. Von Bardeleben verliess den Saal, statt aufzugeben.',
+   en:'From move 22 the rook stands on e7 and cannot be taken by any of five pieces; it checks four times and stays untouchable. Von Bardeleben left the hall instead of resigning.',
+   fr:'À partir du 22e coup, la tour en e7 ne peut être prise par aucune des cinq pièces.'},
+  stufe:4,thema:'kombination',aufgabe:true},
+ {id:'retibogo',s:'reti',jahr:1924,ort:'New York',
+  weiss:'Richard Réti',schwarz:'Efim Bogoljubow',
+  n:{de:'Réti gegen Bogoljubow',en:'Réti versus Bogoljubow',fr:'Réti contre Bogoljubow'},
+  zuege:'Sf3 d5 c4 e6 g3 Sf6 Lg2 Ld6 O-O O-O b3 Te8 Lb2 Sbd7 d4 c6 Sbd2 Se4 Sxe4 dxe4 Se5 f5 f3 exf3 Lxf3 Dc7 Sxd7 Lxd7 e4 e5 c5 Lf8 Dc2 exd4 exf5 Tad8 Lh5 Te5 Lxd4 Txf5 Txf5 Lxf5 Dxf5 Txd4 Tf1 Td8 Lf7+ Kh8 Le8',
+  worauf:{de:'Weiss baut kein Zentrum und gewinnt trotzdem im Zentrum. Der Schlusszug 25.Le8 stellt den Läufer freiwillig vor den Turm, und Schwarz steht ohne Zug da.',
+   en:'White builds no centre and still wins in the centre. The last move 25.Be8 puts the bishop in front of the rook, and Black has no move left.',
+   fr:'Les Blancs ne construisent pas de centre et gagnent pourtant au centre.'},
+  stufe:5,thema:'eroeffnung',aufgabe:true},
+ {id:'avro',s:'botwinnik',jahr:1938,ort:'Amsterdam',
+  weiss:'Michail Botwinnik',schwarz:'José Raúl Capablanca',
+  n:{de:'Botwinnik gegen Capablanca',en:'Botvinnik versus Capablanca',fr:'Botvinnik contre Capablanca'},
+  zuege:'d4 Sf6 c4 e6 Sc3 Lb4 e3 d5 a3 Lxc3+ bxc3 c5 cxd5 exd5 Ld3 O-O Se2 b6 O-O La6 Lxa6 Sxa6 Lb2 Dd7 a4 Tfe8 Dd3 c4 Dc2 Sb8 Tae1 Sc6 Sg3 Sa5 f3 Sb3 e4 Dxa4 e5 Sd7 Df2 g6 f4 f5 exf6 Sxf6 f5 Txe1 Txe1 Te8 Te6 Txe6 fxe6 Kg7 Df4 De8 De5 De7 La3 Dxa3 Sh5+ gxh5 Dg5+ Kf8 Dxf6+ Kg8 e7 Dc1+ Kf2 Dc2+ Kg3 Dd3+ Kh4 De4+ Kxh5 De2+ Kh4 De4+ g4 De1+ Kh5',
+  worauf:{de:'Der 30. Zug 30.La3 gibt den Läufer, um die schwarze Dame vom Königsflügel wegzulocken; danach folgt ein Matt, das Botwinnik zehn Züge vorher gerechnet hatte.',
+   en:'Move 30, Ba3, gives the bishop to pull the black queen away from the kingside; a mate follows that Botvinnik had calculated ten moves earlier.',
+   fr:'Le 30e coup Fa3 donne le fou pour éloigner la dame noire.'},
+  stufe:6,thema:'kombination',aufgabe:true},
+ {id:'zweilaeufer',s:'lasker',jahr:1889,ort:'Amsterdam',
+  weiss:'Emanuel Lasker',schwarz:'Johann Hermann Bauer',
+  n:{de:'Das Opfer beider Läufer',en:'The double bishop sacrifice',fr:'Le sacrifice des deux fous'},
+  zuege:'f4 d5 e3 Sf6 b3 e6 Lb2 Le7 Ld3 b6 Sc3 Lb7 Sf3 Sbd7 O-O O-O Se2 c5 Sg3 Dc7 Se5 Sxe5 Lxe5 Dc6 De2 a6 Sh5 Sxh5 Lxh7+ Kxh7 Dxh5+ Kg8 Lxg7 Kxg7 Dg4+ Kh7 Tf3 e5 Th3+ Dh6 Txh6+ Kxh6 Dd7 Lf6 Dxb7 Kg7 Tf1 Tab8 Dd7 Tfd8 Dg4+ Kf8 fxe5 Lg7 e6 Tb7 Dg6 f6 Txf6+ Lxf6 Dxf6+ Ke8 Dh8+ Ke7 Dg7+ Kxe6 Dxb7 Td6 Dxa6 d4 exd4 cxd4 h4 d3 Dxd3',
+  worauf:{de:'Lasker gibt auf h7 und auf g7 beide Läufer her und reisst damit jede Bauerndeckung vor dem König weg. Seither trägt dieses Opfer seinen Namen.',
+   en:'Lasker gives up both bishops on h7 and g7 and tears away every pawn in front of the king. The sacrifice has carried his name ever since.',
+   fr:'Lasker donne ses deux fous en h7 et g7 et arrache la couverture du roi.'},
+  stufe:5,thema:'angriff',aufgabe:true},
+ {id:'topalow',s:'kasparow',jahr:1999,ort:'Wijk aan Zee',
+  weiss:'Garri Kasparow',schwarz:'Weselin Topalow',
+  n:{de:'Kasparows Unsterbliche',en:'Kasparov’s Immortal',fr:'L’immortelle de Kasparov'},
+  zuege:'e4 d6 d4 Sf6 Sc3 g6 Le3 Lg7 Dd2 c6 f3 b5 Sge2 Sbd7 Lh6 Lxh6 Dxh6 Lb7 a3 e5 O-O-O De7 Kb1 a6 Sc1 O-O-O Sb3 exd4 Txd4 c5 Td1 Sb6 g3 Kb8 Sa5 La8 Lh3 d5 Df4+ Ka7 The1 d4 Sd5 Sbxd5 exd5 Dd6 Txd4 cxd4 Te7+ Kb6 Dxd4+ Kxa5 b4+ Ka4 Dc3 Dxd5 Ta7 Lb7 Txb7 Dc4 Dxf6 Kxa3 Dxa6+ Kxb4 c3+ Kxc3 Da1+ Kd2 Db2+ Kd1 Lf1 Td2 Td7 Txd7 Lxc4 bxc4 Dxh8 Td3 Da8 c3 Da4+ Ke1 f4 f5 Kc1 Td2 Da7',
+  worauf:{de:'Mit 24.Txd4 gibt Kasparow einen Turm und jagt den schwarzen König vom Damenflügel quer über das ganze Brett bis nach c3. Der König wandert fünfzehn Felder und findet nirgends Ruhe.',
+   en:'With 24.Rxd4 Kasparov gives a rook and drives the black king from the queenside clear across the board to c3. The king walks fifteen squares and finds rest nowhere.',
+   fr:'Par 24.Txd4, Kasparov donne une tour et chasse le roi noir à travers tout l’échiquier.'},
+  stufe:6,thema:'angriff',aufgabe:true},
  {id:'oper',s:'morphy',jahr:1858,ort:'Paris',
   weiss:'Paul Morphy',schwarz:'Herzog von Braunschweig und Graf Isouard',
   n:{de:'Die Opernpartie',en:'The Opera Game',fr:'La partie de l’Opéra'},
@@ -27154,6 +27269,534 @@ const SCH_PARTIEN=[
    en:'The naming move 1.b4 and the first twenty plies. The bishop on b2 looks down the long diagonal.',
    fr:'Le coup qui a donné le nom et les vingt premiers demi-coups.'},
   stufe:6,thema:'eroeffnung',teil:true}];
+
+/* ============================================================
+   SPITZ Lernen — Schach: die Eroeffnungsbibliothek
+   ============================================================
+   Bis V189 wurden Eroeffnungen nur als Grundsaetze und als Fallen
+   unterrichtet. Hier stehen sie als benannte Zugfolgen mit ihrer
+   Idee, dem Plan beider Seiten und der Bauernstruktur, die daraus
+   entsteht.
+
+   Eine Zugfolge ist eine Tatsache und gehoert niemandem; die
+   Erlaeuterungen sind eigener Text. Gezeigt wird je Eroeffnung nur
+   der Kopf - so weit, wie der Name reicht. Ein Variantenbaum waere
+   fuer Kinder dieses Alters nutzlos: was zaehlt, ist der Plan, nicht
+   die fuenfzehnte Abweichung.
+
+   `stufe` sagt, ab welcher Stufe der Stappenmethode die Eroeffnung
+   angeboten wird. `partie` verweist auf SCH_PARTIEN, wo eine
+   beruehmte Partie diese Eroeffnung hat. */
+const SCH_FAMILIE={
+ offen:{de:'Offene Spiele',en:'Open games',fr:'Parties ouvertes',
+  text:{de:'1.e4 e5. Beide nehmen das Zentrum mit dem Koenigsbauern. Die Linien oeffnen sich frueh, und wer schneller entwickelt, greift zuerst an.',
+   en:'1.e4 e5. Both take the centre with the king’s pawn. Lines open early, and whoever develops faster attacks first.',
+   fr:'1.e4 e5. Les lignes s’ouvrent tôt.'}},
+ halboffen:{de:'Halboffene Spiele',en:'Semi-open games',fr:'Parties semi-ouvertes',
+  text:{de:'1.e4 und Schwarz antwortet anders als mit e5. Schwarz nimmt eine ungleiche Stellung in Kauf, um eigene Gegenchancen zu bekommen.',
+   en:'1.e4 and Black answers with something other than e5, accepting an unbalanced position for counterchances.',
+   fr:'1.e4 et les Noirs répondent autrement que par e5.'}},
+ geschlossen:{de:'Geschlossene Spiele',en:'Closed games',fr:'Parties fermées',
+  text:{de:'1.d4 d5. Der Damenbauer steht von der Dame gedeckt. Es geht langsamer zu, und der Plan zaehlt mehr als der Angriff.',
+   en:'1.d4 d5. The queen’s pawn is defended by the queen. Play is slower, and the plan counts for more than the attack.',
+   fr:'1.d4 d5. Le jeu est plus lent.'}},
+ indisch:{de:'Indische Verteidigungen',en:'Indian defences',fr:'Défenses indiennes',
+  text:{de:'1.d4 Sf6. Schwarz laesst Weiss das Zentrum und greift es von der Seite an, statt es sofort zu besetzen.',
+   en:'1.d4 Nf6. Black lets White have the centre and attacks it from the side instead of occupying it at once.',
+   fr:'1.d4 Cf6. Les Noirs laissent le centre et l’attaquent de côté.'}},
+ flanke:{de:'Flankenspiele',en:'Flank openings',fr:'Ouvertures de flanc',
+  text:{de:'Weiss beginnt nicht mit einem Mittelbauern, sondern entwickelt zuerst und entscheidet spaeter, welches Zentrum er will.',
+   en:'White does not start with a central pawn but develops first and decides later which centre to take.',
+   fr:'Les Blancs développent d’abord et choisissent le centre ensuite.'}}};
+
+const SCH_EROEFFNUNGEN=[
+ /* ---- Offene Spiele ---- */
+ {id:'italienisch',eco:'C50–C54',familie:'offen',stufe:1,partie:'bardeleben',
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Lc5',
+  n:{de:'Italienische Partie',en:'Italian Game',fr:'Partie italienne'},
+  idee:{de:'Beide Laeufer zielen auf f7 und f2, die einzigen Felder, die zu Beginn nur der Koenig deckt. Die aelteste Eroeffnung, die noch gespielt wird, und die beste erste für ein Kind: jeder Zug tut, was die Grundsaetze verlangen.',
+   en:'Both bishops aim at f7 and f2, the only squares defended by the king alone at the start. The oldest opening still played, and the best first one for a child: every move does what the principles ask.',
+   fr:'Les deux fous visent f7 et f2, les seules cases défendues par le roi seul. La meilleure première ouverture pour un enfant.'},
+  weiss:{de:'Rochieren, dann d2-d3 und c2-c3, und erst danach mit d3-d4 das Zentrum aufbauen.',
+   en:'Castle, play d3 and c3, and only then build the centre with d4.',
+   fr:'Roquer, jouer d3 et c3, puis construire le centre par d4.'},
+  schwarz:{de:'Dasselbe spiegelbildlich. Wer zuerst ungeduldig wird, steht schlechter.',
+   en:'The same in mirror image. Whoever gets impatient first stands worse.',
+   fr:'La même chose en miroir.'},
+  struktur:{de:'Bauern auf e4 und e5 stehen sich gegenueber; die Partie entscheidet sich daran, wer d4 beziehungsweise d5 durchsetzt.',
+   en:'Pawns on e4 and e5 face each other; the game turns on who gets in d4 or d5.',
+   fr:'Pions e4 et e5 face à face ; tout dépend de qui obtient d4 ou d5.'}},
+ {id:'evans',eco:'C51–C52',familie:'offen',stufe:3,partie:'immergruen',
+  zuege:'e4 e5 Sf3 Sc6 Lc4 Lc5 b4',
+  n:{de:'Evans-Gambit',en:'Evans Gambit',fr:'Gambit Evans'},
+  idee:{de:'Weiss gibt einen Bauern, um mit c2-c3 und d2-d4 ein Zentrum zu bauen, bevor Schwarz fertig entwickelt ist. Ein Bauer gegen Zeit, und im 19. Jahrhundert die schaerfste Waffe im Schach.',
+   en:'White gives a pawn to build a centre with c3 and d4 before Black has finished developing. A pawn for time, and the sharpest weapon of the nineteenth century.',
+   fr:'Les Blancs donnent un pion pour construire un centre par c3 et d4.'},
+  weiss:{de:'Den Laeufer mit b4 ablenken, c3 und d4 folgen lassen, die e-Linie oeffnen.',
+   en:'Deflect the bishop with b4, follow with c3 and d4, open the e-file.',
+   fr:'Dévier le fou par b4, suivre par c3 et d4.'},
+  schwarz:{de:'Den Bauern nehmen, die Figuren herausbringen und zurueckgeben, sobald die Entwicklung steht.',
+   en:'Take the pawn, develop, and give it back once development is complete.',
+   fr:'Prendre le pion, développer, le rendre ensuite.'},
+  struktur:{de:'Weiss hat Bauern auf c3, d4 und e4 gegen Bauern auf d6 und e5; offene Linien fuer beide.',
+   en:'White has pawns on c3, d4 and e4 against d6 and e5; open lines for both.',
+   fr:'Pions blancs c3, d4, e4 contre d6 et e5.'}},
+ {id:'spanisch',eco:'C60–C99',familie:'offen',stufe:4,partie:null,
+  zuege:'e4 e5 Sf3 Sc6 Lb5',
+  n:{de:'Spanische Partie',en:'Ruy Lopez',fr:'Partie espagnole'},
+  idee:{de:'Der Laeufer greift den Springer an, der den Bauern e5 deckt. Die Drohung ist nicht sofort, sondern spaeter; genau das macht die Eroeffnung schwer und seit fuenfhundert Jahren beliebt.',
+   en:'The bishop attacks the knight that defends e5. The threat is not immediate but later, which is what makes this opening hard and five hundred years popular.',
+   fr:'Le fou attaque le cavalier qui défend e5. La menace n’est pas immédiate mais tardive.'},
+  weiss:{de:'Den Druck halten, c3 und d4 vorbereiten, den Springer ueber b1-d2-f1-g3 ans Koenigsfeld fuehren.',
+   en:'Keep the pressure, prepare c3 and d4, route the knight b1-d2-f1-g3 to the kingside.',
+   fr:'Garder la pression, préparer c3 et d4.'},
+  schwarz:{de:'Mit a6 und b5 den Laeufer vertreiben und dann am Damenfluegel Raum nehmen.',
+   en:'Drive the bishop away with a6 and b5, then take space on the queenside.',
+   fr:'Chasser le fou par a6 et b5, puis prendre de l’espace à l’aile dame.'},
+  struktur:{de:'Oft ein geschlossenes Zentrum mit Bauern auf d3 und e4 gegen d6 und e5; die Partie wandert an die Fluegel.',
+   en:'Often a closed centre, pawns on d3 and e4 against d6 and e5; play moves to the wings.',
+   fr:'Souvent un centre fermé ; le jeu se déplace sur les ailes.'}},
+ {id:'schottisch',eco:'C44–C45',familie:'offen',stufe:2,partie:null,
+  zuege:'e4 e5 Sf3 Sc6 d4 exd4 Sxd4',
+  n:{de:'Schottische Partie',en:'Scotch Game',fr:'Partie écossaise'},
+  idee:{de:'Weiss oeffnet das Zentrum sofort, statt es wie im Italienischen vorzubereiten. Wer rechnen mag und nicht lange manoevrieren will, ist hier richtig.',
+   en:'White opens the centre at once instead of preparing it as in the Italian. For those who like to calculate rather than manoeuvre.',
+   fr:'Les Blancs ouvrent le centre tout de suite.'},
+  weiss:{de:'Den Springer auf d4 halten oder gegen den Springer auf c6 tauschen und die Dame aktiv stellen.',
+   en:'Hold the knight on d4 or trade it for the knight on c6 and place the queen actively.',
+   fr:'Garder le cavalier en d4 ou l’échanger, et activer la dame.'},
+  schwarz:{de:'Mit Lc5 oder Sf6 den Springer angreifen und die Mitte zurueckfordern.',
+   en:'Attack the knight with Bc5 or Nf6 and claim the centre back.',
+   fr:'Attaquer le cavalier par Fc5 ou Cf6.'},
+  struktur:{de:'Offenes Zentrum; Weiss hat einen Bauern mehr auf dem Koenigsfluegel, Schwarz einen mehr auf dem Damenfluegel.',
+   en:'Open centre; White has an extra kingside pawn, Black an extra queenside pawn.',
+   fr:'Centre ouvert ; majorité blanche à l’aile roi.'}},
+ {id:'wiener',eco:'C25–C29',familie:'offen',stufe:2,partie:null,
+  zuege:'e4 e5 Sc3',
+  n:{de:'Wiener Partie',en:'Vienna Game',fr:'Partie viennoise'},
+  idee:{de:'Weiss entwickelt den Springer und haelt sich f2-f4 offen. Es ist ein Koenigsgambit mit einem Zug Vorbereitung, und darum weniger riskant.',
+   en:'White develops the knight and keeps f4 available. A King’s Gambit with one move of preparation, and so less risky.',
+   fr:'Les Blancs développent le cavalier et gardent f4 en réserve.'},
+  weiss:{de:'Mit f2-f4 den Bauern e5 angreifen, sobald Schwarz sich festgelegt hat.',
+   en:'Hit e5 with f4 once Black has committed.',
+   fr:'Frapper e5 par f4 une fois les Noirs engagés.'},
+  schwarz:{de:'Mit Sf6 und d5 sofort in der Mitte kontern.',
+   en:'Counter in the centre at once with Nf6 and d5.',
+   fr:'Contrer au centre par Cf6 et d5.'},
+  struktur:{de:'Haengt davon ab, ob f4 kommt. Danach offene f-Linie fuer Weiss.',
+   en:'Depends on whether f4 comes. After it, an open f-file for White.',
+   fr:'Dépend de f4 ; ensuite colonne f ouverte.'}},
+ {id:'koenigsgambit',eco:'C30–C39',familie:'offen',stufe:3,partie:'unsterblich',
+  zuege:'e4 e5 f4',
+  n:{de:'Königsgambit',en:'King’s Gambit',fr:'Gambit du roi'},
+  idee:{de:'Weiss gibt den f-Bauern, um die f-Linie zu oeffnen und das Zentrum mit d4 zu nehmen. Hundert Jahre lang die Hauptstrasse des Schachs; heute selten, aber zum Lernen unschlagbar, weil jede Figur sofort arbeitet.',
+   en:'White gives the f-pawn to open the f-file and take the centre with d4. For a hundred years the main road of chess; rare today, but unbeatable for learning, because every piece works at once.',
+   fr:'Les Blancs donnent le pion f pour ouvrir la colonne et prendre le centre.'},
+  weiss:{de:'Sf3 gegen das Schach auf h4, dann d4 und Lc4, und der Koenig geht notfalls nach f1.',
+   en:'Nf3 against the check on h4, then d4 and Bc4, and the king goes to f1 if it must.',
+   fr:'Cf3 contre l’échec en h4, puis d4 et Fc4.'},
+  schwarz:{de:'Den Bauern nehmen und ihn halten, oder mit d5 sofort zurueckgeben und entwickeln.',
+   en:'Take the pawn and hold it, or give it back at once with d5 and develop.',
+   fr:'Prendre le pion et le tenir, ou le rendre par d5.'},
+  struktur:{de:'Weiss hat kein f-Bauer mehr und einen offenen Koenig; dafuer die f-Linie und das Zentrum.',
+   en:'White has no f-pawn and an exposed king; in return, the f-file and the centre.',
+   fr:'Plus de pion f, roi exposé, mais colonne f et centre.'}},
+ {id:'russisch',eco:'C42–C43',familie:'offen',stufe:3,partie:null,
+  zuege:'e4 e5 Sf3 Sf6',
+  n:{de:'Russische Verteidigung',en:'Petrov Defence',fr:'Défense Petrov'},
+  idee:{de:'Schwarz deckt e5 nicht, sondern schlaegt zurueck. Wer Ruhe will, spielt das; es gilt als die sicherste Antwort auf 1.e4.',
+   en:'Black does not defend e5 but strikes back. The quiet choice, and reputed the safest answer to 1.e4.',
+   fr:'Les Noirs ne défendent pas e5 mais rendent le coup.'},
+  weiss:{de:'Mit d4 Raum nehmen, statt sofort auf e5 zu schlagen.',
+   en:'Take space with d4 rather than grabbing on e5 at once.',
+   fr:'Prendre de l’espace par d4.'},
+  schwarz:{de:'Den Springer nicht zu frueh nach e4 stellen: Dame e2 kostet sonst Material.',
+   en:'Do not put the knight on e4 too early: Qe2 costs material.',
+   fr:'Ne pas placer le cavalier en e4 trop tôt.'},
+  struktur:{de:'Haeufig vollkommen gleiche Bauernstellung; gewonnen wird mit Figuren, nicht mit Bauern.',
+   en:'Often a fully symmetrical pawn structure; the win comes from pieces, not pawns.',
+   fr:'Structure souvent symétrique.'}},
+ {id:'vierspringer',eco:'C47–C49',familie:'offen',stufe:1,partie:null,
+  zuege:'e4 e5 Sf3 Sc6 Sc3 Sf6',
+  n:{de:'Vierspringerspiel',en:'Four Knights Game',fr:'Partie des quatre cavaliers'},
+  idee:{de:'Beide bringen erst die Springer heraus. Nichts geht schief, nichts geht verloren, und das Kind sieht, wie eine ordentliche Entwicklung aussieht.',
+   en:'Both bring out the knights first. Nothing goes wrong, nothing is lost, and the child sees what orderly development looks like.',
+   fr:'Les deux sortent d’abord les cavaliers.'},
+  weiss:{de:'Lb5 oder d4, je nachdem, ob man manoevrieren oder oeffnen will.',
+   en:'Bb5 or d4, depending on whether you want to manoeuvre or to open.',
+   fr:'Fb5 ou d4, selon le goût.'},
+  schwarz:{de:'Spiegeln, bis Weiss sich festlegt, und dann abweichen.',
+   en:'Mirror until White commits, then deviate.',
+   fr:'Imiter jusqu’à ce que les Blancs s’engagent.'},
+  struktur:{de:'Symmetrisch; der kleine Vorteil des Anzugs ist alles, was es gibt.',
+   en:'Symmetrical; the small first-move edge is all there is.',
+   fr:'Symétrique.'}},
+ {id:'philidor',eco:'C41',familie:'offen',stufe:2,partie:'oper',
+  zuege:'e4 e5 Sf3 d6',
+  n:{de:'Philidor-Verteidigung',en:'Philidor Defence',fr:'Défense Philidor'},
+  idee:{de:'Schwarz deckt e5 mit dem Bauern und baut sich dahinter fest. Solide, aber eng: der Laeufer auf f8 bekommt lange keine Luft. Morphys Opernpartie zeigt, was passiert, wenn man eng steht und dann auch noch langsam spielt.',
+   en:'Black defends e5 with a pawn and sets up behind it. Solid but cramped: the bishop on f8 gets no air for a long time. Morphy’s Opera Game shows what happens when a cramped position is also played slowly.',
+   fr:'Les Noirs défendent e5 par un pion et s’installent derrière.'},
+  weiss:{de:'Mit d4 sofort Raum nehmen und die Entwicklung beschleunigen.',
+   en:'Take space with d4 at once and speed up development.',
+   fr:'Prendre l’espace par d4.'},
+  schwarz:{de:'Sd7 und Sgf6 vor Le7, und den Laeufer auf c8 nicht frueh nach g4 stellen.',
+   en:'Nd7 and Ngf6 before Be7, and do not put the c8 bishop on g4 early.',
+   fr:'Cd7 et Cgf6 avant Fe7.'},
+  struktur:{de:'Weiss hat mehr Raum; Schwarz muss d6-d5 oder c7-c6 und d6-d5 durchsetzen, um frei zu werden.',
+   en:'White has more space; Black must achieve d5, or c6 and d5, to get free.',
+   fr:'Les Blancs ont plus d’espace.'}},
+
+ /* ---- Halboffene Spiele ---- */
+ {id:'sizilianisch',eco:'B20–B99',familie:'halboffen',stufe:4,partie:null,
+  zuege:'e4 c5',
+  n:{de:'Sizilianische Verteidigung',en:'Sicilian Defence',fr:'Défense sicilienne'},
+  idee:{de:'Schwarz tauscht einen Flügelbauern gegen einen Mittelbauern. Die Stellung wird ungleich, und ungleich heisst: beide koennen gewinnen. Die meistgespielte Antwort auf 1.e4 auf allen Stufen.',
+   en:'Black trades a wing pawn for a centre pawn. The position becomes unbalanced, and unbalanced means both sides can win. The most played answer to 1.e4 at every level.',
+   fr:'Les Noirs échangent un pion d’aile contre un pion central.'},
+  weiss:{de:'Nach d4 und Sxd4 am Koenigsfluegel angreifen, oft mit f4 und g4 und langer Rochade.',
+   en:'After d4 and Nxd4, attack on the kingside, often with f4 and g4 and castling long.',
+   fr:'Attaquer à l’aile roi après d4 et Cxd4.'},
+  schwarz:{de:'Die halboffene c-Linie nutzen und am Damenfluegel gegen den Koenig arbeiten.',
+   en:'Use the half-open c-file and work against the king on the queenside.',
+   fr:'Utiliser la colonne c semi-ouverte.'},
+  struktur:{de:'Schwarz hat Bauern auf a7, b7, d6, e7, f7, g7, h7 und die offene c-Linie; Weiss hat einen Bauern mehr in der Mitte.',
+   en:'Black has the half-open c-file; White has an extra pawn in the centre.',
+   fr:'Colonne c semi-ouverte pour les Noirs.'},
+  varianten:[
+   {n:{de:'Najdorf',en:'Najdorf',fr:'Najdorf'},zuege:'e4 c5 Sf3 d6 d4 cxd4 Sxd4 Sf6 Sc3 a6',
+    text:{de:'a7-a6 nimmt dem weissen Springer und Laeufer das Feld b5 und bereitet b7-b5 vor. Die am gruendlichsten untersuchte Eroeffnung ueberhaupt; Fischer und Kasparow haben beide darauf gebaut.',
+     en:'a6 takes b5 from White’s knight and bishop and prepares b5. The most thoroughly analysed opening there is; Fischer and Kasparov both built on it.',
+     fr:'a6 enlève la case b5 et prépare b5.'}},
+   {n:{de:'Drachenvariante',en:'Dragon',fr:'Dragon'},zuege:'e4 c5 Sf3 d6 d4 cxd4 Sxd4 Sf6 Sc3 g6',
+    text:{de:'Der Laeufer kommt nach g7 und schaut die lange Diagonale hinunter bis a1. Weiss rochiert lang und stuermt mit h2-h4-h5; es wird auf beiden Fluegeln gleichzeitig gerannt.',
+     en:'The bishop goes to g7 and looks down the long diagonal to a1. White castles long and storms with h4-h5; both sides race on opposite wings.',
+     fr:'Le fou en g7 regarde la grande diagonale.'}},
+   {n:{de:'Sweschnikow',en:'Sveshnikov',fr:'Sveshnikov'},zuege:'e4 c5 Sf3 Sc6 d4 cxd4 Sxd4 Sf6 Sc3 e5',
+    text:{de:'Schwarz nimmt freiwillig einen Loch auf d5 in Kauf, um Figuren ins Spiel zu bringen. Galt lange als unspielbar; Carlsen hat damit 2018 den Titel verteidigt.',
+     en:'Black accepts a hole on d5 to get pieces into play. Long thought unplayable; Carlsen defended his title with it in 2018.',
+     fr:'Les Noirs acceptent un trou en d5 pour activer leurs pièces.'}}]},
+ {id:'franzoesisch',eco:'C00–C19',familie:'halboffen',stufe:3,partie:null,
+  zuege:'e4 e6 d4 d5',
+  n:{de:'Französische Verteidigung',en:'French Defence',fr:'Défense française'},
+  idee:{de:'Schwarz greift e4 mit d5 an und nimmt dafuer in Kauf, dass der Laeufer auf c8 hinter der eigenen Bauernkette eingesperrt bleibt. Wer geduldig ist, bekommt eine feste Stellung und einen klaren Plan.',
+   en:'Black attacks e4 with d5 and accepts that the c8 bishop stays shut in behind the pawn chain. Patience buys a solid position and a clear plan.',
+   fr:'Les Noirs attaquent e4 par d5 et acceptent le fou enfermé en c8.'},
+  weiss:{de:'Mit e4-e5 Raum nehmen und den Koenigsfluegel angreifen.',
+   en:'Take space with e5 and attack on the kingside.',
+   fr:'Prendre l’espace par e5 et attaquer à l’aile roi.'},
+  schwarz:{de:'Die Bauernkette an ihrer Wurzel angreifen: c7-c5 gegen d4, und notfalls f7-f6 gegen e5.',
+   en:'Attack the pawn chain at its base: c5 against d4, and f6 against e5 if need be.',
+   fr:'Attaquer la base de la chaîne : c5 contre d4.'},
+  struktur:{de:'Bauernketten d4-e5 gegen d5-e6; wer seine Kette an der Wurzel sprengt, gewinnt den Raum zurueck.',
+   en:'Pawn chains d4-e5 against d5-e6; whoever breaks the base wins the space back.',
+   fr:'Chaînes d4-e5 contre d5-e6.'}},
+ {id:'carokann',eco:'B10–B19',familie:'halboffen',stufe:3,partie:null,
+  zuege:'e4 c6 d4 d5',
+  n:{de:'Caro-Kann-Verteidigung',en:'Caro-Kann Defence',fr:'Défense Caro-Kann'},
+  idee:{de:'Wie im Franzoesischen wird e4 mit d5 angegriffen, aber der Laeufer auf c8 kommt vorher heraus. Dafuer braucht Schwarz einen Zug mehr. Als Erstes fuer ein Kind besser geeignet als das Franzoesische.',
+   en:'As in the French, e4 is met by d5, but the c8 bishop gets out first. That costs Black a tempo. Better than the French as a first choice for a child.',
+   fr:'Comme la française, mais le fou c8 sort d’abord.'},
+  weiss:{de:'Raum halten und den Laeufer auf f5 mit Sf3 und Sh4 oder mit h2-h4 belaestigen.',
+   en:'Hold the space and harry the bishop on f5 with Nf3 and Nh4 or with h4.',
+   fr:'Garder l’espace et harceler le fou en f5.'},
+  schwarz:{de:'Den Laeufer nach f5 oder g4 bringen, dann e7-e6 und ruhig fertig entwickeln.',
+   en:'Bring the bishop to f5 or g4, then e6 and finish developing quietly.',
+   fr:'Sortir le fou en f5 ou g4, puis e6.'},
+  struktur:{de:'Oft Bauern auf c6, d5, e6 gegen c2, d4, e4; eine feste, aber enge Stellung.',
+   en:'Often pawns on c6, d5, e6 against c2, d4, e4; solid but cramped.',
+   fr:'Structure solide mais étroite.'}},
+ {id:'skandinavisch',eco:'B01',familie:'halboffen',stufe:1,partie:null,
+  zuege:'e4 d5 exd5 Dxd5 Sc3 Da5',
+  n:{de:'Skandinavische Verteidigung',en:'Scandinavian Defence',fr:'Défense scandinave'},
+  idee:{de:'Schwarz tauscht in der Mitte sofort ab und holt die Dame heraus. Die Dame wird angegriffen und muss wandern - genau das lehrt, warum man die Dame nicht zu frueh herausholt, und zugleich, dass die Regel Ausnahmen hat.',
+   en:'Black trades in the centre at once and brings the queen out. The queen is attacked and has to travel - which teaches both why the queen comes out late and that the rule has exceptions.',
+   fr:'Les Noirs échangent au centre et sortent la dame.'},
+  weiss:{de:'Mit Sc3 Tempo an der Dame gewinnen und schneller entwickeln.',
+   en:'Gain a tempo on the queen with Nc3 and develop faster.',
+   fr:'Gagner un temps sur la dame par Cc3.'},
+  schwarz:{de:'Die Dame auf a5 oder d6 in Sicherheit bringen, dann Sf6, c6 und Lf5.',
+   en:'Put the queen safe on a5 or d6, then Nf6, c6 and Bf5.',
+   fr:'Mettre la dame à l’abri en a5 ou d6.'},
+  struktur:{de:'Weiss hat einen Bauern mehr in der Mitte; Schwarz hat keine Schwaechen.',
+   en:'White has an extra central pawn; Black has no weaknesses.',
+   fr:'Un pion central de plus pour les Blancs.'}},
+ {id:'pirc',eco:'B07–B09',familie:'halboffen',stufe:4,partie:'topalow',
+  zuege:'e4 d6 d4 Sf6 Sc3 g6 Le3 Lg7',
+  n:{de:'Pirc-Verteidigung',en:'Pirc Defence',fr:'Défense Pirc'},
+  idee:{de:'Schwarz laesst Weiss das ganze Zentrum nehmen und greift es spaeter mit c7-c5 oder e7-e5 an. Es gehoert Nerven dazu: eine Reihe lang sieht es aus, als habe Schwarz nichts.',
+   en:'Black lets White take the whole centre and attacks it later with c5 or e5. It takes nerve: for a while it looks as if Black has nothing.',
+   fr:'Les Noirs laissent le centre et l’attaquent plus tard.'},
+  weiss:{de:'Das Zentrum halten, lang rochieren und mit h2-h4-h5 gegen den Laeufer auf g7 stuermen.',
+   en:'Hold the centre, castle long and storm with h4-h5 against the bishop on g7.',
+   fr:'Tenir le centre, roquer long, pousser h4-h5.'},
+  schwarz:{de:'Schnell rochieren und dann sofort in der Mitte oder am Damenfluegel kontern.',
+   en:'Castle quickly and counter at once in the centre or on the queenside.',
+   fr:'Roquer vite et contrer au centre.'},
+  struktur:{de:'Weiss hat Bauern auf c2, d4, e4, f3; Schwarz auf c7, d6, e7, g6 - viel Raum gegen viel Elastizitaet.',
+   en:'White pawns on c2, d4, e4, f3; Black on c7, d6, e7, g6 - space against elasticity.',
+   fr:'Espace contre élasticité.'}},
+ {id:'aljechin',eco:'B02–B05',familie:'halboffen',stufe:4,partie:null,
+  zuege:'e4 Sf6 e5 Sd5 d4 d6',
+  n:{de:'Aljechin-Verteidigung',en:'Alekhine Defence',fr:'Défense Alekhine'},
+  idee:{de:'Schwarz laedt die weissen Bauern ein, vorzuruecken, und greift sie danach an. Entweder steht Weiss am Ende ueberwaeltigend, oder die vorgeruecketen Bauern fallen.',
+   en:'Black invites White’s pawns forward and then attacks them. Either White ends up overwhelming, or the advanced pawns fall.',
+   fr:'Les Noirs invitent les pions blancs à avancer, puis les attaquent.'},
+  weiss:{de:'Nicht jeden Bauern vorschieben, nur weil er kann; das Zentrum muss gehalten werden koennen.',
+   en:'Do not push every pawn just because you can; the centre must be holdable.',
+   fr:'Ne pas tout pousser : le centre doit tenir.'},
+  schwarz:{de:'Mit c7-c6, dxe5 und Lf5 oder Lg4 an den Bauern.',
+   en:'Get at the pawns with c6, dxe5 and Bf5 or Bg4.',
+   fr:'Attaquer par c6, dxe5 et Ff5.'},
+  struktur:{de:'Weiss hat einen weit vorgeschobenen Bauernkeil; Schwarz hat Figuren dahinter.',
+   en:'White has a far-advanced pawn wedge; Black has pieces behind it.',
+   fr:'Coin de pions avancé contre pièces.'}},
+
+ /* ---- Geschlossene Spiele ---- */
+ {id:'damengambit-abgelehnt',eco:'D30–D69',familie:'geschlossen',stufe:3,partie:null,
+  zuege:'d4 d5 c4 e6 Sc3 Sf6',
+  n:{de:'Damengambit abgelehnt',en:'Queen’s Gambit Declined',fr:'Gambit dame refusé'},
+  idee:{de:'Schwarz haelt den Bauern d5 mit e7-e6 und nimmt den angebotenen c-Bauern nicht. Die solideste Antwort auf 1.d4, und bei Weltmeisterschaften seit hundert Jahren die erste Wahl, wenn ein Remis reicht.',
+   en:'Black holds d5 with e6 and does not take the offered c-pawn. The most solid answer to 1.d4, and for a hundred years the first choice in world championships when a draw suffices.',
+   fr:'Les Noirs tiennent d5 par e6 et refusent le pion c.'},
+  weiss:{de:'Mit dem Minoritaetsangriff b2-b4-b5 die schwarze Bauernstellung am Damenfluegel schwaechen.',
+   en:'Use the minority attack b4-b5 to weaken Black’s queenside pawns.',
+   fr:'Attaque de minorité b4-b5.'},
+  schwarz:{de:'Die Figuren frei bekommen, notfalls mit dxc4 und c7-c5.',
+   en:'Free the pieces, with dxc4 and c5 if need be.',
+   fr:'Libérer les pièces par dxc4 et c5.'},
+  struktur:{de:'Nach cxd5 exd5 steht Schwarz mit Bauern auf a7, b7, c7 gegen a2, b2 - der haengende Bauer auf c6 ist das Ziel des Minoritaetsangriffs.',
+   en:'After cxd5 exd5, Black’s queenside pawns become the target of the minority attack.',
+   fr:'Après cxd5 exd5, l’aile dame noire devient la cible.'}},
+ {id:'damengambit-angenommen',eco:'D20–D29',familie:'geschlossen',stufe:3,partie:null,
+  zuege:'d4 d5 c4 dxc4',
+  n:{de:'Damengambit angenommen',en:'Queen’s Gambit Accepted',fr:'Gambit dame accepté'},
+  idee:{de:'Schwarz nimmt den Bauern, gibt ihn aber zurueck: ihn zu halten kostet so viel Zeit, dass Weiss das Zentrum ganz bekommt. Dafuer bekommt Schwarz freies Spiel fuer die Figuren.',
+   en:'Black takes the pawn but gives it back: holding it costs so much time that White takes the whole centre. In return Black gets free play for the pieces.',
+   fr:'Les Noirs prennent le pion mais le rendent.'},
+  weiss:{de:'e2-e3 und Lxc4, dann das Zentrum mit e3-e4 ausbauen.',
+   en:'e3 and Bxc4, then build the centre with e4.',
+   fr:'e3 et Fxc4, puis e4.'},
+  schwarz:{de:'Mit c7-c5 und Sc6 sofort gegen d4 arbeiten.',
+   en:'Work against d4 at once with c5 and Nc6.',
+   fr:'Agir contre d4 par c5 et Cc6.'},
+  struktur:{de:'Oft ein isolierter weisser Bauer auf d4: Raum und Angriff gegen eine Schwaeche im Endspiel.',
+   en:'Often an isolated white pawn on d4: space and attack against a weakness in the endgame.',
+   fr:'Souvent un pion isolé en d4.'}},
+ {id:'slawisch',eco:'D10–D19',familie:'geschlossen',stufe:4,partie:null,
+  zuege:'d4 d5 c4 c6',
+  n:{de:'Slawische Verteidigung',en:'Slav Defence',fr:'Défense slave'},
+  idee:{de:'Schwarz haelt d5 mit c7-c6 statt mit e7-e6 und laesst damit dem Laeufer auf c8 den Weg frei. Genau das ist das Problem des Damengambits, und die Slawische loest es.',
+   en:'Black holds d5 with c6 rather than e6, keeping the c8 bishop’s path open. That is the Queen’s Gambit Declined’s problem, and the Slav solves it.',
+   fr:'Les Noirs tiennent d5 par c6, libérant le fou c8.'},
+  weiss:{de:'Sf3 und e3, dann Lxc4 und die Mitte besetzen, bevor Schwarz fertig ist.',
+   en:'Nf3 and e3, then Bxc4 and occupy the centre before Black is ready.',
+   fr:'Cf3 et e3, puis Fxc4.'},
+  schwarz:{de:'Den Laeufer nach f5 oder g4 bringen, erst danach e7-e6.',
+   en:'Bring the bishop to f5 or g4, and only then play e6.',
+   fr:'Sortir le fou avant de jouer e6.'},
+  struktur:{de:'Bauern auf c6 und d5 bilden eine feste Kette; der Bruch kommt mit c6-c5 oder e6-e5.',
+   en:'Pawns on c6 and d5 form a solid chain; the break comes with c5 or e5.',
+   fr:'Chaîne c6-d5 ; la rupture vient par c5 ou e5.'}},
+ {id:'london',eco:'D02',familie:'geschlossen',stufe:1,partie:null,
+  zuege:'d4 d5 Sf3 Sf6 Lf4 e6 e3 c5 c3',
+  n:{de:'Londoner System',en:'London System',fr:'Système Londres'},
+  idee:{de:'Weiss baut immer dieselbe Stellung auf, fast ohne Ruecksicht darauf, was Schwarz tut: Laeufer nach f4, Bauern auf c3, d4, e3, Springer nach d2 und f3. Fuer ein Kind, das noch nichts auswendig lernen soll, die praktischste Eroeffnung ueberhaupt.',
+   en:'White builds the same position almost regardless of what Black does: bishop to f4, pawns on c3, d4, e3, knights to d2 and f3. For a child who should not yet memorise anything, the most practical opening there is.',
+   fr:'Les Blancs construisent toujours la même position.'},
+  weiss:{de:'Den Aufbau fertig machen, kurz rochieren, dann Se5 und ein Angriff am Koenigsfluegel.',
+   en:'Finish the setup, castle short, then Ne5 and a kingside attack.',
+   fr:'Terminer le dispositif, roquer, puis Ce5.'},
+  schwarz:{de:'Den Laeufer auf f4 mit Dame b6 oder Sh5 angreifen, bevor er bequem steht.',
+   en:'Attack the bishop on f4 with Qb6 or Nh5 before it settles.',
+   fr:'Attaquer le fou f4 par Db6 ou Ch5.'},
+  struktur:{de:'Dreiecksbauern c3, d4, e3 gegen c5, d5, e6 - eine Pyramide gegen die andere.',
+   en:'A pawn triangle c3, d4, e3 against c5, d5, e6 - one pyramid against the other.',
+   fr:'Triangle c3-d4-e3 contre c5-d5-e6.'}},
+
+ /* ---- Indische Verteidigungen ---- */
+ {id:'nimzoindisch',eco:'E20–E59',familie:'indisch',stufe:5,partie:'avro',
+  zuege:'d4 Sf6 c4 e6 Sc3 Lb4',
+  n:{de:'Nimzowitsch-Indisch',en:'Nimzo-Indian Defence',fr:'Défense nimzo-indienne'},
+  idee:{de:'Der Laeufer fesselt den Springer, der e4 deckt. Schwarz gibt spaeter das Laeuferpaar her und bekommt dafuer eine bessere Bauernstellung - ein Tausch, den Nimzowitsch als Erster systematisch erklaert hat.',
+   en:'The bishop pins the knight that guards e4. Black later gives up the bishop pair for a better pawn structure - a trade Nimzowitsch was the first to explain systematically.',
+   fr:'Le fou cloue le cavalier qui garde e4.'},
+  weiss:{de:'Das Laeuferpaar nutzen und mit e3-e4 das Zentrum besetzen.',
+   en:'Use the bishop pair and occupy the centre with e4.',
+   fr:'Exploiter la paire de fous et jouer e4.'},
+  schwarz:{de:'Den Doppelbauern auf c3 und c4 blockieren und belagern.',
+   en:'Blockade and besiege the doubled pawns on c3 and c4.',
+   fr:'Bloquer et assiéger les pions doublés c3-c4.'},
+  struktur:{de:'Nach Lxc3 bxc3 hat Weiss Doppelbauern auf der c-Linie: stark, solange sie vorwaertskommen, schwach, sobald sie stehen.',
+   en:'After Bxc3 bxc3 White has doubled c-pawns: strong while they advance, weak once they stop.',
+   fr:'Pions doublés en c : forts s’ils avancent, faibles sinon.'}},
+ {id:'damenindisch',eco:'E12–E19',familie:'indisch',stufe:5,partie:null,
+  zuege:'d4 Sf6 c4 e6 Sf3 b6',
+  n:{de:'Damenindische Verteidigung',en:'Queen’s Indian Defence',fr:'Défense ouest-indienne'},
+  idee:{de:'Der Laeufer kommt nach b7 und kaempft von dort um e4. Es wird nichts gewonnen und nichts verloren; es wird um ein einziges Feld gerungen.',
+   en:'The bishop goes to b7 and fights for e4 from there. Nothing is won and nothing lost; the struggle is for a single square.',
+   fr:'Le fou en b7 se bat pour e4.'},
+  weiss:{de:'Mit g2-g3 und Lg2 den Laeufer auf b7 neutralisieren.',
+   en:'Neutralise the b7 bishop with g3 and Bg2.',
+   fr:'Neutraliser le fou b7 par g3 et Fg2.'},
+  schwarz:{de:'Lb4+ oder La6 einschieben, damit Weiss nicht in Ruhe aufbaut.',
+   en:'Insert Bb4+ or Ba6 so White cannot set up in peace.',
+   fr:'Intercaler Fb4+ ou Fa6.'},
+  struktur:{de:'Lange geschlossen; das Spiel entscheidet sich an e4 und c5.',
+   en:'Closed for a long time; the game is decided at e4 and c5.',
+   fr:'Longtemps fermée ; tout se joue sur e4 et c5.'}},
+ {id:'koenigsindisch',eco:'E60–E99',familie:'indisch',stufe:5,partie:null,
+  zuege:'d4 Sf6 c4 g6 Sc3 Lg7 e4 d6',
+  n:{de:'Königsindische Verteidigung',en:'King’s Indian Defence',fr:'Défense est-indienne'},
+  idee:{de:'Schwarz gibt das ganze Zentrum auf und sprengt es spaeter mit e7-e5 oder c7-c5. Danach rennen beide: Weiss am Damenfluegel, Schwarz gegen den Koenig. Wer einen Zug schneller ist, gewinnt.',
+   en:'Black gives up the whole centre and breaks it later with e5 or c5. Then both race: White on the queenside, Black against the king. One tempo decides.',
+   fr:'Les Noirs cèdent le centre et le brisent ensuite par e5 ou c5.'},
+  weiss:{de:'Am Damenfluegel mit c4-c5 durchbrechen und die c-Linie oeffnen.',
+   en:'Break through on the queenside with c5 and open the c-file.',
+   fr:'Percer à l’aile dame par c5.'},
+  schwarz:{de:'Nach e7-e5 und d4-d5 die Springer umgruppieren und mit f7-f5-f4 und g6-g5 stuermen.',
+   en:'After e5 and d5, regroup the knights and storm with f5-f4 and g5.',
+   fr:'Après e5 et d5, pousser f5-f4 et g5.'},
+  struktur:{de:'Verriegelte Bauernkette d5-e4 gegen d6-e5; jeder spielt auf seiner Seite der Kette.',
+   en:'A locked chain d5-e4 against d6-e5; each plays on his own side of it.',
+   fr:'Chaîne verrouillée ; chacun joue de son côté.'}},
+ {id:'gruenfeld',eco:'D70–D99',familie:'indisch',stufe:5,partie:'jahrhundert',
+  zuege:'d4 Sf6 c4 g6 Sc3 d5',
+  n:{de:'Grünfeld-Indisch',en:'Grünfeld Defence',fr:'Défense Grünfeld'},
+  idee:{de:'Schwarz schlaegt in der Mitte ab und laesst Weiss ein grosses Bauernzentrum bauen, nur um es von aussen zu beschiessen: der Laeufer auf g7, der Bauer c7-c5 und die Dame auf a5 zielen alle auf d4. Fischer hat mit dreizehn Jahren so gespielt.',
+   en:'Black trades in the centre and lets White build a big pawn centre, only to shoot at it from outside: the bishop on g7, the pawn c5 and the queen on a5 all aim at d4. Fischer played it at thirteen.',
+   fr:'Les Noirs laissent un grand centre blanc pour le bombarder de loin.'},
+  weiss:{de:'Das Zentrum halten und mit d4-d5 oder e4-e5 vorruecken, bevor es unter Beschuss faellt.',
+   en:'Hold the centre and advance with d5 or e5 before it comes under fire.',
+   fr:'Tenir le centre et avancer avant qu’il ne cède.'},
+  schwarz:{de:'c7-c5, Sc6 und Lg4, bis das Zentrum zusammenbricht.',
+   en:'c5, Nc6 and Bg4 until the centre collapses.',
+   fr:'c5, Cc6 et Fg4 jusqu’à l’effondrement.'},
+  struktur:{de:'Weiss hat Bauern auf c3, d4, e4; Schwarz hat die halboffene c-Linie und den Laeufer auf g7.',
+   en:'White has pawns on c3, d4, e4; Black has the half-open c-file and the bishop on g7.',
+   fr:'Pions c3-d4-e4 contre colonne c et fou g7.'}},
+ {id:'budapester',eco:'A51–A52',familie:'indisch',stufe:2,partie:null,
+  zuege:'d4 Sf6 c4 e5',
+  n:{de:'Budapester Gambit',en:'Budapest Gambit',fr:'Gambit de Budapest'},
+  idee:{de:'Schwarz gibt sofort einen Bauern, um den Springer nach e4 oder g4 zu bringen und Weiss keine Zeit zum Aufbauen zu lassen. Ein scharfer Anfang, der nach wenigen Zuegen entschieden sein kann.',
+   en:'Black gives a pawn at once to post a knight on e4 or g4 and deny White time to set up. A sharp start that can be decided in a few moves.',
+   fr:'Les Noirs donnent un pion pour activer le cavalier.'},
+  weiss:{de:'Den Bauern zurueckgeben und ruhig entwickeln, statt ihn zu halten.',
+   en:'Give the pawn back and develop calmly rather than cling to it.',
+   fr:'Rendre le pion et développer calmement.'},
+  schwarz:{de:'Sg4 und Lc5, dann Druck auf f2.',
+   en:'Ng4 and Bc5, then pressure on f2.',
+   fr:'Cg4 et Fc5, puis pression sur f2.'},
+  struktur:{de:'Haengt ganz davon ab, ob Weiss den Bauern haelt; danach entweder Material oder Entwicklung.',
+   en:'Depends entirely on whether White keeps the pawn; after that it is material against development.',
+   fr:'Tout dépend du pion.'}},
+ {id:'benoni',eco:'A60–A79',familie:'indisch',stufe:5,partie:null,
+  zuege:'d4 Sf6 c4 c5 d5 e6 Sc3 exd5 cxd5 d6',
+  n:{de:'Modernes Benoni',en:'Modern Benoni',fr:'Benoni moderne'},
+  idee:{de:'Schwarz nimmt freiwillig weniger Raum und bekommt dafuer die halboffene e-Linie, die Bauernmehrheit am Damenfluegel und den Laeufer auf g7. Es steht auf Messers Schneide; Tal hat so gewonnen, andere haben so verloren.',
+   en:'Black takes less space on purpose and gets the half-open e-file, the queenside majority and the bishop on g7. It is on a knife edge; Tal won with it, others lost.',
+   fr:'Moins d’espace, mais colonne e et majorité à l’aile dame.'},
+  weiss:{de:'Mit e4-e5 im richtigen Moment durchbrechen und die Mehrheit ersticken.',
+   en:'Break with e5 at the right moment and smother the majority.',
+   fr:'Percer par e5 au bon moment.'},
+  schwarz:{de:'b7-b5 und a7-a6 vorbereiten und die Bauern am Damenfluegel laufen lassen.',
+   en:'Prepare b5 and a6 and run the queenside pawns.',
+   fr:'Préparer b5 et a6.'},
+  struktur:{de:'Weisser Keil auf d5 gegen schwarze Mehrheit a7, b7, c5; die e-Linie ist Schwarz offen.',
+   en:'A white wedge on d5 against Black’s majority a7, b7, c5; the e-file is open for Black.',
+   fr:'Coin blanc en d5 contre majorité noire.'}},
+ {id:'hollaendisch',eco:'A80–A99',familie:'indisch',stufe:4,partie:null,
+  zuege:'d4 f5',
+  n:{de:'Holländische Verteidigung',en:'Dutch Defence',fr:'Défense hollandaise'},
+  idee:{de:'Schwarz nimmt mit dem f-Bauern das Feld e4 und spielt von Anfang an auf Angriff. Der Preis ist die Diagonale h5-e8, auf der der eigene Koenig steht.',
+   en:'Black takes e4 with the f-pawn and plays for attack from the start. The price is the h5-e8 diagonal, where his own king sits.',
+   fr:'Les Noirs prennent e4 par le pion f et jouent l’attaque.'},
+  weiss:{de:'Mit g2-g3 und Lg2 die lange Diagonale nehmen, oder sofort mit Dh5+ pruefen.',
+   en:'Take the long diagonal with g3 and Bg2, or test at once with Qh5+.',
+   fr:'Prendre la grande diagonale par g3 et Fg2.'},
+  schwarz:{de:'Die Steinitz-Aufstellung mit e6, Sf6, Le7, d6 und dann e6-e5.',
+   en:'The classical setup with e6, Nf6, Be7, d6 and then e5.',
+   fr:'Dispositif e6, Cf6, Fe7, d6, puis e5.'},
+  struktur:{de:'Schwarz hat ein Loch auf e6 und den Bauern f5; der Koenigsfluegel ist sein Spielfeld.',
+   en:'Black has a hole on e6 and the pawn on f5; the kingside is his playing field.',
+   fr:'Trou en e6, mais l’aile roi est à eux.'}},
+
+ /* ---- Flankenspiele ---- */
+ {id:'englisch',eco:'A10–A39',familie:'flanke',stufe:3,partie:null,
+  zuege:'c4 e5 Sc3 Sf6 g3 d5',
+  n:{de:'Englische Eröffnung',en:'English Opening',fr:'Ouverture anglaise'},
+  idee:{de:'Weiss nimmt d5 unter Kontrolle, ohne einen Mittelbauern zu ziehen. Die Stellung kann in fast jede andere Eroeffnung uebergehen; wer flexibel bleiben will, faengt so an.',
+   en:'White controls d5 without moving a central pawn. The position can transpose into almost any other opening; the choice for staying flexible.',
+   fr:'Les Blancs contrôlent d5 sans pion central.'},
+  weiss:{de:'Fianchetto mit g3 und Lg2, dann je nach Lage d4 oder f4.',
+   en:'Fianchetto with g3 and Bg2, then d4 or f4 as the position asks.',
+   fr:'Fianchetto g3-Fg2, puis d4 ou f4.'},
+  schwarz:{de:'Mit e5 und d5 selbst Raum nehmen - dann ist es ein Sizilianer mit vertauschten Farben.',
+   en:'Take space with e5 and d5 - then it is a Sicilian with colours reversed.',
+   fr:'Prendre l’espace par e5 et d5.'},
+  struktur:{de:'Meist unsymmetrisch; beide Seiten haben einen Mittelbauern weniger als gewohnt.',
+   en:'Usually asymmetrical; both sides have one fewer central pawn than usual.',
+   fr:'Souvent asymétrique.'}},
+ {id:'reti',eco:'A04–A09',familie:'flanke',stufe:3,partie:'retibogo',
+  zuege:'Sf3 d5 c4 e6 g3 Sf6 Lg2',
+  n:{de:'Réti-Eröffnung',en:'Réti Opening',fr:'Ouverture Réti'},
+  idee:{de:'Weiss stellt gar kein Zentrum auf, sondern belagert das schwarze aus der Entfernung. Réti selbst hat damit 1924 Capablanca geschlagen, der acht Jahre lang keine Partie verloren hatte.',
+   en:'White sets up no centre at all but besieges Black’s from a distance. Réti himself beat Capablanca with it in 1924, after Capablanca had gone eight years unbeaten.',
+   fr:'Les Blancs assiègent le centre noir à distance.'},
+  weiss:{de:'Die Bauern c4 und b3 gegen d5, der Laeufer auf g2 die lange Diagonale hinunter.',
+   en:'Pawns c4 and b3 against d5, the bishop on g2 down the long diagonal.',
+   fr:'Pions c4 et b3 contre d5, fou en g2.'},
+  schwarz:{de:'Das Zentrum besetzen und halten, statt es zu tauschen.',
+   en:'Occupy the centre and hold it rather than trade it off.',
+   fr:'Occuper le centre et le tenir.'},
+  struktur:{de:'Schwarz hat die Bauern in der Mitte; Weiss hat die Figuren darauf gerichtet.',
+   en:'Black has the pawns in the centre; White has the pieces aimed at them.',
+   fr:'Pions noirs au centre, pièces blanches braquées dessus.'}},
+ {id:'orangutan',eco:'A00',familie:'flanke',stufe:2,partie:'orangutan',
+  zuege:'b4 e6 Lb2 Sf6 a3',
+  n:{de:'Orang-Utan',en:'Orangutan',fr:'Orang-outan'},
+  idee:{de:'Der Bauer geht zwei Felder an der Flanke vor und nimmt c5. Tartakower waehlte den Zug 1924 in New York, nachdem er am Vortag mit den Teilnehmern im Zoo gewesen war und ein Orang-Utan ihn angesehen hatte; der Name ist seither geblieben. Unter Meistern selten, aber vollkommen spielbar.',
+   en:'The pawn goes two squares on the flank and takes c5. Tartakower chose it in New York in 1924 after a visit to the zoo the day before, where an orangutan had looked at him; the name has stuck. Rare among masters but entirely playable.',
+   fr:'Le pion avance de deux cases sur l’aile et prend c5.'},
+  weiss:{de:'Den Laeufer auf b2 die lange Diagonale hinunterschauen lassen und mit c4 und e3 nachziehen.',
+   en:'Let the bishop on b2 look down the long diagonal, follow with c4 and e3.',
+   fr:'Le fou en b2 sur la grande diagonale.'},
+  schwarz:{de:'Den Bauern auf b4 sofort mit a7-a5 angreifen, bevor er gedeckt ist.',
+   en:'Attack the pawn on b4 at once with a5, before it is defended.',
+   fr:'Attaquer b4 par a5 tout de suite.'},
+  struktur:{de:'Weiss hat Raum am Damenfluegel und einen Laeufer auf der langen Diagonale; das Zentrum bleibt vorerst leer.',
+   en:'White has queenside space and a bishop on the long diagonal; the centre stays empty for now.',
+   fr:'Espace à l’aile dame, centre vide.'}},
+ {id:'larsen',eco:'A01',familie:'flanke',stufe:2,partie:null,
+  zuege:'b3 e5 Lb2 Sc6 e3',
+  n:{de:'Larsen-Eröffnung',en:'Larsen’s Opening',fr:'Ouverture Larsen'},
+  idee:{de:'Derselbe Gedanke wie beim Orang-Utan, aber ohne den Bauern anzugreifen zu lassen: der Laeufer kommt nach b2 und schaut auf e5 und g7.',
+   en:'The same idea as the Orangutan without exposing the pawn: the bishop comes to b2 and looks at e5 and g7.',
+   fr:'Même idée que l’orang-outan, sans exposer le pion.'},
+  weiss:{de:'Den Bauern e5 mit f2-f4 oder Lb5 unter Druck setzen.',
+   en:'Press e5 with f4 or Bb5.',
+   fr:'Mettre la pression sur e5.'},
+  schwarz:{de:'Das Zentrum mit d7-d5 festigen und ruhig entwickeln.',
+   en:'Secure the centre with d5 and develop quietly.',
+   fr:'Consolider par d5.'},
+  struktur:{de:'Schwarz hat das Zentrum; Weiss hat den Laeufer darauf gerichtet.',
+   en:'Black has the centre; White has the bishop aimed at it.',
+   fr:'Centre noir, fou blanc braqué dessus.'}},
+ {id:'bird',eco:'A02–A03',familie:'flanke',stufe:3,partie:'zweilaeufer',
+  zuege:'f4 d5 e3 Sf6 b3 e6 Lb2',
+  n:{de:'Bird-Eröffnung',en:'Bird’s Opening',fr:'Ouverture Bird'},
+  idee:{de:'Weiss nimmt e5 mit dem f-Bauern - eine Hollaendische Verteidigung mit einem Zug mehr. Der Koenig steht danach etwas luftig, und genau daraus hat Lasker 1889 gegen Bauer das Opfer beider Laeufer gewonnen.',
+   en:'White takes e5 with the f-pawn - a Dutch Defence with an extra move. The king is left a little airy afterwards, and that is exactly what Lasker turned into the double bishop sacrifice against Bauer in 1889.',
+   fr:'Les Blancs prennent e5 par le pion f : une hollandaise avec un temps de plus.'},
+  weiss:{de:'Den Laeufer nach b2 oder d3 bringen und auf einen Angriff an der h-Diagonale spielen.',
+   en:'Put the bishop on b2 or d3 and play for an attack on the h-diagonal.',
+   fr:'Fou en b2 ou d3, attaque sur la diagonale h.'},
+  schwarz:{de:'Mit d5 und Lf5 oder g6 die Diagonalen entschaerfen.',
+   en:'Defuse the diagonals with d5 and Bf5 or g6.',
+   fr:'Neutraliser les diagonales par d5 et Ff5.'},
+  struktur:{de:'Weiss hat das Feld e5 und die halboffene f-Linie; dafuer ist g1-a7 dauerhaft schwach.',
+   en:'White holds e5 and the half-open f-file; the g1-a7 diagonal stays weak in return.',
+   fr:'Case e5 et colonne f, mais diagonale g1-a7 faible.'}}];
 
 /* ---- Strategietraining ----
    Dieselbe Stellung, zwei benannte Plaene. Das Kind waehlt den Plan
@@ -27219,178 +27862,385 @@ function schPlanTreffer(S,zug,plan,spr){
 
 const SCH_ANSICHT=[
  {id:'oben',  kipp:0, de:'Draufsicht',en:'Top view',fr:'Vue de dessus'},
- {id:'spieler',kipp:52,de:'Spieleransicht',en:'Player’s view',fr:'Vue du joueur'},
- {id:'gegner', kipp:52,dreh:true,de:'Gegneransicht',en:'Opponent’s view',fr:'Vue de l’adversaire'}];
+ {id:'spieler',kipp:40,de:'Spieleransicht',en:'Player’s view',fr:'Vue du joueur'},
+ {id:'gegner', kipp:40,dreh:true,de:'Gegneransicht',en:'Opponent’s view',fr:'Vue de l’adversaire'}];
 
 /* Die Figuren als Umrisse. Gezeichnet wird mit Pfaden statt mit
    Schriftzeichen, weil die Schachzeichen eines Zeichensatzes auf den
    Geraeten der Kinder verschieden aussehen und auf manchen fehlen. */
-const SCH_FIGUR={
- 1:'M22 9c-2 0-3.6 1.6-3.6 3.6 0 .9.3 1.6.8 2.2-1.6.9-2.7 2.6-2.7 4.6 0 2.2 1.2 4 3 4.9-2.7 1-5.8 3.3-5.8 8.7h16.6c0-5.4-3.1-7.7-5.8-8.7 1.8-.9 3-2.7 3-4.9 0-2-1.1-3.7-2.7-4.6.5-.6.8-1.3.8-2.2C25.6 10.6 24 9 22 9z',
- 2:'M15 33c0-4 2-7 5-9 0 0-2.5-1-4-3-1-1.4-1-3 .5-5.5C18 13 20 11 23 10.5c1.5-.3 2.5.5 2.5 1.5 0 .6-.3 1-.5 1.5 2 .5 4 2 5 4.5 1.2 3 1 7 1 15H15z M19.5 18.5c.5 0 1 .4 1 1s-.5 1-1 1-1-.4-1-1 .5-1 1-1z',
- 3:'M22 10c1.2 0 2.2 1 2.2 2.2 0 .7-.3 1.3-.8 1.7 2.8 1.4 5.1 4.3 5.1 7.8 0 2.4-1.1 4.3-2.6 5.6 1.4.6 2.6 1.4 3.4 2.2H16.7c.8-.8 2-1.6 3.4-2.2-1.5-1.3-2.6-3.2-2.6-5.6 0-3.5 2.3-6.4 5.1-7.8-.5-.4-.8-1-.8-1.7 0-1.2 1-2.2 2.2-2.2z M15 32h14v2H15z',
- 4:'M13 33h18v-3H13v3z M15 30V15h-2v-5h4v3h3v-3h4v3h3v-3h4v5h-2v15H15z',
- 5:'M11 33h22l-1-4H12l-1 4z M12 28l-2-15 5 4 3-7 4 7 4-7 3 7 5-4-2 15H12z M22 6.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z',
- 6:'M22 7v4 M19.5 9.5h5 M22 11c0 0-5 2-5 7 0 4 5 7 5 7s5-3 5-7c0-5-5-7-5-7z M12 33h20v-3c0-6-4-8-10-8s-10 2-10 8v3z'};
-/* Die Umrisse der Pfade oben, im Browser gemessen. Sie stehen hier
-   fest, damit nicht bei jeder Zeichnung getBBox gerufen werden muss. */
-const SCH_BBOX={1:{x:13.7,y:9,w:16.6,h:24},2:{x:15,y:10.4,w:16,h:22.6},
- 3:{x:15,y:10,w:14.3,h:24},4:{x:13,y:10,w:18,h:23},
- 5:{x:10,y:6.5,w:24,h:26.5},6:{x:12,y:7,w:20,h:26}};
+/* Die Figuren stehen auf dem Brett. Gezeichnet werden sie als
+   Drehprofil: eine Tabelle aus Hoehe und Radius je Figur, daraus
+   Silhouette, Rillen und Fussschatten. Ein Schriftzeichen kaeme nicht
+   in Frage, weil die Schachzeichen eines Zeichensatzes auf den
+   Geraeten der Kinder verschieden aussehen und auf manchen fehlen;
+   ein Rasterbild auch nicht, weil es beim Skalieren unscharf wird und
+   die Datei um Megabyte schwerer machte. */
+/* Die Figuren als Drehprofil. Je Figur: h = Hoehe in Feldlaengen,
+   r = groesster Radius in Feldlaengen, p = [Hoehe 0..1, Radius 0..1].
+   Die Verhaeltnisse folgen einem Staunton-Satz: ein Bauer ist etwa
+   dreimal so hoch wie sein Sockel breit, der Koenig gut viermal. */
+const SCH_PROFIL={
+ 1:{h:0.80,r:0.225,p:[[0,1],[.05,.94],[.095,.64],[.13,.46],[.36,.40],
+   [.455,.50],[.505,.64],[.555,.50],[.595,.44],[.645,.56],[.73,.72],[.82,.72],
+   [.925,.46],[1,0]],
+   rillen:[.095,.13,.555]},
+ 2:{h:0.98,r:0.26,p:[[0,1],[.045,.94],[.09,.64],[.12,.48],[.285,.44],
+   [.335,.54],[.375,.44]],
+   rillen:[.09,.12,.335],ross:[.36,1]},
+ 3:{h:1.05,r:0.25,p:[[0,1],[.045,.94],[.085,.62],[.115,.44],[.325,.36],
+   [.405,.44],[.45,.58],[.495,.44],[.53,.40],[.60,.52],[.675,.60],
+   [.785,.46],[.885,.21],[.92,.11],[.95,.17],[.98,.11],[1,0]],
+   rillen:[.085,.115,.495],schlitz:[.675,.845]},
+ 4:{h:0.86,r:0.27,p:[[0,1],[.055,.94],[.105,.66],[.145,.50],[.60,.46],
+   [.69,.56],[.775,.74],[.835,.84],[1,.84]],
+   rillen:[.105,.145,.775],zinnen:3},
+ 5:{h:1.22,r:0.32,p:[[0,1],[.045,.94],[.09,.64],[.125,.46],[.30,.32],
+   [.385,.40],[.425,.52],[.47,.40],[.52,.44],[.63,.64],[.725,.80],
+   [.80,.88],[1,.88]],
+   rillen:[.09,.125,.47,.80],krone:5},
+ 6:{h:1.34,r:0.34,p:[[0,1],[.045,.94],[.085,.64],[.115,.46],[.275,.32],
+   [.355,.40],[.395,.50],[.44,.38],[.49,.42],[.60,.58],[.685,.70],
+   [.75,.78],[.81,.78]],
+   rillen:[.085,.115,.44,.75],kreuz:.81}};
+const FLACH=0.30;
+
+function pfad(P,B,H){
+ const re=[],li=[];
+ for(const [h,r] of P.p){re.push([r*B,-h*H]);li.push([-r*B,-h*H]);}
+ let d='M '+re[0][0].toFixed(2)+' '+re[0][1].toFixed(2);
+ for(let i=1;i<re.length;i++)d+=' L '+re[i][0].toFixed(2)+' '+re[i][1].toFixed(2);
+ for(let i=li.length-1;i>=0;i--)d+=' L '+li[i][0].toFixed(2)+' '+li[i][1].toFixed(2);
+ return d+' Z';}
+function radiusBei(P,h){
+ const pt=P.p;
+ for(let i=1;i<pt.length;i++)
+  if(h<=pt[i][0]+1e-9){const a=pt[i-1],b=pt[i];
+   const t=(h-a[0])/Math.max(1e-6,b[0]-a[0]);return a[1]+t*(b[1]-a[1]);}
+ return pt[pt.length-1][1];}
+
+function figurSvg(art,weiss,e,id){
+ const P=SCH_PROFIL[art], H=P.h*e, B=P.r*e;
+ const ff=weiss?'url(#fw'+id+')':'url(#fs'+id+')';
+ const rand=weiss?'#7a6f5e':'#10141a';
+ const sw=(e*0.022).toFixed(2), sw2=(e*0.018).toFixed(2);
+ const g=[];
+ g.push('<ellipse cx="0" cy="'+(e*0.01).toFixed(2)+'" rx="'+(B*1.25).toFixed(2)+'" ry="'+
+  (B*1.25*FLACH).toFixed(2)+'" fill="#000" opacity=".20"/>');
+ /* Ein Saum in der Gegenfarbe, damit eine Figur sich von der Figur
+    dahinter abhebt. Ohne ihn verschmelzen drei schwarze Figuren auf
+    derselben Linie zu einer Saeule. */
+ g.push('<path d="'+pfad(P,B,H)+'" fill="none" stroke="'+(weiss?'#4a4238':'#e8e2d4')+
+  '" stroke-width="'+(e*0.075).toFixed(2)+'" stroke-linejoin="round" opacity="'+
+  (weiss?'.35':'.45')+'"/>');
+ g.push('<path d="'+pfad(P,B,H)+'" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+
+  '" stroke-linejoin="round"/>');
+ /* Die Sockelflaeche, damit die Figur auf dem Feld aufsitzt. */
+ g.push('<path d="M '+(-B).toFixed(2)+' 0 A '+B.toFixed(2)+' '+(B*FLACH).toFixed(2)+
+  ' 0 0 0 '+B.toFixed(2)+' 0" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+'"/>');
+ for(const h of (P.rillen||[])){
+  const r=radiusBei(P,h)*B, y=-h*H;
+  g.push('<path d="M '+(-r).toFixed(2)+' '+y.toFixed(2)+' A '+r.toFixed(2)+' '+
+   (r*FLACH).toFixed(2)+' 0 0 0 '+r.toFixed(2)+' '+y.toFixed(2)+
+   '" fill="none" stroke="'+rand+'" stroke-width="'+sw2+'" opacity=".5"/>');}
+ if(P.zinnen){
+  /* Die Zinnen: drei breite Zaehne mit zwei schmalen Scharten,
+     Verhaeltnis zwei zu eins. */
+  const r=radiusBei(P,1)*B, y=-H, bh=e*0.26, n=P.zinnen;
+  const ges=2*r, lz=ges/(n*2+(n-1)), ls=lz/2;
+  let d='M '+(-r).toFixed(2)+' '+(y+bh).toFixed(2)+' L '+(-r).toFixed(2)+' '+y.toFixed(2);
+  let x=-r;
+  for(let i=0;i<n;i++){
+   x+=lz*2;
+   d+=' L '+x.toFixed(2)+' '+y.toFixed(2);
+   if(i<n-1){d+=' L '+x.toFixed(2)+' '+(y+bh*0.62).toFixed(2);
+    x+=ls;d+=' L '+x.toFixed(2)+' '+(y+bh*0.62).toFixed(2)+' L '+x.toFixed(2)+' '+y.toFixed(2);}}
+  d+=' L '+r.toFixed(2)+' '+(y+bh).toFixed(2)+' Z';
+  g.push('<path d="'+d+'" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+'" stroke-linejoin="round"/>');}
+ if(P.krone){
+  const r=radiusBei(P,1)*B, y=-H, zh=e*0.15, n=P.krone;
+  let d='M '+(-r).toFixed(2)+' '+y.toFixed(2);
+  for(let i=0;i<n;i++){
+   const x1=-r+(2*r)*(i+0.5)/n, x2=-r+(2*r)*(i+1)/n;
+   d+=' L '+x1.toFixed(2)+' '+(y-zh).toFixed(2)+' L '+x2.toFixed(2)+' '+y.toFixed(2);}
+  d+=' Z';
+  g.push('<path d="'+d+'" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+'" stroke-linejoin="round"/>');
+  for(let i=0;i<n;i++){const x1=-r+(2*r)*(i+0.5)/n;
+   g.push('<circle cx="'+x1.toFixed(2)+'" cy="'+(y-zh-e*0.035).toFixed(2)+'" r="'+(e*0.046).toFixed(2)+
+    '" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw2+'"/>');}}
+ if(P.kreuz){
+  const y=-P.kreuz*H, s=e*0.055, hh=e*0.33;
+  g.push('<path d="M '+(-s).toFixed(2)+' '+y.toFixed(2)+' L '+(-s).toFixed(2)+' '+(y-hh*0.50).toFixed(2)+
+   ' L '+(-s*3).toFixed(2)+' '+(y-hh*0.50).toFixed(2)+' L '+(-s*3).toFixed(2)+' '+(y-hh*0.72).toFixed(2)+
+   ' L '+(-s).toFixed(2)+' '+(y-hh*0.72).toFixed(2)+' L '+(-s).toFixed(2)+' '+(y-hh).toFixed(2)+
+   ' L '+(s).toFixed(2)+' '+(y-hh).toFixed(2)+' L '+(s).toFixed(2)+' '+(y-hh*0.72).toFixed(2)+
+   ' L '+(s*3).toFixed(2)+' '+(y-hh*0.72).toFixed(2)+' L '+(s*3).toFixed(2)+' '+(y-hh*0.50).toFixed(2)+
+   ' L '+(s).toFixed(2)+' '+(y-hh*0.50).toFixed(2)+' L '+(s).toFixed(2)+' '+y.toFixed(2)+
+   ' Z" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+'" stroke-linejoin="round"/>');}
+ if(P.schlitz){
+  const [a,b]=P.schlitz, ra=radiusBei(P,a)*B;
+  g.push('<path d="M '+(ra*0.42).toFixed(2)+' '+(-a*H).toFixed(2)+' Q '+(ra*1.0).toFixed(2)+' '+
+   (-(a+b)/2*H).toFixed(2)+' '+(ra*0.30).toFixed(2)+' '+(-b*H).toFixed(2)+
+   '" fill="none" stroke="'+rand+'" stroke-width="'+(e*0.030).toFixed(2)+'" stroke-linecap="round" opacity=".75"/>');}
+ if(P.ross){
+  /* Der Rosskopf: ein eigener Umriss, weil ein Pferd kein Drehkoerper
+     ist. Gezeichnet in einem Kasten von 44 mal 54 Einheiten mit dem
+     Hals unten, dann auf die freie Hoehe ueber dem Sockel gesetzt. */
+  const [a,b]=P.ross, hh=(b-a)*H, s=hh/54, y0=-a*H;
+  const X=x=>(x*s).toFixed(2), Y=y=>(y0-y*s).toFixed(2);
+  g.push('<path d="M '+X(15)+' '+Y(0)+
+   ' C '+X(19)+' '+Y(10)+' '+X(21)+' '+Y(24)+' '+X(15)+' '+Y(38)+
+   ' L '+X(11)+' '+Y(43)+' L '+X(13)+' '+Y(53)+' L '+X(5)+' '+Y(45)+
+   ' C '+X(2)+' '+Y(47)+' '+X(-3)+' '+Y(46)+' '+X(-7)+' '+Y(42)+
+   ' C '+X(-11)+' '+Y(38)+' '+X(-15)+' '+Y(34)+' '+X(-19)+' '+Y(30)+
+   ' C '+X(-22)+' '+Y(27)+' '+X(-20)+' '+Y(22)+' '+X(-16)+' '+Y(22)+
+   ' C '+X(-11)+' '+Y(22)+' '+X(-6)+' '+Y(21)+' '+X(-3)+' '+Y(17)+
+   ' C '+X(-5)+' '+Y(10)+' '+X(-9)+' '+Y(5)+' '+X(-11)+' '+Y(0)+
+   ' Z" fill="'+ff+'" stroke="'+rand+'" stroke-width="'+sw+
+   '" stroke-linejoin="round"/>');
+  /* Auge, Nuester und Maehne. */
+  g.push('<ellipse cx="'+X(-2)+'" cy="'+Y(35)+'" rx="'+(2.4*s).toFixed(2)+'" ry="'+(3.0*s).toFixed(2)+
+   '" fill="'+rand+'"/>');
+  g.push('<circle cx="'+X(-16)+'" cy="'+Y(27)+'" r="'+(1.8*s).toFixed(2)+'" fill="'+rand+'" opacity=".8"/>');
+  g.push('<path d="M '+X(-14)+' '+Y(23)+' C '+X(-10)+' '+Y(21)+' '+X(-6)+' '+Y(20)+' '+X(-3)+' '+Y(17)+
+   '" fill="none" stroke="'+rand+'" stroke-width="'+sw2+'" opacity=".6"/>');
+  g.push('<path d="M '+X(9)+' '+Y(42)+' C '+X(14)+' '+Y(34)+' '+X(16)+' '+Y(22)+' '+X(13)+' '+Y(10)+
+   '" fill="none" stroke="'+rand+'" stroke-width="'+(e*0.024).toFixed(2)+'" opacity=".5"/>');
+  g.push('<path d="M '+X(4)+' '+Y(44)+' C '+X(9)+' '+Y(38)+' '+X(11)+' '+Y(28)+' '+X(9)+' '+Y(18)+
+   '" fill="none" stroke="'+rand+'" stroke-width="'+sw2+'" opacity=".35"/>');}
+  g.push('<path d="'+pfad(P,B,H)+'" fill="url(#fl'+id+')" opacity=".55"/>');
+ return g.join('');}
+
 const SCH_FARBE={hell:'#f6efe2',dunkel:'#b9a27c',rand:'#2b3b4e',
  weiss:'#fffdf7',schwarz:'#2b3240',letzt:'#f2d06b',zug:'#6fae7b',
  fehler:'#d0674f',hinweis:'#4f86c6'};
 
 /* Eine Brettansicht. `o` kennt: ansicht, seite (von welcher Seite man
    schaut), zugErlaubt, beiZug. */
+/* Eine Brettansicht. `o` kennt: ansicht, seite (von welcher Seite man
+   schaut), zugErlaubt, beiZug.
+
+   Die raeumlichen Ansichten werden hier gerechnet und nicht dem
+   Browser ueberlassen. Mit `perspective()` und `rotateX()` im CSS
+   haengt die Fluchtweite an der gerenderten Pixelbreite, also daran,
+   wie breit die Karte gerade ist; eine zweite Ebene fuer die
+   aufrechten Figuren liesse sich darauf nicht zuverlaessig
+   ausrichten. Projiziert die Seite selbst, steht alles in einem
+   Koordinatensystem, und die Figuren koennen stehen statt zu liegen. */
+const SCH_FLUCHT=760;   /* Fluchtweite in Brett-Einheiten. */
+/* Die Figuren stehen etwas kleiner als ein Satz aus Holz. Auf einem
+   gekippten Brett ist eine Reihe nur noch cos(Winkel) hoch, und eine
+   Figur in Originalgroesse verdeckt dann zwei Reihen dahinter. */
+const SCH_FIGURMASS=0.80;
 function schBrett(S,o){
  o=o||{};
  const el=document.createElement('div');
  el.className='schbrett';
- const buehne=document.createElement('div');
- buehne.className='schbuehne';
- el.append(buehne);
  const svgNS='http://www.w3.org/2000/svg';
  const svg=document.createElementNS(svgNS,'svg');
- svg.setAttribute('viewBox','0 0 360 360');
+ /* Der Ausschnitt wird bei jedem Kippwinkel neu gerechnet, damit
+    weder der Rahmen noch die hoechste Figur der hintersten Reihe
+    abgeschnitten wird. Feste Werte reichten nicht: in der
+    Spieleransicht wandert die vordere Ecke weiter nach aussen als in
+    der Draufsicht. */
+ svg.setAttribute('viewBox','-30 -30 420 420');
  svg.setAttribute('class','schsvg');
- buehne.append(svg);
+ el.append(svg);
+ const kennung='b'+Math.random().toString(36).slice(2,8);
+ const gDef=document.createElementNS(svgNS,'defs');
+ gDef.innerHTML=
+  '<linearGradient id="fw'+kennung+'" x1="0" y1="0" x2="1" y2="0">'+
+   '<stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#f7f1e4"/>'+
+   '<stop offset=".75" stop-color="#ddd2bb"/><stop offset="1" stop-color="#b9ab90"/></linearGradient>'+
+  '<linearGradient id="fs'+kennung+'" x1="0" y1="0" x2="1" y2="0">'+
+   '<stop offset="0" stop-color="#60697a"/><stop offset=".42" stop-color="#3b4350"/>'+
+   '<stop offset=".75" stop-color="#262c36"/><stop offset="1" stop-color="#171b22"/></linearGradient>'+
+  '<linearGradient id="fl'+kennung+'" x1="0" y1="0" x2="1" y2="0">'+
+   '<stop offset="0" stop-color="#fff" stop-opacity=".55"/>'+
+   '<stop offset=".3" stop-color="#fff" stop-opacity="0"/>'+
+   '<stop offset=".8" stop-color="#000" stop-opacity="0"/>'+
+   '<stop offset="1" stop-color="#000" stop-opacity=".30"/></linearGradient>'+
+  '<marker id="sp'+kennung+'" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">'+
+   '<path d="M0,0 L4,2 L0,4 z" fill="'+SCH_FARBE.hinweis+'"/></marker>';
+ const gRahmen=document.createElementNS(svgNS,'g');
  const gFeld=document.createElementNS(svgNS,'g');
  const gMarke=document.createElementNS(svgNS,'g');
  const gFigur=document.createElementNS(svgNS,'g');
  const gPfeil=document.createElementNS(svgNS,'g');
- svg.append(gFeld,gMarke,gFigur,gPfeil);
+ gRahmen.setAttribute('class','schrahmen');
+ gFeld.setAttribute('class','schfelder');
+ gMarke.setAttribute('class','schmarken');
+ gFigur.setAttribute('class','schfiguren');
+ gPfeil.setAttribute('class','schpfeile');
+ svg.append(gDef,gRahmen,gFeld,gMarke,gFigur,gPfeil);
  const B={el,svg,stellung:S,ansicht:o.ansicht||'oben',seite:o.seite||1,
   gewaehlt:-1,letzt:null,marken:[],pfeile:[],gesperrt:!o.zugErlaubt};
 
- /* Bildschirmkoordinate eines Feldes, immer aus Sicht von B.seite. */
+ /* Der Kippwinkel, mit dem gerade gezeichnet wird. Beim Wechsel der
+    Ansicht laeuft er weich auf den neuen Wert zu. */
+ let kipp=0;
+ const MX=180, MY=216;  /* Der Punkt, um den gekippt wird. */
+
+ /* Die Projektion: ein Punkt der Brettebene auf den Bildschirm.
+    s ist der Tiefenmassstab und gilt auch fuer die Figur, die dort
+    steht - weiter hinten kleiner, weiter vorne groesser. */
+ const proj=(bx,by)=>{
+  if(!kipp)return {x:bx,y:by,s:1};
+  const c=Math.cos(kipp*Math.PI/180), si=Math.sin(kipp*Math.PI/180);
+  const u=bx-MX, v=by-MY, z=v*si, s=SCH_FLUCHT/(SCH_FLUCHT-z);
+  return {x:MX+u*s, y:MY+v*c*s, s};};
+ /* Der Rueckweg, fuer das Antippen. */
+ const unproj=(sx,sy)=>{
+  if(!kipp)return {x:sx,y:sy};
+  const c=Math.cos(kipp*Math.PI/180), si=Math.sin(kipp*Math.PI/180);
+  const us=sx-MX, vs=sy-MY;
+  const v=vs*SCH_FLUCHT/(c*SCH_FLUCHT+vs*si);
+  const s=SCH_FLUCHT/(SCH_FLUCHT-v*si);
+  return {x:MX+us/s, y:MY+v};};
+
+ /* Brettkoordinate eines Feldes, immer aus Sicht von B.seite. */
  const px=f=>{
   const x=f&7, y=f>>4;
   return B.seite>0?{x:x*45,y:(7-y)*45}:{x:(7-x)*45,y:y*45};};
  const feldAus=(mx,my)=>{
-  const sx=Math.floor(mx/45), sy=Math.floor(my/45);
+  const b=unproj(mx,my);
+  const sx=Math.floor(b.x/45), sy=Math.floor(b.y/45);
   if(sx<0||sx>7||sy<0||sy>7)return -1;
   return B.seite>0?schFeld(sx,7-sy):schFeld(7-sx,sy);};
+ /* Ein Viereck der Brettebene als Pfad. */
+ const quad=(x,y,w,h)=>{
+  const a=proj(x,y), b=proj(x+w,y), c=proj(x+w,y+h), d=proj(x,y+h);
+  return 'M '+a.x.toFixed(2)+' '+a.y.toFixed(2)+' L '+b.x.toFixed(2)+' '+b.y.toFixed(2)+
+   ' L '+c.x.toFixed(2)+' '+c.y.toFixed(2)+' L '+d.x.toFixed(2)+' '+d.y.toFixed(2)+' Z';};
+
+ function zeichneRahmen(){
+  /* Der Rahmen ist breit genug, dass die Koordinaten darauf stehen und
+     nicht daneben: ein helles Zeichen auf hellem Seitenhintergrund war
+     nicht zu lesen. */
+  gRahmen.innerHTML='<path d="'+quad(-15,-15,390,390)+'" fill="#6f5a3c"/>'+
+   '<path d="'+quad(-3,-3,366,366)+'" fill="#8a7152"/>';}
 
  function zeichneFelder(){
-  gFeld.replaceChildren();
+  let h='';
   for(let y=0;y<8;y++)for(let x=0;x<8;x++){
    const f=B.seite>0?schFeld(x,7-y):schFeld(7-x,y);
-   const r=document.createElementNS(svgNS,'rect');
-   r.setAttribute('x',x*45);r.setAttribute('y',y*45);
-   r.setAttribute('width',45);r.setAttribute('height',45);
-   r.setAttribute('fill',((f&7)+(f>>4))%2?SCH_FARBE.hell:SCH_FARBE.dunkel);
-   gFeld.append(r);}
+   h+='<path d="'+quad(x*45,y*45,45,45)+'" fill="'+
+    (((f&7)+(f>>4))%2?SCH_FARBE.hell:SCH_FARBE.dunkel)+'"/>';}
   /* Die Koordinaten gehoeren ans Brett: das Kind soll die Felder
-     benennen lernen, nicht raten. */
+     benennen lernen, nicht raten. Sie liegen auf dem Rahmen, damit
+     keine Figur darauf steht. */
   for(let i=0;i<8;i++){
-   const l=document.createElementNS(svgNS,'text');
-   l.setAttribute('x',i*45+42);l.setAttribute('y',358);
-   l.setAttribute('text-anchor','end');
-   l.setAttribute('class','schkoord');
-   l.textContent='abcdefgh'[B.seite>0?i:7-i];
-   const z=document.createElementNS(svgNS,'text');
-   z.setAttribute('x',2);z.setAttribute('y',i*45+13);
-   z.setAttribute('class','schkoord');
-   z.textContent=B.seite>0?(8-i):(i+1);
-   gFeld.append(l,z);}}
+   const a=proj(i*45+22.5,368), z=proj(-7.5,i*45+22.5);
+   h+='<text x="'+a.x.toFixed(2)+'" y="'+(a.y+3.4*a.s).toFixed(2)+'" class="schkoord" text-anchor="middle"'+
+    ' font-size="'+(10*a.s).toFixed(2)+'">'+'abcdefgh'[B.seite>0?i:7-i]+'</text>';
+   h+='<text x="'+z.x.toFixed(2)+'" y="'+(z.y+3.4*z.s).toFixed(2)+'" class="schkoord" text-anchor="middle"'+
+    ' font-size="'+(10*z.s).toFixed(2)+'">'+(B.seite>0?(8-i):(i+1))+'</text>';}
+  gFeld.innerHTML=h;}
 
  function zeichneFiguren(){
-  gFigur.replaceChildren();
-  for(let f=0;f<128;f++){
-   if(f&0x88){f+=7;continue;}
+  /* Von hinten nach vorne, damit die naeheren Figuren die ferneren
+     ueberdecken und nicht umgekehrt. */
+  const reihen=[];
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const f=B.seite>0?schFeld(x,7-y):schFeld(7-x,y);
    const p=B.stellung.brett[f];
-   if(!p)continue;
-   const {x,y}=px(f);
-   const g=document.createElementNS(svgNS,'g');
-   /* Jede Figur wird aus ihrem eigenen Umriss heraus auf dasselbe Mass
-      gebracht und mittig ins Feld gesetzt. Ohne das sitzen Bauer und
-      Dame verschieden hoch und verschieden gross im Quadrat. */
-   const bb=SCH_BBOX[Math.abs(p)];
-   /* 34 von 45 laesst unten Platz fuer den Feldbuchstaben; bei 36
-      schneidet die Figur auf der untersten Reihe hinein. */
-   const mass=34/Math.max(bb.w,bb.h);
-   const tx=x+22.5-(bb.x+bb.w/2)*mass, ty=y+21.5-(bb.y+bb.h/2)*mass;
-   g.setAttribute('transform','translate('+tx.toFixed(2)+','+ty.toFixed(2)+') scale('+mass.toFixed(4)+')');
-   const pf=document.createElementNS(svgNS,'path');
-   pf.setAttribute('d',SCH_FIGUR[Math.abs(p)]);
-   pf.setAttribute('fill',p>0?SCH_FARBE.weiss:SCH_FARBE.schwarz);
-   pf.setAttribute('stroke',p>0?SCH_FARBE.rand:'#11161f');
-   pf.setAttribute('stroke-width',(1.4/mass).toFixed(2));
-   pf.setAttribute('stroke-linejoin','round');
-   g.append(pf);
-   g.dataset.feld=f;
-   gFigur.append(g);}}
+   if(p)reihen.push({f,p,x,y});}
+  let h='';
+  for(const r of reihen){
+   /* Der Fuss sitzt etwas hinter der Feldmitte, damit die Figur im
+      Feld zu stehen scheint und nicht davor. */
+   const m=proj(r.x*45+22.5, r.y*45+27);
+   h+='<g transform="translate('+m.x.toFixed(2)+','+m.y.toFixed(2)+')" data-feld="'+r.f+'">'+
+    figurSvg(Math.abs(r.p), r.p>0, 45*m.s*SCH_FIGURMASS, kennung)+'</g>';}
+  gFigur.innerHTML=h;}
 
  function zeichneMarken(){
-  gMarke.replaceChildren();
+  let h='';
   const marke=(f,farbe,punkt)=>{
    const {x,y}=px(f);
    if(punkt){
-    const c=document.createElementNS(svgNS,'circle');
-    c.setAttribute('cx',x+22.5);c.setAttribute('cy',y+22.5);
-    c.setAttribute('r',B.stellung.brett[f]?19:7);
-    c.setAttribute('fill',B.stellung.brett[f]?'none':farbe);
-    c.setAttribute('stroke',B.stellung.brett[f]?farbe:'none');
-    c.setAttribute('stroke-width','4');
-    c.setAttribute('opacity','.65');
-    gMarke.append(c);return;}
-   const r=document.createElementNS(svgNS,'rect');
-   r.setAttribute('x',x);r.setAttribute('y',y);
-   r.setAttribute('width',45);r.setAttribute('height',45);
-   r.setAttribute('fill',farbe);r.setAttribute('opacity','.5');
-   gMarke.append(r);};
+    const m=proj(x+22.5,y+22.5), voll=!!B.stellung.brett[f];
+    const r=(voll?19:7)*m.s;
+    h+='<ellipse cx="'+m.x.toFixed(2)+'" cy="'+m.y.toFixed(2)+'" rx="'+r.toFixed(2)+
+     '" ry="'+(r*(kipp?Math.cos(kipp*Math.PI/180):1)).toFixed(2)+'" fill="'+(voll?'none':farbe)+
+     '" stroke="'+(voll?farbe:'none')+'" stroke-width="'+(4*m.s).toFixed(2)+'" opacity=".65"/>';
+    return;}
+   h+='<path d="'+quad(x,y,45,45)+'" fill="'+farbe+'" opacity=".5"/>';};
   if(B.letzt){marke(B.letzt.von,SCH_FARBE.letzt);marke(B.letzt.nach,SCH_FARBE.letzt);}
   for(const m of B.marken)marke(m.feld,m.farbe||SCH_FARBE.hinweis);
   if(B.gewaehlt>=0){
    marke(B.gewaehlt,SCH_FARBE.zug);
    if(o.zeigeZuege!==false)
-    for(const z of schZuege(B.stellung,B.gewaehlt))marke(z.nach,SCH_FARBE.zug,true);}}
+    for(const z of schZuege(B.stellung,B.gewaehlt))marke(z.nach,SCH_FARBE.zug,true);}
+  gMarke.innerHTML=h;}
 
  function zeichnePfeile(){
-  gPfeil.replaceChildren();
-  if(!B.pfeile.length)return;
-  const def=document.createElementNS(svgNS,'defs');
-  def.innerHTML='<marker id="schspitze" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto">'+
-   '<path d="M0,0 L4,2 L0,4 z" fill="'+SCH_FARBE.hinweis+'"/></marker>';
-  gPfeil.append(def);
+  if(!B.pfeile.length){gPfeil.innerHTML='';return;}
+  let h='';
   for(const p of B.pfeile){
-   const a=px(p.von), b=px(p.nach);
-   const l=document.createElementNS(svgNS,'line');
-   l.setAttribute('x1',a.x+22.5);l.setAttribute('y1',a.y+22.5);
-   l.setAttribute('x2',b.x+22.5);l.setAttribute('y2',b.y+22.5);
-   l.setAttribute('stroke',p.farbe||SCH_FARBE.hinweis);
-   l.setAttribute('stroke-width','6');l.setAttribute('opacity','.75');
-   l.setAttribute('marker-end','url(#schspitze)');
-   gPfeil.append(l);}}
+   const a0=px(p.von), b0=px(p.nach);
+   const a=proj(a0.x+22.5,a0.y+22.5), b=proj(b0.x+22.5,b0.y+22.5);
+   h+='<line x1="'+a.x.toFixed(2)+'" y1="'+a.y.toFixed(2)+'" x2="'+b.x.toFixed(2)+
+    '" y2="'+b.y.toFixed(2)+'" stroke="'+(p.farbe||SCH_FARBE.hinweis)+'" stroke-width="'+
+    (6*(a.s+b.s)/2).toFixed(2)+'" opacity=".75" marker-end="url(#sp'+kennung+')"/>';}
+  gPfeil.innerHTML=h;}
 
- function ansichtSetzen(){
+ function ausschnittSetzen(){
+  const ecken=[proj(-15,-15),proj(375,-15),proj(375,375),proj(-15,375)];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const e of ecken){
+   x0=Math.min(x0,e.x);x1=Math.max(x1,e.x);
+   y0=Math.min(y0,e.y);y1=Math.max(y1,e.y);}
+  /* Oben kommt die hoechste Figur der hintersten Reihe dazu. */
+  const hinten=proj(180,22.5);
+  y0=Math.min(y0,hinten.y-SCH_PROFIL[6].h*45*hinten.s*SCH_FIGURMASS);
+  const r=4;
+  svg.setAttribute('viewBox',(x0-r).toFixed(1)+' '+(y0-r).toFixed(1)+' '+
+   (x1-x0+2*r).toFixed(1)+' '+(y1-y0+2*r).toFixed(1));}
+
+ function allesZeichnen(){
+  ausschnittSetzen();
+  zeichneRahmen();zeichneFelder();zeichneMarken();zeichneFiguren();zeichnePfeile();}
+
+ let lauf=null;
+ function ansichtSetzen(weich){
   const a=SCH_ANSICHT.find(x=>x.id===B.ansicht)||SCH_ANSICHT[0];
-  /* Die raeumlichen Ansichten kippen das ganze Brett. Die Figuren
-     bleiben flach auf dem Brett liegen, weil aufgerichtete Figuren
-     sich gegenseitig verdecken - genau das Problem, das jedes
-     Diagramm vermeidet. */
-  buehne.style.transform=a.kipp?('perspective(900px) rotateX('+a.kipp+'deg)'):'none';
   B.seite=a.dreh?-(o.seite||1):(o.seite||1);
-  zeichneFelder();zeichneFiguren();zeichneMarken();zeichnePfeile();}
+  const ziel=a.kipp||0;
+  if(lauf){cancelAnimationFrame(lauf);lauf=null;}
+  if(!weich||Math.abs(ziel-kipp)<0.5||typeof requestAnimationFrame!=='function'){
+   kipp=ziel;allesZeichnen();return;}
+  const von=kipp, t0=Date.now(), dauer=340;
+  const schritt=()=>{
+   const t=Math.min(1,(Date.now()-t0)/dauer);
+   /* Weich hinein und hinaus, damit das Kippen nicht ruckt. */
+   const e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+   kipp=von+(ziel-von)*e;
+   allesZeichnen();
+   if(t<1)lauf=requestAnimationFrame(schritt);else lauf=null;};
+  lauf=requestAnimationFrame(schritt);}
 
  B.neu=()=>{zeichneFiguren();zeichneMarken();zeichnePfeile();};
- B.ansichtWechseln=id=>{B.ansicht=id;ansichtSetzen();};
- B.drehen=()=>{o.seite=-(o.seite||1);ansichtSetzen();};
+ B.ansichtWechseln=id=>{B.ansicht=id;ansichtSetzen(true);};
+ B.drehen=()=>{o.seite=-(o.seite||1);ansichtSetzen(false);};
  B.setzen=S2=>{B.stellung=S2;B.gewaehlt=-1;B.neu();};
  B.markieren=(liste)=>{B.marken=liste||[];zeichneMarken();};
  B.pfeilen=(liste)=>{B.pfeile=liste||[];zeichnePfeile();};
  B.letztSetzen=z=>{B.letzt=z?{von:z.von,nach:z.nach}:null;zeichneMarken();};
  B.sperren=w=>{B.gesperrt=w;};
 
- /* Zughandhabung: antippen, Figur waehlen, Ziel antippen. Ziehen mit
-    dem Finger kommt dazu, weil Kinder das erwarten. */
+ /* Zughandhabung: antippen, Figur waehlen, Ziel antippen. Wer auf den
+    Koerper einer stehenden Figur tippt, meint ihr Feld und nicht das
+    Feld dahinter; darum tragen die Figuren ihr Feld bei sich. */
  const tippen=ev=>{
   if(B.gesperrt)return;
   const r=svg.getBoundingClientRect();
   const p=ev.changedTouches?ev.changedTouches[0]:ev;
-  const mx=(p.clientX-r.left)/r.width*360, my=(p.clientY-r.top)/r.height*360;
-  const f=feldAus(mx,my);
+  const vb=svg.viewBox.baseVal;
+  const mx=vb.x+(p.clientX-r.left)/r.width*vb.width;
+  const my=vb.y+(p.clientY-r.top)/r.height*vb.height;
+  let f=-1;
+  const g=ev.target&&ev.target.closest?ev.target.closest('g[data-feld]'):null;
+  if(g)f=+g.dataset.feld; else f=feldAus(mx,my);
   if(f<0)return;
   if(B.gewaehlt>=0){
    const moeglich=schZuege(B.stellung,B.gewaehlt).filter(z=>z.nach===f);
@@ -27405,7 +28255,7 @@ function schBrett(S,o){
  svg.addEventListener('click',tippen);
  svg.addEventListener('touchend',e=>{e.preventDefault();tippen(e);},{passive:false});
 
- ansichtSetzen();
+ ansichtSetzen(false);
  return B;}
 
 /* ---- Die Uhr ----
@@ -27437,9 +28287,20 @@ function schUhr(grundMin,inkrSek,o){
   let gelaufen=Date.now()-U.seit;
   if(U.art==='bronstein')gelaufen=Math.max(0,gelaufen-Math.min(U.inkr,gelaufen));
   U.zeit[seite]=Math.max(0,U.zeit[seite]-gelaufen);
-  if(U.art==='fischer')U.zeit[seite]+=U.inkr;
+  if(U.art==='fischer'&&U.inkr){U.zeit[seite]+=U.inkr;U.dazu={seite,bis:Date.now()+1400};}
   U.start(-seite);};
  U.stop=()=>{if(takt){clearInterval(takt);takt=null;}U.laeuft=0;};
+ /* Anhalten und weiterlaufen, wie am Brett der Schiedsrichter. Die
+    gelaufene Zeit wird dabei abgerechnet, damit die Pause nicht
+    mitzaehlt. */
+ U.pause=()=>{
+  if(!U.laeuft)return false;
+  const seite=U.laeuft;
+  let gelaufen=Date.now()-U.seit;
+  if(U.art==='bronstein')gelaufen=Math.max(0,gelaufen-Math.min(U.inkr,gelaufen));
+  U.zeit[seite]=Math.max(0,U.zeit[seite]-gelaufen);
+  U.stop();U.ruht=seite;return true;};
+ U.weiter=()=>{if(!U.ruht)return false;const s=U.ruht;U.ruht=0;U.start(s);return true;};
  U.text=seite=>{
   const t=U.rest(seite), s=Math.ceil(t/1000);
   const m=Math.floor(s/60);
@@ -27447,6 +28308,40 @@ function schUhr(grundMin,inkrSek,o){
   if(t<10000)return (t/1000).toFixed(1);
   return m+':'+String(s%60).padStart(2,'0');};
  return U;}
+/* Die Uhr als Instrument. Gerechnet wird in schUhr; hier wird sie
+   gezeigt: zwei Felder nebeneinander, das laufende angehoben, das
+   andere gedaempft, ein Fallblaettchen, Warnfarbe unter dreissig
+   Sekunden und das Inkrement sichtbar, sobald es dazukommt. */
+function schUhrwerk(uhr,meineSeite,spr,o){
+ o=o||{};
+ const X=(d,e,f)=>({de:d,en:e,fr:f}[spr]||d);
+ const el=document.createElement('div');
+ el.className='schuhrwerk';
+ const feld=seite=>{
+  const d=document.createElement('div');
+  d.className='schuhr';
+  d.innerHTML='<div class="schuhrname"><span></span><span class="schfahne">⚑</span></div>'+
+   '<div class="schuhrzeit">--:--</div><div class="schuhrdazu">&nbsp;</div>';
+  return d;};
+ const oben=feld(-meineSeite), unten=feld(meineSeite);
+ el.append(oben,unten);
+ const name={};
+ name[-meineSeite]=X('Gegner','Opponent','Adversaire');
+ name[meineSeite]=X('Du','You','Toi');
+ const zeichneEins=(d,seite)=>{
+  const rest=uhr.rest(seite), laeuft=uhr.laeuft===seite;
+  const gefallen=uhr.abgelaufen===seite;
+  d.className='schuhr'+(laeuft?' an':'')+(rest<30000&&rest>0?' knapp':'')+
+   (uhr.ruht&&!laeuft?' aus':'')+(gefallen?' aus':'');
+  d.children[0].children[0].textContent=name[seite];
+  d.children[0].children[1].className='schfahne'+(gefallen?' gefallen':'');
+  d.children[1].textContent=uhr.text(seite);
+  const dazu=uhr.dazu&&uhr.dazu.seite===seite&&Date.now()<uhr.dazu.bis;
+  d.children[2].innerHTML=dazu?('+'+(uhr.inkr/1000)):'&nbsp;';};
+ el.zeichnen=()=>{zeichneEins(oben,-meineSeite);zeichneEins(unten,meineSeite);};
+ el.zeichnen();
+ return el;}
+
 /* ============================================================
    SPITZ Lernen — Schach: das Modul
    ============================================================
@@ -27740,6 +28635,11 @@ function viewSchach(p){
      'Against an opponent that fits you — fixed or adaptive.',
      'Contre un adversaire à ta mesure.'),
     ()=>schSpielenWaehlen(p)),
+   karte(schX('Eröffnungen','Openings','Ouvertures'),
+    schX('Einunddreissig Eröffnungen mit ihrer Idee, dem Plan beider Seiten und der Bauernstellung — und ein Trainer, der die Gegenseite spielt.',
+     'Thirty-one openings with their idea, the plan for both sides and the pawn structure — and a trainer that plays the other side.',
+     'Trente et une ouvertures avec leur idée, le plan des deux camps et la structure de pions.'),
+    ()=>schEroeffnungen(p)),
    karte(schX('Strategie','Strategy','Stratégie'),
     schX('Dieselbe Stellung, zwei Pläne. Wähle, wie Tal oder wie Karpow zu spielen.',
      'The same position, two plans. Choose to play like Tal or like Karpov.',
@@ -27958,7 +28858,7 @@ function schSpielenWaehlen(p){
    h('section',{class:'card'},
     h('h3',{style:'margin:0 0 6px'},schX('Gegner','Opponent','Adversaire')),
     h('button',{class:'btn',style:'width:100%;margin-bottom:8px',
-     onclick:()=>schPartieStarten(p,passend.id,zeit,true)},
+     onclick:()=>{stand.zeit=zeit;schStandSichern(p,stand);schPartieStarten(p,passend.id,zeit,true);}},
      schX('Mitwachsend — jetzt Stufe ','Adaptive — currently level ','Adaptatif — niveau ')+passend.id+
      ' ('+(passend.n[spr]||passend.n.de)+')'),
     h('div',{class:'small muted',style:'margin-bottom:8px'},
@@ -27966,7 +28866,8 @@ function schSpielenWaehlen(p){
       'The opponent adjusts after each game, never during one.',
       'L’adversaire s’ajuste après chaque partie.')),
     h('div',{class:'row',style:'flex-wrap:wrap;gap:6px'},...SCH_STUFEN.map(s=>
-     h('button',{class:'btn ghost small',onclick:()=>schPartieStarten(p,s.id,zeit,false)},
+     h('button',{class:'btn ghost small',onclick:()=>{stand.zeit=zeit;schStandSichern(p,stand);
+      schPartieStarten(p,s.id,zeit,false);}},
       s.id+' · '+(s.n[spr]||s.n.de)+(s.gemessen?'':' *')))),
     h('div',{class:'small muted',style:'margin-top:6px'},
      schX('Die Stufen stehen in der gemessenen Reihenfolge: 90 Partien der Stufen 1 bis 6 gegeneinander haben die Abstände bestimmt. Eine Elo-Zahl steht nicht dahinter, weil dafür Partien gegen Menschen mit bekannter Wertung nötig wären. Mit * bezeichnete Stufen sind fortgeschrieben, nicht gemessen.',
@@ -27983,20 +28884,14 @@ async function schPartieStarten(p,stufe,zeitId,mitwachsend){
  const uhr=schUhr(zeitDef.grund,zeitDef.inkr,{
   beiTakt:()=>uhrZeichnen(),
   beiAblauf:s=>beenden({ende:'zeit',sieger:-s})});
- const uhrEl=h('div',{class:'row',style:'justify-content:space-between;font-variant-numeric:tabular-nums'});
+ const uhrEl=zeitDef.grund?schUhrwerk(uhr,meineSeite,spr):h('div');
  const rueck=h('div',{class:'card',style:'min-height:52px'});
  const zugliste=h('div',{class:'small muted schumbruch',style:'max-height:64px;overflow:auto'});
  let fertig=false, letzteBewertung=null, meineFehler=[];
  const B=schBrett(G,{seite:meineSeite,ansicht:stand.ansicht,zugErlaubt:true,
   beiZug:z=>meinZug(z),
   beiUmwandlung:l=>umwandlungFragen(l,z=>meinZug(z))});
- const uhrZeichnen=()=>{
-  if(!zeitDef.grund){uhrEl.replaceChildren();return;}
-  uhrEl.replaceChildren(
-   h('span',{class:uhr.laeuft===-meineSeite?'schuhr an':'schuhr'},
-    schX('Gegner','Opponent','Adversaire')+' '+uhr.text(-meineSeite)),
-   h('span',{class:uhr.laeuft===meineSeite?'schuhr an':'schuhr'},
-    schX('Du','You','Toi')+' '+uhr.text(meineSeite)));};
+ const uhrZeichnen=()=>{if(uhrEl.zeichnen)uhrEl.zeichnen();};
  const zeichnen=()=>{
   zeigeSeite(topbar(st.n[spr]||st.n.de,{back:()=>{uhr.stop();viewSchach(p);}}),
    h('main',{class:'page stack'},
@@ -28005,6 +28900,12 @@ async function schPartieStarten(p,stufe,zeitId,mitwachsend){
       h('button',{class:'btn ghost small',onclick:()=>B.ansichtWechseln(
        SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},
        schX('Ansicht','View','Vue')),
+      zeitDef.grund?h('button',{class:'btn ghost small',onclick:e=>{
+       if(uhr.ruht){uhr.weiter();B.sperren(false);
+        e.target.textContent=schX('Anhalten','Pause','Pause');}
+       else if(uhr.pause()){B.sperren(true);
+        e.target.textContent=schX('Weiter','Resume','Reprendre');}
+       uhrZeichnen();}},schX('Anhalten','Pause','Pause')):null,
       h('button',{class:'btn ghost small',onclick:()=>{uhr.stop();beenden({ende:'aufgabe',sieger:-meineSeite});}},
        schX('Aufgeben','Resign','Abandonner')))),
     rueck,h('section',{class:'card'},zugliste)));
@@ -28221,7 +29122,7 @@ function schPartieZeigen(p,id){
  schZugfolgeZeigen(p,g.n[spr]||g.n.de,g.zuege,
   (g.worauf[spr]||g.worauf.de)+' — '+g.weiss+' gegen '+g.schwarz+', '+g.ort+' '+g.jahr);}
 
-function schZugfolgeZeigen(p,titel,zugtext,erklaerung){
+function schZugfolgeZeigen(p,titel,zugtext,erklaerung,zurueck){
  const spr=schSpr();
  const zuege=zugtext.trim().split(/\s+/);
  const S0=schStellung();
@@ -28242,7 +29143,7 @@ function schZugfolgeZeigen(p,titel,zugtext,erklaerung){
   B.letztSetzen(i>0?verlauf[i-1].zug:null);
   info.textContent=i>0?(Math.ceil(i/2)+'. '+(i%2?'':'… ')+verlauf[i-1].san):
    schX('Anfangsstellung','Starting position','Position de départ');};
- zeigeSeite(topbar(titel,{back:()=>schSammlung(p)}),
+ zeigeSeite(topbar(titel,{back:zurueck||(()=>schSammlung(p))}),
   h('main',{class:'page stack'},
    h('section',{class:'card'},B.el,info,
     h('div',{class:'row',style:'margin-top:6px'},
@@ -28254,6 +29155,195 @@ function schZugfolgeZeigen(p,titel,zugtext,erklaerung){
       SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},schX('Ansicht','View','Vue')))),
    erklaerung?h('section',{class:'card'},h('div',{class:'small'},erklaerung)):null));
  setzen();}
+
+
+/* ---- Die Eröffnungsbibliothek ----
+   Drei Seiten: die Liste nach Familien, eine Eroeffnung mit ihrer
+   Idee und ihren Plaenen, und der Trainer, der die Gegenseite spielt
+   und meldet, sobald das Kind vom Weg abkommt. */
+function schEroeffnungen(p){
+ const spr=schSpr();
+ const stand=schStandVon(p);
+ const abschnitt=(fid)=>{
+  const F=SCH_FAMILIE[fid];
+  const liste=SCH_EROEFFNUNGEN.filter(e=>e.familie===fid);
+  return h('section',{class:'card'},
+   h('h3',{style:'margin:0 0 2px'},F[spr]||F.de),
+   h('div',{class:'small muted',style:'margin-bottom:8px'},F.text[spr]||F.text.de),
+   ...liste.map(e=>h('button',{class:'btn ghost small schzeile',
+    onclick:()=>schEroeffnungZeigen(p,e.id)},
+    h('span',{style:'font-weight:700'},e.n[spr]||e.n.de),
+    h('span',{class:'small muted'},' · '+e.eco+
+     (e.stufe>stand.stufe+1?schX(' · ab Stufe ',' · from level ',' · dès le niveau ')+e.stufe:'')),
+    h('div',{class:'small muted schumbruch'},schZugtext(e.zuege,spr)))));};
+ zeigeSeite(topbar(schX('Eröffnungen','Openings','Ouvertures'),{back:()=>viewSchach(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},
+    h('div',{class:'small'},
+     schX('Eine Eröffnung ist kein Rezept, das man auswendig lernt, sondern ein Plan für die ersten Züge. Hier steht zu jeder, was sie will, was beide Seiten danach vorhaben und welche Bauernstellung dabei entsteht. Die Züge selbst sind nur so weit angegeben, wie der Name reicht.',
+      'An opening is not a recipe to memorise but a plan for the first moves. For each one, what it wants, what both sides aim for afterwards and which pawn structure it leads to. The moves are given only as far as the name reaches.',
+      'Une ouverture est un plan pour les premiers coups, pas une recette à apprendre par cœur.'))),
+   ...Object.keys(SCH_FAMILIE).map(abschnitt)));}
+
+/* Die Zugfolge lesbar machen: Zugnummern davor und die Figuren in
+   der Sprache, in der die App gerade laeuft. Gespeichert sind die
+   Zuege in deutscher Notation; ein englischer Text, in dem «Sf3»
+   steht, waere falsch. */
+function schZugtext(zugtext,spr){
+ const z=zugtext.trim().split(/\s+/);
+ const S=schStellung();
+ let out='';
+ for(let i=0;i<z.length;i++){
+  const m=schAusSan(S,z[i],'de');
+  const t=m?schSan(S,m,spr||'de'):z[i];
+  if(m)schZiehen(S,m);
+  out+=(i%2===0?(i/2+1)+'.':'')+t+' ';}
+ return out.trim();}
+
+function schEroeffnungZeigen(p,id){
+ const e=SCH_EROEFFNUNGEN.find(x=>x.id===id);
+ if(!e)return schEroeffnungen(p);
+ const spr=schSpr();
+ const zuege=e.zuege.trim().split(/\s+/);
+ const verlauf=[];
+ const S0=schStellung();
+ for(const t of zuege){
+  const z=schAusSan(S0,t,'de');
+  if(!z)break;
+  verlauf.push({san:schSan(S0,z,spr),zug:z});
+  schZiehen(S0,z);}
+ let i=verlauf.length;
+ const B=schBrett(schStellung(),{seite:1,ansicht:'oben',zugErlaubt:false});
+ const info=h('div',{class:'small',style:'min-height:20px'});
+ const setzen=()=>{
+  const neu=schStellung();
+  for(let k=0;k<i;k++)schZiehen(neu,schAusUci(neu,schUci(verlauf[k].zug)));
+  B.setzen(neu);B.letztSetzen(i>0?verlauf[i-1].zug:null);
+  info.textContent=i>0?(Math.ceil(i/2)+'. '+(i%2?'':'… ')+verlauf[i-1].san)
+   :schX('Anfangsstellung','Starting position','Position de départ');};
+ const g=e.partie?SCH_PARTIEN.find(x=>x.id===e.partie):null;
+ const zeile=(titel,text)=>h('div',{style:'margin-bottom:7px'},
+  h('div',{class:'small',style:'font-weight:700'},titel),
+  h('div',{class:'small schumbruch'},text));
+ zeigeSeite(topbar(e.n[spr]||e.n.de,{back:()=>schEroeffnungen(p)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},B.el,info,
+    h('div',{class:'row',style:'margin-top:6px'},
+     h('button',{class:'btn ghost small',onclick:()=>{i=0;setzen();}},'|◀'),
+     h('button',{class:'btn ghost small',onclick:()=>{if(i>0){i--;setzen();}}},'◀'),
+     h('button',{class:'btn small',onclick:()=>{if(i<verlauf.length){i++;setzen();}}},'▶'),
+     h('button',{class:'btn ghost small',onclick:()=>{i=verlauf.length;setzen();}},'▶|'),
+     h('button',{class:'btn ghost small',onclick:()=>B.ansichtWechseln(
+      SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},schX('Ansicht','View','Vue')))),
+   h('section',{class:'card'},
+    h('div',{class:'small muted',style:'margin-bottom:6px'},
+     e.eco+' · '+schZugtext(e.zuege,spr)),
+    zeile(schX('Die Idee','The idea','L’idée'),e.idee[spr]||e.idee.de),
+    zeile(schX('Weiss will','White wants','Les Blancs veulent'),e.weiss[spr]||e.weiss.de),
+    zeile(schX('Schwarz will','Black wants','Les Noirs veulent'),e.schwarz[spr]||e.schwarz.de),
+    zeile(schX('Die Bauernstellung','The pawn structure','La structure de pions'),
+     e.struktur[spr]||e.struktur.de)),
+   e.varianten?h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 6px'},schX('Bekannte Varianten','Named variations','Variantes connues')),
+    ...e.varianten.map(v=>h('div',{style:'margin-bottom:8px'},
+     h('div',{class:'small',style:'font-weight:700'},v.n[spr]||v.n.de),
+     h('div',{class:'small muted schumbruch'},schZugtext(v.zuege,spr)),
+     h('div',{class:'small schumbruch'},v.text[spr]||v.text.de),
+     h('button',{class:'btn ghost small',style:'margin-top:4px',
+      onclick:()=>schZugfolgeZeigen(p,v.n[spr]||v.n.de,v.zuege,v.text[spr]||v.text.de,
+       ()=>schEroeffnungZeigen(p,id))},schX('Nachspielen','Play through','Rejouer'))))):null,
+   g?h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 4px'},schX('Eine berühmte Partie damit','A famous game with it','Une partie célèbre')),
+    h('div',{class:'small schumbruch'},g.weiss+' gegen '+g.schwarz+', '+g.ort+' '+g.jahr),
+    h('button',{class:'btn ghost small',style:'margin-top:6px',
+     onclick:()=>schPartieZeigen(p,g.id)},g.n[spr]||g.n.de)):null,
+   h('section',{class:'card'},
+    h('h3',{style:'margin:0 0 4px'},schX('Üben','Practise','S’exercer')),
+    h('div',{class:'small',style:'margin-bottom:6px'},
+     schX('Die App spielt die Gegenseite. Du ziehst die Züge dieser Eröffnung; sobald Du abweichst, sagt sie Dir, welcher Zug dazugehört.',
+      'The app plays the other side. You make this opening’s moves; as soon as you deviate it tells you which move belongs.',
+      'L’app joue l’autre camp. Dès que tu t’écartes, elle te dit quel coup convient.')),
+    h('button',{class:'btn',onclick:()=>schEroeffnungUeben(p,id,1)},
+     schX('Als Weiss','As White','Avec les Blancs')),
+    h('button',{class:'btn ghost',style:'margin-top:6px',onclick:()=>schEroeffnungUeben(p,id,-1)},
+     schX('Als Schwarz','As Black','Avec les Noirs')))));
+ setzen();}
+
+/* Der Trainer: das Kind zieht die Zuege der Eroeffnung, die App die
+   der Gegenseite. Ein falscher Zug wird nicht ausgefuehrt, sondern
+   benannt - und das Kind zieht noch einmal. */
+function schEroeffnungUeben(p,id,seite){
+ const e=SCH_EROEFFNUNGEN.find(x=>x.id===id);
+ if(!e)return schEroeffnungen(p);
+ const spr=schSpr();
+ const zuege=e.zuege.trim().split(/\s+/);
+ const S=schStellung();
+ const soll=[];
+ {const T=schStellung();
+  for(const t of zuege){
+   const z=schAusSan(T,t,'de');
+   if(!z)break;
+   soll.push({uci:schUci(z),san:schSan(T,z,spr)});
+   schZiehen(T,z);}}
+ let i=0, fehler=0;
+ const rueck=h('div',{class:'card',style:'min-height:52px'});
+ const B=schBrett(S,{seite,ansicht:schStandVon(p).ansicht||'oben',zugErlaubt:true,
+  beiZug:z=>gezogen(z),
+  beiUmwandlung:l=>umwandlungFragen(l,z=>gezogen(z))});
+ const schritt=()=>{
+  /* Ist die App am Zug, zieht sie den naechsten Zug der Folge. */
+  if(i>=soll.length)return fertig();
+  if(S.amZug!==seite){
+   B.sperren(true);
+   setTimeout(()=>{
+    const z=schAusUci(S,soll[i].uci);
+    if(!z)return fertig();
+    schZiehen(S,z);B.letztSetzen(z);B.setzen(S);i++;
+    if(i>=soll.length)return fertig();
+    B.sperren(false);melde();},480);
+   return;}
+  B.sperren(false);melde();};
+ const melde=()=>{
+  rueck.replaceChildren(h('div',{class:'small'},
+   schX('Du bist am Zug. Zug ','Your move. Move ','À toi. Coup ')+(Math.floor(i/2)+1)+
+   schX(' der Eröffnung.',' of the opening.',' de l’ouverture.')),
+   h('button',{class:'btn ghost small',style:'margin-top:5px',onclick:()=>{
+    rueck.replaceChildren(h('div',{class:'small'},
+     schX('Der Zug heisst ','The move is ','Le coup est ')+soll[i].san+'.'));}},
+    schX('Zeig mir den Zug','Show me the move','Montre-moi le coup')));};
+ const gezogen=z=>{
+  if(i>=soll.length)return;
+  if(schUci(z)===soll[i].uci){
+   schZiehen(S,z);B.letztSetzen(z);B.setzen(S);i++;
+   rueck.replaceChildren(h('div',{class:'small'},'✓ '+soll[i-1].san));
+   return schritt();}
+  fehler++;
+  B.setzen(S);
+  rueck.replaceChildren(h('div',{class:'small'},
+   schX('Nicht dieser Zug. Zur Eröffnung gehört ','Not that move. The opening plays ',
+    'Pas ce coup. L’ouverture joue ')+soll[i].san+schX('. Zieh ihn.','. Play it.','. Joue-le.')),
+   h('div',{class:'small muted',style:'margin-top:4px'},
+    schX('Dein Zug wäre nicht falsch im Sinne der Regeln — er führt nur in eine andere Eröffnung.',
+     'Your move is not against the rules — it simply leads to a different opening.',
+     'Ton coup n’est pas illégal : il mène simplement à une autre ouverture.')));};
+ const fertig=()=>{
+  B.sperren(true);
+  rueck.replaceChildren(
+   h('div',{style:'font-weight:700'},schX('Geschafft','Done','C’est fait')),
+   h('div',{class:'small',style:'margin-top:3px'},
+    fehler===0?schX('Ohne Umweg durch.','Straight through.','Sans détour.')
+     :(fehler+schX(' Umweg(e).',' wrong turn(s).',' détour(s).'))),
+   h('div',{class:'small muted',style:'margin-top:5px'},e.idee[spr]||e.idee.de),
+   h('button',{class:'btn',style:'margin-top:8px',onclick:()=>schEroeffnungZeigen(p,id)},
+    schX('Zurück','Back','Retour')));};
+ zeigeSeite(topbar((e.n[spr]||e.n.de),{back:()=>schEroeffnungZeigen(p,id)}),
+  h('main',{class:'page stack'},
+   h('section',{class:'card'},B.el,
+    h('div',{class:'row',style:'margin-top:6px'},
+     h('button',{class:'btn ghost small',onclick:()=>B.ansichtWechseln(
+      SCH_ANSICHT[(SCH_ANSICHT.findIndex(x=>x.id===B.ansicht)+1)%3].id)},schX('Ansicht','View','Vue')))),
+   rueck));
+ schritt();}
 
 /* ---- Wörter ---- */
 function schWoerter(p){

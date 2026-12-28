@@ -1,6 +1,6 @@
 # SPITZ Lernen — vollständige Dokumentation
 
-Stand: 27. Dezember 2026, Fassung V189.
+Stand: 28. Dezember 2026, Fassung V190.
 Diese Unterlage beschreibt die Anwendung so, dass eine aussenstehende
 Person sie verstehen und neu bauen kann. Sie ersetzt die Unterlagen vom
 31. Oktober 2026, die den Stand V85 beschrieben und seither überholt
@@ -1325,7 +1325,7 @@ Woodpecker-Methode und de la Mazas «Seven Circles» verkürzen die
 Abstände stattdessen; das ist die Umkehrung dessen, was die
 Lernforschung zur Verteilung sagt.
 
-### 16.7 Die drei Ansichten
+### 16.7 Die drei Ansichten und die Figuren
 
 Die Draufsicht ist die Arbeitsansicht: jedes Lehrbuch und die Notation
 selbst sehen so aus. **Belege, dass eine räumliche Ansicht das Lernen
@@ -1333,16 +1333,56 @@ fördert, gibt es nicht — und keine, dass sie schadet.** Sie ist darum
 zuschaltbar und nicht Vorgabe; das ist eine Schlussfolgerung und keine
 Messung.
 
-Die Spieleransicht kippt das Brett um 52 Grad nach hinten. Die
+Die Spieleransicht kippt das Brett um 40 Grad nach hinten. Die
 Gegneransicht kippt und dreht: das Kind sieht die Stellung so, wie der
 Gegner sie sieht. Für die Frage «was will mein Gegner» ist das die
-nützlichste der drei. Die Figuren bleiben in allen Ansichten flach auf
-dem Brett; aufgerichtete Figuren verdecken einander, und genau das
-vermeidet jedes Diagramm.
+nützlichste der drei.
 
-Jede Figur wird aus ihrem gemessenen Umriss (`SCH_BBOX`) auf dasselbe
-Mass gebracht und mittig ins Feld gesetzt, 34 von 45 Einheiten. Bei 36
-schneidet sie auf der untersten Reihe in den Feldbuchstaben.
+**Die Kippung rechnet die Seite selbst.** Bis V189 lag sie beim CSS
+(`perspective(900px) rotateX(...)`). Das hat einen Haken: die
+Fluchtweite steht in CSS-Pixeln und hängt damit an der Breite, in der
+die Karte gerade gerendert wird. Eine zweite Ebene für aufrechte
+Figuren liesse sich darauf nicht zuverlässig ausrichten. Seit V190
+projiziert `schBrett` jeden Punkt der Brettebene selbst:
+
+    u = bx − 180, v = by − 216
+    z = v · sin(Kippwinkel)
+    s = F / (F − z)              mit F = 760 Brett-Einheiten
+    Bildschirm = (180 + u · s, 216 + v · cos(Kippwinkel) · s)
+
+`s` ist zugleich der Tiefenmassstab der Figur, die dort steht: weiter
+hinten kleiner, weiter vorne grösser. Der Rückweg (`unproj`) löst
+dieselbe Gleichung nach `v` auf und wird fürs Antippen gebraucht. Der
+sichtbare Ausschnitt wird bei jedem Kippwinkel aus den vier
+projizierten Rahmenecken neu gerechnet, zuzüglich der Höhe des Königs
+auf der hintersten Reihe.
+
+**Die Figuren stehen, statt zu liegen.** Bis V189 lagen sie flach auf
+dem Brett, auch in den gekippten Ansichten; die Begründung war, dass
+aufgerichtete Figuren einander verdecken. Das stimmt, lässt sich aber
+beherrschen: bei 40 Grad Kippung, einem König von 1.34 Feldlängen und
+einem Massstab von 0.80 (`SCH_FIGURMASS`) verdeckt eine Figur knapp
+zwei Reihen hinter sich, und gezeichnet wird von hinten nach vorne, so
+dass die näheren die ferneren überlagern und nicht umgekehrt.
+
+Jede Figur ist ein **Drehprofil** (`SCH_PROFIL`): eine Tabelle aus
+Höhe und Radius, aus der `figurSvg` die Silhouette, die Rillen als
+Ellipsenbögen, den Fussschatten und den Lichtverlauf erzeugt. Der
+Springer bekommt zusätzlich einen eigenen Umriss, weil ein Pferd kein
+Drehkörper ist; Turm, Dame und König bekommen Zinnen, Krone und Kreuz.
+Die Verkürzung der Querschnitte ist mit 0.30 fest und folgt nicht dem
+Kippwinkel: so sieht die Figur in allen drei Ansichten gleich aus, wie
+es jeder Figurensatz in jedem Diagramm tut.
+
+Ein **Saum in der Gegenfarbe** um jede Figur trennt sie von der Figur
+dahinter. Ohne ihn verschmelzen drei schwarze Figuren auf derselben
+Linie zu einer Säule; das war bei der ersten Umsetzung so zu sehen.
+
+Rasterbilder wären der naheliegende Weg gewesen und sind verworfen
+worden: zwölf Figuren in mehreren Ansichten müssten in Stil, Licht und
+Massstab zusammenpassen, ein Bildgenerator hält das nicht konstant,
+Raster wird beim Skalieren unscharf, und die Datei würde um Megabyte
+schwerer, die die Kinder über Mobilfunk laden.
 
 ### 16.8 Die Uhr
 
@@ -1351,6 +1391,25 @@ Grundzeit plus 60 mal Inkrement: bis 10 Minuten Blitz, über 10 und
 unter 60 Schnellschach, ab 60 klassisch. Die Uhr erscheint ab Stufe 2,
 zuerst mit 15+10 oder 25+10; Blitz erst ab Stufe 6, weil die
 Nachbesprechung das Lernen trägt.
+
+#### Die Uhr als Instrument
+
+Gerechnet hat `schUhr` von Anfang an richtig; gezeigt wurde sie nicht.
+Zwei Fehler haben sie bis V189 versteckt. Die Bedenkzeiten ausser
+«Ohne Uhr» standen erst ab Stufe 2 zur Wahl (`abStufe`), und wer noch
+keine Stufe hatte, sah überhaupt keine; ausserdem wurde die getroffene
+Wahl nirgends gespeichert, so dass jede Partie wieder bei «Ohne Uhr»
+begann. Seit V190 stehen 25+10 und 15+10 allen offen, 10+5 ab Stufe 1,
+5+3 ab Stufe 3 und 3+2 ab Stufe 5 — Blitz ohne Sicherheit im Zug
+lehrt nichts. Die Wahl liegt am Profil unter `zeit`.
+
+`schUhrwerk` zeigt die Uhr: zwei Felder nebeneinander, das laufende
+angehoben und dunkel unterlegt, das andere gedämpft, ein
+Fallblättchen, das bei Zeitüberschreitung rot wird, Warnfarbe unter
+dreissig Sekunden, und das Inkrement für 1.4 Sekunden sichtbar,
+sobald es dazukommt. `U.pause()` und `U.weiter()` halten die Uhr an
+und rechnen die gelaufene Zeit dabei ab, damit die Pause nicht
+mitzählt.
 
 ### 16.9 Partien, Spieler und Strategie
 
@@ -1392,17 +1451,67 @@ Erkannt wird nur gegen die Liste der legalen Züge, und bei zwei
 nachfragt. Ein Zusammenstoss bleibt und ist benannt: gesprochenes «D»
 ist auf Deutsch und Französisch die Dame und zugleich eine Linie.
 
-### 16.11 Was fehlt
+### 16.11 Die Eröffnungsbibliothek
+
+31 Eröffnungen in fünf Familien (`SCH_FAMILIE`): offene Spiele,
+halboffene, geschlossene, indische Verteidigungen und Flankenspiele.
+Je Eintrag stehen der ECO-Bereich, die Zugfolge so weit, wie der Name
+reicht, die Idee, der Plan beider Seiten und die Bauernstellung, die
+daraus entsteht — alles dreisprachig. Die Sizilianische trägt drei
+benannte Varianten (Najdorf, Drachen, Sweschnikow).
+
+**Ein Variantenbaum fehlt bewusst.** Für Kinder dieses Alters zählt
+der Plan und nicht die fünfzehnte Abweichung; eine Datenbank wäre
+Ballast. Die Zugfolgen sind Tatsachen und gehören niemandem, die
+Erläuterungen sind eigener Text.
+
+Der Trainer (`schEroeffnungUeben`) spielt die Gegenseite und lässt das
+Kind die Züge der Eröffnung ziehen. Ein abweichender Zug wird nicht
+ausgeführt, sondern benannt, mit dem Hinweis, dass er nicht gegen die
+Regeln verstösst, sondern in eine andere Eröffnung führt. Das Kind
+kann sich den Zug zeigen lassen; die Umwege werden gezählt und am
+Ende genannt.
+
+`schZugtext` setzt die Zugnummern davor und übersetzt die
+Figurenbuchstaben in die Sprache, in der die App läuft. Gespeichert
+sind die Züge in deutscher Notation; ein englischer Text, in dem
+«Sf3» steht, wäre falsch.
+
+### 16.12 Die berühmten Partien
+
+Zehn Partien, jede Zug für Zug zum Durchklicken. Die fünf aus V188
+(Opernpartie, Unsterbliche, Immergrüne, Partie des Jahrhunderts,
+Orang-Utan-Partie) sind in V190 um fünf ergänzt worden: Steinitz gegen
+von Bardeleben (Hastings 1895), Lasker gegen Bauer (Amsterdam 1889,
+das Opfer beider Läufer), Réti gegen Bogoljubow (New York 1924),
+Botwinnik gegen Capablanca (AVRO 1938) und Kasparow gegen Topalow
+(Wijk aan Zee 1999).
+
+**Jede der fünf Zugfolgen ist gegen zwei voneinander unabhängige
+Quellen geprüft worden**, bevor sie aufgenommen wurde; eine aus dem
+Gedächtnis geschriebene Zugfolge wäre eine Erfindung. Die Quellen
+waren die PgnMentor-Turnierdateien in `rozim/ChessData` und je eine
+zweite, davon unabhängige Sammlung. Bei Lasker gegen Bauer weichen die
+Quellen in der Zugfolge 6.Sc3/7.Sf3 gegen 6.Sf3/7.Sc3 ab — dieselbe
+Stellung, andere Reihenfolge; übernommen ist die Fassung, die zwei von
+drei Quellen zeigen. Zusätzlich spielt die Prüfung jede Partie durch
+die eigene Regelmaschine; ein unmöglicher Zug fiele dort auf.
+
+Vier der fünf endeten historisch durch Aufgabe und nicht mit Matt;
+sie tragen darum `aufgabe:true`, damit die Prüfung sie nicht als
+unvollständig meldet.
+
+### 16.13 Was fehlt
 
 - Maia als menschenähnlicher Gegner für 1100 bis 1900 ist vorbereitet,
   aber nicht eingebaut; die eigene Engine deckt den Bereich vorerst ab.
-- Die Eröffnungsdatenbank fehlt: Eröffnungen werden als Grundsätze und
-  als Fallen unterrichtet, nicht als Variantenbaum.
 - Endspieltabellen (Syzygy) sind nicht eingebunden; die Endspiele
   werden gegen die Engine gespielt.
 - Der Lehrplan 21 führt Schach nicht als Fach. Der Abgleich, den die
   übrigen Spiele haben, entfällt hier; Massstab sind die Stufen der
   Stappenmethode und die Glicko-Einstufung.
+- Eine Eröffnungsdatenbank mit Variantenbaum fehlt weiterhin und ist
+  nicht geplant (16.11).
 - Der Nullpunkt der Stufenleiter ist offen. Die Abstände stehen aus dem
   Turnier vom 27.12.2026 fest, die Lage der Leiter nicht. Sobald
   Johannes oder Valentin gegen Gegner mit bekannter Wertung spielen —

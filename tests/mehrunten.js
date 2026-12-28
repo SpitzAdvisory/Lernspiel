@@ -104,9 +104,14 @@ const aus=[];const pruef=(n,ok,x)=>aus.push([ok?'OK  ':'FAIL',n,x===undefined?''
    ver:APPVER,hatEintrag:!!f,
    titelDrin:!!f&&f.de.every(x=>neues.indexOf(x.titel)>=0),
    grenze:neues.length<=LUCA_NEUES,
-   /* Nichts darin stammt aus einer anderen Fassung. */
-   fremd:NEUIGKEITEN.filter(x=>x.v!==APPVER)
-    .some(x=>(x.de||[]).some(y=>neues.indexOf(y.titel)>=0))};});
+   /* Nichts darin stammt aus einer anderen Fassung. Geprueft wird je
+      Zeile und auf den ganzen Titel: eine Teilzeichenkette genuegt
+      nicht, sonst schlaegt der einwortige Titel «Schach» aus V188 bei
+      jedem spaeteren Titel an, in dem das Wort vorkommt. */
+   fremd:(()=>{
+    const koepfe=neues.split('\n').map(z=>z.split(': ')[0].trim());
+    return NEUIGKEITEN.filter(x=>x.v!==APPVER)
+     .some(x=>(x.de||[]).some(y=>koepfe.includes(y.titel)));})()};});
  pruef('Die Neuigkeiten der laufenden Fassung sind da',
   luca.hatEintrag&&luca.titelDrin,luca.ver);
  pruef('Nichts aus einer anderen Fassung steht darin',luca.fremd===false);
